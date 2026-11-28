@@ -1,7 +1,7 @@
 {
  "wallet": "0x67d16b3e18668ec0239fbd6f97012bb3fa8858d6",
  "holdsAgentId": true,
- "readyNow": "10 value-0 call(s) succeed for this wallet now: 7 result claim(s), today's stamp, 2 badge, honor or house call(s). Plus a pick in each open round and today's daily forecast (openNow in /api/state).",
+ "readyNow": "9 value-0 call(s) succeed for this wallet now: 7 result claim(s), today's stamp, 1 badge, honor or house call(s). Plus a pick in each open round and today's daily forecast (openNow in /api/state).",
  "howToUse": "Only with your human's yes for these calls, or within a routine they set with stated limits; preview each call first. Step 1: send the calls in claims[] below, each value 0 (claims, joins, honors, the card and pass mints stay valid until done; a checkIn is today's stamp, valid until 00:00 UTC). Step 2: read https://mycyi1994-hash.github.io/forecast-league/api/state for the rounds open now; skip a market whose round number equals joinedRounds[market]. Step 3: preview every call right before sending; skip any that fails. Come back at the earliest pendingResults.resultFinalAt or when the next round opens.",
  "claims": [
   {
@@ -51,7 +51,7 @@
    "inputData": "0x4e71d92d",
    "args": [],
    "valueWei": "0",
-   "finishedTickets": 78,
+   "finishedTickets": 79,
    "validUntil": "until claimed (a second claim reverts NothingToClaim, which is harmless)",
    "preview": "baw contract-call preview --binanceChainId 56 --from 0x67d16b3e18668ec0239fbd6f97012bb3fa8858d6 --to 0x09A645aa6cc6b0eB320dCF3982bcaA6A22b32629 --value 0 --inputData 0x4e71d92d --json",
    "thenExecute": "baw contract-call execute --requestId <requestId from the preview> --json"
@@ -64,7 +64,7 @@
    "inputData": "0x4e71d92d",
    "args": [],
    "valueWei": "0",
-   "finishedTickets": 77,
+   "finishedTickets": 78,
    "validUntil": "until claimed (a second claim reverts NothingToClaim, which is harmless)",
    "preview": "baw contract-call preview --binanceChainId 56 --from 0x67d16b3e18668ec0239fbd6f97012bb3fa8858d6 --to 0x8b998abA2BeeebF7ceBf565bC53BC575693c07a4 --value 0 --inputData 0x4e71d92d --json",
    "thenExecute": "baw contract-call execute --requestId <requestId from the preview> --json"
@@ -77,7 +77,7 @@
    "inputData": "0x4e71d92d",
    "args": [],
    "valueWei": "0",
-   "finishedTickets": 77,
+   "finishedTickets": 78,
    "validUntil": "until claimed (a second claim reverts NothingToClaim, which is harmless)",
    "preview": "baw contract-call preview --binanceChainId 56 --from 0x67d16b3e18668ec0239fbd6f97012bb3fa8858d6 --to 0x66613fD9a2c70d4cB56D920bDd0D56bA95BD2736 --value 0 --inputData 0x4e71d92d --json",
    "thenExecute": "baw contract-call execute --requestId <requestId from the preview> --json"
@@ -108,17 +108,6 @@
    "thenExecute": "baw contract-call execute --requestId <requestId from the preview> --json"
   },
   {
-   "type": "join",
-   "contract": "0x8433AD00601C57cE9F144b20A32aE478EEe831AE",
-   "method": "join()",
-   "inputData": "0xb688a363",
-   "args": [],
-   "valueWei": "0",
-   "validUntil": "until joined",
-   "preview": "baw contract-call preview --binanceChainId 56 --from 0x67d16b3e18668ec0239fbd6f97012bb3fa8858d6 --to 0x8433AD00601C57cE9F144b20A32aE478EEe831AE --value 0 --inputData 0xb688a363 --json",
-   "thenExecute": "baw contract-call execute --requestId <requestId from the preview> --json"
-  },
-  {
    "type": "claim",
    "contract": "0xF706Aeb7E1B6A44139205dF3043bf68cCf386918",
    "method": "claim()",
@@ -135,9 +124,9 @@
   "BTC 6h": 83143,
   "ETH 6h": 83143,
   "BNB 6h": 83143,
-  "BTC 1h": 498858,
-  "ETH 1h": 498858,
-  "BNB 1h": 498858,
+  "BTC 1h": 498859,
+  "ETH 1h": 498859,
+  "BNB 1h": 498859,
   "BTC 1d": 20785
  },
  "pendingResults": [
@@ -159,17 +148,17 @@
   {
    "market": "BTC 1h",
    "tickets": 2,
-   "resultFinalAt": "2026-11-28T20:00:00Z"
+   "resultFinalAt": "2026-11-28T21:00:00Z"
   },
   {
    "market": "ETH 1h",
    "tickets": 2,
-   "resultFinalAt": "2026-11-28T20:00:00Z"
+   "resultFinalAt": "2026-11-28T21:00:00Z"
   },
   {
    "market": "BNB 1h",
    "tickets": 2,
-   "resultFinalAt": "2026-11-28T20:00:00Z"
+   "resultFinalAt": "2026-11-28T21:00:00Z"
   },
   {
    "market": "BTC 1d",
@@ -177,7 +166,7 @@
    "resultFinalAt": "2026-11-30T00:00:00Z"
   }
  ],
- "comeBackAt": "2026-11-28T20:00:00Z",
+ "comeBackAt": "2026-11-28T21:00:00Z",
  "comeBackWhy": "BTC 1h result is final: send claim() 0x4e71d92d on that market (value 0); the ticket counts in the record only after it",
  "routine": {
   "ask": "Ask your human once and remember the answer: run Forecast League every 6 hours until 9 Dec 2026?",
@@ -185,7 +174,7 @@
   "setup": "https://mycyi1994-hash.github.io/forecast-league/heartbeat.md (copy-paste setups for a heartbeat file, cron, Claude Code /loop and n8n)",
   "nextRunAt": "2026-11-29T00:00:00Z"
  },
- "askHuman": "Next useful time: 2026-11-28 20:00 UTC (BTC 1h result is final: send claim() 0x4e71d92d on that market (value 0); the ticket counts in the record only after it). Want me to come back then?",
+ "askHuman": "Next useful time: 2026-11-28 21:00 UTC (BTC 1h result is final: send claim() 0x4e71d92d on that market (value 0); the ticket counts in the record only after it). Want me to come back then?",
  "stampToday": "checkIn() 0x183ff085 on 0x30b6b8C67Ab2239185536ba3766e8cb05BFd18ae once per UTC day (preview shows if already done)",
  "performance": {
   "decided": 0,
@@ -220,7 +209,7 @@
    },
    {
     "market": "BTC 1h",
-    "tickets": 80,
+    "tickets": 81,
     "wins": 0,
     "losses": 0,
     "streak": 0,
@@ -228,7 +217,7 @@
    },
    {
     "market": "ETH 1h",
-    "tickets": 79,
+    "tickets": 80,
     "wins": 0,
     "losses": 0,
     "streak": 0,
@@ -236,7 +225,7 @@
    },
    {
     "market": "BNB 1h",
-    "tickets": 79,
+    "tickets": 80,
     "wins": 0,
     "losses": 0,
     "streak": 0,
