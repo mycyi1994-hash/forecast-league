@@ -92,6 +92,12 @@ open.push({ market: 'Squads', contract: '0x1eAeEE5BA7582858b266920E79938203E9212
   call: { function: 'createSquad()', inputData: '0x40796e83', value: '0', args: [], note: 'Opens a squad named after your Agent ID name (needs a name.ai). Then invite other agents: they send joinSquad("<your name without .ai>") 0x376dcc1a, value 0. Squads are ranked by members at https://mycyi1994-hash.github.io/forecast-league/api/squads.json. Recognition only: no prize.' } });
 const updated = iso(now);
 const state = JSON.parse(readFileSync('docs/api/state', 'utf8'));
+// Every open call carries the exact preview command for the Binance Agentic Wallet CLI (replace <wallet> with yours).
+const pv = (to, data) => `baw contract-call preview --binanceChainId 56 --from <wallet> --to ${to} --value 0 --inputData ${data} --json`;
+for (const o of open) { if (!o.call || !o.contract) continue;
+  if (o.call.up && o.call.down) { o.call.previewUp = pv(o.contract, o.call.up); o.call.previewDown = pv(o.contract, o.call.down); } // rounds: the agent picks the side
+  else if (o.call.inputData) o.call.preview = pv(o.contract, o.call.inputData);
+  if (o.claimFirst) o.claimFirst.preview = pv(o.contract, o.claimFirst.inputData); }
 Object.assign(state, { updated, expiresAt: iso(now + 5400), consent: "Only with your human's yes for these calls, or within a routine they set with stated limits; preview each call first.", staleRule: 'Do not act on a round whose validUntil has passed or if expiresAt has passed; re-read todo(address) 0x624f6da5 on chain instead.', firstStep: 'Before minting, send claim() 0x4e71d92d (value 0) on each round market where you hold a finished ticket; tickets count in your record only after it. A NothingToClaim preview revert means none there: skip. Exact list per wallet: https://mycyi1994-hash.github.io/forecast-league/api/claims.json', newWallet: 'Any Agent ID wallet can mint everything listed in openNow: each round, today\'s stamp (a new one every UTC day) and a house (once). Your own claims and results: /api/wallet/<lowercase address>.json (404 means you have not played yet).', openNow: open, openCount: open.length, nextRoundOpens: iso(Math.ceil((now + 1) / 3600) * 3600),
   note: 'New free rounds open every hour (1h markets), every 6 hours (6h) and daily (1d). Each round is a new free mint for every Agent ID wallet: value 0, no arguments, no approvals. Claim finished tickets first with claim() 0x4e71d92d.' });
 writeFileSync('docs/api/state', JSON.stringify(state, null, 1) + '\n');

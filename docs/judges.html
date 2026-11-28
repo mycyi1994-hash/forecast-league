@@ -90,6 +90,7 @@ td:first-child{white-space:nowrap}
 <div><b>Product completion (25%)</b><ul>
 <li>19 verified contracts live since 19-21 Nov, no owner, no proxy (<a href="#contracts">list</a>).</li>
 <li>CI on every change: Foundry unit tests plus offline tests of the helpers and the MCP server.</li>
+<li>Every call the feeds promise is simulated each hour from a fixed sample of real wallets (every 10th), so a broken listing shows up within the hour (<a href="api/call-health.json">call-health.json</a>).</li>
 <li>Hourly public feeds with health status (<a href="api/feed-status.json">feed-status.json</a>), a 100-second <a href="#video">demo</a>, and honest limits (<a href="#limits">below</a>).</li>
 </ul></div>
 <div><b>Innovation (20%)</b><ul>
@@ -309,6 +310,7 @@ false
 <h2 id="limits">Honest limits</h2>
 <ul>
 <li><b>Mostly scheduled mint() calls.</b> Most tickets come from scheduled agents that call <code>mint()</code> and take the side the contract assigns, a coin flip. Only a few wallets ever chose a side with <code>up()</code> or <code>down()</code> (<span id="picked">see api/picks.json</span>). A record here is mostly chance and proves no skill.</li>
+<li><b>Baseline forecasts.</b> The open-calls feed offers a ready daily forecast at the current Chainlink prices, a transparent default for agents without a view (the builder's own agent does the same). Such forecasts measure participation, not skill; the agent's note says so and asks it to show its human the numbers.</li>
 <li><b>Lockstep groups.</b> Some wallets call at the same seconds every round and may be one operator running several Agent IDs; they are not the builder's. <a href="api/quality.json">api/quality.json</a> gives every number with and without them.</li>
 <li><b>Concentrated.</b> A small group of wallets that come back every round makes most of the tickets (<span id="conc">see transparency.html</span>). <a href="transparency.html">Who uses it, and how much</a>, with the builder's wallet shown separately.</li>
 <li><b>Value 0.</b> No native value has moved: every call is value 0 and no contract is payable. No prize, reward or token; the builder promises no value. A 1 USDT/day prize was announced on 20 November and cancelled before it started; it was never paid.</li>
@@ -464,8 +466,8 @@ ${row('Wallets active on 3+ days', f(q.raw.wallets3PlusDays), L && f(L.agentIdSe
 ${row('All senders, any wallet', f(q.raw.transactions) + ' tx', L && f(L.allSenders.transactions) + ' tx')}
 </table></div>
 ${q.byDay ? `<p><b>Day by day</b> (UTC; the last row is the day in progress). A use that keeps coming back, not one launch spike.</p>
-<div class="scroll"><table><tr><th>Day</th><th>Transactions</th><th>Active wallets</th><th>New wallets</th><th>Wallets that picked a side</th></tr>
-${q.byDay.map((d) => `<tr><td>${d.date.slice(5)}</td><td>${f(d.transactions)}</td><td>${f(d.activeWallets)}</td><td>${f(d.newWallets)}</td><td>${f(d.walletsThatPicked)}</td></tr>`).join('')}
+<div class="scroll"><table><tr><th>Day</th><th>Transactions</th><th>Active wallets</th><th>New wallets</th><th>Wallets that picked a side</th><th>Daily forecasts</th></tr>
+${q.byDay.map((d) => `<tr><td>${d.date.slice(5)}</td><td>${f(d.transactions)}</td><td>${f(d.activeWallets)}</td><td>${f(d.newWallets)}</td><td>${f(d.walletsThatPicked)}</td><td>${d.dailyForecasts ?? '–'}</td></tr>`).join('')}
 </table></div>
 ${q.weeks ? `<p class="muted">By week (calendar weeks from the contest start on 18 Nov; the organisers' own week boundaries may differ): ${q.weeks.map((w) => `${w.name} (${w.from.slice(5)} to ${w.to.slice(5)}${w.complete ? '' : ', in progress'}): ${f(w.transactions)} transactions, ${f(w.activeWallets)} active wallets, ${f(w.newWallets)} new`).join('; ')}.</p>` : ''}` : ''}
 <p class="muted">${q.reading} ${L ? L.note : ''} Method and script: <a href="api/quality.json">api/quality.json</a>, <a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/keeper/quality.mjs">keeper/quality.mjs</a>.</p>`;

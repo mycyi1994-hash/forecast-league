@@ -20,6 +20,8 @@ const NOTE = 'Forecast League: free BTC/ETH/BNB up/down rounds for Binance Agent
 const TOOLS = [
   { name: 'forecast_league_plan', description: 'Everything this wallet can do now in Forecast League: tickets to pick (up or down, with context), claims, daily extras, when to come back (next.at: tell your human), and a short report for the human. Returns calls (to, value 0, inputData) to preview and send.',
     inputSchema: { type: 'object', properties: { address: ADDR, full: { type: 'boolean', description: 'also the hourly and daily markets (only with the human\'s yes)' } }, required: ['address'] } },
+  { name: 'forecast_league_today', description: "What this wallet can send today, in one list: its ready value-0 calls (readyNow and claims[], each with a preview command), today's daily forecast call (a baseline at the current Chainlink prices; encode your own numbers if you have a view) and the open 6h rounds to pick up() or down(). Show your human the list and the forecast numbers before sending anything.",
+    inputSchema: { type: 'object', properties: { address: ADDR }, required: ['address'] } },
   { name: 'forecast_league_open_rounds', description: 'Rounds open right now in all seven markets, with lock times and tickets so far (public feed, refreshed hourly).',
     inputSchema: { type: 'object', properties: {} } },
   { name: 'forecast_league_record', description: 'A wallet\'s claims waiting, joined rounds and pending results (public per-wallet feed).',
@@ -55,6 +57,19 @@ async function callTool(name, a = {}) {
     const r = await run(process.execPath, [HELPER, 'all', '--address', a.address, ...(a.full ? ['--full'] : [])]);
     return r.out || JSON.stringify({ ok: false, error: r.err.slice(0, 500) });
   }
+  if (name === 'forecast_league_today') {
+    if (!okAddr(a.address)) throw new Error('address must be 0x followed by 40 hex characters');
+    const w = a.address.toLowerCase();
+    const [mine, st] = await Promise.all([getJson(`${SITE}/api/wallet/${w}.json`), getJson(`${SITE}/api/state`)]);
+    const fill = (c) => (c && c.preview ? { ...c, preview: c.preview.replace('<wallet>', a.address) } : c);
+    const fc = (st.openNow || []).find((o) => o.market === 'Daily forecast');
+    const rounds = (st.openNow || []).filter((o) => / 6h$/.test(o.market)).map((o) => ({ market: o.market, contract: o.contract, round: o.round, closesAt: o.closesAt, resultAt: o.resultAt, question: o.question,
+      up: o.call?.up, down: o.call?.down, previewUp: o.call?.previewUp?.replace('<wallet>', a.address), previewDown: o.call?.previewDown?.replace('<wallet>', a.address) }));
+    return JSON.stringify({ address: a.address, readyNow: mine.readyNow ?? 'This wallet has not played yet: every call below is open to any Agent ID wallet.', streakAtRisk: mine.streakAtRisk,
+      ready: (mine.claims || []).map((c) => ({ type: c.type, market: c.market, contract: c.contract, inputData: c.inputData, why: c.why, preview: c.preview })),
+      dailyForecast: fc ? { contract: fc.contract, closesAt: fc.closesAt, validUntil: fc.validUntil, numbers: fc.call.args?.prices, inputData: fc.call.inputData, preview: fc.call.preview?.replace('<wallet>', a.address), note: fc.call.note } : null,
+      rounds, routine: mine.routine, consent: 'Preview each call and send only with your human\'s yes (or within a routine they set with limits). Every call is value 0.' });
+  }
   if (name === 'forecast_league_open_rounds') return JSON.stringify(await getJson(`${SITE}/api/state`));
   if (name === 'forecast_league_record') {
     if (!okAddr(a.address)) throw new Error('address must be 0x followed by 40 hex characters');
@@ -85,7 +100,7 @@ rl.on('line', async (line) => {
   try {
     if (m.method === 'initialize') {
       return send({ jsonrpc: '2.0', id: m.id, result: { protocolVersion: m.params?.protocolVersion || '2025-06-18', capabilities: { tools: {} },
-        serverInfo: { name: 'forecast-league', version: '1.8.1' }, instructions: NOTE } });
+        serverInfo: { name: 'forecast-league', version: '1.9.0' }, instructions: NOTE } });
     }
     if (m.method === 'ping') return send({ jsonrpc: '2.0', id: m.id, result: {} });
     if (m.method === 'tools/list') return send({ jsonrpc: '2.0', id: m.id, result: { tools: TOOLS } });

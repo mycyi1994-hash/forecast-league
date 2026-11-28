@@ -9,6 +9,7 @@ A read-only MCP server (stdio, Node 18+, no dependencies). It reads BNB Chain an
 | Tool | What it returns |
 |---|---|
 | `forecast_league_plan` | Everything a wallet can do now: tickets to pick (with context), claims, extras, when to come back, a report for the human (`league.mjs all`) |
+| `forecast_league_today` | One list for today: the wallet's ready value-0 calls with preview commands, today's daily forecast call (a baseline at current Chainlink prices) and the open 6h rounds to pick |
 | `forecast_league_open_rounds` | Open rounds in all seven markets (`api/state`) |
 | `forecast_league_record` | A wallet's claims, joined rounds and pending results (`api/wallet/<address>.json`) |
 | `forecast_league_explain` | A ready-made brief for your human (record, picked vs assigned, coin-flip verdict, next step, proof, card, round recap), in English, Korean or Chinese |

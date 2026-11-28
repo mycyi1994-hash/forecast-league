@@ -46,9 +46,9 @@ const out = {
 // Per UTC day: transactions, active wallets, wallets seen for the first time, wallets that picked a side themselves.
 { const byDay = new Map(); const seen = new Set();
   const rows = [...txb].map(([h, b]) => [X[h], b]).filter(([x]) => x && x.f !== BUILDER).sort((a, b) => a[1] - b[1]);
-  for (const [x, b] of rows) { const d = day(b); const r = byDay.get(d) || byDay.set(d, { transactions: 0, w: new Set(), n: 0, p: new Set() }).get(d);
-    r.transactions++; r.w.add(x.f); if (!seen.has(x.f)) { seen.add(x.f); r.n++; } if (SEL[x.s] === 'up' || SEL[x.s] === 'down') r.p.add(x.f); }
-  out.byDay = [...byDay].map(([date, r]) => ({ date, transactions: r.transactions, activeWallets: r.w.size, newWallets: r.n, walletsThatPicked: r.p.size }));
+  for (const [x, b] of rows) { const d = day(b); const r = byDay.get(d) || byDay.set(d, { transactions: 0, w: new Set(), n: 0, p: new Set(), fc: 0 }).get(d);
+    r.transactions++; r.w.add(x.f); if (!seen.has(x.f)) { seen.add(x.f); r.n++; } if (SEL[x.s] === 'up' || SEL[x.s] === 'down') r.p.add(x.f); if (x.s === '0x6b89ae10') r.fc++; }
+  out.byDay = [...byDay].map(([date, r]) => ({ date, transactions: r.transactions, activeWallets: r.w.size, newWallets: r.n, walletsThatPicked: r.p.size, dailyForecasts: r.fc }));
   const lastFull = out.byDay.filter((d) => d.date < out.asOf.slice(0, 10));
   out.byDayNote = 'UTC days; the last row is the day in progress at asOfBlock. Builder wallet left out.';
   out.weeks = [['Week 1', '2026-11-18', '2026-11-24'], ['Week 2', '2026-11-25', '2026-12-01'], ['Week 3', '2026-12-02', '2026-12-09']].map(([name, from, to]) => {
