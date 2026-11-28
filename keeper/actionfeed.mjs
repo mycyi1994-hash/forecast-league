@@ -69,7 +69,7 @@ wallets.forEach((w, wi) => {
   const kinds = { claim: 0, pass: 0, card: 0, checkIn: 0, other: 0 };
   [...claims, ...extras].forEach((c) => { kinds[c.type === 'claim' && !c.market ? 'other' : c.type in kinds ? c.type : 'other']++; });
   const readyParts = [kinds.claim && `${kinds.claim} result claim(s)`, kinds.pass && `${kinds.pass} free pass mint(s)${extras.some((e) => e.contract === PASSES[2]) ? ' (the Finals Pass closes 8 Dec 08:00 UTC)' : ''}`, kinds.card && 'your free player card', kinds.checkIn && "today's stamp", kinds.other && `${kinds.other} badge, honor or house call(s)`].filter(Boolean);
-  const readyNow = readyParts.length ? `${claims.length + extras.length} value-0 call(s) succeed for this wallet now: ${readyParts.join(', ')}. Plus a pick in each open round (/api/state).` : 'Nothing waiting for this wallet; a pick in each open round (/api/state) is always free.';
+  const readyNow = readyParts.length ? `${claims.length + extras.length} value-0 call(s) succeed for this wallet now: ${readyParts.join(', ')}. Plus a pick in each open round and today\'s daily forecast (openNow in /api/state).` : 'Nothing waiting for this wallet; a pick in each open round and today\'s daily forecast (openNow in /api/state) are always free.';
   // A wallet that has played more than once gets the 6h routine offer (ask the human once; 6h cadence, own picks).
   const played = markets.reduce((x, m) => x + m.tickets, 0);
   const routine = played >= 2 ? {

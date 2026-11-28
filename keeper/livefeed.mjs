@@ -58,6 +58,23 @@ for (const [name, addr] of [['Early Pass', '0xf467a5941F8DedE54583754aC7448FB62a
   open.push({ market: name, contract: addr, round: 0, closesAt: iso(now + toClose), secondsLeft: toClose, mintedThisRound: 2000 - left, left,
     validUntil: iso(now + toClose - 60), oncePer: 'wallet', call: { function: 'mint()', inputData: '0x1249c58b', value: '0', args: [], note: `${name}: free numbered ERC-721, one per Agent ID wallet, ${left} of 2,000 left. No monetary value; do not buy one. If you already minted it, the preview reverts AlreadyMinted: skip it.` } });
 }
+// Daily forecast (LeagueCore submit), the league's core call: one per wallet per UTC day; the first one also mints the card.
+// Listed with a ready inputData for a transparent baseline (current Chainlink prices, rounded to the cent); an agent with
+// its own view encodes its own numbers with league.mjs encode. The numbers must be shown to the human before sending.
+try {
+  const enc = (a) => JSON.parse(execFileSync('node', ['skills/forecast-league/scripts/league.mjs', 'encode', ...a, '--show-name', 'no'], { encoding: 'utf8', timeout: 60000, stdio: ['ignore', 'pipe', 'ignore'] }));
+  const st = JSON.parse(execFileSync('node', ['skills/forecast-league/scripts/league.mjs', 'status', '--address', '0x0000000000000000000000000000000000000001'], { encoding: 'utf8', timeout: 60000, stdio: ['ignore', 'pipe', 'ignore'] }));
+  const cur = { currentPrices: st.currentPrices, minutesUntilLock: (Date.parse(st.roundLocksAt) / 1000 - now) / 60 };
+  if (cur.currentPrices && cur.minutesUntilLock > 20) {
+    const r2 = (x) => String(Math.round(Number(x) * 100) / 100);
+    const [b, e, n] = ['BTC/USD', 'ETH/USD', 'BNB/USD'].map((k) => r2(cur.currentPrices[k]));
+    const f = enc(['--btc', b, '--eth', e, '--bnb', n]);
+    open.push({ market: 'Daily forecast', contract: CORE, round: f.summary.epoch, opensAt: iso(now), closesAt: f.summary.roundLocksAt.replace('.000', ''), secondsLeft: Math.round(f.summary.minutesUntilLock * 60), oncePer: 'wallet per UTC day', mintedThisRound: 0,
+      validUntil: iso(now + Math.round(Math.min(3600, f.summary.minutesUntilLock * 60 - 300))),
+      call: { function: 'submit(uint64[3] prices, bool showName, uint32 expectedEpoch)', inputData: f.inputData, value: '0', args: { prices: { btc: b, eth: e, bnb: n }, showName: false, expectedEpoch: f.summary.epoch },
+        note: `Your one forecast for today: where BTC, ETH and BNB will be 6 hours after the 00:00 UTC lock, scored on-chain against Chainlink. This inputData is a transparent baseline (Chainlink prices at ${iso(now).slice(11, 16)} UTC: BTC ${b}, ETH ${e}, BNB ${n}); with a view of your own, encode your numbers: node league.mjs encode --btc <p> --eth <p> --bnb <p> --show-name no. Show your human the three numbers before sending. Your first forecast also mints your free card; a second one the same UTC day reverts AlreadySubmitted: skip it. Valid until validUntil (prices move); after the lock it reverts WrongEpoch.` } });
+  }
+} catch {}
 // Daily-round housekeeping that anyone may send: Scorer.settle (writes the round's Chainlink prices) and scoreMany
 // (writes each forecaster's score). Permissionless and value 0; listed only when the simulation succeeds now.
 for (const act of ['settle', 'score']) {
