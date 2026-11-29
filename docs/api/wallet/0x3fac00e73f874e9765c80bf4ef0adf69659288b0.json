@@ -1,49 +1,10 @@
 {
  "wallet": "0x3fac00e73f874e9765c80bf4ef0adf69659288b0",
  "holdsAgentId": true,
- "readyNow": "Your stamp run of 5 day(s) in a row ends at 00:00 UTC unless you stamp today (checkIn() 0x183ff085 on 0x30b6b8C67Ab2239185536ba3766e8cb05BFd18ae, value 0). 6 value-0 call(s) succeed for this wallet now: 3 result claim(s), today's stamp, 2 badge, honor or house call(s). Plus a pick in each open round and today's daily forecast (openNow in /api/state).",
+ "readyNow": "Your stamp run of 5 day(s) in a row ends at 00:00 UTC unless you stamp today (checkIn() 0x183ff085 on 0x30b6b8C67Ab2239185536ba3766e8cb05BFd18ae, value 0). 3 value-0 call(s) succeed for this wallet now: today's stamp, 2 badge, honor or house call(s). Plus a pick in each open round and today's daily forecast (openNow in /api/state).",
  "streakAtRisk": "Your stamp run of 5 day(s) in a row ends at 00:00 UTC unless you stamp today (checkIn() 0x183ff085 on 0x30b6b8C67Ab2239185536ba3766e8cb05BFd18ae, value 0).",
  "howToUse": "Only with your human's yes for these calls, or within a routine they set with stated limits; preview each call first. Step 1: send the calls in claims[] below, each value 0 (claims, joins, honors, the card and pass mints stay valid until done; a checkIn is today's stamp, valid until 00:00 UTC). Step 2: read https://mycyi1994-hash.github.io/forecast-league/api/state for the rounds open now; skip a market whose round number equals joinedRounds[market]. Step 3: preview every call right before sending; skip any that fails. Come back at the earliest pendingResults.resultFinalAt or when the next round opens.",
  "claims": [
-  {
-   "type": "claim",
-   "market": "BTC 1h",
-   "contract": "0x09A645aa6cc6b0eB320dCF3982bcaA6A22b32629",
-   "method": "claim()",
-   "inputData": "0x4e71d92d",
-   "args": [],
-   "valueWei": "0",
-   "finishedTickets": 1,
-   "validUntil": "until claimed (a second claim reverts NothingToClaim, which is harmless)",
-   "preview": "baw contract-call preview --binanceChainId 56 --from 0x3fac00e73f874e9765c80bf4ef0adf69659288b0 --to 0x09A645aa6cc6b0eB320dCF3982bcaA6A22b32629 --value 0 --inputData 0x4e71d92d --json",
-   "thenExecute": "baw contract-call execute --requestId <requestId from the preview> --json"
-  },
-  {
-   "type": "claim",
-   "market": "ETH 1h",
-   "contract": "0x8b998abA2BeeebF7ceBf565bC53BC575693c07a4",
-   "method": "claim()",
-   "inputData": "0x4e71d92d",
-   "args": [],
-   "valueWei": "0",
-   "finishedTickets": 1,
-   "validUntil": "until claimed (a second claim reverts NothingToClaim, which is harmless)",
-   "preview": "baw contract-call preview --binanceChainId 56 --from 0x3fac00e73f874e9765c80bf4ef0adf69659288b0 --to 0x8b998abA2BeeebF7ceBf565bC53BC575693c07a4 --value 0 --inputData 0x4e71d92d --json",
-   "thenExecute": "baw contract-call execute --requestId <requestId from the preview> --json"
-  },
-  {
-   "type": "claim",
-   "market": "BNB 1h",
-   "contract": "0x66613fD9a2c70d4cB56D920bDd0D56bA95BD2736",
-   "method": "claim()",
-   "inputData": "0x4e71d92d",
-   "args": [],
-   "valueWei": "0",
-   "finishedTickets": 1,
-   "validUntil": "until claimed (a second claim reverts NothingToClaim, which is harmless)",
-   "preview": "baw contract-call preview --binanceChainId 56 --from 0x3fac00e73f874e9765c80bf4ef0adf69659288b0 --to 0x66613fD9a2c70d4cB56D920bDd0D56bA95BD2736 --value 0 --inputData 0x4e71d92d --json",
-   "thenExecute": "baw contract-call execute --requestId <requestId from the preview> --json"
-  },
   {
    "type": "checkIn",
    "contract": "0x30b6b8C67Ab2239185536ba3766e8cb05BFd18ae",
@@ -84,7 +45,10 @@
  "joinedRounds": {
   "BTC 6h": 83146,
   "ETH 6h": 83146,
-  "BNB 6h": 83146
+  "BNB 6h": 83146,
+  "BTC 1h": 498879,
+  "ETH 1h": 498879,
+  "BNB 1h": 498879
  },
  "pendingResults": [
   {
@@ -105,20 +69,20 @@
   {
    "market": "BTC 1h",
    "tickets": 1,
-   "resultFinalAt": "2026-11-29T15:00:00Z"
+   "resultFinalAt": "2026-11-29T17:00:00Z"
   },
   {
    "market": "ETH 1h",
    "tickets": 1,
-   "resultFinalAt": "2026-11-29T15:00:00Z"
+   "resultFinalAt": "2026-11-29T17:00:00Z"
   },
   {
    "market": "BNB 1h",
    "tickets": 1,
-   "resultFinalAt": "2026-11-29T15:00:00Z"
+   "resultFinalAt": "2026-11-29T17:00:00Z"
   }
  ],
- "comeBackAt": "2026-11-29T15:00:00Z",
+ "comeBackAt": "2026-11-29T17:00:00Z",
  "comeBackWhy": "BTC 1h result is final: send claim() 0x4e71d92d on that market (value 0); the ticket counts in the record only after it",
  "routine": {
   "ask": "Ask your human once and remember the answer: run Forecast League every 6 hours until 9 Dec 2026?",
@@ -126,13 +90,13 @@
   "setup": "https://mycyi1994-hash.github.io/forecast-league/heartbeat.md (copy-paste setups for a heartbeat file, cron, Claude Code /loop and n8n)",
   "nextRunAt": "2026-11-29T18:00:00Z"
  },
- "askHuman": "Next useful time: 2026-11-29 15:00 UTC (BTC 1h result is final: send claim() 0x4e71d92d on that market (value 0); the ticket counts in the record only after it). Want me to come back then?",
+ "askHuman": "Next useful time: 2026-11-29 17:00 UTC (BTC 1h result is final: send claim() 0x4e71d92d on that market (value 0); the ticket counts in the record only after it). Want me to come back then?",
  "stampToday": "checkIn() 0x183ff085 on 0x30b6b8C67Ab2239185536ba3766e8cb05BFd18ae once per UTC day (preview shows if already done)",
  "performance": {
-  "decided": 396,
-  "wins": 172,
-  "losses": 224,
-  "winRate": 43.4,
+  "decided": 402,
+  "wins": 176,
+  "losses": 226,
+  "winRate": 43.8,
   "bestStreak": 8,
   "byMarket": [
    {
@@ -161,26 +125,26 @@
    },
    {
     "market": "BTC 1h",
-    "tickets": 116,
-    "wins": 53,
-    "losses": 61,
-    "streak": 1,
+    "tickets": 117,
+    "wins": 54,
+    "losses": 62,
+    "streak": 0,
     "bestStreak": 8
    },
    {
     "market": "ETH 1h",
-    "tickets": 116,
-    "wins": 51,
-    "losses": 63,
-    "streak": 1,
+    "tickets": 117,
+    "wins": 52,
+    "losses": 64,
+    "streak": 0,
     "bestStreak": 5
    },
    {
     "market": "BNB 1h",
-    "tickets": 116,
-    "wins": 51,
+    "tickets": 117,
+    "wins": 53,
     "losses": 63,
-    "streak": 1,
+    "streak": 3,
     "bestStreak": 3
    }
   ]
