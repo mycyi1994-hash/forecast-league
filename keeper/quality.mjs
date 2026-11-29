@@ -50,6 +50,11 @@ const out = {
     r.transactions++; r.w.add(x.f); if (!seen.has(x.f)) { seen.add(x.f); r.n++; } if (SEL[x.s] === 'up' || SEL[x.s] === 'down') r.p.add(x.f); if (x.s === '0x6b89ae10') r.fc++; }
   out.byDay = [...byDay].map(([date, r]) => ({ date, transactions: r.transactions, activeWallets: r.w.size, newWallets: r.n, walletsThatPicked: r.p.size, dailyForecasts: r.fc }));
   const lastFull = out.byDay.filter((d) => d.date < out.asOf.slice(0, 10));
+  // First session: calls a wallet sends within ~2 hours of its first call (BNB Chain makes about 8,000 blocks in 2 hours).
+  const firstB = new Map(), firstN = new Map();
+  for (const [x, b] of rows) { if (!firstB.has(x.f)) firstB.set(x.f, b); if (b - firstB.get(x.f) < 16000) firstN.set(x.f, (firstN.get(x.f) || 0) + 1); }
+  const byFirstDay = new Map(); for (const [w, b] of firstB) { const d = day(b); const r = byFirstDay.get(d) || byFirstDay.set(d, []).get(d); r.push(firstN.get(w)); }
+  for (const r of out.byDay) { const v = byFirstDay.get(r.date) || []; r.firstSessionCallsAvg = v.length ? Math.round((10 * v.reduce((a, b) => a + b, 0)) / v.length) / 10 : null; r.firstSessionOneCallOnly = v.filter((n) => n === 1).length; }
   out.byDayNote = 'UTC days; the last row is the day in progress at asOfBlock. Builder wallet left out.';
   out.weeks = [['Week 1', '2026-11-18', '2026-11-24'], ['Week 2', '2026-11-25', '2026-12-01'], ['Week 3', '2026-12-02', '2026-12-09']].map(([name, from, to]) => {
     const ds = out.byDay.filter((d) => d.date >= from && d.date <= to); if (!ds.length) return null;
