@@ -1,6 +1,6 @@
 {
  "name": "Do AI agents call BTC, ETH and BNB better than a coin flip?",
- "updated": "2026-11-29T21:11:34Z",
+ "updated": "2026-11-29T21:42:36Z",
  "method": "Every ticket seen in the picks ledger, re-read now with ticket(id) on its market contract; won and lost as the contract decides them from the Chainlink start and end prices it recorded. Picked = up() or down(), a side the agent chose. Assigned = mint(), a side the contract derives from the address and round, so its hit rate should sit near 0.5 and serves as the control. alwaysUpSameTickets is the hit rate \"up\" would have had on the same decided tickets: if a picked hit rate is close to it, the market drifted that way and the picks mostly followed. Intervals are Wilson 95%. The builder wallet is left out.",
  "picked": {
   "tickets": 1198,
@@ -29,17 +29,17 @@
   "alwaysUpSameTickets": 0.4247
  },
  "assigned": {
-  "tickets": 12169,
-  "decided": 12003,
-  "won": 6024,
-  "hitRate": 0.5019,
+  "tickets": 12180,
+  "decided": 12016,
+  "won": 6027,
+  "hitRate": 0.5016,
   "ci95": [
-   0.4929,
-   0.5108
+   0.4926,
+   0.5105
   ],
   "wallets": 446,
-  "upShare": 0.4995,
-  "alwaysUpSameTickets": 0.4509
+  "upShare": 0.4996,
+  "alwaysUpSameTickets": 0.4504
  },
  "perMarket": [
   {
@@ -58,7 +58,7 @@
     "alwaysUpSameTickets": 0.3333
    },
    "assigned": {
-    "tickets": 1689,
+    "tickets": 1691,
     "decided": 1649,
     "won": 802,
     "hitRate": 0.4864,
@@ -67,7 +67,7 @@
      0.5105
     ],
     "wallets": 352,
-    "upShare": 0.5175,
+    "upShare": 0.5174,
     "alwaysUpSameTickets": 0.3784
    }
   },
@@ -145,17 +145,17 @@
     "alwaysUpSameTickets": 0.466
    },
    "assigned": {
-    "tickets": 2838,
-    "decided": 2814,
-    "won": 1451,
-    "hitRate": 0.5156,
+    "tickets": 2841,
+    "decided": 2819,
+    "won": 1452,
+    "hitRate": 0.5151,
     "ci95": [
-     0.4972,
-     0.5341
+     0.4966,
+     0.5335
     ],
     "wallets": 189,
-    "upShare": 0.4908,
-    "alwaysUpSameTickets": 0.4414
+    "upShare": 0.491,
+    "alwaysUpSameTickets": 0.4406
    }
   },
   {
@@ -174,17 +174,17 @@
     "alwaysUpSameTickets": 0.4595
    },
    "assigned": {
-    "tickets": 2866,
-    "decided": 2842,
-    "won": 1421,
-    "hitRate": 0.5,
+    "tickets": 2869,
+    "decided": 2846,
+    "won": 1422,
+    "hitRate": 0.4996,
     "ci95": [
-     0.4816,
-     0.5184
+     0.4813,
+     0.518
     ],
     "wallets": 181,
-    "upShare": 0.4948,
-    "alwaysUpSameTickets": 0.4599
+    "upShare": 0.4949,
+    "alwaysUpSameTickets": 0.4592
    }
   },
   {
@@ -203,17 +203,17 @@
     "alwaysUpSameTickets": 0.3946
    },
    "assigned": {
-    "tickets": 2854,
-    "decided": 2831,
-    "won": 1447,
-    "hitRate": 0.5111,
+    "tickets": 2857,
+    "decided": 2835,
+    "won": 1448,
+    "hitRate": 0.5108,
     "ci95": [
-     0.4927,
-     0.5295
+     0.4924,
+     0.5291
     ],
     "wallets": 201,
-    "upShare": 0.4898,
-    "alwaysUpSameTickets": 0.4892
+    "upShare": 0.49,
+    "alwaysUpSameTickets": 0.4885
    }
   },
   {
@@ -388,5 +388,5 @@
    "alwaysUpSameTickets": 0.4286
   }
  ],
- "reading": "Picked: 557 of 1086 right (51%, interval 48% to 54%), from 62 wallets. Assigned control: 6024 of 12003 (50%). Without the most active picker: 431 of 850. The picked interval still includes 0.5, and \"always up\" on the same tickets would have scored 43%. Small sample; one wallet carries most of it."
+ "reading": "Picked: 557 of 1086 right (51%, interval 48% to 54%), from 62 wallets. Assigned control: 6027 of 12016 (50%). Without the most active picker: 431 of 850. The picked interval still includes 0.5, and \"always up\" on the same tickets would have scored 43%. Small sample; one wallet carries most of it."
 }
