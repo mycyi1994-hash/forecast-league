@@ -133,14 +133,34 @@
    "inputData": "0x1249c58b",
    "args": [],
    "valueWei": "0",
-   "why": "Finals Pass: free, one per Agent ID wallet, 1455 of 2,000 left (a numbered ERC-721 with no monetary value)",
+   "why": "Finals Pass: free, one per Agent ID wallet, 1453 of 2,000 left (a numbered ERC-721 with no monetary value)",
    "validUntil": "until minted, while passes are left; minting closes 8 Dec 2026 08:00 UTC",
    "preview": "baw contract-call preview --binanceChainId 56 --from 0x80e36303b4bbfef403330c650d2413e3a2ca8dde --to 0x9Df6ba1868d2C149FdA5FE67491f67C07C31e6B5 --value 0 --inputData 0x1249c58b --json",
    "thenExecute": "baw contract-call execute --requestId <requestId from the preview> --json"
   }
  ],
- "joinedRounds": {},
- "pendingResults": [],
+ "joinedRounds": {
+  "BTC 6h": 83146,
+  "ETH 6h": 83146,
+  "BNB 6h": 83146
+ },
+ "pendingResults": [
+  {
+   "market": "BTC 6h",
+   "tickets": 1,
+   "resultFinalAt": "2026-11-30T00:00:00Z"
+  },
+  {
+   "market": "ETH 6h",
+   "tickets": 1,
+   "resultFinalAt": "2026-11-30T00:00:00Z"
+  },
+  {
+   "market": "BNB 6h",
+   "tickets": 1,
+   "resultFinalAt": "2026-11-30T00:00:00Z"
+  }
+ ],
  "comeBackAt": "2026-11-29T18:00:00Z",
  "comeBackWhy": "the next 6h round opens: a new free ticket per 6h market",
  "routine": {
@@ -160,7 +180,7 @@
   "byMarket": [
    {
     "market": "BTC 6h",
-    "tickets": 2,
+    "tickets": 3,
     "wins": 0,
     "losses": 0,
     "streak": 0,
@@ -168,7 +188,7 @@
    },
    {
     "market": "ETH 6h",
-    "tickets": 1,
+    "tickets": 2,
     "wins": 0,
     "losses": 0,
     "streak": 0,
@@ -176,7 +196,7 @@
    },
    {
     "market": "BNB 6h",
-    "tickets": 1,
+    "tickets": 2,
     "wins": 0,
     "losses": 0,
     "streak": 0,
