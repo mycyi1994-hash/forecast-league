@@ -355,6 +355,19 @@
    "rule": "current price, two hours before the lock",
    "reason": "Backtests found no reliable edge over the next 6 hours, so the forecast is today's Chainlink price at submission, unadjusted.",
    "tx": "0x2b91546b2287bc972a816dcc945c0c6f8350b0b7e03603baf9aae0e1c8edf981"
+  },
+  {
+   "utc": "2026-11-29T00:48:00Z",
+   "market": "BTC 6h",
+   "round": 83144,
+   "side": "down",
+   "prob": 0.48,
+   "rule": "follow the last 6h window",
+   "modelProb": 0.5635,
+   "model": "fl-logit-1",
+   "crowd": null,
+   "reason": "Rule follow the last 6h window: BTC moved -0.05% over the last full 6h window, so down; backtests found no reliable edge at 6h, so this is a transparent default, not a prediction I trust.",
+   "tx": "0x3c82e93dd6f8b3c4b03f747eaa9622373ac464ac38f8efad89fe19ffd7a5b5ef"
   }
  ]
 }
