@@ -1,7 +1,7 @@
 {
  "name": "Forecast League transparency numbers",
- "updated": "2026-11-30T00:11:23Z",
- "block": 136516165,
+ "updated": "2026-11-30T00:54:33Z",
+ "block": 136521921,
  "method": "For every wallet in api/wallet/index.json, balanceOf(wallet) on each of the 12 Forecast League token contracts. The tokens cannot be transferred, so a balance is the number of mints that wallet sent to that contract. Anyone can repeat each read.",
  "notCounted": "Claims, squad calls and the daily price forecast leave no token and are not in these numbers, so real transaction counts are higher.",
  "builderWallet": {
@@ -10,8 +10,8 @@
   "contractsUsed": 12,
   "note": "The one wallet the builder uses. It is left out of every number below."
  },
- "wallets": 711,
- "tokens": 15255,
+ "wallets": 713,
+ "tokens": 15349,
  "tokensPerWallet": {
   "median": 3,
   "mean": 21.5,
@@ -20,50 +20,50 @@
  "distribution": [
   {
    "range": "1",
-   "wallets": 222,
-   "walletsPct": 31.2,
-   "tokens": 222,
+   "wallets": 224,
+   "walletsPct": 31.4,
+   "tokens": 224,
    "tokensPct": 1.5
   },
   {
    "range": "2-3",
-   "wallets": 149,
-   "walletsPct": 21,
-   "tokens": 362,
-   "tokensPct": 2.4
+   "wallets": 147,
+   "walletsPct": 20.6,
+   "tokens": 356,
+   "tokensPct": 2.3
   },
   {
    "range": "4-9",
-   "wallets": 154,
+   "wallets": 155,
    "walletsPct": 21.7,
-   "tokens": 977,
+   "tokens": 980,
    "tokensPct": 6.4
   },
   {
    "range": "10-19",
-   "wallets": 103,
-   "walletsPct": 14.5,
-   "tokens": 1295,
+   "wallets": 104,
+   "walletsPct": 14.6,
+   "tokens": 1306,
    "tokensPct": 8.5
   },
   {
    "range": "20-49",
    "wallets": 43,
    "walletsPct": 6,
-   "tokens": 1316,
-   "tokensPct": 8.6
+   "tokens": 1375,
+   "tokensPct": 9
   },
   {
    "range": "50 or more",
    "wallets": 40,
    "walletsPct": 5.6,
-   "tokens": 11083,
-   "tokensPct": 72.7
+   "tokens": 11108,
+   "tokensPct": 72.4
   }
  ],
  "concentration": {
-  "top10SharePct": 43.8,
-  "top15SharePct": 56.5,
+  "top10SharePct": 43.6,
+  "top15SharePct": 56.2,
   "top10": [
    {
     "wallet": "0x30588cfbce27269d4e76128c7ed934e270c9c927",
@@ -92,12 +92,12 @@
    },
    {
     "wallet": "0xc3895356563af739d1d51d66aa0e4b1a87665f61",
-    "tokens": 724,
+    "tokens": 728,
     "contractsUsed": 12
    },
    {
     "wallet": "0xf11ca64f9b5e83c919a445d3ccd4aed8b82b2161",
-    "tokens": 668,
+    "tokens": 671,
     "contractsUsed": 12
    },
    {
@@ -120,8 +120,8 @@
  "contractsUsed": [
   {
    "range": "1",
-   "wallets": 266,
-   "walletsPct": 37.4
+   "wallets": 268,
+   "walletsPct": 37.6
   },
   {
    "range": "2-3",
@@ -136,44 +136,44 @@
   {
    "range": "8 or more",
    "wallets": 180,
-   "walletsPct": 25.3
+   "walletsPct": 25.2
   }
  ],
  "groups": {
   "hourly": {
-   "tokens": 9185,
+   "tokens": 9214,
    "wallets": 247,
-   "top10SharePct": 61.5,
-   "top15SharePct": 78.7,
-   "mostByOneWallet": 674
+   "top10SharePct": 61.4,
+   "top15SharePct": 78.5,
+   "mostByOneWallet": 677
   },
   "sixHour": {
-   "tokens": 3872,
+   "tokens": 3904,
    "wallets": 469,
    "top10SharePct": 26.3,
-   "top15SharePct": 34.8,
+   "top15SharePct": 34.7,
    "mostByOneWallet": 115
   },
   "daily": {
-   "tokens": 346,
+   "tokens": 353,
    "wallets": 198,
-   "top10SharePct": 24,
-   "top15SharePct": 31.5,
+   "top10SharePct": 23.8,
+   "top15SharePct": 31.2,
    "mostByOneWallet": 10
   },
   "card": {
-   "tokens": 418,
-   "wallets": 418,
+   "tokens": 419,
+   "wallets": 419,
    "top10SharePct": 2.4,
    "top15SharePct": 3.6,
    "mostByOneWallet": 1
   },
   "extras": {
-   "tokens": 1434,
-   "wallets": 412,
+   "tokens": 1459,
+   "wallets": 413,
    "top10SharePct": 9.5,
-   "top15SharePct": 12.8,
-   "mostByOneWallet": 18
+   "top15SharePct": 12.7,
+   "mostByOneWallet": 19
   }
  },
  "byContract": [
@@ -181,8 +181,8 @@
    "id": "card",
    "label": "Card",
    "contract": "0x79F55DAa8a3CF2Eb76EE40e26ff6E244a4cC1eD4",
-   "wallets": 418,
-   "tokens": 418,
+   "wallets": 419,
+   "tokens": 419,
    "top15SharePct": 3.6
   },
   {
@@ -190,7 +190,7 @@
    "label": "BTC 6h",
    "contract": "0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C",
    "wallets": 394,
-   "tokens": 1895,
+   "tokens": 1910,
    "top15SharePct": 29.5
   },
   {
@@ -198,56 +198,56 @@
    "label": "ETH 6h",
    "contract": "0x621B9fEd6FF2f0FC73e26264A401F7d12644A0A1",
    "wallets": 265,
-   "tokens": 1013,
-   "top15SharePct": 44.1
+   "tokens": 1021,
+   "top15SharePct": 44
   },
   {
    "id": "bnb-6h",
    "label": "BNB 6h",
    "contract": "0xA782Ac207fE33f6120d9c2EF9553A55C47CFbbE9",
    "wallets": 247,
-   "tokens": 964,
-   "top15SharePct": 46.1
+   "tokens": 973,
+   "top15SharePct": 45.8
   },
   {
    "id": "btc-1h",
    "label": "BTC 1h",
    "contract": "0x09A645aa6cc6b0eB320dCF3982bcaA6A22b32629",
    "wallets": 215,
-   "tokens": 3061,
-   "top15SharePct": 78.6
+   "tokens": 3071,
+   "top15SharePct": 78.4
   },
   {
    "id": "eth-1h",
    "label": "ETH 1h",
    "contract": "0x8b998abA2BeeebF7ceBf565bC53BC575693c07a4",
    "wallets": 205,
-   "tokens": 3068,
-   "top15SharePct": 78.3
+   "tokens": 3078,
+   "top15SharePct": 78.1
   },
   {
    "id": "bnb-1h",
    "label": "BNB 1h",
    "contract": "0x66613fD9a2c70d4cB56D920bDd0D56bA95BD2736",
    "wallets": 225,
-   "tokens": 3056,
-   "top15SharePct": 79.2
+   "tokens": 3065,
+   "top15SharePct": 79
   },
   {
    "id": "btc-1d",
    "label": "BTC 1d",
    "contract": "0x9e521add6F67EEe0Fe5c0b8ef32cb4543f7af50E",
    "wallets": 198,
-   "tokens": 346,
-   "top15SharePct": 31.5
+   "tokens": 353,
+   "top15SharePct": 31.2
   },
   {
    "id": "stamps",
    "label": "Stamps",
    "contract": "0x30b6b8C67Ab2239185536ba3766e8cb05BFd18ae",
-   "wallets": 383,
-   "tokens": 716,
-   "top15SharePct": 15.1
+   "wallets": 384,
+   "tokens": 735,
+   "top15SharePct": 15.4
   },
   {
    "id": "houses",
@@ -270,8 +270,8 @@
    "label": "Honors",
    "contract": "0x3e73bC0309c72EA69bD74CaDEC943668291Ca6ed",
    "wallets": 205,
-   "tokens": 340,
-   "top15SharePct": 16.2
+   "tokens": 346,
+   "top15SharePct": 15.9
   }
  ]
 }

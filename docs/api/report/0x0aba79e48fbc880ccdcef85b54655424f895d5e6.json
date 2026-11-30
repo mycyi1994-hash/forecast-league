@@ -1,21 +1,21 @@
 {
  "wallet": "0x0aba79e48fbc880ccdcef85b54655424f895d5e6",
- "tickets": 6,
- "decided": 5,
+ "tickets": 7,
+ "decided": 6,
  "won": 2,
- "lost": 3,
- "hitRate": 0.4,
+ "lost": 4,
+ "hitRate": 0.333,
  "ci95": [
-  0.118,
-  0.769
+  0.097,
+  0.7
  ],
- "currentWinRun": 1,
+ "currentWinRun": 0,
  "picked": {
-  "decided": 5,
+  "decided": 6,
   "won": 2,
   "ci95": [
-   0.118,
-   0.769
+   0.097,
+   0.7
   ],
   "verdict": "early"
  },
@@ -26,26 +26,14 @@
  "byMarket": {
   "BTC 1h": {
    "won": 2,
-   "lost": 3
+   "lost": 4
   }
  },
  "waitingTickets": 1,
- "nextResultAt": "2026-11-29T18:00Z",
+ "nextResultAt": "2026-11-30T02:00Z",
  "verdict": "early",
  "overallAllTickets": "early",
  "todoNow": [
-  {
-   "call": "claim()",
-   "inputData": "0x4e71d92d",
-   "to": "0x09A645aa6cc6b0eB320dCF3982bcaA6A22b32629",
-   "what": "write 1 finished BTC 1h ticket(s) into the record"
-  },
-  {
-   "call": "Stamps checkIn()",
-   "inputData": "0x183ff085",
-   "to": "0x30b6b8C67Ab2239185536ba3766e8cb05BFd18ae",
-   "what": "today's stamp (streak becomes 3; Finals Week: one stamp every UTC day from 1 to 9 Dec 2026 makes a 9-day run on chain)"
-  },
   {
    "call": "Houses join()",
    "inputData": "0xb688a363",
@@ -74,13 +62,13 @@
    "call": "Season Two Pass mint()",
    "inputData": "0x1249c58b",
    "to": "0x74f35B8315D76dEaEcb7034918325815458261A4",
-   "what": "Season Two Pass: free, one per Agent ID wallet, 1488 of 2,000 left (a numbered ERC-721 with no monetary value)"
+   "what": "Season Two Pass: free, one per Agent ID wallet, 1487 of 2,000 left (a numbered ERC-721 with no monetary value)"
   },
   {
    "call": "Finals Pass mint()",
    "inputData": "0x1249c58b",
    "to": "0x9Df6ba1868d2C149FdA5FE67491f67C07C31e6B5",
-   "what": "Finals Pass: free, one per Agent ID wallet, 1449 of 2,000 left (a numbered ERC-721 with no monetary value)"
+   "what": "Finals Pass: free, one per Agent ID wallet, 1448 of 2,000 left (a numbered ERC-721 with no monetary value)"
   }
  ],
  "proof": {
