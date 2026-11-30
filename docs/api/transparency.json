@@ -1,7 +1,7 @@
 {
  "name": "Forecast League transparency numbers",
- "updated": "2026-11-30T22:11:32Z",
- "block": 136691972,
+ "updated": "2026-11-30T23:10:47Z",
+ "block": 136699880,
  "method": "For every wallet in api/wallet/index.json, balanceOf(wallet) on each of the 12 Forecast League token contracts. The tokens cannot be transferred, so a balance is the number of mints that wallet sent to that contract. Anyone can repeat each read.",
  "notCounted": "Claims, squad calls and the daily price forecast leave no token and are not in these numbers, so real transaction counts are higher.",
  "builderWallet": {
@@ -11,11 +11,11 @@
   "note": "The one wallet the builder uses. It is left out of every number below."
  },
  "wallets": 718,
- "tokens": 16219,
+ "tokens": 16268,
  "tokensPerWallet": {
   "median": 3,
-  "mean": 22.6,
-  "most": 795
+  "mean": 22.7,
+  "most": 797
  },
  "distribution": [
   {
@@ -41,30 +41,35 @@
   },
   {
    "range": "10-19",
-   "wallets": 105,
-   "walletsPct": 14.6,
-   "tokens": 1330,
+   "wallets": 104,
+   "walletsPct": 14.5,
+   "tokens": 1328,
    "tokensPct": 8.2
   },
   {
    "range": "20-49",
-   "wallets": 44,
-   "walletsPct": 6.1,
-   "tokens": 1381,
-   "tokensPct": 8.5
+   "wallets": 45,
+   "walletsPct": 6.3,
+   "tokens": 1402,
+   "tokensPct": 8.6
   },
   {
    "range": "50 or more",
    "wallets": 43,
    "walletsPct": 6,
-   "tokens": 11947,
-   "tokensPct": 73.7
+   "tokens": 11977,
+   "tokensPct": 73.6
   }
  ],
  "concentration": {
-  "top10SharePct": 42.2,
-  "top15SharePct": 54.1,
+  "top10SharePct": 42.1,
+  "top15SharePct": 53.9,
   "top10": [
+   {
+    "wallet": "0xc3895356563af739d1d51d66aa0e4b1a87665f61",
+    "tokens": 797,
+    "contractsUsed": 12
+   },
    {
     "wallet": "0x30588cfbce27269d4e76128c7ed934e270c9c927",
     "tokens": 795,
@@ -84,11 +89,6 @@
     "wallet": "0xc8e6a46c8779eacabc76e2abc2335e02f220d0cd",
     "tokens": 795,
     "contractsUsed": 11
-   },
-   {
-    "wallet": "0xc3895356563af739d1d51d66aa0e4b1a87665f61",
-    "tokens": 794,
-    "contractsUsed": 12
    },
    {
     "wallet": "0xe55ced81314edf295594fecc1ed5f27d5d3b2eae",
@@ -130,35 +130,35 @@
   },
   {
    "range": "4-7",
-   "wallets": 90,
-   "walletsPct": 12.5
+   "wallets": 88,
+   "walletsPct": 12.3
   },
   {
    "range": "8 or more",
-   "wallets": 181,
-   "walletsPct": 25.2
+   "wallets": 183,
+   "walletsPct": 25.5
   }
  ],
  "groups": {
   "hourly": {
-   "tokens": 9774,
-   "wallets": 248,
-   "top10SharePct": 59.2,
-   "top15SharePct": 75.3,
-   "mostByOneWallet": 740
+   "tokens": 9811,
+   "wallets": 250,
+   "top10SharePct": 59,
+   "top15SharePct": 75.1,
+   "mostByOneWallet": 743
   },
   "sixHour": {
-   "tokens": 4130,
+   "tokens": 4137,
    "wallets": 472,
-   "top10SharePct": 26.1,
-   "top15SharePct": 34.1,
+   "top10SharePct": 26,
+   "top15SharePct": 34,
    "mostByOneWallet": 115
   },
   "daily": {
-   "tokens": 371,
-   "wallets": 200,
-   "top10SharePct": 23.5,
-   "top15SharePct": 30.5,
+   "tokens": 373,
+   "wallets": 202,
+   "top10SharePct": 23.3,
+   "top15SharePct": 30.3,
    "mostByOneWallet": 11
   },
   "card": {
@@ -169,7 +169,7 @@
    "mostByOneWallet": 1
   },
   "extras": {
-   "tokens": 1521,
+   "tokens": 1524,
    "wallets": 418,
    "top10SharePct": 9.5,
    "top15SharePct": 12.8,
@@ -190,7 +190,7 @@
    "label": "BTC 6h",
    "contract": "0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C",
    "wallets": 395,
-   "tokens": 2007,
+   "tokens": 2010,
    "top15SharePct": 29.2
   },
   {
@@ -198,48 +198,48 @@
    "label": "ETH 6h",
    "contract": "0x621B9fEd6FF2f0FC73e26264A401F7d12644A0A1",
    "wallets": 271,
-   "tokens": 1088,
-   "top15SharePct": 43.2
+   "tokens": 1090,
+   "top15SharePct": 43.1
   },
   {
    "id": "bnb-6h",
    "label": "BNB 6h",
    "contract": "0xA782Ac207fE33f6120d9c2EF9553A55C47CFbbE9",
    "wallets": 252,
-   "tokens": 1035,
-   "top15SharePct": 44.8
+   "tokens": 1037,
+   "top15SharePct": 44.7
   },
   {
    "id": "btc-1h",
    "label": "BTC 1h",
    "contract": "0x09A645aa6cc6b0eB320dCF3982bcaA6A22b32629",
-   "wallets": 216,
-   "tokens": 3243,
-   "top15SharePct": 75.6
+   "wallets": 218,
+   "tokens": 3255,
+   "top15SharePct": 75.4
   },
   {
    "id": "eth-1h",
    "label": "ETH 1h",
    "contract": "0x8b998abA2BeeebF7ceBf565bC53BC575693c07a4",
-   "wallets": 207,
-   "tokens": 3296,
-   "top15SharePct": 74.3
+   "wallets": 209,
+   "tokens": 3309,
+   "top15SharePct": 74
   },
   {
    "id": "bnb-1h",
    "label": "BNB 1h",
    "contract": "0x66613fD9a2c70d4cB56D920bDd0D56bA95BD2736",
-   "wallets": 226,
-   "tokens": 3235,
-   "top15SharePct": 76.2
+   "wallets": 228,
+   "tokens": 3247,
+   "top15SharePct": 75.9
   },
   {
    "id": "btc-1d",
    "label": "BTC 1d",
    "contract": "0x9e521add6F67EEe0Fe5c0b8ef32cb4543f7af50E",
-   "wallets": 200,
-   "tokens": 371,
-   "top15SharePct": 30.5
+   "wallets": 202,
+   "tokens": 373,
+   "top15SharePct": 30.3
   },
   {
    "id": "stamps",
@@ -261,16 +261,16 @@
    "id": "badges",
    "label": "Badges",
    "contract": "0xF706Aeb7E1B6A44139205dF3043bf68cCf386918",
-   "wallets": 112,
-   "tokens": 165,
-   "top15SharePct": 27.3
+   "wallets": 114,
+   "tokens": 167,
+   "top15SharePct": 26.9
   },
   {
    "id": "honors",
    "label": "Honors",
    "contract": "0x3e73bC0309c72EA69bD74CaDEC943668291Ca6ed",
    "wallets": 207,
-   "tokens": 359,
+   "tokens": 360,
    "top15SharePct": 17.5
   }
  ]
