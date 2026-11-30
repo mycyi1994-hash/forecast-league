@@ -53,8 +53,9 @@ const known = new Set(led.tickets.map((t) => t.m + ':' + t.id));
 const head = parseInt(await rpc('eth_blockNumber', [], LOGS), 16) - 3;
 const from = led.scannedTo + 1;
 const fresh = [];
-for (let b = from; b <= head; b += 50000) {
-  const to = Math.min(head, b + 49999);
+// The public RPC serves at most 10,000 blocks per eth_getLogs call and keeps only a few hours of history.
+for (let b = from; b <= head; b += 9000) {
+  const to = Math.min(head, b + 8999);
   const r = await rpc('eth_getLogs', [{ address: M.map((m) => m[1]), fromBlock: '0x' + b.toString(16), toBlock: '0x' + to.toString(16), topics: [T, Z] }], LOGS);
   if (b < 134500000 || (!r.length && b === from && from < head - 300000)) console.error('note: logs before block 134,500,000 may no longer be served; range', b, to);
   for (const l of r) {

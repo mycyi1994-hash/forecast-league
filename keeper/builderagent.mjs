@@ -74,7 +74,7 @@ for (const t of ids) {
   const row = byKey.get(t.m + ':' + t.id);
   if (row) { t.how = row.how; t.tx = row.tx; t.howSource = 'api/picks/ledger.json'; continue; }
   try {
-    const from = blockNumber - 150000; // public nodes keep logs for about 30 to 42 hours
+    const from = blockNumber - 9000; // the public RPC serves at most 10,000 blocks per call and keeps only a few hours of logs
     const logs = await rpc('eth_getLogs', [{ address: t.a, fromBlock: '0x' + from.toString(16), toBlock: 'latest', topics: ['0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef', '0x' + '0'.repeat(64), '0x' + aw, '0x' + w(t.id)] }], RPCS[0]);
     if (logs.length) { const tx = await rpc('eth_getTransactionByHash', [logs[0].transactionHash]); t.tx = tx.hash; t.how = tx.to && tx.to.toLowerCase() === t.a.toLowerCase() ? SEL[tx.input.slice(0, 10)] || 'other' : 'other'; t.howSource = 'transaction input'; }
   } catch {}
