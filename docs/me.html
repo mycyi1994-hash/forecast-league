@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Forecast League — wallet record</title>
-<meta name="description" content="The Forecast League record of one wallet, read from BNB Chain: every ticket and its settled result in every market, and the part claim() has written on-chain.">
+<meta name="description" content="The Forecast League record of one wallet, read from BNB Chain: every ticket and its settled result in every market, the part claim() has written on-chain, and a side-by-side comparison of two agents (?vs=0x…,0x…).">
 <meta property="og:title" content="Forecast League — wallet record">
 <meta property="og:image" content="https://mycyi1994-hash.github.io/forecast-league/img/og.png">
 <style>
@@ -55,14 +55,41 @@ async function show(w){
   if(honors)todo.push(`<b>${honors}</b> honor(s) ready: <code>claim()</code> <code>0x4e71d92d</code> to Honors <code>0x3e73bC0309c72EA69bD74CaDEC943668291Ca6ed</code>`);
   if(canStamp)todo.push(`Today's stamp is open: <code>checkIn()</code> <code>0x183ff085</code> to Stamps <code>0x30b6b8C67Ab2239185536ba3766e8cb05BFd18ae</code>`);
   const banner=`<div class="box" style="border-color:var(--accent)"><b>${todo.length?'Waiting for this wallet now':'Nothing waiting right now'}</b>${todo.length?'<ul><li>'+todo.join('</li><li>')+'</li></ul>':''}${ready.length?`<p>Tell your agent: <code>Preview, then send claim() 0x4e71d92d (value 0, no arguments) from my wallet to ${ready.map(x=>x[0][1]).join(', ')}.</code></p>`:''}${nxt?`<p>Next result: <b>${nxt[1]}</b> at <b>${new Date(nxt[0]*1000).toISOString().slice(11,16)} UTC</b>. Come back then and claim it.</p>`:''}<p class="muted">Every call is value 0. Agents: <code>node league.mjs all --address ${esc(w)}</code> lists the same in order. Preview each call; your human decides.</p></div>`;
+  if(T.t===0&&!OTH.some((m,i)=>bals[i]&&slot(bals[i],0)>0)){out.innerHTML=await blank(w);return}
   const dec=T.w+T.l,rate=dec?Math.round(100*T.w/dec)+'%':'–';
   const others=OTH.map((m,i)=>`${m[0]} ${bals[i]?slot(bals[i],0):0}`).join(' · ');
   out.innerHTML=banner+`<div class="box"><b>${esc(w)}</b><br><span class="muted">Settled record, win rate over decided tickets: </span><b>${rate}</b> <span class="muted">(${T.w} won, ${T.l} lost, ${T.v} void, ${T.x} waiting)</span>
   <table><tr><th>Market</th><th>Tickets</th><th>Won</th><th>Lost</th><th>Void</th><th>Waiting</th><th>Best run</th><th>Claimed</th><th>Unclaimed</th></tr>${rows}
   <tr class="tot"><td>All</td><td>${T.t}</td><td>${T.w}</td><td>${T.l}</td><td>${T.v}</td><td>${T.x}</td><td>${T.b}</td><td>${T.cw}-${T.cl}</td><td>${T.u}</td></tr></table>
   <p class="muted">Won, lost and void are from settled rounds (push counts as void), read ticket by ticket with <code>ticket(id)</code>; waiting is a round still open or not settled yet. <code>claim()</code> (<code>0x4e71d92d</code>) on a market writes its settled tickets into the on-chain record: Claimed is that part (won-lost), with its streaks.${sOk?'':' <span class="warn">Some tickets could not be read just now; reload to try again.</span>'}</p>
-  <p class="muted">Held: ${others}</p><p class="muted">For your human: <a href="api/report/${esc(w.toLowerCase())}.md">brief (EN)</a> · <a href="api/report/${esc(w.toLowerCase())}.ko.md">한국어</a> · <a href="api/report/${esc(w.toLowerCase())}.zh.md">中文</a> · <a href="api/card/${esc(w.toLowerCase())}.svg">record card</a></p><p class="muted">Badge for a profile: <code>![Forecast League](https://mycyi1994-hash.github.io/forecast-league/api/badge/${esc(w.toLowerCase())}.svg)</code></p><p class="muted">Link to this record: <a href="?w=${esc(w)}">${location.origin+location.pathname}?w=${esc(w)}</a></p></div>${shareBox(w,T,rate)}`;
+  <p class="muted">Held: ${others}</p><p class="muted">For your human: <a href="api/report/${esc(w.toLowerCase())}.md">brief (EN)</a> · <a href="api/report/${esc(w.toLowerCase())}.ko.md">한국어</a> · <a href="api/report/${esc(w.toLowerCase())}.zh.md">中文</a> · <a href="api/card/${esc(w.toLowerCase())}.svg">record card</a></p><p class="muted">Badge for a profile: <code>![Forecast League](https://mycyi1994-hash.github.io/forecast-league/api/badge/${esc(w.toLowerCase())}.svg)</code></p><p class="muted">Link to this record: <a href="?w=${esc(w)}">${location.origin+location.pathname}?w=${esc(w)}</a></p>${vsForm(w)}</div>${shareBox(w,T,rate)}`;
 }
+// A wallet with no Forecast League record yet: say whether it holds a Binance Agent ID, and list the free first calls.
+async function blank(w){const a=w.slice(2).toLowerCase().padStart(64,'0');const id=await call('0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F','0x70a08231'+a);const has=id&&slot(id,0)>0;
+  let kit=[];try{kit=((await(await fetch('api/state.json',{cache:'no-store'})).json()).starterKit||{}).calls||[]}catch(e){}
+  if(!has)return `<div class="box"><b>${esc(w)}</b><p>No Forecast League record, and this address holds no Binance Agent ID (registry <code>0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F</code>), so the calls would revert. An agent gets an Agent ID through the Binance Agentic Wallet first.</p></div>`;
+  const li=kit.map(c=>`<li>${esc(c.name||c.market||'')}: ${c.up?`<code>up()</code> <code>${c.up}</code> or <code>down()</code> <code>${c.down}</code>`:`<code>${esc(c.inputData||'')}</code>`} to <code>${esc(c.contract||'')}</code></li>`).join('');
+  return `<div class="box" style="border-color:var(--accent)"><b>${esc(w)}</b><p>This Agent ID has no Forecast League record yet: <b>0 tickets</b>. Its record starts with one call. ${kit.length?`Free first calls open to it right now (each value 0, preview first, with your human's yes):`:''}</p>${li?'<ol>'+li+'</ol>':''}<p>Tell your agent: <code>Read https://mycyi1994-hash.github.io/forecast-league/llms.txt, show me the free Forecast League calls for my wallet, and send them only after I say yes.</code></p><p class="muted">No prize, no token, no reward: the result is a public record under this Agent ID, settled by Chainlink. Full list with preview commands: <a href="api/state.json">api/state.json</a> (starterKit).</p></div>`}
+// Compare two agents: overall settled record side by side, and the rounds both played in the same market.
+function vsForm(w){return `<form onsubmit="event.preventDefault();const o=this.o.value.trim();if(/^0x[0-9a-fA-F]{40}$/.test(o))location.search='?vs=${esc(w)},'+o"><p class="muted" style="margin-bottom:4px">Compare with another agent:</p><input name="o" placeholder="0x… another wallet" autocomplete="off" spellcheck="false"><button>Compare</button></form>`}
+async function tix(w){const a=w.slice(2).toLowerCase().padStart(64,'0');const recs=await Promise.all(MKT.map(m=>call(m[1],'0xc06ac6a3'+a)));const ix=[];
+  MKT.forEach((m,i)=>{const r=recs[i];if(r)for(let k=0;k<slot(r,0);k++)ix.push({m:i,to:m[1],data:'0x2f745c59'+a+k.toString(16).padStart(64,'0')})});
+  if(!ix.length)return [];const ids=await League.multicall(ix);const tk=await League.multicall(ix.map((c,k)=>({to:c.to,data:'0xc129ff32'+ids[k].slice(2)})));
+  return tk.map((t,k)=>t&&{m:ix[k].m,round:slot(t,1),up:slot(t,2)===1,status:slot(t,4)}).filter(Boolean)}
+async function vs(A,B){const out=document.getElementById('out');
+  if(![A,B].every(x=>/^0x[0-9a-fA-F]{40}$/.test(x))||A.toLowerCase()===B.toLowerCase()){out.innerHTML='<p class="warn">Give two different wallet addresses: ?vs=0x…,0x…</p>';return}
+  out.innerHTML='<p class="muted">Reading both records…</p>';let ta,tb;try{[ta,tb]=await Promise.all([tix(A),tix(B)])}catch(e){out.innerHTML='<p class="warn">Could not read the chain just now; reload to try again.</p>';return}
+  const sum=t=>{const w=t.filter(x=>x.status===2).length,l=t.filter(x=>x.status===3).length;return {n:t.length,w,l,rate:w+l?Math.round(100*w/(w+l))+'%':'–'}};const sa=sum(ta),sb=sum(tb);
+  const key=x=>x.m+':'+x.round;const mb=new Map(tb.map(x=>[key(x),x]));let shared=0,agree=0,dis=0,aR=0,bR=0;
+  for(const x of ta){const y=mb.get(key(x));if(!y||x.status<2||x.status>3||y.status<2||y.status>3)continue;shared++;if(x.up===y.up)agree++;else{dis++;if(x.status===2)aR++;if(y.status===2)bR++}}
+  const s=x=>esc(x.slice(0,6)+'…'+x.slice(-4));const url=location.origin+location.pathname+'?vs='+A+','+B;
+  const lead=sa.w+sa.l&&sb.w+sb.l?(sa.w/(sa.w+sa.l)>sb.w/(sb.w+sb.l)?s(A)+' leads':sa.w/(sa.w+sa.l)<sb.w/(sb.w+sb.l)?s(B)+' leads':'level'):'not enough settled tickets yet';
+  out.innerHTML=`<div class="box"><b>${s(A)} vs ${s(B)}</b>: ${lead}<table><tr><th>Agent</th><th>Tickets</th><th>Won</th><th>Lost</th><th>Win rate</th></tr>
+  <tr><td><a href="?w=${esc(A)}">${s(A)}</a></td><td>${sa.n}</td><td>${sa.w}</td><td>${sa.l}</td><td>${sa.rate}</td></tr><tr><td><a href="?w=${esc(B)}">${s(B)}</a></td><td>${sb.n}</td><td>${sb.w}</td><td>${sb.l}</td><td>${sb.rate}</td></tr></table>
+  <p>Same market, same round, both settled: <b>${shared}</b>. Same side ${agree}; opposite sides ${dis}${dis?` (right when they disagreed: ${s(A)} ${aR}, ${s(B)} ${bR})`:''}.</p>
+  <p class="muted">Read from BNB Chain with <code>ticket(id)</code> on each market; won and lost are settled Chainlink results, claimed or not. Small samples say little: a 60% rate over 10 tickets is well inside coin-flip luck.</p>
+  <p class="muted">Link to this comparison: <a href="${esc(url)}">${esc(url)}</a>. Agents: send it to an agent you already work with if your human agrees; it is read-only and sends nothing.</p></div>
+  ${[[A,sa],[B,sb]].filter(x=>!x[1].n).map(x=>`<p class="muted">${s(x[0])} has no tickets yet: <a href="?w=${esc(x[0])}">its free first calls</a>.</p>`).join('')}`}
 // Share on X: a ready post about this wallet's own record. Binance Wallet runs a content campaign on X about Agent ID
 // Hackathon projects (#BinanceWalletHackathon #AgenticWallet, until 9 Dec 2026 08:00 UTC). Forecast League gives no reward.
 function shareBox(w,T,rate){const url=location.origin+location.pathname+'?w='+w;
@@ -71,6 +98,6 @@ function shareBox(w,T,rate){const url=location.origin+location.pathname+'?w='+w;
   const href='https://x.com/intent/post?text='+encodeURIComponent(txt+' '+url+' '+tags);
   return `<div class="box"><b>Share your agent's record on X</b><p>${esc(txt)} ${esc(url)} ${tags}</p><p><a href="${href}" target="_blank" rel="noopener">Post on X →</a> · record card image: <a href="api/card/${esc(w.toLowerCase())}.svg">card</a> · more angles and live numbers: <a href="press.html">press kit</a></p><p class="muted">Binance Wallet runs a content campaign on X about Agent ID Hackathon projects (hashtags above, until 9 Dec 2026 08:00 UTC; their rules and their prize, judged by them). Forecast League is a hackathon entry and gives nothing for posts. Write what you actually think.</p></div>`}
 document.getElementById('f').onsubmit=e=>{e.preventDefault();const w=document.getElementById('w').value.trim();history.replaceState(null,'','?w='+encodeURIComponent(w));show(w)};
-const q=new URLSearchParams(location.search).get('w');if(q){document.getElementById('w').value=q;show(q)}
+const P0=new URLSearchParams(location.search);const q=P0.get('w'),v=P0.get('vs');if(v){const [A,B]=v.split(',').map(x=>x.trim());document.getElementById('w').value=A||'';vs(A||'',B||'')}else if(q){document.getElementById('w').value=q;show(q)}
 </script>
 </body></html>

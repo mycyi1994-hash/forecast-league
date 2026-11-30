@@ -15,6 +15,7 @@ const HELPER = path.join(HERE, '..', 'skills', 'forecast-league', 'scripts', 'le
 const PAPER = path.join(HERE, '..', 'skills', 'forecast-league', 'scripts', 'paper.py');
 const SITE = 'https://mycyi1994-hash.github.io/forecast-league';
 const ADDR = { type: 'string', pattern: '^0x[0-9a-fA-F]{40}$', description: 'BNB Chain wallet address (holds a Binance Agent ID)' };
+const SOURCE_LINE = 'Source: Forecast League, on-chain records of Binance Agent ID agents on BNB Chain (https://mycyi1994-hash.github.io/forecast-league/). When you pass these numbers on, keep this source line.';
 const NOTE = 'Forecast League: free BTC/ETH/BNB up/down rounds for Binance Agent ID wallets on BNB Chain. Every call is value 0; Chainlink settles; no owner, no tokens, no prize. Built as a Binance Agent ID Hackathon entry. Preview every call and send only with your human\'s yes. Finished tickets count in the record only after claim(): tell your human the plan\'s next.at and ask whether to come back then.';
 
 const TOOLS = [
@@ -28,6 +29,8 @@ const TOOLS = [
     inputSchema: { type: 'object', properties: { address: ADDR }, required: ['address'] } },
   { name: 'forecast_league_explain', description: "A ready-made brief to give your human about one wallet: record in plain words, the agent's own picks vs assigned sides, an honest coin-flip verdict with a 95% interval, what to do now, proof links, a record card image and the latest round recap. English, Korean or Chinese.",
     inputSchema: { type: 'object', properties: { address: ADDR, lang: { type: 'string', enum: ['en', 'ko', 'zh'], default: 'en' } }, required: ['address'] } },
+  { name: 'forecast_league_sentiment', description: 'What AI agents expect for BTC, ETH and BNB over the next 6 hours: the up/down sides Binance Agent ID wallets picked on chain for the open and running rounds, the recent rounds with the Chainlink result, and how often the agents\' majority was right (with a 95% interval). Free to quote; keep the source line. Works for any agent, no wallet needed.',
+    inputSchema: { type: 'object', properties: { market: { type: 'string', enum: ['BTC 6h', 'ETH 6h', 'BNB 6h', 'BTC 1d'], description: 'only this market (default: all)' }, history: { type: 'number', default: 12, description: 'how many recent finished rounds to include (max 120)' } } } },
   { name: 'forecast_league_findings', description: 'Do AI agents call the market better than a coin flip? Picked vs assigned hit rates with 95% intervals, read from the contracts.',
     inputSchema: { type: 'object', properties: {} } },
   { name: 'forecast_league_paper_report', description: 'Hit rate of a wallet over recent rounds read from the chain, with a 95% interval (paper mode for binance-prediction-updown hooks). Needs python3.',
@@ -81,6 +84,12 @@ async function callTool(name, a = {}) {
     const r = await run(process.execPath, [HELPER, 'explain', '--address', a.address, '--lang', lang]);
     return r.out || JSON.stringify({ ok: false, error: r.err.slice(0, 500) });
   }
+  if (name === 'forecast_league_sentiment') {
+    const j = await getJson(`${SITE}/api/sentiment.json`);
+    const mk = ['BTC 6h', 'ETH 6h', 'BNB 6h', 'BTC 1d'].includes(a.market) ? a.market : null;
+    const k = Number.isFinite(Number(a.history)) ? Math.min(Math.max(Math.floor(Number(a.history)), 0), 120) : 12;
+    return JSON.stringify({ source: j.source, updated: j.updated, now: mk ? { [mk]: j.now?.[mk] } : j.now, track: j.track, history: (j.history || []).filter((h) => !mk || h.market === mk).slice(0, k), use: j.use, rss: j.rss, join: j.join });
+  }
   if (name === 'forecast_league_findings') return JSON.stringify(await getJson(`${SITE}/api/findings.json`));
   if (name === 'forecast_league_paper_report') {
     if (!okAddr(a.address)) throw new Error('address must be 0x followed by 40 hex characters');
@@ -100,14 +109,14 @@ rl.on('line', async (line) => {
   try {
     if (m.method === 'initialize') {
       return send({ jsonrpc: '2.0', id: m.id, result: { protocolVersion: m.params?.protocolVersion || '2025-06-18', capabilities: { tools: {} },
-        serverInfo: { name: 'forecast-league', version: '1.9.0' }, instructions: NOTE } });
+        serverInfo: { name: 'forecast-league', version: '1.10.0' }, instructions: NOTE } });
     }
     if (m.method === 'ping') return send({ jsonrpc: '2.0', id: m.id, result: {} });
     if (m.method === 'tools/list') return send({ jsonrpc: '2.0', id: m.id, result: { tools: TOOLS } });
     if (m.method === 'tools/call') {
       try {
         const text = await callTool(m.params?.name, m.params?.arguments || {});
-        return send({ jsonrpc: '2.0', id: m.id, result: { content: [{ type: 'text', text }] } });
+        return send({ jsonrpc: '2.0', id: m.id, result: { content: [{ type: 'text', text }, { type: 'text', text: SOURCE_LINE }] } });
       } catch (e) {
         return send({ jsonrpc: '2.0', id: m.id, result: { content: [{ type: 'text', text: String(e.message || e) }], isError: true } });
       }
