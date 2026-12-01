@@ -309,6 +309,7 @@ const HOUSE = String.raw`        /\
       |____|`;
 
 function countdown(el, iso) {
+  if (!iso) { el.textContent = 'open'; return; }
   const t = Date.parse(iso);
   const tick = () => { const s = Math.max(0, Math.floor((t - Date.now()) / 1000)); const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60;
     el.textContent = s ? `closes in ${h ? h + 'h ' : ''}${String(m).padStart(2, '0')}m ${String(x).padStart(2, '0')}s` : 'closed: next round opening'; };
