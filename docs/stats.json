@@ -1,19 +1,19 @@
 {
  "project": "Forecast League",
  "chain": "BNB Chain (56)",
- "updated": "2026-12-01T19:11Z",
+ "updated": "2026-12-01T20:11Z",
  "note": "Read from the contracts with eth_call; anyone can repeat each read. Nothing here has monetary value.",
  "markets": [
   {
    "id": "blitz-btc-6h",
    "contract": "0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C",
    "roundSeconds": 21600,
-   "ticketsAllTime": 2154,
+   "ticketsAllTime": 2158,
    "rounds": [
     {
      "round": 83155,
      "opens": "2026-12-01T18:00Z",
-     "tickets": 9,
+     "tickets": 13,
      "status": "open",
      "outcome": null,
      "lockPrice": null,
@@ -52,12 +52,12 @@
    "id": "blitz-eth-6h",
    "contract": "0x621B9fEd6FF2f0FC73e26264A401F7d12644A0A1",
    "roundSeconds": 21600,
-   "ticketsAllTime": 1161,
+   "ticketsAllTime": 1162,
    "rounds": [
     {
      "round": 83155,
      "opens": "2026-12-01T18:00Z",
-     "tickets": 3,
+     "tickets": 4,
      "status": "open",
      "outcome": null,
      "lockPrice": null,
@@ -96,12 +96,12 @@
    "id": "blitz-bnb-6h",
    "contract": "0xA782Ac207fE33f6120d9c2EF9553A55C47CFbbE9",
    "roundSeconds": 21600,
-   "ticketsAllTime": 1109,
+   "ticketsAllTime": 1110,
    "rounds": [
     {
      "round": 83155,
      "opens": "2026-12-01T18:00Z",
-     "tickets": 4,
+     "tickets": 5,
      "status": "open",
      "outcome": null,
      "lockPrice": null,
@@ -140,13 +140,22 @@
    "id": "rounds-btc-1h",
    "contract": "0x09A645aa6cc6b0eB320dCF3982bcaA6A22b32629",
    "roundSeconds": 3600,
-   "ticketsAllTime": 3424,
+   "ticketsAllTime": 3427,
    "rounds": [
+    {
+     "round": 498932,
+     "opens": "2026-12-01T20:00Z",
+     "tickets": 2,
+     "status": "open",
+     "outcome": null,
+     "lockPrice": null,
+     "resultPrice": null
+    },
     {
      "round": 498931,
      "opens": "2026-12-01T19:00Z",
-     "tickets": 2,
-     "status": "open",
+     "tickets": 3,
+     "status": "locked",
      "outcome": null,
      "lockPrice": null,
      "resultPrice": null
@@ -155,7 +164,7 @@
      "round": 498930,
      "opens": "2026-12-01T18:00Z",
      "tickets": 3,
-     "status": "locked",
+     "status": "finished, not settled",
      "outcome": null,
      "lockPrice": null,
      "resultPrice": null
@@ -168,15 +177,6 @@
      "outcome": null,
      "lockPrice": null,
      "resultPrice": null
-    },
-    {
-     "round": 498928,
-     "opens": "2026-12-01T16:00Z",
-     "tickets": 6,
-     "status": "settled",
-     "outcome": "down",
-     "lockPrice": 60674.05993264,
-     "resultPrice": 60441.06
     }
    ]
   },
@@ -184,55 +184,11 @@
    "id": "rounds-eth-1h",
    "contract": "0x8b998abA2BeeebF7ceBf565bC53BC575693c07a4",
    "roundSeconds": 3600,
-   "ticketsAllTime": 3498,
+   "ticketsAllTime": 3502,
    "rounds": [
     {
-     "round": 498931,
-     "opens": "2026-12-01T19:00Z",
-     "tickets": 1,
-     "status": "open",
-     "outcome": null,
-     "lockPrice": null,
-     "resultPrice": null
-    },
-    {
-     "round": 498930,
-     "opens": "2026-12-01T18:00Z",
-     "tickets": 3,
-     "status": "locked",
-     "outcome": null,
-     "lockPrice": null,
-     "resultPrice": null
-    },
-    {
-     "round": 498929,
-     "opens": "2026-12-01T17:00Z",
-     "tickets": 3,
-     "status": "finished, not settled",
-     "outcome": null,
-     "lockPrice": null,
-     "resultPrice": null
-    },
-    {
-     "round": 498928,
-     "opens": "2026-12-01T16:00Z",
-     "tickets": 5,
-     "status": "settled",
-     "outcome": "down",
-     "lockPrice": 1686.21,
-     "resultPrice": 1679.9607266
-    }
-   ]
-  },
-  {
-   "id": "rounds-bnb-1h",
-   "contract": "0x66613fD9a2c70d4cB56D920bDd0D56bA95BD2736",
-   "roundSeconds": 3600,
-   "ticketsAllTime": 3412,
-   "rounds": [
-    {
-     "round": 498931,
-     "opens": "2026-12-01T19:00Z",
+     "round": 498932,
+     "opens": "2026-12-01T20:00Z",
      "tickets": 2,
      "status": "open",
      "outcome": null,
@@ -240,10 +196,19 @@
      "resultPrice": null
     },
     {
+     "round": 498931,
+     "opens": "2026-12-01T19:00Z",
+     "tickets": 3,
+     "status": "locked",
+     "outcome": null,
+     "lockPrice": null,
+     "resultPrice": null
+    },
+    {
      "round": 498930,
      "opens": "2026-12-01T18:00Z",
      "tickets": 3,
-     "status": "locked",
+     "status": "finished, not settled",
      "outcome": null,
      "lockPrice": null,
      "resultPrice": null
@@ -256,15 +221,50 @@
      "outcome": null,
      "lockPrice": null,
      "resultPrice": null
+    }
+   ]
+  },
+  {
+   "id": "rounds-bnb-1h",
+   "contract": "0x66613fD9a2c70d4cB56D920bDd0D56bA95BD2736",
+   "roundSeconds": 3600,
+   "ticketsAllTime": 3415,
+   "rounds": [
+    {
+     "round": 498932,
+     "opens": "2026-12-01T20:00Z",
+     "tickets": 2,
+     "status": "open",
+     "outcome": null,
+     "lockPrice": null,
+     "resultPrice": null
     },
     {
-     "round": 498928,
-     "opens": "2026-12-01T16:00Z",
-     "tickets": 5,
-     "status": "settled",
-     "outcome": "down",
-     "lockPrice": 561.29290039,
-     "resultPrice": 560.42630359
+     "round": 498931,
+     "opens": "2026-12-01T19:00Z",
+     "tickets": 3,
+     "status": "locked",
+     "outcome": null,
+     "lockPrice": null,
+     "resultPrice": null
+    },
+    {
+     "round": 498930,
+     "opens": "2026-12-01T18:00Z",
+     "tickets": 3,
+     "status": "finished, not settled",
+     "outcome": null,
+     "lockPrice": null,
+     "resultPrice": null
+    },
+    {
+     "round": 498929,
+     "opens": "2026-12-01T17:00Z",
+     "tickets": 3,
+     "status": "finished, not settled",
+     "outcome": null,
+     "lockPrice": null,
+     "resultPrice": null
     }
    ]
   },
@@ -375,14 +375,14 @@
   ],
   "longestStreak": [
    {
-    "wallet": "0x3fac00e73f874e9765c80bf4ef0adf69659288b0",
+    "wallet": "0x8cdb6388598fc32ef463a25311e5a489913e6ee5",
     "name": null,
     "best": 8
    },
    {
-    "wallet": "0x8cdb6388598fc32ef463a25311e5a489913e6ee5",
+    "wallet": "0x3fac00e73f874e9765c80bf4ef0adf69659288b0",
     "name": null,
-    "best": 7
+    "best": 8
    },
    {
     "wallet": "0x14f395059726c3da2f3e4a1f969c6e61ae844731",
@@ -401,6 +401,6 @@
    }
   ],
   "playersWithClaims": 57,
-  "players": 495
+  "players": 496
  }
 }
