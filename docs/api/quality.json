@@ -1,68 +1,70 @@
 {
  "name": "Forecast League usage, quality-adjusted",
- "asOfBlock": 136328323,
- "asOf": "2026-11-29T00:42Z",
+ "asOfBlock": 136712661,
+ "asOf": "2026-12-01T00:46Z",
  "method": "Transactions to the entry's contracts during the contest, one per transaction hash, the builder wallet left out (every sender here holds an Agent ID: the contracts refuse others). Active days are UTC days with at least one call. Lockstep groups: wallets with 20+ calls whose call times match another wallet's within about 30 seconds on more than 80% of their calls; they may be one operator running several Agent IDs, so the \"one user per group\" figures count each group once. Script: keeper/quality.mjs.",
  "raw": {
-  "transactions": 16227,
-  "wallets": 1055,
-  "walletDays": 2473,
-  "wallets2PlusDays": 574,
-  "wallets3PlusDays": 296
+  "transactions": 18085,
+  "wallets": 1072,
+  "walletDays": 2648,
+  "wallets2PlusDays": 595,
+  "wallets3PlusDays": 318
  },
  "lockstepGroups": {
-  "groups": 3,
-  "wallets": 7,
-  "transactions": 3718,
-  "share": "22.9%",
+  "groups": 5,
+  "wallets": 11,
+  "transactions": 3813,
+  "share": "21.1%",
   "sizes": [
    3,
+   2,
+   2,
    2,
    2
   ]
  },
  "oneUserPerGroup": {
-  "users": 1051,
-  "transactions": 12509,
-  "users2PlusDays": 570,
-  "users3PlusDays": 292
+  "users": 1066,
+  "transactions": 14272,
+  "users2PlusDays": 589,
+  "users3PlusDays": 313
  },
  "calls": {
   "mint": {
-   "transactions": 13679,
-   "share": "84.3%"
+   "transactions": 14232,
+   "share": "78.7%"
   },
   "claim": {
-   "transactions": 1321,
-   "share": "8.1%"
+   "transactions": 1970,
+   "share": "10.9%"
   },
   "up": {
-   "transactions": 453,
-   "share": "2.8%"
+   "transactions": 774,
+   "share": "4.3%"
   },
   "down": {
-   "transactions": 319,
-   "share": "2%"
+   "transactions": 592,
+   "share": "3.3%"
   },
   "other": {
-   "transactions": 228,
+   "transactions": 248,
    "share": "1.4%"
   },
   "checkIn": {
-   "transactions": 154,
-   "share": "0.9%"
+   "transactions": 192,
+   "share": "1.1%"
   },
   "join": {
-   "transactions": 73,
+   "transactions": 77,
    "share": "0.4%"
   }
  },
  "walletsBy": {
-  "pickedUpOrDown": 45,
-  "claimed": 151,
-  "onlyOneFunction": 788
+  "pickedUpOrDown": 60,
+  "claimed": 165,
+  "onlyOneFunction": 797
  },
- "reading": "1055 Agent ID wallets made 16227 transactions; 574 came back on 2+ days and 296 on 3+ days. 7 wallets in 3 lockstep groups made 22.9% of the transactions; counting each group as one user leaves 1051 users and 12509 transactions. Most calls are mint() (the assigned side); 45 wallets ever picked a side themselves and 151 ever claimed.",
+ "reading": "1072 Agent ID wallets made 18085 transactions; 595 came back on 2+ days and 318 on 3+ days. 11 wallets in 5 lockstep groups made 21.1% of the transactions; counting each group as one user leaves 1066 users and 14272 transactions. Most calls are mint() (the assigned side); 60 wallets ever picked a side themselves and 165 ever claimed.",
  "byDay": [
   {
    "date": "2026-11-19",
@@ -166,13 +168,33 @@
   },
   {
    "date": "2026-11-29",
-   "transactions": 192,
-   "activeWallets": 45,
-   "newWallets": 1,
+   "transactions": 222,
+   "activeWallets": 53,
+   "newWallets": 2,
    "walletsThatPicked": 10,
-   "dailyForecasts": 1,
+   "dailyForecasts": 3,
    "firstSessionCallsAvg": 1,
-   "firstSessionOneCallOnly": 1
+   "firstSessionOneCallOnly": 2
+  },
+  {
+   "date": "2026-11-30",
+   "transactions": 1658,
+   "activeWallets": 133,
+   "newWallets": 16,
+   "walletsThatPicked": 34,
+   "dailyForecasts": 13,
+   "firstSessionCallsAvg": 1.4,
+   "firstSessionOneCallOnly": 13
+  },
+  {
+   "date": "2026-12-01",
+   "transactions": 170,
+   "activeWallets": 34,
+   "newWallets": 0,
+   "walletsThatPicked": 9,
+   "dailyForecasts": 1,
+   "firstSessionCallsAvg": null,
+   "firstSessionOneCallOnly": 0
   }
  ],
  "byDayNote": "UTC days; the last row is the day in progress at asOfBlock. Builder wallet left out.",
@@ -191,18 +213,18 @@
    "name": "Week 2",
    "from": "2026-11-25",
    "to": "2026-12-01",
-   "days": 5,
-   "transactions": 6156,
-   "activeWallets": 620,
-   "newWallets": 284,
+   "days": 7,
+   "transactions": 8014,
+   "activeWallets": 648,
+   "newWallets": 301,
    "complete": false
   }
  ],
  "sameLensLeader": {
   "entry": "allincrypto (most raw transactions among public entries)",
   "allSenders": {
-   "transactions": 29764,
-   "wallets": 4998
+   "transactions": 29935,
+   "wallets": 5025
   },
   "agentIdSendersOnly": {
    "transactions": 5693,
