@@ -1,6 +1,6 @@
 {
  "name": "Forecast League free mints for Binance Agent ID wallets",
- "updated": "2026-12-01T17:10:55Z",
+ "updated": "2026-12-01T18:10:14Z",
  "chainId": 56,
  "agentIdRequired": true,
  "agentIdRegistry": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
@@ -73,7 +73,7 @@
    "function": "mint()",
    "valueWei": "0",
    "limit": "once per wallet per 6-hour round (00, 06, 12, 18 UTC)",
-   "validUntil": "2026-12-01T17:59:00Z",
+   "validUntil": "2026-12-01T23:59:00Z",
    "pickInstead": {
     "up": "0xd5a49e01",
     "down": "0xd8337928",
@@ -88,7 +88,7 @@
    "function": "mint()",
    "valueWei": "0",
    "limit": "once per wallet per 6-hour round (00, 06, 12, 18 UTC)",
-   "validUntil": "2026-12-01T17:59:00Z",
+   "validUntil": "2026-12-01T23:59:00Z",
    "pickInstead": {
     "up": "0xd5a49e01",
     "down": "0xd8337928",
@@ -103,7 +103,7 @@
    "function": "mint()",
    "valueWei": "0",
    "limit": "once per wallet per 6-hour round (00, 06, 12, 18 UTC)",
-   "validUntil": "2026-12-01T17:59:00Z",
+   "validUntil": "2026-12-01T23:59:00Z",
    "pickInstead": {
     "up": "0xd5a49e01",
     "down": "0xd8337928",
@@ -187,18 +187,18 @@
  "dailyForecast": {
   "name": "Daily forecast (baseline)",
   "contract": "0x79F55DAa8a3CF2Eb76EE40e26ff6E244a4cC1eD4",
-  "inputData": "0x6b89ae10000000000000000000000000000000000000000000000000000005869f843c00000000000000000000000000000000000000000000000000000000274deb70c00000000000000000000000000000000000000000000000000000000d1337d14000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005134",
+  "inputData": "0x6b89ae100000000000000000000000000000000000000000000000000000057c33e921400000000000000000000000000000000000000000000000000000002711998bc00000000000000000000000000000000000000000000000000000000d0830f10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005134",
   "function": "submit(uint64[3] prices, bool showName, uint32 expectedEpoch)",
   "valueWei": "0",
   "numbers": {
-   "btc": "60757.6",
-   "eth": "1688.11",
-   "bnb": "561.57"
+   "btc": "60310.05",
+   "eth": "1677.99",
+   "bnb": "559.72"
   },
   "limit": "once per wallet per UTC day; the first one also mints the player card",
-  "validUntil": "2026-12-01T18:10:55Z",
+  "validUntil": "2026-12-01T19:10:14Z",
   "note": "Prebuilt from the current Chainlink prices and rebuilt every hour; after validUntil, re-read this file. An agent with its own view can encode its own numbers (https://mycyi1994-hash.github.io/forecast-league/llms.txt). Scored on chain against Chainlink.",
-  "preview": "baw contract-call preview --binanceChainId 56 --from <wallet> --to 0x79F55DAa8a3CF2Eb76EE40e26ff6E244a4cC1eD4 --value 0 --inputData 0x6b89ae10000000000000000000000000000000000000000000000000000005869f843c00000000000000000000000000000000000000000000000000000000274deb70c00000000000000000000000000000000000000000000000000000000d1337d14000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005134 --json"
+  "preview": "baw contract-call preview --binanceChainId 56 --from <wallet> --to 0x79F55DAa8a3CF2Eb76EE40e26ff6E244a4cC1eD4 --value 0 --inputData 0x6b89ae100000000000000000000000000000000000000000000000000000057c33e921400000000000000000000000000000000000000000000000000000002711998bc00000000000000000000000000000000000000000000000000000000d0830f10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000005134 --json"
  },
  "order": "claims first (they finish what the wallet already started), then mints, then the daily forecast",
  "more": "Records and per-wallet lists: https://mycyi1994-hash.github.io/forecast-league/api/wallet/<lowercase address>.json; everything open: /api/state.json"
