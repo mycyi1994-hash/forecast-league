@@ -90,7 +90,7 @@ td:first-child{white-space:nowrap}
 <div><b>Product completion (25%)</b><ul>
 <li>19 verified contracts live since 19-21 Nov, no owner, no proxy (<a href="#contracts">list</a>).</li>
 <li>CI on every change: Foundry unit tests plus offline tests of the helpers and the MCP server.</li>
-<li>Every call the feeds promise is simulated each hour from a fixed sample of real wallets (every 10th), so a broken listing shows up within the hour (<a href="api/call-health.json">call-health.json</a>).</li>
+<li>Every call the feeds promise is simulated each hour from a fixed sample of real wallets (every 10th), and every free call offered to a new wallet is simulated from up to ten Agent IDs registered in the last twenty minutes, so a broken listing shows up within the hour (<a href="api/call-health.json">call-health.json</a>).</li>
 <li>Hourly public feeds with health status (<a href="api/feed-status.json">feed-status.json</a>), a 100-second <a href="#video">demo</a>, and honest limits (<a href="#limits">below</a>).</li>
 </ul></div>
 <div><b>Innovation (20%)</b><ul>

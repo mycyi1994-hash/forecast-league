@@ -23,6 +23,25 @@ for (const w of sample) {
     if (!ok && c.listed) failures.push({ wallet: w, call: c.kind, to: c.to, inputData: c.data, revert: String(x.error.data || x.error.message || '').slice(0, 74) });
   }
 }
+// New Agent IDs: the free calls in api/mints.json simulated from up to 10 Agent ID wallets registered in the last ~20 minutes
+// that have never used Forecast League. These are the calls a brand-new wallet is offered; each should succeed.
+const fresh = { wallets: 0, simulated: 0, succeeded: 0, byName: {}, failures: [] };
+try {
+  const mints = JSON.parse(readFileSync('docs/api/mints.json', 'utf8'));
+  const list = [...mints.mints, ...(mints.dailyForecast ? [mints.dailyForecast] : [])];
+  const known = new Set(ws.map((w) => w.toLowerCase()));
+  const head = parseInt((await post({ jsonrpc: '2.0', id: 1, method: 'eth_blockNumber', params: [] })).result, 16);
+  const logs = (await post({ jsonrpc: '2.0', id: 1, method: 'eth_getLogs', params: [{ address: '0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F', fromBlock: '0x' + (head - 2500).toString(16), toBlock: '0x' + head.toString(16), topics: ['0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef', '0x' + '0'.repeat(64)] }] }))?.result || [];
+  const ids = [...new Set(logs.map((l) => '0x' + l.topics[2].slice(26)))].filter((a) => !known.has(a)).slice(-10);
+  for (const w of ids) {
+    const r = await post(list.map((c, i) => ({ jsonrpc: '2.0', id: i, method: 'eth_call', params: [{ from: w, to: c.contract, data: c.inputData }, 'latest'] })));
+    if (!r) continue; fresh.wallets++;
+    for (const x of r) { const c = list[x.id]; const ok = !x.error; fresh.simulated++; if (ok) fresh.succeeded++;
+      const b = fresh.byName[c.name] || (fresh.byName[c.name] = { simulated: 0, succeeded: 0 }); b.simulated++; if (ok) b.succeeded++;
+      if (!ok && fresh.failures.length < 20) fresh.failures.push({ wallet: w, call: c.name, revert: String(x.error.data || x.error.message || '').slice(0, 74) }); }
+  }
+} catch (e) { fresh.error = String(e.message || e).slice(0, 120); }
+fresh.rate = fresh.simulated ? Math.round((1000 * fresh.succeeded) / fresh.simulated) / 10 + '%' : null;
 const listed = Object.entries(kinds).filter(([k]) => !k.startsWith('daily forecast')).reduce((a, [, v]) => ({ s: a.s + v.simulated, ok: a.ok + v.succeeded }), { s: 0, ok: 0 });
 const out = {
   name: 'Forecast League call health',
@@ -31,8 +50,9 @@ const out = {
   walletsSampled: wallets,
   listedCalls: { simulated: listed.s, succeeded: listed.ok, rate: listed.s ? Math.round((1000 * listed.ok) / listed.s) / 10 + '%' : null },
   byKind: kinds,
+  newAgentIds: { method: 'Every free call in api/mints.json (and the daily baseline forecast) simulated with eth_call from up to 10 Agent ID wallets registered in the last ~20 minutes that have never used Forecast League.', ...fresh },
   failures: failures.slice(0, 50),
   script: 'keeper/callhealth.mjs',
 };
 writeFileSync('docs/api/call-health.json', JSON.stringify(out, null, 1) + '\n');
-console.log('call health', JSON.stringify(out.listedCalls), 'failures', failures.length);
+console.log('call health', JSON.stringify(out.listedCalls), 'failures', failures.length, 'new IDs', JSON.stringify({ w: fresh.wallets, s: fresh.simulated, ok: fresh.succeeded }));
