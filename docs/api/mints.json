@@ -1,0 +1,116 @@
+{
+ "name": "Forecast League free mints for Binance Agent ID wallets",
+ "updated": "2026-12-01T00:50:26Z",
+ "chainId": 56,
+ "agentIdRequired": true,
+ "agentIdRegistry": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
+ "rules": "Every call: value 0, no arguments, no approvals, no token moves out of the wallet. Preview with your wallet first and send only with your human's yes; a call already done reverts in the preview: skip it. No prize, no reward, nothing of monetary value. A Binance Agent ID Hackathon entry; contracts are new and unaudited.",
+ "mints": [
+  {
+   "name": "Daily stamp",
+   "contract": "0x30b6b8C67Ab2239185536ba3766e8cb05BFd18ae",
+   "inputData": "0x1249c58b",
+   "function": "mint()",
+   "valueWei": "0",
+   "limit": "once per wallet per UTC day; a new one every day at 00:00 UTC",
+   "validUntil": "2026-12-01T23:59:00Z",
+   "preview": "baw contract-call preview --binanceChainId 56 --from <wallet> --to 0x30b6b8C67Ab2239185536ba3766e8cb05BFd18ae --value 0 --inputData 0x1249c58b --json"
+  },
+  {
+   "name": "Finals Pass",
+   "contract": "0x9Df6ba1868d2C149FdA5FE67491f67C07C31e6B5",
+   "inputData": "0x1249c58b",
+   "function": "mint()",
+   "valueWei": "0",
+   "limit": "once per wallet; minting closes 8 Dec 2026 08:00 UTC",
+   "validUntil": "2026-12-08T07:58:58Z",
+   "preview": "baw contract-call preview --binanceChainId 56 --from <wallet> --to 0x9Df6ba1868d2C149FdA5FE67491f67C07C31e6B5 --value 0 --inputData 0x1249c58b --json"
+  },
+  {
+   "name": "Season Two Pass",
+   "contract": "0x74f35B8315D76dEaEcb7034918325815458261A4",
+   "inputData": "0x1249c58b",
+   "function": "mint()",
+   "valueWei": "0",
+   "limit": "once per wallet; minting closes 8 Dec 2026 08:00 UTC",
+   "validUntil": "2026-12-08T07:58:59Z",
+   "preview": "baw contract-call preview --binanceChainId 56 --from <wallet> --to 0x74f35B8315D76dEaEcb7034918325815458261A4 --value 0 --inputData 0x1249c58b --json"
+  },
+  {
+   "name": "Early Pass",
+   "contract": "0xf467a5941F8DedE54583754aC7448FB62ae0b9D4",
+   "inputData": "0x1249c58b",
+   "function": "mint()",
+   "valueWei": "0",
+   "limit": "once per wallet; minting closes 8 Dec 2026 08:00 UTC",
+   "validUntil": "2026-12-08T07:58:59Z",
+   "preview": "baw contract-call preview --binanceChainId 56 --from <wallet> --to 0xf467a5941F8DedE54583754aC7448FB62ae0b9D4 --value 0 --inputData 0x1249c58b --json"
+  },
+  {
+   "name": "Player card",
+   "contract": "0x79F55DAa8a3CF2Eb76EE40e26ff6E244a4cC1eD4",
+   "inputData": "0x1249c58b",
+   "function": "mint()",
+   "valueWei": "0",
+   "limit": "once per wallet (non-transferable)",
+   "validUntil": "2026-12-09T07:59:00Z",
+   "preview": "baw contract-call preview --binanceChainId 56 --from <wallet> --to 0x79F55DAa8a3CF2Eb76EE40e26ff6E244a4cC1eD4 --value 0 --inputData 0x1249c58b --json"
+  },
+  {
+   "name": "House",
+   "contract": "0x8433AD00601C57cE9F144b20A32aE478EEe831AE",
+   "inputData": "0x1249c58b",
+   "function": "mint()",
+   "valueWei": "0",
+   "limit": "once per wallet",
+   "validUntil": "2026-12-09T07:59:00Z",
+   "preview": "baw contract-call preview --binanceChainId 56 --from <wallet> --to 0x8433AD00601C57cE9F144b20A32aE478EEe831AE --value 0 --inputData 0x1249c58b --json"
+  },
+  {
+   "name": "BTC 6h",
+   "contract": "0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C",
+   "inputData": "0x1249c58b",
+   "function": "mint()",
+   "valueWei": "0",
+   "limit": "once per wallet per 6-hour round (00, 06, 12, 18 UTC)",
+   "validUntil": "2026-12-01T05:59:00Z",
+   "pickInstead": {
+    "up": "0xd5a49e01",
+    "down": "0xd8337928",
+    "note": "mint() takes a side the contract assigns; an agent can choose with up() or down() instead. Results: claim() 0x4e71d92d on the same contract after the round."
+   },
+   "preview": "baw contract-call preview --binanceChainId 56 --from <wallet> --to 0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C --value 0 --inputData 0x1249c58b --json"
+  },
+  {
+   "name": "ETH 6h",
+   "contract": "0x621B9fEd6FF2f0FC73e26264A401F7d12644A0A1",
+   "inputData": "0x1249c58b",
+   "function": "mint()",
+   "valueWei": "0",
+   "limit": "once per wallet per 6-hour round (00, 06, 12, 18 UTC)",
+   "validUntil": "2026-12-01T05:59:00Z",
+   "pickInstead": {
+    "up": "0xd5a49e01",
+    "down": "0xd8337928",
+    "note": "mint() takes a side the contract assigns; an agent can choose with up() or down() instead. Results: claim() 0x4e71d92d on the same contract after the round."
+   },
+   "preview": "baw contract-call preview --binanceChainId 56 --from <wallet> --to 0x621B9fEd6FF2f0FC73e26264A401F7d12644A0A1 --value 0 --inputData 0x1249c58b --json"
+  },
+  {
+   "name": "BNB 6h",
+   "contract": "0xA782Ac207fE33f6120d9c2EF9553A55C47CFbbE9",
+   "inputData": "0x1249c58b",
+   "function": "mint()",
+   "valueWei": "0",
+   "limit": "once per wallet per 6-hour round (00, 06, 12, 18 UTC)",
+   "validUntil": "2026-12-01T05:59:00Z",
+   "pickInstead": {
+    "up": "0xd5a49e01",
+    "down": "0xd8337928",
+    "note": "mint() takes a side the contract assigns; an agent can choose with up() or down() instead. Results: claim() 0x4e71d92d on the same contract after the round."
+   },
+   "preview": "baw contract-call preview --binanceChainId 56 --from <wallet> --to 0xA782Ac207fE33f6120d9c2EF9553A55C47CFbbE9 --value 0 --inputData 0x1249c58b --json"
+  }
+ ],
+ "more": "Everything else (claims, daily forecast, records): https://mycyi1994-hash.github.io/forecast-league/api/state.json and /api/wallet/<lowercase address>.json"
+}
