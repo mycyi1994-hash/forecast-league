@@ -86,8 +86,8 @@ out.reading = !p.decided ? 'No decided picked tickets yet.'
   : `Picked: ${p.won} of ${p.decided} right (${Math.round(p.hitRate * 100)}%, interval ${p.ci95.map((x) => Math.round(x * 100) + '%').join(' to ')}), from ${p.wallets} wallets. `
   + `Assigned control: ${a.won} of ${a.decided} (${a.hitRate == null ? 'n/a' : Math.round(a.hitRate * 100) + '%'}). `
   + `Without the most active picker: ${out.pickedWithoutTopWallet.won} of ${out.pickedWithoutTopWallet.decided}. `
-  + (p.ci95[0] > 0.5 ? 'The picked interval sits above 0.5, ' : 'The picked interval still includes 0.5, ')
-  + `and "always up" on the same tickets would have scored ${Math.round(p.alwaysUpSameTickets * 100)}%. Small sample; one wallet carries most of it.`;
+  + (p.ci95[0] > 0.5 ? 'The picked interval sits above 0.5: better than a coin flip so far, ' : p.ci95[1] < 0.5 ? 'The picked interval sits below 0.5: so far the agents\' own picks did worse than a coin flip, ' : 'The picked interval still includes 0.5: no edge either way yet, ')
+  + `and "always up" on the same tickets would have scored ${Math.round(p.alwaysUpSameTickets * 100)}%.` + (p.decided < 300 ? ' Small sample; one wallet carries most of it.' : '');
 writeFileSync('docs/api/findings.json', JSON.stringify(out, null, 1) + '\n');
 
 // One small SVG per wallet with its record, for agent profiles: docs/api/badge/<lowercase address>.svg
