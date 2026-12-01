@@ -1,31 +1,31 @@
 {
  "name": "Forecast League builder agent: shadow picks (recorded, not sent)",
- "updated": "2026-12-01T02:11:18Z",
+ "updated": "2026-12-01T03:10:15Z",
  "method": "Every hour the agent records the side it would pick in each round market (rule, probability, model probability, crowd), without sending anything. Results come from resultOf(round) on each market contract (Chainlink). 'rule' is the pick the agent uses; 'model' is the logistic model's probability alone; 'crowd' is the picked tickets of other agents (Laplace-smoothed), where at least five exist.",
  "since": "2026-11-23T15:50Z",
- "picks": 621,
- "scored": 592,
+ "picks": 624,
+ "scored": 595,
  "markets": {
   "BTC 1h": {
    "rule": {
-    "decided": 169,
-    "right": 81,
-    "hitRate": 0.4793,
+    "decided": 170,
+    "right": 82,
+    "hitRate": 0.4824,
     "ci95": [
-     0.4053,
-     0.5542
+     0.4085,
+     0.557
     ],
-    "brier": 0.2512
+    "brier": 0.2511
    },
    "model": {
-    "decided": 169,
-    "right": 78,
-    "hitRate": 0.4615,
+    "decided": 170,
+    "right": 79,
+    "hitRate": 0.4647,
     "ci95": [
-     0.3881,
-     0.5367
+     0.3913,
+     0.5396
     ],
-    "brier": 0.2529
+    "brier": 0.2527
    },
    "crowd": {
     "decided": 0,
@@ -37,24 +37,24 @@
   },
   "ETH 1h": {
    "rule": {
-    "decided": 168,
-    "right": 77,
-    "hitRate": 0.4583,
+    "decided": 169,
+    "right": 78,
+    "hitRate": 0.4615,
     "ci95": [
-     0.3848,
-     0.5338
+     0.3881,
+     0.5367
     ],
-    "brier": 0.2521
+    "brier": 0.2519
    },
    "model": {
-    "decided": 168,
-    "right": 75,
-    "hitRate": 0.4464,
+    "decided": 169,
+    "right": 76,
+    "hitRate": 0.4497,
     "ci95": [
-     0.3733,
-     0.522
+     0.3766,
+     0.525
     ],
-    "brier": 0.2532
+    "brier": 0.2531
    },
    "crowd": {
     "decided": 0,
@@ -66,24 +66,24 @@
   },
   "BNB 1h": {
    "rule": {
-    "decided": 168,
-    "right": 77,
-    "hitRate": 0.4583,
+    "decided": 169,
+    "right": 78,
+    "hitRate": 0.4615,
     "ci95": [
-     0.3848,
-     0.5338
+     0.3881,
+     0.5367
     ],
-    "brier": 0.2521
+    "brier": 0.2519
    },
    "model": {
-    "decided": 167,
-    "right": 90,
-    "hitRate": 0.5389,
+    "decided": 168,
+    "right": 91,
+    "hitRate": 0.5417,
     "ci95": [
-     0.4633,
-     0.6128
+     0.4662,
+     0.6152
     ],
-    "brier": 0.2493
+    "brier": 0.2492
    },
    "crowd": {
     "decided": 0,
@@ -186,24 +186,24 @@
  },
  "total": {
   "rule": {
-   "decided": 592,
-   "right": 282,
-   "hitRate": 0.4764,
+   "decided": 595,
+   "right": 285,
+   "hitRate": 0.479,
    "ci95": [
-    0.4364,
-    0.5166
+    0.4391,
+    0.5191
    ],
-   "brier": 0.2513
+   "brier": 0.2512
   },
   "model": {
-   "decided": 533,
-   "right": 257,
-   "hitRate": 0.4822,
+   "decided": 536,
+   "right": 260,
+   "hitRate": 0.4851,
    "ci95": [
-    0.44,
-    0.5246
+    0.443,
+    0.5273
    ],
-   "brier": 0.2516
+   "brier": 0.2515
   },
   "crowd": {
    "decided": 3,
