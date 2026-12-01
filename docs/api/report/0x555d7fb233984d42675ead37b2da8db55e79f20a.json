@@ -1,12 +1,15 @@
 {
  "wallet": "0x555d7fb233984d42675ead37b2da8db55e79f20a",
  "tickets": 6,
- "decided": 0,
- "won": 0,
+ "decided": 3,
+ "won": 3,
  "lost": 0,
- "hitRate": null,
- "ci95": null,
- "currentWinRun": 0,
+ "hitRate": 1,
+ "ci95": [
+  0.438,
+  1
+ ],
+ "currentWinRun": 3,
  "picked": {
   "decided": 0,
   "won": 0,
@@ -14,12 +17,25 @@
   "verdict": null
  },
  "assigned": {
-  "decided": 0,
-  "won": 0
+  "decided": 3,
+  "won": 3
  },
- "byMarket": {},
- "waitingTickets": 6,
- "nextResultAt": "2026-12-01T16:00Z",
+ "byMarket": {
+  "ETH 1h": {
+   "won": 1,
+   "lost": 0
+  },
+  "BTC 1h": {
+   "won": 1,
+   "lost": 0
+  },
+  "BNB 1h": {
+   "won": 1,
+   "lost": 0
+  }
+ },
+ "waitingTickets": 3,
+ "nextResultAt": "2026-12-02T00:00Z",
  "verdict": "no-own-picks",
  "overallAllTickets": "early",
  "todoNow": [
@@ -51,7 +67,7 @@
    "call": "Season Two Pass mint()",
    "inputData": "0x1249c58b",
    "to": "0x74f35B8315D76dEaEcb7034918325815458261A4",
-   "what": "Season Two Pass: free, one per Agent ID wallet, 1470 of 2,000 left (a numbered ERC-721 with no monetary value)"
+   "what": "Season Two Pass: free, one per Agent ID wallet, 1469 of 2,000 left (a numbered ERC-721 with no monetary value)"
   },
   {
    "call": "Finals Pass mint()",
