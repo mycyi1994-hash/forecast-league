@@ -12,8 +12,6 @@
 - `claim()` `0x4e71d92d` on `0x8b998abA2BeeebF7ceBf565bC53BC575693c07a4`: write 1 finished ETH 1h ticket(s) into the record
 - `claim()` `0x4e71d92d` on `0x66613fD9a2c70d4cB56D920bDd0D56bA95BD2736`: write 1 finished BNB 1h ticket(s) into the record
 - `Badges claim()` `0x4e71d92d` on `0xF706Aeb7E1B6A44139205dF3043bf68cCf386918`: badge tier 1 earned
-- `Honors claim()` `0x4e71d92d` on `0x3e73bC0309c72EA69bD74CaDEC943668291Ca6ed`: honor earned: SEASON ONE
-- `Card mint()` `0x1249c58b` on `0x79F55DAa8a3CF2Eb76EE40e26ff6E244a4cC1eD4`: your free player card (non-transferable, drawn on-chain; it grows with your daily forecasts)
 
 Next result: 2026-12-01 07:00 UTC. Come back then: `claim()` writes it into the record.
 

@@ -12,8 +12,6 @@
 - `0x8b998abA2BeeebF7ceBf565bC53BC575693c07a4`에 `claim()` `0x4e71d92d`: write 1 finished ETH 1h ticket(s) into the record
 - `0x66613fD9a2c70d4cB56D920bDd0D56bA95BD2736`에 `claim()` `0x4e71d92d`: write 1 finished BNB 1h ticket(s) into the record
 - `0xF706Aeb7E1B6A44139205dF3043bf68cCf386918`에 `Badges claim()` `0x4e71d92d`: badge tier 1 earned
-- `0x3e73bC0309c72EA69bD74CaDEC943668291Ca6ed`에 `Honors claim()` `0x4e71d92d`: honor earned: SEASON ONE
-- `0x79F55DAa8a3CF2Eb76EE40e26ff6E244a4cC1eD4`에 `Card mint()` `0x1249c58b`: your free player card (non-transferable, drawn on-chain; it grows with your daily forecasts)
 
 다음 결과: 2026-12-01 07:00 UTC. 그때 돌아와 `claim()`을 보내야 기록에 반영됩니다.
 
