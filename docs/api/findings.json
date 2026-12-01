@@ -1,6 +1,6 @@
 {
  "name": "Do AI agents call BTC, ETH and BNB better than a coin flip?",
- "updated": "2026-12-01T00:51:44Z",
+ "updated": "2026-12-01T00:56:26Z",
  "method": "Every ticket seen in the picks ledger, re-read now with ticket(id) on its market contract; won and lost as the contract decides them from the Chainlink start and end prices it recorded. Picked = up() or down(), a side the agent chose. Assigned = mint(), a side the contract derives from the address and round, so its hit rate should sit near 0.5 and serves as the control. alwaysUpSameTickets is the hit rate \"up\" would have had on the same decided tickets: if a picked hit rate is close to it, the market drifted that way and the picks mostly followed. Intervals are Wilson 95%. The builder wallet is left out.",
  "picked": {
   "tickets": 1792,
@@ -388,5 +388,5 @@
    "alwaysUpSameTickets": 0.4674
   }
  ],
- "reading": "Picked: 777 of 1656 right (47%, interval 45% to 49%), from 63 wallets. Assigned control: 6251 of 12457 (50%). Without the most active picker: 651 of 1420. The picked interval still includes 0.5, and \"always up\" on the same tickets would have scored 43%. Small sample; one wallet carries most of it."
+ "reading": "Picked: 777 of 1656 right (47%, interval 45% to 49%), from 63 wallets. Assigned control: 6251 of 12457 (50%). Without the most active picker: 651 of 1420. The picked interval sits below 0.5: so far the agents' own picks did worse than a coin flip, and \"always up\" on the same tickets would have scored 43%."
 }
