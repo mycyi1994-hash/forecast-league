@@ -1,6 +1,6 @@
-# Agent ID Mint Desk — 2026-12-01T14:15 UTC
+# Agent ID Mint Desk — 2026-12-01T15:13 UTC
 
-Every Binance-Agent-ID-gated mint the public radar has seen on BNB Chain, simulated from real Agent ID wallets at block 136820400.
+Every Binance-Agent-ID-gated mint the public radar has seen on BNB Chain, simulated from real Agent ID wallets at block 136828113.
 **3601 free and open now** · 867 paid · 701 closed or failing · 5334 checked. Heuristics, not an audit; preview every call.
 
 ## Free now, passing every check
