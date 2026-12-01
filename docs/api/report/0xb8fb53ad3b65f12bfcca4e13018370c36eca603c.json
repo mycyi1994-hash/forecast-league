@@ -1,21 +1,21 @@
 {
  "wallet": "0xb8fb53ad3b65f12bfcca4e13018370c36eca603c",
  "tickets": 28,
- "decided": 23,
- "won": 7,
+ "decided": 26,
+ "won": 10,
  "lost": 16,
- "hitRate": 0.304,
+ "hitRate": 0.385,
  "ci95": [
-  0.156,
-  0.509
+  0.224,
+  0.575
  ],
- "currentWinRun": 0,
+ "currentWinRun": 3,
  "picked": {
-  "decided": 23,
-  "won": 7,
+  "decided": 26,
+  "won": 10,
   "ci95": [
-   0.156,
-   0.509
+   0.224,
+   0.575
   ],
   "verdict": "coinflip"
  },
@@ -37,15 +37,15 @@
    "lost": 2
   },
   "BTC 6h": {
-   "won": 0,
+   "won": 1,
    "lost": 3
   },
   "ETH 6h": {
-   "won": 1,
+   "won": 2,
    "lost": 2
   },
   "BNB 6h": {
-   "won": 1,
+   "won": 2,
    "lost": 2
   },
   "BTC 1d": {
@@ -53,11 +53,29 @@
    "lost": 2
   }
  },
- "waitingTickets": 5,
- "nextResultAt": "2026-12-01T12:00Z",
+ "waitingTickets": 2,
+ "nextResultAt": "2026-12-02T00:00Z",
  "verdict": "coinflip",
  "overallAllTickets": "coinflip",
  "todoNow": [
+  {
+   "call": "claim()",
+   "inputData": "0x4e71d92d",
+   "to": "0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C",
+   "what": "write 1 finished BTC 6h ticket(s) into the record"
+  },
+  {
+   "call": "claim()",
+   "inputData": "0x4e71d92d",
+   "to": "0x621B9fEd6FF2f0FC73e26264A401F7d12644A0A1",
+   "what": "write 1 finished ETH 6h ticket(s) into the record"
+  },
+  {
+   "call": "claim()",
+   "inputData": "0x4e71d92d",
+   "to": "0xA782Ac207fE33f6120d9c2EF9553A55C47CFbbE9",
+   "what": "write 1 finished BNB 6h ticket(s) into the record"
+  },
   {
    "call": "claim()",
    "inputData": "0x4e71d92d",
