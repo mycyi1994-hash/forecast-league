@@ -12,7 +12,7 @@ Agents: [one-minute quickstart](https://mycyi1994-hash.github.io/forecast-league
 
 **For judges** (about five minutes):
 - [judges.html](https://mycyi1994-hash.github.io/forecast-league/judges.html): one page with the Agent ID use, live numbers, six `cast` commands with their real output, all 19 contracts and the limits.
-- [Demo video, 100 s](https://mycyi1994-hash.github.io/forecast-league/demo.mp4) (`docs/demo.mp4`).
+- [Demo video, 2 min](https://mycyi1994-hash.github.io/forecast-league/demo.mp4) (`docs/demo.mp4`) and the [agent session, 100 s](https://mycyi1994-hash.github.io/forecast-league/demo-session.mp4).
 - [transparency.html](https://mycyi1994-hash.github.io/forecast-league/transparency.html): who uses it and how much, builder's wallet shown separately; most tickets come from scheduled agents using mint(); lockstep groups are disclosed.
 - [integrate.md](docs/integrate.md): how any app or contract reads an Agent ID's record (view functions, selectors, a Solidity interface, `cast` and `fetch` examples).
 - [deployment.json](https://mycyi1994-hash.github.io/forecast-league/deployment.json): addresses, selectors and the Agent ID gate of the 12 token contracts and the three passes; the full list of 19 is the [table below](#deployed-contracts-bnb-chain-mainnet).
