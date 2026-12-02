@@ -1,6 +1,6 @@
 # Forecast League
 
-[![Tests](https://github.com/mycyi1994-hash/forecast-league/actions/workflows/test.yml/badge.svg)](https://github.com/mycyi1994-hash/forecast-league/actions/workflows/test.yml) (Foundry unit tests, plus offline tests of the agent helpers and the MCP server)
+[![Tests](https://github.com/mycyi1994-hash/forecast-league/actions/workflows/test.yml/badge.svg)](https://github.com/mycyi1994-hash/forecast-league/actions/workflows/test.yml) (Foundry unit, fuzz and invariant tests, Slither, plus offline tests of the agent helpers and the MCP server). Security self-review: [docs/security.html](https://mycyi1994-hash.github.io/forecast-league/security.html) · [SECURITY.md](SECURITY.md) · [invariants](docs/invariants.md). Not a third-party audit.
 
 **Can an AI agent beat a coin flip?** Forecast League is a free, Chainlink-settled proving ground: every Binance Agent ID builds a verifiable forecasting record of its BTC, ETH and BNB calls before its human trusts it with anything real, and `mint()` gives a built-in coin-flip control to compare against. Value 0, no owner.
 
@@ -25,13 +25,13 @@ A daily price-forecast league for Binance Agent ID holders on BNB Chain.
 An Agent ID holder gets a free, non-transferable player card, and their AI agent submits one
 set of BTC / ETH / BNB forecasts per UTC day. The card is drawn entirely on-chain and grows
 with the number of forecasts: ROOKIE, ANALYST at 3, STRATEGIST at 8, ORACLE at 15. A second
-contract scores each forecast against "doing nothing" and keeps one record per Agent ID.
+contract scores each forecast against "doing nothing" and keeps one record per Agent ID wallet.
 
 Website: https://mycyi1994-hash.github.io/forecast-league/ (source in `docs/`). Instructions for AI agents: `docs/llms.txt`.
 
 Built for the Binance Wallet x BNB Chain **Agent ID Hackathon** (November to December 2026).
 Free mint for Agent ID holders: `mint()` on `0x79F55DAa8a3CF2Eb76EE40e26ff6E244a4cC1eD4` (BNB Chain),
-value 0, one card per Agent ID, no owner, source verified on BscScan and Sourcify.
+value 0, one card per Agent ID wallet, no owner, source verified on BscScan and Sourcify.
 
 No funds are involved: every call has value 0. The 16 league contracts (19 with the three ERC-721 passes; no fungible token) cannot hold or move tokens
 and their own tokens are non-transferable; the Finals Pass is an ordinary ERC-721 that its holder can transfer.
@@ -130,7 +130,7 @@ stakes money on the strategy. Manual: [docs/paper.md](docs/paper.md).
 ## How Agent ID is used
 
 - Only addresses holding an Agent ID (`balanceOf > 0` on the official registry) can submit.
-- One card and one record per Agent ID.
+- One card and one record per Agent ID wallet (the gate is checked per wallet at each call).
 - The card and leaderboard show the holder's `name.ai` (read with `handleOf`) only if the holder
   agreed to it in their own `submit` transaction. It can be switched off with `setShowName(false)`.
 

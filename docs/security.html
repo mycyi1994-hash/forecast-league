@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security self-review</title>
+<meta name="description" content="Forecast League security self-review, 2 December 2026: Slither static analysis with every finding triaged, fuzz and invariant tests for the rules that keep results tamper-proof. Not a third-party audit.">
+<meta property="og:title" content="Forecast League security self-review">
+<meta property="og:image" content="https://mycyi1994-hash.github.io/forecast-league/img/og.png">
+<style>
+:root{--bg:#07070d;--panel:#11121b;--line:#262838;--text:#eef0f6;--muted:#9aa0b4;--accent:#c8ff7a;--gold:#ffd95a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--accent)}.wrap{max-width:860px;margin:0 auto;padding:24px 16px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:18px;overflow-x:auto}
+.box h2{margin-top:0}
+.muted{color:var(--muted);font-size:14px}code{background:#0b0c14;padding:1px 5px;border-radius:5px;word-break:break-word}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13px}
+td.n,th.n{text-align:right;white-space:nowrap}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:6px}
+.tile{border:1px solid var(--line);border-radius:12px;padding:12px}.tile b{display:block;font-size:26px;line-height:1.2}.tile span{color:var(--muted);font-size:13px}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.tag.fp{color:var(--muted)}.tag.ok{color:var(--accent);border-color:rgba(200,255,122,.35)}.tag.note{color:var(--gold);border-color:rgba(255,217,90,.35)}
+ul.tight li{margin:4px 0}
+pre{background:#0b0c14;border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;font-size:13px;line-height:1.5}
+</style>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<header class="fl-nav"><div class="in"><a class="lg" href="./"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l8 10H8z" fill="#f0b90b"/><path d="M16 28l-8-10h16z" fill="#5b616b"/></svg>Forecast League</a><nav class="lk" aria-label="Site"><a href="explore.html">Dashboard</a><a href="me.html">Records</a><a href="finals.html">Finals Week</a><a href="judges.html">For judges</a><a href="transparency.html">Transparency</a></nav></div></header><div class="wrap">
+<h1>Security self-review</h1>
+<p>2 December 2026. The 19 Forecast League contracts on BNB Chain were deployed from 19 to 21 November 2026 with no owner and no upgrade path, so this review checks the code as it is and cannot change it. The builder ran it; nobody outside the project has reviewed the code. It is <b>not a third-party audit</b>.</p>
+<p>Source reviewed: <code>src/</code> as deployed and verified (last change to <code>src/</code>: commit <code>73fbc3b</code>). To report a problem, see <a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/SECURITY.md">SECURITY.md</a>: a private GitHub security advisory, no bounty money, public credit.</p>
+
+<div class="box">
+<h2>Result</h2>
+<div class="tiles">
+<div class="tile"><b>0</b><span>High findings (Slither)</span></div>
+<div class="tile"><b>0</b><span>real vulnerabilities found</span></div>
+<div class="tile"><b>309</b><span>tests passing, 0 failing</span></div>
+<div class="tile"><b>13</b><span>rules, each tied to a test</span></div>
+</div>
+<p>Slither reported 173 results: 0 High, 83 Medium, 83 Low, 7 Informational. Each one was read and sorted below; none is an exploitable issue. The new fuzz and invariant tests found no broken rule. The manual review found no vulnerability either; it did find five limits of the design, listed below, that a reader should know about.</p>
+<p class="muted">"No vulnerability found" is what these checks show, not a guarantee. Fuzzing and static analysis miss things.</p>
+</div>
+
+<div class="box">
+<h2>Tools and versions</h2>
+<table>
+<tr><th>Tool</th><th>Version</th><th>Used for</th></tr>
+<tr><td>Slither (slither-analyzer)</td><td>0.11.6, crytic-compile 0.4.2</td><td>Static analysis of <code>src/</code>, 102 detectors</td></tr>
+<tr><td>Foundry forge</td><td>1.7.1</td><td>Unit, fuzz and invariant tests</td></tr>
+<tr><td>solc</td><td>0.8.28, optimizer 200 runs, EVM paris</td><td>The same settings as the deployment</td></tr>
+<tr><td>forge-std</td><td>v1.9.7</td><td>Test library</td></tr>
+<tr><td>OpenZeppelin Contracts</td><td>5.1.0</td><td>ERC-721 of the three passes, Base64 and Strings</td></tr>
+</table>
+</div>
+
+<div class="box">
+<h2>Tests</h2>
+<table>
+<tr><th>Kind</th><th class="n">Tests</th><th>How much</th><th>Where</th></tr>
+<tr><td>Unit</td><td class="n">246</td><td>One scenario each</td><td><code>test/*.t.sol</code> (6 of them new, in <code>Fuzz.t.sol</code>)</td></tr>
+<tr><td>Fuzz (property)</td><td class="n">22</td><td>256 random inputs per test</td><td>15 new in <a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/test/Fuzz.t.sol"><code>test/Fuzz.t.sol</code></a>, 7 existing</td></tr>
+<tr><td>Invariant (stateful)</td><td class="n">41</td><td>256 random sequences of 150 calls per suite, every rule checked after every call</td><td>All new, in <a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/test/Invariants.t.sol"><code>test/Invariants.t.sol</code></a></td></tr>
+<tr><td><b>Total</b></td><td class="n"><b>309</b></td><td>309 passed, 0 failed, 0 skipped</td><td>19 suites, about 2.5 minutes</td></tr>
+</table>
+<p class="muted">The mainnet-fork tests in <code>test/fork/</code> need network access and were not part of this run. The new tests use the same mocks as the unit tests for the Agent ID registry and the price feeds.</p>
+</div>
+
+<div class="box">
+<h2>The rules and their tests</h2>
+<p>Each rule is written out, with the exact test names, in <a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/docs/invariants.md">docs/invariants.md</a>.</p>
+<table>
+<tr><th>Rule</th><th>Checked by</th></tr>
+<tr><td>No owner, no admin functions, no setters</td><td><code>test_ownerIsZeroEverywhere</code>, <code>test_noProxySlotAndNoUpgradeFunction</code></td></tr>
+<tr><td>No proxy; code cannot change: no <code>DELEGATECALL</code>, <code>SELFDESTRUCT</code>, <code>CALLCODE</code>, <code>CREATE</code> in any bytecode</td><td><code>test_noDelegatecallSelfdestructOrCreateInAnyBytecode</code> (with a positive control)</td></tr>
+<tr><td>Value 0: every call with value reverts; no contract holds BNB</td><td><code>testFuzz_noCallAcceptsValue</code>, <code>test_everyWriteThatWouldSucceedRejectsValue</code>, <code>invariant_*HoldsNoValue</code></td></tr>
+<tr><td>Markets settle from the Chainlink feed only</td><td><code>invariant_resultIsWhatTheFeedSays</code>, <code>testFuzz_searchMatchesAPlainScan</code></td></tr>
+<tr><td>Scorer: only the latest feed round within 30 minutes; final after 30 minutes</td><td><code>invariant_finalScorerRoundsNeverChange</code>, <code>testFuzz_scorerFinalRoundNeverChanges</code></td></tr>
+<tr><td>A settled result never changes</td><td><code>invariant_settledResultNeverChanges</code></td></tr>
+<tr><td>One ticket per wallet per round</td><td><code>testFuzz_oneTicketPerWalletPerRound</code>, <code>invariant_oneTicketPerWalletPerRound</code></td></tr>
+<tr><td>Only Agent ID holders mint</td><td><code>testFuzz_onlyAgentIdHoldersCanMint</code> (26 entry points), <code>invariant_onlyAgentIdHoldersMint</code></td></tr>
+<tr><td>Claims cannot double-count</td><td><code>invariant_claimCannotDoubleCount</code>, <code>testFuzz_badgesMatchTiersReached</code>, <code>testFuzz_honorsAtMostOneOfEachKind</code>, <code>testFuzz_scoreOnlyOncePerEpoch</code></td></tr>
+<tr><td>League tokens are soulbound</td><td><code>testFuzz_soulboundTokensNeverMove</code>, <code>invariant_ticketsAreSoulbound</code></td></tr>
+<tr><td>One forecast per UTC day, never edited; one card per wallet</td><td><code>testFuzz_oneForecastPerUtcDay</code>, <code>invariant_oneForecastPerDayAndNoEdits</code></td></tr>
+<tr><td>One stamp per UTC day; streak math</td><td><code>testFuzz_oneStampPerUtcDay</code>, <code>testFuzz_streakMath</code>, <code>invariant_streakMath</code></td></tr>
+<tr><td>Passes: at most 2,000, one per wallet ever, fixed window</td><td><code>testFuzz_passSupplyNeverExceedsCap</code>, <code>invariant_supplyCap</code>, <code>invariant_onePerWalletHoldersOnlyInsideWindow</code></td></tr>
+</table>
+</div>
+
+<div class="box">
+<h2>Slither findings and triage</h2>
+<p>Run on <code>src/</code> only (libraries and tests filtered out). Verdicts: <span class="tag ok">accepted</span> by design, with the reason; <span class="tag fp">false positive</span>, with the reason; real issue: none.</p>
+<table>
+<tr><th>Detector</th><th>Impact</th><th class="n">Count</th><th>Verdict</th><th>Why</th></tr>
+<tr><td><code>incorrect-equality</code></td><td>Medium</td><td class="n">37</td><td><span class="tag fp">false positive</span></td><td>Every flagged <code>==</code> compares an Agent ID count with 0 (<code>balanceOf(caller) == 0</code>), a UTC day with a stored day, a ticket side with an outcome, or a tier number. None compares the contract's own BNB balance, which is always 0, so nothing can be forced by sending value.</td></tr>
+<tr><td><code>unused-return</code></td><td>Medium</td><td class="n">32</td><td><span class="tag ok">accepted</span></td><td>Constructors call <code>balanceOf</code> or <code>recordOf</code> on each address only to prove it answers, since with no owner a wrong address could never be fixed. Elsewhere only the needed fields of a tuple are kept (wins and best streak from <code>recordOf</code>, answer and time from <code>getRoundData</code>, captain from <code>squadOf</code>).</td></tr>
+<tr><td><code>uninitialized-local</code></td><td>Medium</td><td class="n">13</td><td><span class="tag fp">false positive</span></td><td>Counters and <code>try</code>/<code>catch</code> outputs that are meant to start at zero.</td></tr>
+<tr><td><code>divide-before-multiply</code></td><td>Medium</td><td class="n">1</td><td><span class="tag ok">accepted</span></td><td><code>CardArt._chart</code> places SVG points on whole pixels. The rounding is intended, and the image is checked byte for byte against the reference drawing in <code>test/CardArt.t.sol</code>.</td></tr>
+<tr><td><code>timestamp</code></td><td>Low</td><td class="n">43</td><td><span class="tag ok">accepted</span></td><td>Rounds, UTC days, the challenge window and the pass dates are defined by block time. A validator can shift it by seconds, so a call sent in the last seconds of a round or day may land in the next one. Results use the feed's update times, not the time of the settle call, so whoever settles cannot pick the price.</td></tr>
+<tr><td><code>calls-loop</code></td><td>Low</td><td class="n">40</td><td><span class="tag ok">accepted</span></td><td>The loops call contracts fixed at deployment (the Chainlink feed, this project's own markets, the Agent ID registry), mostly inside <code>try</code>/<code>catch</code>, with small fixed bounds. A failing callee can make one read or one batch fail; it cannot take or change anything.</td></tr>
+<tr><td><code>missing-inheritance</code></td><td>Info</td><td class="n">6</td><td><span class="tag ok">accepted</span></td><td>The interfaces are minimal local copies on purpose. Slither also suggests Stamps "should inherit" the market interface because both have <code>recordOf</code>; the return shapes differ, and the Houses and Honors constructors call <code>recordOf</code> on each market, so passing Stamps by mistake would have failed at deployment.</td></tr>
+<tr><td><code>naming-convention</code></td><td>Info</td><td class="n">1</td><td><span class="tag ok">accepted</span></td><td><code>Rounds.ROUND</code> is in capitals to match <code>Blitz.ROUND</code>.</td></tr>
+<tr><td colspan="2"><b>Total</b></td><td class="n"><b>173</b></td><td colspan="2">0 High, 83 Medium, 83 Low, 7 Informational</td></tr>
+</table>
+<p class="muted">Slither runs in CI on every push to <code>src/</code> or <code>test/</code> and fails on any High finding that is not listed, with a reason, in <a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/slither.allowlist.json"><code>slither.allowlist.json</code></a>. That list is empty today.</p>
+</div>
+
+<div class="box">
+<h2>Limits of the design (manual review)</h2>
+<p>None of these is a bug in the sense of the code doing something other than what it says. They are worth knowing.</p>
+<ul class="tight">
+<li><span class="tag note">gate</span> The Agent ID gate is checked per wallet, at the moment of each call. "One ticket per Agent ID per round" really means one per wallet holding an Agent ID. If the registry lets an ID move between wallets, the same ID can play from each wallet it passes through.</li>
+<li><span class="tag note">feed phase</span> If Chainlink moves a feed to a new phase before a market round is settled, that round may be settled void. Settling soon after a round ends avoids it; anyone can settle, and <code>claim()</code> does too.</li>
+<li><span class="tag note">challenge</span> Across a feed phase switch, the first caller of <code>Scorer.settle</code> may use the last round of the old series. Anyone can replace it with a closer round for 30 minutes; if nobody does, a price up to 30 minutes older than ideal becomes final.</li>
+<li><span class="tag note">liveness</span> A Scorer round that nobody settles within 7 days is void for everyone. Settling needs someone to send the call (the keeper script does).</li>
+<li><span class="tag note">trust</span> Results are only as good as the Chainlink feeds and the Agent ID registry. The contracts reject missing, stale (over 30 minutes), zero and negative prices, but they cannot detect a wrong one.</li>
+</ul>
+</div>
+
+<div class="box">
+<h2>What this is not</h2>
+<ul class="tight">
+<li>Not a third-party audit. One person wrote the contracts and ran this review.</li>
+<li>Not formal verification. Fuzz and invariant tests search many random cases; they prove nothing about cases they did not reach, and only check the rules written down.</li>
+<li>Not a review of the Agent ID registry, the Chainlink feeds, the website or the scripts.</li>
+<li>Not a promise of value. No funds are involved: every call has value 0 and the tokens have no monetary value.</li>
+</ul>
+</div>
+
+<div class="box">
+<h2>Check it yourself</h2>
+<pre>git clone https://github.com/mycyi1994-hash/forecast-league
+cd forecast-league
+npm ci
+git clone -q --depth 1 --branch v1.9.7 https://github.com/foundry-rs/forge-std lib/forge-std
+forge test                                   # all 309 tests
+pip install slither-analyzer==0.11.6 crytic-compile==0.4.2
+slither . --fail-none                        # uses slither.config.json</pre>
+<p>Report a problem: <a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/SECURITY.md">SECURITY.md</a> · Rules and tests: <a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/docs/invariants.md">docs/invariants.md</a> · Tests: <a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/test/Fuzz.t.sol">Fuzz.t.sol</a>, <a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/test/Invariants.t.sol">Invariants.t.sol</a>, <a href="https://github.com/mycyi1994-hash/forecast-league/tree/main/test">all of test/</a></p>
+</div>
+<p class="muted">One builder's Binance Agent ID Hackathon entry; not affiliated with Binance. Self-reviewed, not audited by a third party.</p>
+</div>
+</body></html>

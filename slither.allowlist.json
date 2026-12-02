@@ -1,0 +1,22 @@
+{
+  "_about": [
+    "Allow-list for the Slither job in .github/workflows/test.yml.",
+    "The job fails on any High-impact Slither finding in src/ whose (check, id) pair is not listed under 'allowed_high'.",
+    "To accept a High finding: copy its 'check' and 'id' from the job's slither-report.json artifact, say in 'why' why it is",
+    "not a vulnerability, and link the test that shows it. An entry without a reason should not be merged.",
+    "Medium, Low and Informational findings do not fail the job. Their triage is under 'triage' below and in docs/security.html.",
+    "Tool versions: slither-analyzer 0.11.6, crytic-compile 0.4.2, forge 1.7.1, solc 0.8.28."
+  ],
+  "allowed_high": [],
+  "triage": {
+    "_run": "2026-12-02 on src/ at the deployed source: 0 High, 83 Medium, 83 Low, 7 Informational (173 results, 102 detectors).",
+    "incorrect-equality (Medium, 37)": "False positive. Every flagged '==' compares a registry or token count with 0 (balanceOf(...) == 0 for the Agent ID gate), a UTC day number with a stored day, a ticket side with an outcome, or a tier number. None compares this contract's BNB balance, which is always 0, so nothing can be forced by sending value. Checked by test/Fuzz.t.sol testFuzz_onlyAgentIdHoldersCanMint and testFuzz_noCallAcceptsValue.",
+    "unused-return (Medium, 32)": "Accepted by design. Constructors call balanceOf/recordOf on each address only to prove it answers (with no owner a wrong address could never be fixed) and ignore the value. Elsewhere tuples are destructured and only the needed fields kept (recordOf wins/best, getRoundData answer/updatedAt, squadOf captain).",
+    "uninitialized-local (Medium, 13)": "False positive. The flagged locals are accumulators or try/catch outputs that are meant to start at zero (Scorer.score s and any, Honors minted, Rounds/Blitz _priceAt latest and latestAt, CardArt string builders).",
+    "divide-before-multiply (Medium, 1)": "Accepted. CardArt._chart: step = r / 6 then x = x0 + i * step lays out SVG points in whole pixels; the rounding is intended and the output is checked byte for byte against art/card.cjs in test/CardArt.t.sol.",
+    "timestamp (Low, 43)": "Accepted by design. Rounds, UTC days, the challenge window and the pass mint window are defined by block time. A validator can move block.timestamp by seconds; a ticket or stamp sent in the last seconds of a period may land in the next one, which the docs state. Settlement compares feed update times, not the settle call time, so the settler cannot choose the price (test/Invariants.t.sol invariant_resultIsWhatTheFeedSays).",
+    "calls-loop (Low, 40)": "Accepted. The loops call contracts fixed at deployment (the Chainlink feed, this project's own markets and Squads, the Agent ID registry), most inside try/catch, with small fixed bounds (binary search over a feed phase, at most 3 markets, at most 16 pass league contracts, Scorer.scoreMany with try/catch per address). A failing callee cannot steal anything; at worst a view or one batch call fails.",
+    "missing-inheritance (Informational, 6)": "Informational. The interfaces are deliberately minimal local copies. One note: Slither suggests Stamps 'should inherit IHonorMarket' because both have recordOf(address); the return shapes differ (4 vs 6 values), so Stamps could not be passed as a market. Honors' and Houses' constructors call recordOf on every market, so such a mistake would have reverted at deployment.",
+    "naming-convention (Informational, 1)": "Informational. Rounds.ROUND is an immutable written in capitals so it reads the same as Blitz.ROUND, which is a constant."
+  }
+}
