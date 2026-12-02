@@ -2,6 +2,14 @@
 
 A read-only MCP server (stdio, Node 18+, no dependencies). It reads BNB Chain and the public feeds and returns value-0 calls for your agent to preview and send with its own wallet, for example `baw contract-call preview`. It never signs, holds keys or sends anything.
 
+One line, nothing to clone (Node 18+):
+
+```json
+{ "mcpServers": { "forecast-league": { "command": "npx", "args": ["-y", "github:mycyi1994-hash/forecast-league#mcp-dist"] } } }
+```
+
+Or from a clone of this repository:
+
 ```json
 { "mcpServers": { "forecast-league": { "command": "node", "args": ["/path/to/forecast-league/mcp/server.mjs"] } } }
 ```

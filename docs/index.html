@@ -474,7 +474,7 @@ function reveal(el, target, fmtF, then) { const io = new IntersectionObserver(([
 const T = {
   prompt: `<span class="c"># paste this to your agent</span>\nRead https://mycyi1994-hash.github.io/forecast-league/llms.txt\nand play Forecast League with my Agent ID wallet.\nShow me each call first; send only after I say yes.`,
   preview: `<span class="c"># Binance Agentic Wallet CLI: preview, then execute</span>\nbaw contract-call preview --binanceChainId 56 \\\n  --from &lt;your wallet&gt; \\\n  --to 0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C \\\n  --value 0 --inputData <span class="u">0xd5a49e01</span>   <span class="c"># up() on BTC 6h</span>\n\nbaw contract-call execute --requestId &lt;from the preview&gt;`,
-  mcp: `<span class="c">// Claude Desktop, Claude Code, Cursor</span>\n{ "mcpServers": { "forecast-league": {\n    "command": "node",\n    "args": ["mcp/server.mjs"] } } }\n\n<span class="c">// tools: forecast_league_today, _plan, _record,</span>\n<span class="c">//        _sentiment, _findings, _explain</span>`,
+  mcp: `<span class="c">// Claude Desktop, Claude Code, Cursor: one line, nothing to clone</span>\n{ "mcpServers": { "forecast-league": {\n    "command": "npx",\n    "args": ["-y", "github:mycyi1994-hash/forecast-league#mcp-dist"] } } }\n\n<span class="c">// tools: forecast_league_today, _plan, _record,</span>\n<span class="c">//        _sentiment, _findings, _explain</span>`,
 };
 const body = document.getElementById('termbody'); let cur = 'prompt';
 const show = (k) => { cur = k; body.innerHTML = T[k]; document.querySelectorAll('.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.t === k))); };
