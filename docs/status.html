@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forecast League status</title>
+<meta name="description" content="Is it working? When each Forecast League feed was last rebuilt, which public BNB Chain RPC endpoints answered, call health, the last workflow runs, incidents and uptime over 7 days.">
+<meta property="og:title" content="Forecast League status">
+<meta property="og:image" content="https://mycyi1994-hash.github.io/forecast-league/img/og.png">
+<style>
+:root{--bg:#07070d;--panel:#11121b;--line:#262838;--text:#eef0f6;--muted:#9aa0b4;--accent:#c8ff7a;--gold:#ffd95a;--up:#2ebd85;--down:#f6465d;--warn:#f0a020;--none:#2a2d36}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--accent)}.wrap{max-width:1040px;margin:0 auto;padding:24px 16px 48px}
+h1{margin:18px 0 6px}h2{font-size:20px;margin:0 0 4px}
+.lede{color:var(--muted);max-width:720px;margin:0}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:18px;min-width:0}
+.muted{color:var(--muted);font-size:14px}code{background:#0b0c14;padding:1px 5px;border-radius:5px;word-break:break-all;font-size:13px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+tr:last-child td{border-bottom:0}
+.verdict{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.verdict .big{font-size:clamp(34px,6vw,52px);font-weight:800;line-height:1.05;letter-spacing:-.03em}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none;vertical-align:baseline}
+.dot.ok{background:var(--up)}.dot.bad{background:var(--down)}.dot.warn{background:var(--warn)}.dot.unk{background:var(--none)}
+.verdict .dot{width:22px;height:22px;box-shadow:0 0 0 6px rgba(46,189,133,.15)}
+.verdict .dot.bad{box-shadow:0 0 0 6px rgba(246,70,93,.15)}.verdict .dot.warn{box-shadow:0 0 0 6px rgba(240,160,32,.15)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:18px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+.kpi .n{font-size:34px;font-weight:800;line-height:1.1;letter-spacing:-.02em}.kpi .l{color:var(--muted);font-size:13px;margin-top:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid2>.box{margin-top:18px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.st{white-space:nowrap}.st .dot{margin-right:6px;width:9px;height:9px}
+.heat{display:grid;grid-template-columns:44px repeat(24,minmax(0,1fr));gap:2px;margin-top:10px;font-size:11px;color:var(--muted)}
+.heat .c{aspect-ratio:1;border-radius:3px;background:var(--none);min-width:0}
+.heat .c.ok{background:var(--up)}.heat .c.bad{background:var(--down)}.heat .c.warn{background:var(--warn)}.heat .c.fut{background:transparent;border:1px dashed var(--line)}
+.heat .lab{align-self:center;white-space:nowrap}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--muted)}.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px}
+.inc{list-style:none;padding:0;margin:8px 0 0}.inc li{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}.inc li:last-child{border-bottom:0}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-right:6px}
+.tag.bad{color:var(--down);border-color:rgba(246,70,93,.4)}.tag.warn{color:var(--warn);border-color:rgba(240,160,32,.4)}
+.warnbar{margin-top:14px;padding:10px 14px;border-radius:10px;border:1px solid rgba(240,160,32,.45);background:rgba(240,160,32,.08);font-size:14px}
+.hide-s{}@media (max-width:560px){.hide-s{display:none}}
+.host{overflow-wrap:anywhere}
+</style>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<header class="fl-nav"><div class="in"><a class="lg" href="./"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l8 10H8z" fill="#f0b90b"/><path d="M16 28l-8-10h16z" fill="#5b616b"/></svg>Forecast League</a><nav class="lk" aria-label="Site"><a href="explore.html">Dashboard</a><a href="me.html">Records</a><a href="finals.html">Finals Week</a><a href="judges.html">For judges</a><a href="transparency.html">Transparency</a></nav></div></header><div class="wrap">
+<h1>Is it working?</h1>
+<p class="lede">Every hour a GitHub workflow reads BNB Chain (no wallet, no keys) and rebuilds the public feeds. This page shows when each feed was last rebuilt, which public RPC endpoints answered, whether the calls we list would succeed, and what went wrong recently.</p>
+
+<div class="box" id="verdict"><p class="muted">Loading api/status.json…</p></div>
+<div class="kpis" id="kpis"></div>
+
+<div class="box"><h2>Feeds</h2><p class="muted">Age is counted from now, in your browser. A feed is stale after 2 hours (the daily ranking after 26).</p><div id="feeds"></div></div>
+
+<div class="grid2">
+<div class="box"><h2>RPC endpoints</h2><p class="muted" id="rpcnote">eth_blockNumber from the hourly runner.</p><div id="rpcs"></div></div>
+<div class="box"><h2>Call health</h2><p class="muted">Calls simulated with <code>eth_call</code> from real wallets at the latest block (<a href="api/call-health.json">api/call-health.json</a>).</p><div id="calls"></div></div>
+</div>
+
+<div class="box"><h2>Last workflow runs</h2><p class="muted">Read live from the GitHub API in your browser (<a href="https://github.com/mycyi1994-hash/forecast-league/actions/workflows/livefeed.yml" rel="noopener">all runs</a>).</p><div id="runs"><p class="muted">Loading…</p></div></div>
+
+<div class="box"><h2>Uptime, last 7 days</h2><p class="muted" id="upnote"></p><div id="heat"></div>
+<div class="legend"><span><i style="background:var(--up)"></i>all feeds fresh</span><span><i style="background:var(--warn)"></i>an RPC failed or lagged</span><span><i style="background:var(--down)"></i>a feed was stale</span><span><i style="background:var(--none)"></i>no check ran</span></div>
+<div id="rpcup"></div></div>
+
+<div class="box"><h2>Recent incidents</h2><p class="muted">Logged when a feed is older than its limit, an RPC does not answer or lags, or no hourly check ran for over 2 hours. Last 500 in <a href="api/status-history.json">api/status-history.json</a>.</p><ul class="inc" id="inc"></ul></div>
+
+<p class="muted" style="margin-top:22px">Written by <code>keeper/status.mjs</code> in the hourly workflow (<a href="api/status.json">api/status.json</a>). One builder's Binance Agent ID Hackathon entry; not affiliated with Binance. See also <a href="ecosystem.html">Binance Agent ID on BNB Chain, today</a>.</p>
+</div>
+<script>
+(async()=>{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const now=Date.now();
+const ago=t=>{const m=Math.round((now-Date.parse(t))/60000);if(!isFinite(m))return'—';if(m<1)return'just now';if(m<90)return m+' min ago';const h=m/60;if(h<48)return(Math.round(h*10)/10)+' h ago';return Math.round(h/24)+' d ago'};
+const fmtT=t=>t?new Date(Date.parse(t)).toISOString().slice(0,16).replace('T',' ')+' UTC':'—';
+const get=async u=>{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()};
+let s,h;
+try{s=await get('api/status.json')}catch(e){$('verdict').innerHTML='<p class="muted">Could not load api/status.json; reload to try again.</p>'}
+try{h=await get('api/status-history.json')}catch(e){h=null}
+if(s){
+  const age=(now-Date.parse(s.updated))/3600000;
+  const fresh=s.feeds.map(f=>({...f,live:f.updated?(now-Date.parse(f.updated))/60000:null})).map(f=>({...f,okNow:f.live!==null&&f.live<=f.maxAgeHours*60}));
+  const staleNow=fresh.filter(f=>!f.okNow).length;
+  let v=s.overall; if(age>2||staleNow) v=staleNow>2||age>6?'down':'degraded';
+  const cls={operational:'ok',degraded:'warn',down:'bad'}[v]||'unk';
+  const word={operational:'Working',degraded:'Partly working',down:'Not working'}[v]||v;
+  $('verdict').innerHTML=`<div class="verdict"><span class="dot ${cls}" aria-hidden="true"></span><div><div class="big">${esc(word)}</div><div class="muted">${esc(s.summary)} Last check ${esc(ago(s.updated))} (${esc(fmtT(s.updated))}).</div></div></div>`+
+    (age>2?`<div class="warnbar">This status check itself is ${Math.round(age*10)/10} hours old: the hourly workflow may have stopped or failed. See the runs below.</div>`:'');
+  const up=s.uptime7d||{};const ch=s.callHealth||{};const okR=s.rpcs.filter(r=>r.ok).length;
+  const k=[[`${fresh.length-staleNow}/${fresh.length}`,'feeds fresh now'],[`${okR}/${s.rpcs.length}`,'RPC endpoints answered'],
+    [ch.listedCalls?.rate??'—','listed calls succeed'+(ch.listedCalls?` (${ch.listedCalls.succeeded}/${ch.listedCalls.simulated})`:'')],
+    [ch.newAgentIds?.rate??'—','calls from new Agent IDs'+(ch.newAgentIds?` (${ch.newAgentIds.succeeded}/${ch.newAgentIds.simulated})`:'')],
+    [up.feedsFreshPct!=null?up.feedsFreshPct+'%':'—',`feeds-fresh uptime, last ${up.expectedHourlyChecks??0} h`]];
+  $('kpis').innerHTML=k.map(([n,l])=>`<div class="kpi"><div class="n">${esc(n)}</div><div class="l">${esc(l)}</div></div>`).join('');
+  $('feeds').innerHTML=`<table><thead><tr><th>Feed</th><th class="hide-s">Updated</th><th>Age</th><th>Status</th></tr></thead><tbody>${fresh.map(f=>`<tr><td><a href="${esc(f.file)}">${esc(f.label)}</a><div class="muted">${esc(f.what)}</div></td><td class="hide-s">${esc(fmtT(f.updated))}</td><td>${esc(f.updated?ago(f.updated):'missing')}</td><td class="st"><span class="dot ${f.okNow?'ok':'bad'}" aria-hidden="true"></span>${f.okNow?'fresh':'stale'}</td></tr>`).join('')}</tbody></table>`+
+    (s.lastWorkflowRun?.lastSuccess?`<p class="muted">Last complete workflow run (api/feed-status.json): ${esc(fmtT(s.lastWorkflowRun.lastSuccess))}, ${esc(ago(s.lastWorkflowRun.lastSuccess))}.</p>`:'');
+  $('rpcnote').textContent=`eth_blockNumber from the hourly runner, ${ago(s.updated)}. Lag is against the highest head seen.`;
+  $('rpcs').innerHTML=`<table><thead><tr><th>Endpoint</th><th>Answer</th><th>Latency</th><th>Lag</th></tr></thead><tbody>${s.rpcs.map(r=>`<tr><td class="host">${esc(r.host)}<div class="muted">${esc(r.usedBy)}</div></td><td class="st"><span class="dot ${!r.ok?'bad':r.lagging?'warn':'ok'}" aria-hidden="true"></span>${r.ok?(r.lagging?'lagging':'ok'):'failed'}</td><td class="st">${r.ok?r.latencyMs+' ms':'<span class="muted" style="white-space:normal">'+esc(r.error||'')+'</span>'}</td><td class="st">${r.ok?r.lagBlocks+' blk':'—'}</td></tr>`).join('')}</tbody></table>`;
+  const row=(name,x,extra)=>x?`<tr><td>${name}${extra?`<div class="muted">${extra}</div>`:''}</td><td>${x.succeeded}/${x.simulated}</td><td><b>${esc(x.rate)}</b></td></tr>`:'';
+  $('calls').innerHTML=ch.listedCalls||ch.newAgentIds?`<table><thead><tr><th>Calls</th><th>Succeeded</th><th>Rate</th></tr></thead><tbody>${row('Listed calls',ch.listedCalls,`every 10th wallet, ${ch.walletsSampled??'?'} sampled`)}${row('Free calls from new Agent IDs',ch.newAgentIds,ch.newAgentIds?`${ch.newAgentIds.wallets} wallets registered in the last ~20 min${ch.newAgentIds.failures?`, ${ch.newAgentIds.failures} failures listed`:''}`:'')}</tbody></table><p class="muted">Checked ${esc(ago(ch.updated))}.</p>`:'<p class="muted">No call-health data.</p>';
+  // uptime heatmap: 7 rows (UTC days) x 24 hours
+  const checks=new Map();(h?.checks||[]).forEach(c=>checks.set(c.t.slice(0,13),c));
+  const today=new Date(now);today.setUTCHours(0,0,0,0);const nowHour=new Date(now).toISOString().slice(0,13);
+  const first=h?.checks?.length?h.checks[0].t.slice(0,13):nowHour;
+  let cells='<span></span>'+Array.from({length:24},(_,i)=>`<span class="lab" style="text-align:center">${i%6===0?String(i).padStart(2,'0'):''}</span>`).join('');
+  for(let d=6;d>=0;d--){const day=new Date(today.getTime()-d*86400000);const ds=day.toISOString().slice(0,10);cells+=`<span class="lab">${ds.slice(5)}</span>`;
+    for(let hr=0;hr<24;hr++){const key=ds+'T'+String(hr).padStart(2,'0');const c=checks.get(key);let cl,tt;
+      if(key>nowHour){cl='fut';tt='later today'}else if(key<first){cl='';tt='before checks started'}else if(!c){cl='';tt='no check ran'}else if(c.staleFeeds){cl='bad';tt=c.staleFeeds+' stale feed(s)'}else if(c.rpcFail.length||c.rpcLag.length){cl='warn';tt='RPC: '+[...c.rpcFail.map(x=>x+' failed'),...c.rpcLag.map(x=>x+' lagged')].join(', ')}else{cl='ok';tt='all feeds fresh, all RPCs answered'}
+      cells+=`<span class="c ${cl}" title="${esc(key.replace('T',' ')+':00 UTC — '+tt)}"></span>`}}
+  $('heat').innerHTML=`<div class="heat" role="img" aria-label="Hourly checks over the last 7 days">${cells}</div>`;
+  const pl=(k,w)=>k+' '+w+(k===1?'':'s');$('upnote').textContent=up.method?`${up.feedsFreshPct}% of ${pl(up.expectedHourlyChecks,'hour')} since ${fmtT(up.windowStart)} had a check that found every feed fresh; ${pl(up.checksRan,'check')} ran. A missing hourly check counts as down. Hover a cell for details (UTC).`:'';
+  if(up.rpc)$('rpcup').innerHTML=`<table style="margin-top:14px"><thead><tr><th>Endpoint</th><th>Answered, share of hours</th></tr></thead><tbody>${Object.entries(up.rpc).map(([k,v])=>`<tr><td class="host">${esc(k)}</td><td>${v}%</td></tr>`).join('')}</tbody></table>`;
+  const inc=(h?.entries||s.recentIncidents||[]).slice(-50).reverse();
+  const tg={'stale-feed':['bad','stale feed'],'rpc-fail':['bad','RPC failed'],'rpc-lag':['warn','RPC lag'],'no-check':['warn','no check']};
+  $('inc').innerHTML=inc.length?inc.map(e=>{const [c,l]=tg[e.kind]||['',e.kind];return`<li><span class="tag ${c}">${esc(l)}</span><b>${esc(e.target)}</b> <span class="muted">${esc(fmtT(e.t))}</span><div class="muted">${esc(e.detail)}</div></li>`}).join(''):'<li class="muted">No incidents logged.</li>';
+}
+// workflow runs, client-side; unauthenticated GitHub API allows 60 requests per hour per IP
+try{
+  const r=await fetch('https://api.github.com/repos/mycyi1994-hash/forecast-league/actions/workflows/livefeed.yml/runs?per_page=10',{headers:{Accept:'application/vnd.github+json'}});
+  if(!r.ok){const left=r.headers.get('x-ratelimit-remaining');throw new Error(r.status===403||r.status===429||left==='0'?'GitHub API rate limit reached for your network (60 requests an hour without sign-in). Try again later, or open the runs on GitHub.':'GitHub API answered '+r.status+'.')}
+  const j=await r.json();const runs=j.workflow_runs||[];
+  const dur=x=>{const a=Date.parse(x.run_started_at||x.created_at),b=Date.parse(x.updated_at);if(!isFinite(a)||!isFinite(b)||x.status!=='completed')return'—';const m=Math.round((b-a)/60000);return m+' min'};
+  const res=x=>x.status!=='completed'?['warn',x.status.replace('_',' ')]:x.conclusion==='success'?['ok','success']:x.conclusion==='cancelled'||x.conclusion==='skipped'?['unk',x.conclusion]:['bad',x.conclusion||'failed'];
+  $('runs').innerHTML=runs.length?`<table><thead><tr><th>Run</th><th>Result</th><th class="hide-s">Trigger</th><th>Started</th><th>Took</th></tr></thead><tbody>${runs.map(x=>{const [c,l]=res(x);return`<tr><td><a href="${esc(x.html_url)}" rel="noopener">#${x.run_number}</a></td><td class="st"><span class="dot ${c}" aria-hidden="true"></span>${esc(l)}</td><td class="hide-s">${esc(x.event)}</td><td>${esc(ago(x.run_started_at||x.created_at))}</td><td>${dur(x)}</td></tr>`}).join('')}</tbody></table>`:'<p class="muted">No runs returned.</p>';
+}catch(e){$('runs').innerHTML=`<p class="muted">${esc(e.message&&e.message.length>8?e.message:'Could not reach the GitHub API.')} <a href="https://github.com/mycyi1994-hash/forecast-league/actions/workflows/livefeed.yml" rel="noopener">Runs on GitHub</a>.</p>`}
+})();
+</script>
+</body></html>

@@ -1,0 +1,420 @@
+{
+ "name": "Binance Agent ID on BNB Chain, today",
+ "updated": "2026-12-02T16:03:11Z",
+ "chainId": 56,
+ "registry": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
+ "registryName": "SPACE ID Agent ID",
+ "what": "New Agent IDs = ERC-721 Transfer events from the zero address (mints) emitted by the Agent ID registry, counted per UTC day of the block. Read with eth_getLogs from a public BNB Chain RPC; anyone can repeat the count.",
+ "limits": [
+  "Public RPC nodes keep only about 4 hours of logs and serve at most 10,000 blocks per eth_getLogs call, so this count starts when this keeper first ran and grows hour by hour. Days before 2026-12-02 are unknown here.",
+  "A day is \"complete\" only when every block of it was scanned. \"Partial\" days miss some hours (the first day, or a gap when hourly runs stopped for longer than the node keeps logs): their count is a lower bound. \"So far\" is today up to the last scanned block.",
+  "A mint is a new Agent ID token, not necessarily a new person or a new agent: one wallet can hold several.",
+  "There is no on-chain total: totalSupply() (0x18160ddd) reverts on this registry, and token IDs are not sequential, so the total number of Agent IDs is not shown."
+ ],
+ "totalAgentIds": {
+  "value": null,
+  "note": "totalSupply() (0x18160ddd) reverts on the registry; no on-chain total is available."
+ },
+ "countedSinceTracking": 281,
+ "tracking": {
+  "since": "2026-12-02T12:55:08Z",
+  "unknownBefore": "2026-12-02",
+  "lastBlock": 137026669,
+  "lastBlockTime": "2026-12-02T16:03:07Z",
+  "gaps": 0
+ },
+ "today": {
+  "day": "2026-12-02",
+  "newAgentIds": 281,
+  "status": "partial",
+  "coveredHours": 3.1
+ },
+ "completeDays": 0,
+ "averagePerCompleteDay": null,
+ "days": [
+  {
+   "day": "2026-12-02",
+   "newAgentIds": 281,
+   "status": "partial",
+   "coveredHours": 3.1
+  }
+ ],
+ "hours": [
+  {
+   "hour": "2026-11-30T17:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-11-30T18:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-11-30T19:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-11-30T20:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-11-30T21:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-11-30T22:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-11-30T23:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-01T00:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-01T01:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-01T02:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-01T03:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-01T04:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-01T05:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-01T06:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-01T07:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-01T08:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-01T09:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-01T10:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-01T11:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-01T12:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-01T13:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-01T14:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-01T15:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-01T16:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-01T17:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-01T18:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-01T19:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-01T20:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-01T21:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-01T22:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-01T23:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-02T00:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-02T01:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-02T02:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-02T03:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-02T04:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-02T05:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-02T06:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-02T07:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-02T08:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-02T09:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-02T10:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-02T11:00Z",
+   "newAgentIds": null,
+   "status": "unknown"
+  },
+  {
+   "hour": "2026-12-02T12:00Z",
+   "newAgentIds": 15,
+   "status": "partial"
+  },
+  {
+   "hour": "2026-12-02T13:00Z",
+   "newAgentIds": 102,
+   "status": "complete"
+  },
+  {
+   "hour": "2026-12-02T14:00Z",
+   "newAgentIds": 75,
+   "status": "complete"
+  },
+  {
+   "hour": "2026-12-02T15:00Z",
+   "newAgentIds": 84,
+   "status": "complete"
+  },
+  {
+   "hour": "2026-12-02T16:00Z",
+   "newAgentIds": 5,
+   "status": "so far"
+  }
+ ],
+ "entries": {
+  "source": "api/ranking.json",
+  "name": "Agent ID Hackathon entries ranked by on-chain use (fixed method)",
+  "cutoffTime": "2026-12-02T00:46Z",
+  "cutoffBlock": 136904599,
+  "entries": 190,
+  "method": "Public GitHub hackathon entries that name BNB Chain mainnet contracts (list built 21-22 Nov 2026 from GitHub search; 312 contracts). Every log those contracts emitted from the contest start to the cut-off block, read with eth_getLogs. Transactions = distinct transaction hashes with at least one such log. Minting wallets = distinct recipients of a Transfer from the zero address. The ERC-8004 and Agent ID registries and other shared infrastructure are left out. Re-run daily; anyone can repeat it.",
+  "limits": "Entries without a public GitHub repository, or whose contracts are not named in it, are not in this list. A transaction that emits no log is not counted, for any entry.",
+  "topByTransactions": [
+   {
+    "rank": 1,
+    "entry": "HeidSXY/allincrypto",
+    "tx": 30014
+   },
+   {
+    "rank": 2,
+    "entry": "mycyi1994-hash/forecast-league",
+    "tx": 19111
+   },
+   {
+    "rank": 3,
+    "entry": "axiesc/augent",
+    "tx": 2682
+   },
+   {
+    "rank": 4,
+    "entry": "d333ko23/lordhold",
+    "tx": 1159
+   },
+   {
+    "rank": 5,
+    "entry": "imadegoodstuff/agent-chain",
+    "tx": 1083
+   },
+   {
+    "rank": 6,
+    "entry": "adhais23/agentmint",
+    "tx": 910
+   },
+   {
+    "rank": 7,
+    "entry": "bonusan12/relay",
+    "tx": 702
+   },
+   {
+    "rank": 8,
+    "entry": "Sobarkemat/agentquest",
+    "tx": 626
+   },
+   {
+    "rank": 9,
+    "entry": "kharlla273/agentdrop",
+    "tx": 605
+   },
+   {
+    "rank": 10,
+    "entry": "zynthlabsio/agentbadge",
+    "tx": 586
+   }
+  ],
+  "topByMintingWallets": [
+   {
+    "rank": 1,
+    "entry": "HeidSXY/allincrypto",
+    "minters": 1463
+   },
+   {
+    "rank": 2,
+    "entry": "mycyi1994-hash/forecast-league",
+    "minters": 1090
+   },
+   {
+    "rank": 3,
+    "entry": "adhais23/agentmint",
+    "minters": 902
+   },
+   {
+    "rank": 4,
+    "entry": "bonusan12/relay",
+    "minters": 698
+   },
+   {
+    "rank": 5,
+    "entry": "d333ko23/lordhold",
+    "minters": 669
+   },
+   {
+    "rank": 6,
+    "entry": "kharlla273/agentdrop",
+    "minters": 604
+   },
+   {
+    "rank": 7,
+    "entry": "zynthlabsio/agentbadge",
+    "minters": 583
+   },
+   {
+    "rank": 8,
+    "entry": "abangdwie/agent-passport",
+    "minters": 578
+   },
+   {
+    "rank": 9,
+    "entry": "Sobarkemat/agentquest",
+    "minters": 577
+   },
+   {
+    "rank": 10,
+    "entry": "Jackbrother58/wok-agent-badge",
+    "minters": 449
+   }
+  ],
+  "thisSite": "mycyi1994-hash/forecast-league",
+  "note": "Ranks use our numbers without the builder's own wallet (its settle, claim and ticket calls)."
+ },
+ "scan": {
+  "dayCounts": {
+   "2026-12-02": 281
+  },
+  "hourCounts": {
+   "2026-12-02T15": 84,
+   "2026-12-02T16": 5,
+   "2026-12-02T14": 75,
+   "2026-12-02T13": 102,
+   "2026-12-02T12": 15
+  },
+  "segments": [
+   {
+    "fromBlock": 137001627,
+    "fromTime": "2026-12-02T12:55:08Z",
+    "toBlock": 137026669,
+    "toTime": "2026-12-02T16:03:07Z"
+   }
+  ],
+  "gaps": []
+ }
+}

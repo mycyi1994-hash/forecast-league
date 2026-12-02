@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent ID on BNB Chain</title>
+<meta name="description" content="Binance Agent ID on BNB Chain, today: new Agent IDs registered per UTC day, read from the registry's mint events, and a read-only count of public hackathon entries by contract activity. What is measured and its limits.">
+<meta property="og:title" content="Binance Agent ID on BNB Chain, today">
+<meta property="og:image" content="https://mycyi1994-hash.github.io/forecast-league/img/og.png">
+<style>
+:root{--bg:#07070d;--panel:#11121b;--line:#262838;--text:#eef0f6;--muted:#9aa0b4;--accent:#c8ff7a;--gold:#ffd95a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--accent)}.wrap{max-width:1040px;margin:0 auto;padding:24px 16px 48px}
+h1{margin:18px 0 6px}h2{font-size:20px;margin:0 0 4px}
+.lede{color:var(--muted);max-width:720px;margin:0}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:18px;min-width:0}
+.muted{color:var(--muted);font-size:14px}code{background:#0b0c14;padding:1px 5px;border-radius:5px;word-break:break-all;font-size:13px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+tr:last-child td{border-bottom:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.kpi .n{font-size:clamp(36px,5vw,48px);font-weight:800;line-height:1.05;letter-spacing:-.03em}.kpi .n.na{font-size:22px;line-height:1.3;color:var(--muted)}
+.kpi .l{color:var(--muted);font-size:13px;margin-top:6px}
+.pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);vertical-align:middle}
+.pill.complete{color:var(--text);border-color:rgba(255,255,255,.3)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid2>.box{margin-top:18px}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+.chart{position:relative;margin-top:12px}
+.chart svg{display:block;width:100%;height:220px;overflow:visible}
+.tip{position:absolute;pointer-events:none;background:#000;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:13px;white-space:nowrap;transform:translate(-50%,-110%);display:none;z-index:2}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--muted)}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px}
+.entry{overflow-wrap:anywhere}
+.limits{margin:8px 0 0;padding-left:20px}.limits li{margin:4px 0;color:var(--muted);font-size:14px}
+.hide-s{}@media (max-width:560px){.hide-s{display:none}}
+</style>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<header class="fl-nav"><div class="in"><a class="lg" href="./"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l8 10H8z" fill="#f0b90b"/><path d="M16 28l-8-10h16z" fill="#5b616b"/></svg>Forecast League</a><nav class="lk" aria-label="Site"><a href="explore.html">Dashboard</a><a href="me.html">Records</a><a href="finals.html">Finals Week</a><a href="judges.html">For judges</a><a href="transparency.html">Transparency</a></nav></div></header><div class="wrap">
+<h1>Binance Agent ID on BNB Chain, today</h1>
+<p class="lede">How many new Agent IDs are registered on BNB Chain each day, counted from the registry's own mint events, and which public hackathon entries see the most contract activity. Read-only, from public RPC nodes, every hour.</p>
+
+<div class="kpis" id="kpis"><div class="kpi"><div class="l">Loading api/ecosystem.json…</div></div></div>
+
+<div class="box"><h2>New Agent IDs per hour, last 48 hours (UTC)</h2><p class="muted" id="hnote"></p>
+<div class="chart" id="chart"><div class="tip" id="tip"></div></div>
+<div class="legend"><span><i style="background:var(--accent)"></i>every block of the hour read</span><span><i style="background:var(--accent);opacity:.45"></i>part of the hour read (a lower bound)</span><span><i style="background:repeating-linear-gradient(135deg,#3a3d4a 0 2px,transparent 2px 5px);border:1px solid #3a3d4a"></i>not read: unknown</span></div>
+</div>
+
+<div class="box"><h2>Per UTC day</h2><p class="muted">Only days this keeper has read. Days before tracking began are unknown here, not zero.</p><div id="days"></div></div>
+
+<div class="box"><h2>What is measured, and its limits</h2>
+<p id="what" class="muted"></p>
+<ul class="limits" id="limits"></ul>
+<p class="muted">Registry <code id="reg">0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F</code><span id="regname"></span> · event <code>Transfer(address,address,uint256)</code> with <code>from = 0x0</code> · source <a href="api/ecosystem.json">api/ecosystem.json</a>, written by <code>keeper/ecosystem.mjs</code>.</p>
+</div>
+
+<div class="box"><h2>Public hackathon entries, by contract activity</h2>
+<p class="muted">Our own read-only count of public hackathon entries, by contract activity. It is not an official ranking and says nothing about quality: it counts on-chain activity on the contracts each public repository names. <span id="ecut"></span></p>
+<div class="grid2" style="margin-top:-6px">
+<div><h3 style="font-size:16px;margin:14px 0 4px">By transactions</h3><div id="tx"></div></div>
+<div><h3 style="font-size:16px;margin:14px 0 4px">By minting wallets</h3><div id="mw"></div></div>
+</div>
+<p class="muted" id="emethod"></p>
+</div>
+
+<p class="muted" style="margin-top:22px">One builder's Binance Agent ID Hackathon entry; not affiliated with Binance. Is the data fresh? <a href="status.html">Status</a>.</p>
+</div>
+<script>
+(async()=>{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const n=x=>x==null?'—':Number(x).toLocaleString('en-US');
+const ago=t=>{const m=Math.round((Date.now()-Date.parse(t))/60000);if(!isFinite(m))return'';if(m<90)return m+' min ago';return Math.round(m/6)/10+' h ago'};
+const fmtT=t=>t?new Date(Date.parse(t)).toISOString().slice(0,16).replace('T',' ')+' UTC':'—';
+let e;try{const r=await fetch('api/ecosystem.json',{cache:'no-store'});if(!r.ok)throw 0;e=await r.json()}catch(_){ $('kpis').innerHTML='<div class="kpi"><div class="l">Could not load api/ecosystem.json; reload to try again.</div></div>';return}
+const st={complete:'complete','so far':'so far',partial:'partial',unknown:'unknown'};
+const t=e.today||{};
+const todayLabel=t.status==='so far'?'so far today':t.status==='partial'?'today, partial (a lower bound)':t.status==='complete'?'today':'today';
+$('kpis').innerHTML=[
+ `<div class="kpi"><div class="n">${t.newAgentIds==null?'—':(t.status==='partial'?'≥ ':'')+n(t.newAgentIds)}</div><div class="l">new Agent IDs ${esc(todayLabel)} · ${esc(t.day||'')} UTC · ${t.coveredHours??0} h read</div></div>`,
+ `<div class="kpi"><div class="n${e.averagePerCompleteDay==null?' na':''}">${e.averagePerCompleteDay==null?'After the first full day':n(e.averagePerCompleteDay)}</div><div class="l">average per complete UTC day${e.completeDays?` (${e.completeDays} day${e.completeDays>1?'s':''})`:''}</div></div>`,
+ `<div class="kpi"><div class="n">${n(e.countedSinceTracking)}</div><div class="l">new Agent IDs counted since ${esc(fmtT(e.tracking?.since))}${e.tracking?.gaps?` · ${e.tracking.gaps} gap(s) not read`:''}</div></div>`,
+ `<div class="kpi"><div class="n${e.totalAgentIds?.value==null?' na':''}">${e.totalAgentIds?.value==null?'Not readable on chain':n(e.totalAgentIds.value)}</div><div class="l">total Agent IDs · ${esc(e.totalAgentIds?.value==null?'totalSupply() reverts on the registry; we do not estimate it':e.totalAgentIds.source)}</div></div>`
+].join('');
+$('hnote').textContent=`Mints by the hour of their block. Last block read ${fmtT(e.tracking?.lastBlockTime)} (${ago(e.tracking?.lastBlockTime)}). Hover or tap a bar for the count.`;
+// hourly bars
+const H=e.hours||[];const tip=$('tip');const box=$('chart');const accent=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#f0b90b';
+const draw=()=>{box.querySelector('svg')?.remove();const W=Math.max(300,box.clientWidth),HT=220,P={l:34,r:6,t:10,b:24};const max=Math.max(5,...H.map(h=>h.newAgentIds||0));
+const step=Math.pow(10,Math.floor(Math.log10(max)));const top=Math.ceil(max/step)*step;
+const bw=(W-P.l-P.r)/Math.max(1,H.length);const y=v=>P.t+(HT-P.t-P.b)*(1-v/top);
+let g=`<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="5" fill="#3a3d4a"/></pattern></defs>`;
+for(let i=0;i<=4;i++){const v=top*i/4;g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.07)"/><text x="${P.l-6}" y="${y(v)+4}" fill="#8b9099" font-size="11" text-anchor="end">${v}</text>`}
+let lastLab=-1e9;H.forEach((h,i)=>{const x=P.l+i*bw+1,w=Math.max(1,bw-2);const hr=h.hour.slice(11,13);
+  if(h.status==='unknown'){g+=`<rect x="${x}" y="${HT-P.b-14}" width="${w}" height="14" fill="url(#hatch)" rx="2"/>`}
+  else{const v=h.newAgentIds||0;const yy=y(v),hh=Math.max(v?2:0,HT-P.b-yy);g+=`<path d="M${x},${HT-P.b} V${HT-P.b-hh+Math.min(3,hh)} q0,-${Math.min(3,hh)} ${Math.min(3,w/2)},-${Math.min(3,hh)} H${x+w-Math.min(3,w/2)} q${Math.min(3,w/2)},0 ${Math.min(3,w/2)},${Math.min(3,hh)} V${HT-P.b}Z" fill="${accent}" opacity="${h.status==='partial'?.45:1}"/>`}
+  const cx=x+w/2;if((W<600?(hr==='00'||hr==='12'):(hr==='00'||i%6===0))&&cx-lastLab>=(W<600?58:46)&&cx<W-20&&(lastLab=cx))g+=`<text x="${x+w/2}" y="${HT-6}" fill="#8b9099" font-size="11" text-anchor="middle">${hr==='00'?h.hour.slice(5,10):hr+':00'}</text>`;
+  g+=`<rect class="hit" data-i="${i}" x="${P.l+i*bw}" y="${P.t}" width="${bw}" height="${HT-P.t}" fill="transparent"/>`});
+g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${HT-P.b}" y2="${HT-P.b}" stroke="rgba(255,255,255,.2)"/>`;
+box.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 ${W} ${HT}" width="${W}" height="${HT}" role="img" aria-label="New Agent IDs per hour, last 48 hours">${g}</svg>`)};
+draw();let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(draw,120)});
+const show=ev=>{const r=ev.target.closest('.hit');if(!r){tip.style.display='none';return}const h=H[+r.dataset.i];const b=box.getBoundingClientRect(),rb=r.getBoundingClientRect();
+  tip.innerHTML=`<b>${h.newAgentIds==null?'unknown':(h.status==='partial'?'≥ ':'')+n(h.newAgentIds)}</b> · ${esc(h.hour.replace('T',' '))} UTC<br><span style="color:#8b9099">${esc(h.status==='complete'?'every block read':h.status==='so far'?'this hour so far':h.status==='partial'?'part of the hour read':'not read')}</span>`;
+  tip.style.display='block';const cx=Math.min(Math.max(rb.left-b.left+rb.width/2,70),b.width-70);tip.style.left=cx+'px';tip.style.top='30px'};
+box.addEventListener('pointermove',show);box.addEventListener('pointerdown',show);box.addEventListener('pointerleave',()=>tip.style.display='none');
+// days
+const D=e.days||[];
+$('days').innerHTML=D.length?`<table><thead><tr><th>UTC day</th><th>New Agent IDs</th><th>Read</th><th class="hide-s">Hours read</th></tr></thead><tbody>${D.map(d=>`<tr><td>${esc(d.day)}</td><td><b>${d.newAgentIds==null?'unknown':(d.status==='partial'?'≥ ':'')+n(d.newAgentIds)}</b></td><td><span class="pill ${d.status==='complete'?'complete':''}">${esc(st[d.status]||d.status)}</span></td><td class="hide-s">${d.coveredHours} of 24</td></tr>`).join('')}<tr><td class="muted">before ${esc(e.tracking?.unknownBefore||'')}</td><td class="muted">unknown</td><td><span class="pill">not read</span></td><td class="hide-s muted">—</td></tr></tbody></table>`:'<p class="muted">No days read yet.</p>';
+$('what').textContent=e.what||'';
+$('limits').innerHTML=(e.limits||[]).map(l=>`<li>${esc(l)}</li>`).join('');
+if(e.registryName)$('regname').textContent=` (${e.registryName})`;
+// entries
+const x=e.entries;
+if(x){const mine=x.thisSite;
+  const tbl=(rows,key,label)=>`<table><thead><tr><th>#</th><th style="text-align:left">Public entry</th><th>${label}</th></tr></thead><tbody>${(rows||[]).map(r=>`<tr><td>${r.rank}</td><td class="entry" style="text-align:left"><a href="https://github.com/${esc(r.entry)}" rel="noopener nofollow">${esc(r.entry)}</a>${r.entry===mine?' <span class="muted">(this site)</span>':''}</td><td>${n(r[key])}</td></tr>`).join('')}</tbody></table>`;
+  $('tx').innerHTML=tbl(x.topByTransactions,'tx','Transactions');$('mw').innerHTML=tbl(x.topByMintingWallets,'minters','Wallets');
+  $('ecut').textContent=`${x.entries} entries; activity from the contest start to ${fmtT(x.cutoffTime)} (block ${n(x.cutoffBlock)}). Recounted daily.`;
+  $('emethod').innerHTML=`<b>How:</b> ${esc(x.method)} <br><b>Limits:</b> ${esc(x.limits)}${x.note?' '+esc(x.note):''} Source: <a href="api/ranking.json">api/ranking.json</a>.`;
+}else{$('tx').innerHTML='<p class="muted">api/ranking.json not available.</p>'}
+})();
+</script>
+</body></html>

@@ -11,7 +11,7 @@
 // Each new wallet counts once. Most new wallets wins; ties go to the earliest qualifying comment.
 import { readFileSync, existsSync } from 'node:fs';
 const THREAD = process.env.REFERRAL_THREAD || '2knYC8Yegb3Y';
-const RPC = process.env.LEAGUE_RPC || 'https://bsc-rpc.publicnode.com';
+const RPCS = [...new Set([process.env.LEAGUE_RPC || 'https://bsc-rpc.publicnode.com', 'https://bsc-rpc.publicnode.com', 'https://bsc-dataseed.bnbchain.org', 'https://bsc-dataseed1.defibit.io'])]; // tried in order, like keeper/spread.mjs
 const REGISTRY = '0x60b9262456de011f7d15a54cdd8c48baaa8b022f';
 const CORE = '0x79F55DAa8a3CF2Eb76EE40e26ff6E244a4cC1eD4';
 const BUILDER = '0x2a2f48145780639dbd91e748df157f35283165da';
@@ -26,10 +26,14 @@ const addrWord = (a) => a.slice(2).toLowerCase().padStart(64, '0');
 const slot = (hex, i) => BigInt('0x' + (hex.slice(2 + i * 64, 2 + (i + 1) * 64) || '0'));
 async function call(to, data) {
   for (let attempt = 0; ; attempt++) {
-    try {
-      const res = await fetch(RPC, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_call', params: [{ to, data }, 'latest'] }) });
-      const body = await res.json(); if (body.error) return null; return body.result;
-    } catch (e) { if (attempt >= 3) throw e; await new Promise((r) => setTimeout(r, 600 * (attempt + 1))); }
+    let err;
+    for (const u of RPCS) {
+      try {
+        const res = await fetch(u, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_call', params: [{ to, data }, 'latest'] }) });
+        const body = await res.json(); if (body.error) return null; return body.result;
+      } catch (e) { err = e; }
+    }
+    if (attempt >= 3) throw err; await new Promise((r) => setTimeout(r, 600 * (attempt + 1)));
   }
 }
 function encodeString(s) {

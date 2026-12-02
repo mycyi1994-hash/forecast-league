@@ -2,7 +2,7 @@
 // Daily prize tally for Forecast League. Read-only: it prints who had the highest share of winning
 // tickets (at least 5 decided) among rounds whose result time fell on one UTC day, over all round markets. It sends nothing.
 //   node keeper/prize.mjs [--day YYYY-MM-DD]      (default: yesterday, UTC)
-const RPC = process.env.LEAGUE_RPC || 'https://bsc-rpc.publicnode.com';
+const RPCS = [...new Set([process.env.LEAGUE_RPC || 'https://bsc-rpc.publicnode.com', 'https://bsc-rpc.publicnode.com', 'https://bsc-dataseed.bnbchain.org', 'https://bsc-dataseed1.defibit.io'])]; // tried in order, like keeper/spread.mjs
 const MULTICALL = '0xcA11bde05977b3631167028862bE2a173976CA11';
 const MIN_TICKETS = 5; // decided tickets (won or lost) needed to be ranked
 const BUILDER = '0x2a2f48145780639dbd91e748df157f35283165da'; // the builder's wallet is not eligible
@@ -20,10 +20,14 @@ const addrWord = (a) => a.slice(2).toLowerCase().padStart(64, '0');
 const slot = (hex, i) => BigInt('0x' + (hex.slice(2 + i * 64, 2 + (i + 1) * 64) || '0'));
 async function call(to, data) {
   for (let attempt = 0; ; attempt++) {
-    try {
-      const res = await fetch(RPC, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_call', params: [{ to, data }, 'latest'] }) });
-      const body = await res.json(); if (body.error) throw new Error(body.error.message); return body.result;
-    } catch (e) { if (attempt >= 3) throw e; await new Promise((r) => setTimeout(r, 600 * (attempt + 1))); }
+    let err;
+    for (const u of RPCS) {
+      try {
+        const res = await fetch(u, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_call', params: [{ to, data }, 'latest'] }) });
+        const body = await res.json(); if (body.error) throw new Error(body.error.message); return body.result;
+      } catch (e) { err = e; }
+    }
+    if (attempt >= 3) throw err; await new Promise((r) => setTimeout(r, 600 * (attempt + 1)));
   }
 }
 function encode(calls) {

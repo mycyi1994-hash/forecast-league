@@ -26,7 +26,7 @@ const BLITZ = '0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C'; // Blitz, BTC/USD ma
 const BLITZ_ETH = '0x621B9fEd6FF2f0FC73e26264A401F7d12644A0A1';
 const BLITZ_BNB = '0xA782Ac207fE33f6120d9c2EF9553A55C47CFbbE9';
 const MARKETS = [['BTC', BLITZ], ['ETH', BLITZ_ETH], ['BNB', BLITZ_BNB]].filter(([, a]) => a && !/^0x0+$/.test(a));
-const RPC = process.env.LEAGUE_RPC || 'https://bsc-rpc.publicnode.com';
+const RPCS = [...new Set([process.env.LEAGUE_RPC || 'https://bsc-rpc.publicnode.com', 'https://bsc-rpc.publicnode.com', 'https://bsc-dataseed.bnbchain.org', 'https://bsc-dataseed1.defibit.io'])]; // tried in order, like keeper/spread.mjs
 const HORIZON = 21600;
 const SEL = {
   latestRoundData: '0xfeaf968c', getRoundData: '0x9a6fc8f5', settle: '0xc80a7692', scoreMany: '0xb65eeffc',
@@ -41,16 +41,18 @@ const slot = (hex, i) => BigInt('0x' + (hex.slice(2 + i * 64, 2 + (i + 1) * 64) 
 
 async function rpc(method, params) {
   for (let attempt = 0; ; attempt++) {
-    try {
-      const res = await fetch(RPC, { method: 'POST', headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
-      const body = await res.json();
-      if (body.error) throw Object.assign(new Error(body.error.message), { data: body.error.data, revert: true });
-      return body.result;
-    } catch (e) {
-      if (e.revert || attempt >= 3) throw e;
-      await new Promise((r) => setTimeout(r, 500 * (attempt + 1)));
+    let err;
+    for (const u of RPCS) { // a node that does not answer falls through to the next; a revert is final
+      try {
+        const res = await fetch(u, { method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }) });
+        const body = await res.json();
+        if (body.error) throw Object.assign(new Error(body.error.message), { data: body.error.data, revert: true });
+        return body.result;
+      } catch (e) { if (e.revert) throw e; err = e; }
     }
+    if (attempt >= 3) throw err;
+    await new Promise((r) => setTimeout(r, 500 * (attempt + 1)));
   }
 }
 const call = (to, data, from) => rpc('eth_call', [from ? { from, to, data } : { to, data }, 'latest']);

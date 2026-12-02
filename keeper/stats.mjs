@@ -3,13 +3,17 @@
 // Read-only. Run it, commit docs/stats.json, and the site serves it at /stats.json for anyone to cite.
 import { writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-const RPC = process.env.LEAGUE_RPC || 'https://bsc-rpc.publicnode.com';
+const RPCS = [...new Set([process.env.LEAGUE_RPC || 'https://bsc-rpc.publicnode.com', 'https://bsc-rpc.publicnode.com', 'https://bsc-dataseed.bnbchain.org', 'https://bsc-dataseed1.defibit.io'])]; // tried in order, like keeper/spread.mjs
 const word = (n) => BigInt(n).toString(16).padStart(64, '0');
 const slot = (hex, i) => BigInt('0x' + (hex.slice(2 + i * 64, 2 + (i + 1) * 64) || '0'));
 async function call(to, data) {
   for (let a = 0; ; a++) {
-    try { const r = await (await fetch(RPC, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_call', params: [{ to, data }, 'latest'] }) })).json();
-      if (r.error) return null; return r.result; } catch (e) { if (a > 3) throw e; await new Promise((r) => setTimeout(r, 700)); }
+    let err;
+    for (const u of RPCS) {
+      try { const r = await (await fetch(u, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_call', params: [{ to, data }, 'latest'] }) })).json();
+        if (r.error) return null; return r.result; } catch (e) { err = e; }
+    }
+    if (a > 3) throw err; await new Promise((r) => setTimeout(r, 700));
   }
 }
 const ROUNDS = [
