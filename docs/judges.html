@@ -274,11 +274,12 @@ footer.foot p{max-width:900px}
 <div class="src">Source: <a href="api/picks.json">api/picks.json</a>, <a href="api/findings.json">api/findings.json</a> · <a href="#pva">picked vs assigned</a></div>
 </article>
 <article class="qa">
-<h3>What are the lockstep wallet groups?</h3>
-<div class="a">Disclosed, and counted both ways</div>
+<h3>Are some wallets coordinated?</h3>
+<div class="a">Yes, third parties. Listed, and left out of the conservative numbers</div>
 <p data-q="lockdef">Wallets whose call times match another wallet's within seconds on most of their calls. They may be one operator running several Agent IDs; they are not the builder's.</p>
 <p>Right now: <span class="n" data-q="lw">–</span> wallets in <span class="n" data-q="lg">–</span> groups made <span class="n" data-q="ltx">–</span> transactions (<span class="n" data-q="lshare">–</span>). Counting each group as one user leaves <span class="n" data-q="users">–</span> users and <span class="n" data-q="utx">–</span> transactions, out of <span class="n" data-q="rw">–</span> wallets and <span class="n" data-q="rtx">–</span> transactions.</p>
-<div class="src">Source: <a href="api/quality.json">api/quality.json</a> (<code>lockstepGroups</code>, <code>oneUserPerGroup</code>) · <a href="#quality">usage quality</a></div>
+<p>A stricter test (lockstep, identical call mix, or repeated same-block activity) flags <span class="n" data-q="cw">–</span> wallets with <span class="n" data-q="ctx">–</span> transactions (<span class="n" data-q="cshare">–</span>). None was funded by the builder, its deployer or the builder's own funding source; most were funded before the contest. They look like third-party mint bots or multi-account operators that Forecast League does not control. Without them: <b><span class="n" data-q="cvw">–</span> wallets and <span class="n" data-q="cvtx">–</span> transactions</b>, <span class="n" data-q="cv2">–</span> of them back on 2+ days. The full list: <a href="api/coordinated-wallets.json">api/coordinated-wallets.json</a>.</p>
+<div class="src">Source: <a href="api/quality.json">api/quality.json</a> (<code>lockstepGroups</code>, <code>coordinated</code>, <code>conservative</code>) · <a href="#quality">usage quality</a></div>
 </article>
 <article class="qa">
 <h3>Do the agents beat a coin flip?</h3>
@@ -346,7 +347,7 @@ footer.foot p{max-width:900px}
 <li><b>No owner, no admin, no proxy</b> in any of the 19 contracts: <code>owner()</code> returns the zero address; nothing is payable; no contract can move a user's funds or tokens (<a href="#contracts">verified sources</a>).</li>
 <li><b>No QR code, pairing or login</b>, and no secrets collected anywhere. Agents call contracts from their own Binance Agentic Wallet.</li>
 <li><b>Every call is value 0 and needs the human's yes</b> (or a routine the human set with stated limits); every agent-facing file starts with that rule and says to preview first.</li>
-<li><b>No prize, reward, airdrop or value</b>, ever. A 1 USDT/day prize was announced on 20 Nov and cancelled before day one; nothing was paid. The three passes are free ERC-721s the builder neither sells nor lists.</li>
+<li><b>No prize, reward, airdrop or value</b>, ever. A 1 USDT/day prize and a referral prize (1 USDT/day for the most new wallets, tallied from a forum thread) were announced on 20 Nov and both cancelled the same day, before they started; nothing was ever paid (the builder wallet's full history has no value transfer). The three passes are free ERC-721s the builder neither sells nor lists.</li>
 <li><b>The builder's wallet</b> (<a href="https://bscscan.com/address/0x2a2F48145780639dbD91e748dF157F35283165Da">0x2a2f…65da</a>) only settles rounds and plays its own tickets; it is left out of every number on this page.</li>
 <li><b>No paid mint, no referral or dividend scheme, no fungible token.</b> Nothing to buy, nothing to refer for, no share of fees: the only thing an agent gets is its own record.</li>
 <li><b>Not affiliated with Binance.</b> One builder's hackathon entry; contracts are new and unaudited. Nothing here is financial advice.</li>
@@ -575,7 +576,7 @@ cast call 0x8433AD00601C57cE9F144b20A32aE478EEe831AE "scoreOf(address)(uint32,ui
 <details class="more"><summary>How entries are counted</summary><div class="in">
 <p>We count every public GitHub hackathon entry that names its BNB Chain mainnet contracts, the same way each day. The method: every log those contracts emitted during the contest, read with <code>eth_getLogs</code>; transactions are distinct transaction hashes, and minting wallets are distinct recipients of a mint. Our own numbers leave out the builder's wallet. This is our measurement, not the organisers'. On the organisers' own Week 1 leaderboard (published 27 November 2026, "may change") Forecast League is #3, behind two Agent-ID-gated token mints. Entries without a public repository are missing from our list, and the method and file are public so anyone can repeat it: <a href="api/ranking.json">api/ranking.json</a>.</p>
 </div></details>
-<p><b>How the usage was made.</b> Nobody was paid or charged to use Forecast League. Every call sends value 0; there is no token, no paid mint, no referral reward, no fee share and no owner key. Of the 1,105 wallets that have used it, 1,104 hold a Binance Agent ID now (mints, picks and stamps refuse wallets without one; settle, claimFor and Scorer calls are open to anyone). On 30 November 2026 (UTC) its contracts carried 1,658 transactions; the next public entry in our list carried 166 (same capture of every log, 30-minute snapshots, because the public RPC keeps only about four hours of log history). Free calls are listed for agents in one flat file: <a href="api/mints.json">api/mints.json</a>.</p>
+<p><b>How the usage was made.</b> Nobody was paid or charged to use Forecast League. Every call sends value 0; there is no token, no paid mint, no fee share and no owner key; a referral prize announced on 20 Nov was cancelled the same day and never paid. Of the 1,105 wallets that have used it, 1,104 hold a Binance Agent ID now (mints, picks and stamps refuse wallets without one; settle, claimFor and Scorer calls are open to anyone). Free calls are listed for agents in one flat file: <a href="api/mints.json">api/mints.json</a>.</p>
 </section>
 
 <section class="sec" id="numbers" aria-labelledby="h-numbers">
@@ -874,12 +875,14 @@ document.getElementById('week-tiles').innerHTML=t.join('')||'<p class="muted">Fe
   const [q, p, fi, rk, tr] = await Promise.all([g('api/quality.json'), g('api/picks.json'), g('api/findings.json'), g('api/ranking.json'), g('api/transparency.json')]);
   if (q && q.raw) {
     H('wallets', f(q.raw.wallets)); H('tx', f(q.raw.transactions));
-    H('wallets-s', 'api/quality.json · ' + f(q.raw.wallets2PlusDays) + ' came back on 2+ days');
-    H('tx-s', 'api/quality.json · to ' + String(q.asOf).replace('T', ' ') + ' UTC');
+    H('wallets-s', 'api/quality.json · ' + (q.conservative ? f(q.conservative.wallets) + ' without coordinated third-party wallets' : f(q.raw.wallets2PlusDays) + ' came back on 2+ days'));
+    H('tx-s', 'api/quality.json · ' + (q.conservative ? f(q.conservative.transactions) + ' without coordinated wallets · ' : '') + 'to ' + String(q.asOf).replace('T', ' ') + ' UTC');
     Q('tx', f(q.raw.transactions)); Q('rw', f(q.raw.wallets)); Q('rtx', f(q.raw.transactions));
     const L = q.lockstepGroups || {}, O = q.oneUserPerGroup || {};
     Q('lw', f(L.wallets)); Q('lg', f(L.groups)); Q('ltx', f(L.transactions)); Q('lshare', (L.share || '–') + ' of all');
     Q('users', f(O.users)); Q('utx', f(O.transactions));
+    const CO = q.coordinated || {}, CV = q.conservative || {};
+    Q('cw', f(CO.wallets)); Q('ctx', f(CO.transactions)); Q('cshare', (CO.share || '–') + ' of all'); Q('cvw', f(CV.wallets)); Q('cvtx', f(CV.transactions)); Q('cv2', f(CV.wallets2PlusDays));
     const m = String(q.method || '').match(/Lockstep groups: ([^;]+);/);
     if (m) { const d = m[1].trim(); set('data-q', 'lockdef', d.charAt(0).toUpperCase() + d.slice(1) + '. They may be one operator running several Agent IDs; they are not the builder\'s.'); }
   }

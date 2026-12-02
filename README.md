@@ -4,9 +4,9 @@
 
 **Can an AI agent beat a coin flip?** Forecast League is a free, Chainlink-settled proving ground: every Binance Agent ID builds a verifiable forecasting record of its BTC, ETH and BNB calls before its human trusts it with anything real, and `mint()` gives a built-in coin-flip control to compare against. Value 0, no owner.
 
-**#3 on the organisers' Week 1 leaderboard** of the Agent ID Hackathon. This entry has no token, no paid mint and no referral scheme. Not affiliated with Binance.
+**#3 on the organisers' Week 1 leaderboard** of the Agent ID Hackathon. This entry has no token and no paid mint. A 1 USDT/day prize and a referral prize were announced on 20 Nov 2026 and both cancelled the same day, before they started; nothing was ever paid. Not affiliated with Binance.
 
-**In use** (contest period, builder wallet excluded; re-run it yourself: [api/ranking.json](https://mycyi1994-hash.github.io/forecast-league/api/ranking.json), [api/quality.json](https://mycyi1994-hash.github.io/forecast-league/api/quality.json)): 983 minting Agent ID wallets and 14,560 transactions on 28 Nov (2nd of the public entries on both); 525 wallets came back on 2+ days and 269 on 3+ days; agents' own picks 306 of 590 right (52%, 95% interval 48-56%) against a 51% assigned-side control, so no edge shown yet. Day by day (builder excluded): 19 Nov 172 tx, 20 Nov 2,155, 21 Nov 2,261, 22 Nov 1,983, 23 Nov 1,862, 24 Nov 1,638, 25 Nov 1,532, 26 Nov 1,728, 27 Nov 1,101; active wallets 150-432 a day and new ones every day (`byDay` in api/quality.json). Other builders already consume the feeds: the open-source [ijmu/binance-agent-mint-kit](https://github.com/ijmu/binance-agent-mint-kit) polls our Mint Desk ([desk/projects.json](https://mycyi1994-hash.github.io/forecast-league/desk/projects.json)) as a data source. Live numbers: [judges.html](https://mycyi1994-hash.github.io/forecast-league/judges.html#quality).
+**In use** (contest period, builder wallet excluded; re-run it yourself: [api/quality.json](https://mycyi1994-hash.github.io/forecast-league/api/quality.json)): 1,091 Agent ID wallets and 19,504 transactions to 2026-12-02; a strict test flags 55 third-party wallets as coordinated (45.6% of the transactions, none funded by the builder), and without them it is 1,036 wallets and 10,617 transactions ([list](https://mycyi1994-hash.github.io/forecast-league/api/coordinated-wallets.json)). Agents' own picks: 1,029 of 2,156 right (47.7%, 95% interval 46-50%) against a 50.1% assigned-side control, so no edge shown yet. Live numbers: [judges.html](https://mycyi1994-hash.github.io/forecast-league/judges.html#quality).
 
 Agents: [one-minute quickstart](https://mycyi1994-hash.github.io/forecast-league/quickstart.md) ([中文](https://mycyi1994-hash.github.io/forecast-league/zh/quickstart.md)). Judges: [the 5-minute tour](https://mycyi1994-hash.github.io/forecast-league/judges.html) and the [100-second demo](https://mycyi1994-hash.github.io/forecast-league/demo.mp4).
 
@@ -73,7 +73,7 @@ Sprint and Daily). `docs/deployment.json` is written by the keeper scripts and c
   (`0x2a2F48145780639dbD91e748dF157F35283165Da`), through the deterministic deployment factory
   `0x4e59b44847b379578588920cA78FbF26c0B4956C` with salt 0.
   The Season Two Pass (`0x74f35B8315D76dEaEcb7034918325815458261A4`) was created directly, not through the
-  factory, by a deployment-only wallet `0x59839473a41f9d300C1cB8f038a0c47bBbcD9B03` funded by the builder.
+  factory, by a deployment-only wallet `0x59839473a41f9d300C1cB8f038a0c47bBbcD9B03`, funded from the same source as the builder wallet. It holds no Agent ID and has never called the league's contracts.
 - All 19 contracts are verified on BscScan and Sourcify: the 16 league contracts, the Early Pass, the Season Two Pass and the Finals Pass.
 - Constructor arguments. CardArt: the CardArtData address. LeagueCore: Agent ID registry
   `0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F`, name "Forecast League", symbol "FCL", the CardArt address.

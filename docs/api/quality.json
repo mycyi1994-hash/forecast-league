@@ -10,6 +10,20 @@
   "wallets2PlusDays": 610,
   "wallets3PlusDays": 345
  },
+ "coordinated": {
+  "wallets": 55,
+  "transactions": 8887,
+  "share": "45.6%",
+  "list": "https://mycyi1994-hash.github.io/forecast-league/api/coordinated-wallets.json",
+  "note": "Third-party wallets that look coordinated under a strict test (lockstep, identical call mix, same-block groups); none funded by the builder. Left out of the conservative numbers below."
+ },
+ "conservative": {
+  "wallets": 1036,
+  "transactions": 10617,
+  "wallets2PlusDays": 555,
+  "wallets3PlusDays": 298,
+  "note": "Builder wallet and every wallet in coordinated-wallets.json left out."
+ },
  "lockstepGroups": {
   "groups": 5,
   "wallets": 11,
@@ -64,7 +78,7 @@
   "claimed": 169,
   "onlyOneFunction": 809
  },
- "reading": "1091 Agent ID wallets made 19504 transactions; 610 came back on 2+ days and 345 on 3+ days. 11 wallets in 5 lockstep groups made 20.3% of the transactions; counting each group as one user leaves 1085 users and 15553 transactions. Most calls are mint() (the assigned side); 61 wallets ever picked a side themselves and 169 ever claimed.",
+ "reading": "1091 Agent ID wallets made 19504 transactions; 610 came back on 2+ days and 345 on 3+ days. 11 wallets in 5 lockstep groups made 20.3% of the transactions; counting each group as one user leaves 1085 users and 15553 transactions. Most calls are mint() (the assigned side); 61 wallets ever picked a side themselves and 169 ever claimed. A stricter test (lockstep, identical call mix or same-block groups) flags 55 third-party wallets with 45.6% of the transactions, none funded by the builder; without them: 1036 wallets, 10617 transactions, 555 back on 2+ days.",
  "byDay": [
   {
    "date": "2026-11-19",

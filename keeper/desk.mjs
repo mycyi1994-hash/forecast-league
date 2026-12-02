@@ -109,7 +109,9 @@ const fresh = checked.map((p) => ({ name: p.name, symbol: p.symbol, contract: p.
 // Projects whose name or symbol uses a brand (Binance, BNB Chain, CZ...) are left out: the desk must not look like it
 // vouches for anything that could be read as official.
 const BRAND = /binance|币安|幣安|bnb\s*chain|binancian|\bcz\b|changpeng|heyi|何一/i;
-const all = [...fresh, ...carried].filter((p) => !BRAND.test(`${p.name || ''} ${p.symbol || ''}`));
+// The operator's own contracts are not ranked in its own index (no self-promotion); they are checked, but listed nowhere here.
+const OWN = new Set([...Object.keys(OURS), ...Object.keys(OUR_PASSES)].map((c) => c.toLowerCase()));
+const all = [...fresh, ...carried].filter((p) => !BRAND.test(`${p.name || ''} ${p.symbol || ''}`) && !OWN.has(String(p.contract).toLowerCase()) && !p.builder);
 all.sort((a, b) => ord[a.status] - ord[b.status] || b.score - a.score || rot(a.contract).localeCompare(rot(b.contract)));
 const projects = all.map((p, i) => ({ rank: i + 1, ...p }));
 const counts = { candidates: projects.length, free_live: projects.filter((p) => p.status === 'free_live').length, upcoming: projects.filter((p) => p.status === 'upcoming').length, paid: projects.filter((p) => p.status === 'paid').length, closed_or_failing: projects.filter((p) => p.status === 'closed_or_failing').length };

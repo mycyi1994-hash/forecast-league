@@ -48,6 +48,10 @@ code{font:13px ui-monospace,Menlo,monospace;word-break:break-all}.warn{color:var
 
 <h2>The builder's wallet</h2>
 <div class="box" id="builder"></div>
+<p class="sub">Every transaction it ever sent, by nonce, with target and value (none carries value): <a href="api/builder-transactions.json">api/builder-transactions.json</a>.</p>
+
+<h2>Coordinated third-party wallets</h2>
+<p class="sub">A strict test (lockstep, identical call mix, repeated same-block activity) flags wallets that look like one operator or one bot running several Agent IDs. None was funded by the builder. They are listed, with the method, in <a href="api/coordinated-wallets.json">api/coordinated-wallets.json</a>, and left out of the conservative numbers in <a href="api/quality.json">api/quality.json</a> (<code>conservative</code>).</p>
 
 <h2>What this page does not show</h2>
 <ul>

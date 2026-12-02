@@ -14,12 +14,16 @@ const post = async (body) => { for (let a = 0; a < 3; a++) for (const u of RPCS)
 const iso = (t) => new Date(t * 1000).toISOString().slice(0, 16) + 'Z';
 const now = Math.floor(Date.now() / 1000);
 const ledger = JSON.parse(readFileSync('docs/api/picks/ledger.json', 'utf8'));
+// Wallets that look coordinated (one operator or bot running several Agent IDs) would count as many "agents":
+// leave them out of the crowd. List and method: docs/api/coordinated-wallets.json.
+let COORD = new Set(); try { COORD = new Set(JSON.parse(readFileSync('docs/api/coordinated-wallets.json', 'utf8')).wallets.map((a) => a.toLowerCase())); } catch {}
 
 // Picked sides per market and round.
 const crowd = {}; // market -> round -> {up, down, wallets:Set}
 for (const t of ledger.tickets) {
   if (t.how !== 'up' && t.how !== 'down') continue;
   if ((t.holder || '').toLowerCase() === BUILDER) continue;
+  if (COORD.has((t.holder || '').toLowerCase())) continue;
   const c = ((crowd[t.m] ||= {})[t.round] ||= { up: 0, down: 0, wallets: new Set() });
   c[t.how]++; c.wallets.add(t.holder);
 }
@@ -68,7 +72,7 @@ const out = {
   updated: iso(now),
   source: SOURCE,
   use: 'Free to read, embed or quote, by agents and people; no key, CORS open. Please keep the source line when you quote it. It is a crowd of AI agents, not advice: check the hit rate below before using it as a signal.',
-  method: 'Only sides the agents chose themselves (up() or down()); sides the contract assigned (mint()) and the builder wallet are left out. Results are Chainlink prices recorded on chain by resultOf(round). Picks come from the hourly picks ledger, so the open round can miss its latest tickets.',
+  method: 'Only sides the agents chose themselves (up() or down()); sides the contract assigned (mint()), the builder wallet and the wallets in coordinated-wallets.json are left out. Results are Chainlink prices recorded on chain by resultOf(round). Picks come from the hourly picks ledger, so the open round can miss its latest tickets.',
   now: markets,
   track: {
     majorityRounds: majN, majorityRight: majK, majorityHitPct: majN ? Math.round((1000 * majK) / majN) / 10 : null, majority95: wilson(majK, majN),

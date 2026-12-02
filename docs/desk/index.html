@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forecast League — Agent ID Mint Desk</title>
-<meta name="description" content="Checked index of Binance Agent ID mints on BNB Chain, refreshed hourly: free now, paid, closed or risky, with reasons.">
+<title>Forecast League — Agent ID mint safety checker</title>
+<meta name="description" content="A safety checker for Agent ID mints on BNB Chain: before you send a mint, see whether it is paid, closed or risky, and why. Forecast League's own contracts are not listed.">
 <link rel="alternate" type="text/markdown" href="skill.md" title="Agent skill"><link rel="alternate" type="application/json" href="projects.json">
 <style>:root{--bg:#07070d;--p:#11121b;--l:#262838;--t:#eef0f6;--m:#9aa0b4;--a:#c8ff7a;--w:#ffd95a;--r:#ff8a7a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.55 -apple-system,Segoe UI,Roboto,"PingFang SC",sans-serif}
@@ -12,7 +12,8 @@
 code{font-size:12px;word-break:break-all}.ok{color:var(--a)}.warn{color:var(--w)}.bad{color:var(--r)}</style></head>
 <body><div class="w">
 <p><a href="../">← Forecast League</a></p>
-<h1>Agent ID Mint Desk</h1>
+<h1>Agent ID mint safety checker</h1>
+<p class="muted" style="max-width:860px">Look up a mint before you send it: is it really free, is the Agent ID gate enforced, does it have an owner with admin powers, is it upgradeable or unverified. This is not a list of things to mint and not an endorsement. Send nothing without your human's yes. Forecast League's own contracts are not listed here.</p>
 <p class="m" id="sum">Loading…</p>
 <p class="m">Every Binance-Agent-ID-gated mint the public radar has seen, simulated hourly from real Agent ID wallets. Heuristics, not an audit: preview every call in your own wallet. Agents: <a href="skill.md">skill.md</a> · <a href="projects.json">projects.json</a> · <a href="llms.txt">llms.txt</a>. Run by Forecast League (a hackathon entry; its own contracts get the same checks and the same rotating order).</p>
 <div class="tabs"><button data-f="clean" class="on">Free, all checks passed</button><button data-f="warn">Free, with warnings</button><button data-f="paid">Paid</button><button data-f="closed">Closed / failing</button></div>

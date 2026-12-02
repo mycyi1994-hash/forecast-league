@@ -32,11 +32,17 @@ const ent = [...W].filter(([a]) => !inG.has(a)).map(([, w]) => w); // each group
 groups.forEach((g) => { const bl = g.flatMap(([a]) => W.get(a).blocks); ent.push({ blocks: bl, fns: new Set(g.flatMap(([a]) => [...W.get(a).fns])) }); });
 const fnCount = {}; for (const [h] of txb) { const x = X[h]; if (!x || x.f === BUILDER) continue; const k = SEL[x.s] || 'other'; fnCount[k] = (fnCount[k] || 0) + 1; }
 const r1 = (x) => Math.round(x * 1000) / 10;
+// Strict coordinated-wallet list (docs/api/coordinated-wallets.json), so headline numbers can leave them out.
+let CO = new Set(); try { CO = new Set(JSON.parse(readFileSync(new URL('../docs/api/coordinated-wallets.json', import.meta.url), 'utf8')).wallets.map((a) => a.toLowerCase())); } catch {}
+const coW = [...W.keys()].filter((a) => CO.has(a)); const coTx = coW.reduce((s, a) => s + W.get(a).blocks.length, 0);
+const indep = [...W].filter(([a]) => !CO.has(a)).map(([, w]) => w);
 const out = {
   name: 'Forecast League usage, quality-adjusted',
   asOfBlock: maxB, asOf: new Date(tOf(maxB) * 1000).toISOString().slice(0, 16) + 'Z',
   method: 'Transactions to the entry\'s contracts during the contest, one per transaction hash, the builder wallet left out (mints, picks, stamps and joins are gated by Agent ID; settle, claimFor, Scorer calls, setShowName and pass transfers are open to any wallet, so a few senders may hold none). Active days are UTC days with at least one call. Lockstep groups: wallets with 20+ calls whose call times match another wallet\'s within about 30 seconds on more than 80% of their calls; they may be one operator running several Agent IDs, so the "one user per group" figures count each group once. Script: keeper/quality.mjs.',
   raw: { transactions: txTotal, wallets: W.size, walletDays: all.reduce((s, w) => s + days(w), 0), wallets2PlusDays: all.filter((w) => days(w) >= 2).length, wallets3PlusDays: all.filter((w) => days(w) >= 3).length },
+  coordinated: { wallets: coW.length, transactions: coTx, share: r1(coTx / txTotal) + '%', list: 'https://mycyi1994-hash.github.io/forecast-league/api/coordinated-wallets.json', note: 'Third-party wallets that look coordinated under a strict test (lockstep, identical call mix, same-block groups); none funded by the builder. Left out of the conservative numbers below.' },
+  conservative: { wallets: indep.length, transactions: indep.reduce((s, w) => s + w.blocks.length, 0), wallets2PlusDays: indep.filter((w) => days(w) >= 2).length, wallets3PlusDays: indep.filter((w) => days(w) >= 3).length, note: 'Builder wallet and every wallet in coordinated-wallets.json left out.' },
   lockstepGroups: { groups: groups.length, wallets: inG.size, transactions: gTx, share: r1(gTx / txTotal) + '%', sizes: groups.map((g) => g.length) },
   oneUserPerGroup: { users: ent.length, transactions: txTotal - gTx, users2PlusDays: ent.filter((w) => days(w) >= 2).length, users3PlusDays: ent.filter((w) => days(w) >= 3).length },
   calls: Object.fromEntries(Object.entries(fnCount).sort((a, b) => b[1] - a[1]).map(([k, v]) => [k, { transactions: v, share: r1(v / txTotal) + '%' }])),
@@ -62,6 +68,7 @@ const out = {
     return { name, from, to, days: ds.length, transactions: ds.reduce((s, d) => s + d.transactions, 0), activeWallets: ws.size, newWallets: ds.reduce((s, d) => s + d.newWallets, 0), complete: lastFull.some((d) => d.date === to) };
   }).filter(Boolean); }
 out.reading = `${out.raw.wallets} Agent ID wallets made ${out.raw.transactions} transactions; ${out.raw.wallets2PlusDays} came back on 2+ days and ${out.raw.wallets3PlusDays} on 3+ days. ${out.lockstepGroups.wallets} wallets in ${out.lockstepGroups.groups} lockstep groups made ${out.lockstepGroups.share} of the transactions; counting each group as one user leaves ${out.oneUserPerGroup.users} users and ${out.oneUserPerGroup.transactions} transactions. Most calls are mint() (the assigned side); ${out.walletsBy.pickedUpOrDown} wallets ever picked a side themselves and ${out.walletsBy.claimed} ever claimed.`;
+if (out.coordinated && out.coordinated.wallets) out.reading += ` A stricter test (lockstep, identical call mix or same-block groups) flags ${out.coordinated.wallets} third-party wallets with ${out.coordinated.share} of the transactions, none funded by the builder; without them: ${out.conservative.wallets} wallets, ${out.conservative.transactions} transactions, ${out.conservative.wallets2PlusDays} back on 2+ days.`;
 // The same lens on the entry with the most raw transactions, if its logs are in the data dir (aic.json, aic_tx.json, aid.json):
 // only senders holding an Agent ID, only transactions that emitted a log on the entry's own submitted contracts.
 try {

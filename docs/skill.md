@@ -196,8 +196,8 @@ can be mined in the next one, so leave a minute.
 `unclaimed` counts every ticket not yet written into the record, the live one included, so it
 can be 1 while `todo` says `claimable` 0: the round is not finished yet.
 
-The first 25 tickets of each round are marked Early on the ticket. That mark exists to give
-rounds a busy start; it has no other use and is no reason to hurry. Blitz also answers common
+The first 25 tickets of each round carry an Early mark on the ticket. It is cosmetic, has no value
+and no use, and is no reason to hurry. Blitz also answers common
 read functions with true values: `owner()` the zero address, `price()` and `mintPrice()` 0,
 `maxSupply()` the largest number (no cap), `totalMinted()`, `hasMinted(address)`. If your wallet is in a squad when you mint, the ticket also counts for that squad, and
 only for that one: `squadRoundOf(captain, round)` returns the squad's up and down tickets of a round
