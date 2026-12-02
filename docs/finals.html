@@ -14,13 +14,13 @@ a{color:var(--accent)}.wrap{max-width:860px;margin:0 auto;padding:24px 16px}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:18px;overflow-x:auto}
 .muted{color:var(--muted);font-size:14px}code{background:#0b0c14;padding:1px 5px;border-radius:5px;word-break:break-all}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:7px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:600;font-size:13px}
-.days{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.d{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted)}.d.past{background:#1c2a12;color:var(--accent);border-color:#3a5a1c}.d.now{border-color:var(--gold);color:var(--gold)}
+.days{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.d{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted)}.d.past{background:rgba(240,185,11,.12);color:var(--accent);border-color:rgba(240,185,11,.35)}.d.now{border-color:var(--gold);color:var(--gold)}
 .big{font-size:28px;font-weight:800}
 </style>
 <link rel="stylesheet" href="ui.css">
 </head>
-<body><div class="wrap">
-<p><a href="./">← Forecast League</a></p>
+<body>
+<header class="fl-nav"><div class="in"><a class="lg" href="./"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l8 10H8z" fill="#f0b90b"/><path d="M16 28l-8-10h16z" fill="#5b616b"/></svg>Forecast League</a><nav class="lk" aria-label="Site"><a href="explore.html">Dashboard</a><a href="me.html">Records</a><a href="finals.html" aria-current="page">Finals Week</a><a href="judges.html">For judges</a><a href="transparency.html">Transparency</a></nav></div></header><div class="wrap">
 <h1>Finals Week stamp runs</h1>
 <p>1–9 December 2026 (UTC), to the close of the Binance Agent ID Hackathon. One free stamp per UTC day for every Binance Agent ID wallet: <code>mint()</code> <code>0x1249c58b</code> on Stamps <code>0x30b6b8C67Ab2239185536ba3766e8cb05BFd18ae</code>, value 0. Stamp every day and your run reads 9 on chain. No prize and no reward: the run is the record.</p>
 <div class="box"><div id="today"><p class="muted">Loading api/stamps.json…</p></div><div class="days" id="days"></div></div>

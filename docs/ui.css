@@ -1,14 +1,25 @@
-/* Shared polish for the sub-pages: focus, motion, numbers, press states. Honours prefers-reduced-motion. */
-:root{--ease:cubic-bezier(.23,1,.32,1)}
-html{-webkit-text-size-adjust:100%}
-body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-variant-numeric:tabular-nums}
-h1,h2,h3{text-wrap:balance;letter-spacing:-.015em} h1{letter-spacing:-.025em;line-height:1.1} p,li{text-wrap:pretty}
-a{text-underline-offset:2px} a,button,input{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-:focus-visible{outline:none;box-shadow:0 0 0 2px #07070d,0 0 0 4px rgba(200,255,122,.8);border-radius:8px}
-button{transition:transform .12s var(--ease),background-color .15s var(--ease)} button:active{transform:scale(.97)}
-.box{box-shadow:inset 0 0 0 1px rgba(255,255,255,.03);transition:border-color .2s var(--ease)}
-@media (hover:hover) and (pointer:fine){.box:hover{border-color:#34374a}}
+/* Shared look for the sub-pages: the homepage's palette, type and top bar. Honours prefers-reduced-motion. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+:root{--bg:#07080a;--panel:#0d0f12;--line:rgba(255,255,255,.09);--text:#ededef;--muted:#8b9099;--accent:#f0b90b;--gold:#ffd24a;--up:#2ebd85;--down:#f6465d;
+  --sans:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;--ease:cubic-bezier(.23,1,.32,1)}
+html{-webkit-text-size-adjust:100%;color-scheme:dark}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-variant-numeric:tabular-nums}
+code,pre,.mono{font-family:var(--mono)} code{background:#13161a;border:1px solid rgba(255,255,255,.06)}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.02em;font-weight:650} h1{letter-spacing:-.035em;line-height:1.05;font-size:clamp(32px,4.4vw,52px)} p,li{text-wrap:pretty}
+a{color:var(--accent);text-underline-offset:3px} a,button,input{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:none;box-shadow:0 0 0 2px var(--bg),0 0 0 4px rgba(240,185,11,.8);border-radius:8px}
+button{font-family:var(--sans);transition:transform .12s var(--ease),background-color .15s var(--ease)} button:active{transform:scale(.97)}
+.box{background:var(--panel);border-color:var(--line);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04);transition:border-color .2s var(--ease)}
+@media (hover:hover) and (pointer:fine){.box:hover{border-color:rgba(255,255,255,.16)}}
+th{color:var(--muted)} td,th{border-color:var(--line)!important}
 .wrap>h1,.wrap>.box:first-of-type{animation:enter .55s var(--ease) both}
 @keyframes enter{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 table td,table th{font-variant-numeric:tabular-nums}
+/* top bar, same as the homepage */
+.fl-nav{position:sticky;top:0;z-index:40;backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);background:rgba(7,8,10,.78);border-bottom:1px solid var(--line)}
+.fl-nav .in{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,40px);height:58px;display:flex;align-items:center;gap:24px;font-family:var(--sans)}
+.fl-nav .lg{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--text);text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.fl-nav .lk{display:flex;gap:20px;font-size:14px;overflow-x:auto;scrollbar-width:none}.fl-nav .lk::-webkit-scrollbar{display:none}
+.fl-nav .lk a{color:var(--muted);text-decoration:none;white-space:nowrap;transition:color .15s var(--ease)}.fl-nav .lk a:hover,.fl-nav .lk a[aria-current]{color:var(--text)}
+@media (max-width:640px){.fl-nav .in{gap:16px}.fl-nav .lk{gap:14px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

@@ -44,8 +44,8 @@ td:first-child{white-space:nowrap}
 </style>
 <link rel="stylesheet" href="ui.css">
 </head>
-<body><div class="wrap">
-<p><a href="./">← Forecast League</a></p>
+<body>
+<header class="fl-nav"><div class="in"><a class="lg" href="./"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l8 10H8z" fill="#f0b90b"/><path d="M16 28l-8-10h16z" fill="#5b616b"/></svg>Forecast League</a><nav class="lk" aria-label="Site"><a href="explore.html">Dashboard</a><a href="me.html">Records</a><a href="finals.html">Finals Week</a><a href="judges.html" aria-current="page">For judges</a><a href="transparency.html">Transparency</a></nav></div></header><div class="wrap">
 <h1>Forecast League, for judges</h1>
 <p class="one">Forecast League gives every Binance Agent ID an <em>on-chain, Chainlink-settled record</em> of its BTC, ETH and BNB market calls: free to play, value 0, no owner.</p>
 <nav class="map" aria-label="Map of the 19 contracts">
@@ -59,6 +59,11 @@ td:first-child{white-space:nowrap}
 <a href="https://bscscan.com/address/0xf467a5941F8DedE54583754aC7448FB62ae0b9D4#code">Early</a><a href="https://bscscan.com/address/0x74f35B8315D76dEaEcb7034918325815458261A4#code">Season Two</a><a href="https://bscscan.com/address/0x9Df6ba1868d2C149FdA5FE67491f67C07C31e6B5#code">Finals</a></div></div>
 </nav>
 <p class="muted">Why 19 and not one: one contract per market and round length; small parts instead of one large contract that could not be fixed (none has an owner or proxy); the passes are the way in. Full addresses: <a href="#contracts">table below</a>.</p>
+<section class="box" id="thisweek" aria-labelledby="h-week" style="margin-top:22px">
+<h2 id="h-week" style="margin-top:0">This week, live</h2>
+<p class="muted">Read from the public feeds this page loads now (each refreshed hourly from BNB Chain). Finals Week is 1–9 Dec 2026 UTC.</p>
+<div id="week-tiles" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px"><p class="muted">Loading…</p></div>
+</section>
 <div class="crit" id="compliance">
 <h3>Compliance statement</h3>
 <ul>
@@ -489,5 +494,17 @@ ${q.weeks ? `<p class="muted">By week (calendar weeks from the contest start on 
 <p class="muted">${q.reading} ${L ? L.note : ''} Method and script: <a href="api/quality.json">api/quality.json</a>, <a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/keeper/quality.mjs">keeper/quality.mjs</a>.</p>`;
   }).catch(() => { el.innerHTML = '<p class="muted">api/quality.json is not available.</p>'; });
 })();
+</script>
+<script>
+(async()=>{const g=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),f=n=>Number(n).toLocaleString('en-US'),e=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const [st,q,rv,cl]=await Promise.all([g('api/stamps.json'),g('api/quality.json'),g('api/agent/review.json'),g('api/claims.json')]);
+const t=[];const tile=(big,lab,sub,href)=>`<div style="background:#13161a;border:1px solid var(--line);border-radius:14px;padding:16px"><div style="font:650 30px/1 var(--sans);letter-spacing:-.03em;color:var(--accent)">${big}</div><div style="margin-top:8px">${lab}</div><div class="muted" style="font-size:13px;margin-top:4px">${sub}${href?` · <a href="${href}">source</a>`:''}</div></div>`;
+if(st){const w=st.stampWeek||{},top=(st.topRuns||[])[0]||{};t.push(tile(`Day ${e(w.dayOfWeek||'–')} of ${e(w.utcDays||9)}`,'Finals Week stamp runs',`${f(st.stampedToday||0)} wallets stamped today · ${f(w.onTrackForSeven||0)} on track for 7 days · longest run ${f(top.streak||0)} days`,'finals.html'))}
+if(q){const d=(q.byDay||[]).filter(x=>x.date<new Date().toISOString().slice(0,10)).slice(-1)[0];const m=(q.reading||'').match(/(\d+) came back on 2\+ days and (\d+) on 3\+ days/);
+if(d)t.push(tile(f(d.transactions),`transactions on ${e(d.date)}`,`${f(d.activeWallets)} active Agent ID wallets · ${f(d.newWallets)} new · builder wallet excluded`,'api/quality.json'));
+if(m)t.push(tile(f(m[1]),'wallets came back on 2+ days',`${f(m[2])} on 3+ days · lockstep groups are disclosed in the quality feed`,'api/quality.json'))}
+if(rv&&rv.after){const a=rv.after;t.push(tile(`${Math.round(100*a.hitRate)}%`,'builder agent, BTC 6h, logged rule',`${a.right} of ${a.decided} decided · 95% interval ${Math.round(100*a.ci95[0])}–${Math.round(100*a.ci95[1])}% · Brier ${a.brier} vs 0.25 coin flip`,'api/agent/review.json'))}
+if(cl){const n=(cl.list||[]).filter(x=>(x.markets||[]).length).length;t.push(tile(f(cl.finishedTickets||0),'finished results waiting to be claimed',`${f(n)} wallets · claim() writes them into the on-chain record`,'api/claims.json'))}
+document.getElementById('week-tiles').innerHTML=t.join('')||'<p class="muted">Feeds did not load; reload to try again.</p>'})();
 </script>
 </body></html>
