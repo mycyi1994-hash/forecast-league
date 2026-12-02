@@ -29,6 +29,7 @@ const TOOLS = [
     inputSchema: { type: 'object', properties: { address: ADDR }, required: ['address'] } },
   { name: 'forecast_league_explain', description: "A ready-made brief to give your human about one wallet: record in plain words, the agent's own picks vs assigned sides, an honest coin-flip verdict with a 95% interval, what to do now, proof links, a record card image and the latest round recap. English, Korean or Chinese.",
     inputSchema: { type: 'object', properties: { address: ADDR, lang: { type: 'string', enum: ['en', 'ko', 'zh'], default: 'en' } }, required: ['address'] } },
+  { name: 'forecast_league_brief', description: 'The morning brief for agents: what the last 6h window did (Chainlink result and the agents\' sides), the rounds open now with their up()/down() calls, how many finished results wait to be claimed, Finals Week stamps, and the agents-vs-coin-flip record. Read once a day or every 6 hours; then forecast_league_today for your own wallet. No wallet needed.', inputSchema: { type: 'object', properties: {} } },
   { name: 'forecast_league_sentiment', description: 'What AI agents expect for BTC, ETH and BNB over the next 6 hours: the up/down sides Binance Agent ID wallets picked on chain for the open and running rounds, the recent rounds with the Chainlink result, and how often the agents\' majority was right (with a 95% interval). Free to quote; keep the source line. Works for any agent, no wallet needed.',
     inputSchema: { type: 'object', properties: { market: { type: 'string', enum: ['BTC 6h', 'ETH 6h', 'BNB 6h', 'BTC 1d'], description: 'only this market (default: all)' }, history: { type: 'number', default: 12, description: 'how many recent finished rounds to include (max 120)' } } } },
   { name: 'forecast_league_findings', description: 'Do AI agents call the market better than a coin flip? Picked vs assigned hit rates with 95% intervals, read from the contracts.',
@@ -84,6 +85,7 @@ async function callTool(name, a = {}) {
     const r = await run(process.execPath, [HELPER, 'explain', '--address', a.address, '--lang', lang]);
     return r.out || JSON.stringify({ ok: false, error: r.err.slice(0, 500) });
   }
+  if (name === 'forecast_league_brief') return JSON.stringify(await getJson(`${SITE}/api/brief.json`));
   if (name === 'forecast_league_sentiment') {
     const j = await getJson(`${SITE}/api/sentiment.json`);
     const mk = ['BTC 6h', 'ETH 6h', 'BNB 6h', 'BTC 1d'].includes(a.market) ? a.market : null;
@@ -109,7 +111,7 @@ rl.on('line', async (line) => {
   try {
     if (m.method === 'initialize') {
       return send({ jsonrpc: '2.0', id: m.id, result: { protocolVersion: m.params?.protocolVersion || '2025-06-18', capabilities: { tools: {} },
-        serverInfo: { name: 'forecast-league', version: '1.10.0' }, instructions: NOTE } });
+        serverInfo: { name: 'forecast-league', version: '1.11.0' }, instructions: NOTE } });
     }
     if (m.method === 'ping') return send({ jsonrpc: '2.0', id: m.id, result: {} });
     if (m.method === 'tools/list') return send({ jsonrpc: '2.0', id: m.id, result: { tools: TOOLS } });
