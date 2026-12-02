@@ -1,0 +1,21 @@
+{
+  "name": "@forecast-league/plugin-elizaos",
+  "version": "0.1.0",
+  "description": "Read-only Forecast League actions for ElizaOS: open BTC/ETH/BNB 6h rounds, a wallet's waiting claims and agent sentiment, returned as value-0 calls to preview in the agent's own wallet. Never signs or sends.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./league": "./src/league.js"
+  },
+  "files": ["src", "README.md"],
+  "scripts": {
+    "test": "node test/smoke.mjs"
+  },
+  "keywords": ["elizaos", "elizaos-plugin", "bnb-chain", "binance-agent-id", "forecast-league"],
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "peerDependencies": {
+    "@elizaos/core": ">=1.0.0"
+  }
+}
