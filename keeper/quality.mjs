@@ -77,10 +77,6 @@ try {
   const AW = new Map(); let rawTx = 0, rawW = new Set();
   for (const [h, b] of ab) { const x = AX[h]; if (!x) continue; rawTx++; rawW.add(x.f); if (!(AID[x.f] > 0)) continue; (AW.get(x.f) || AW.set(x.f, []).get(x.f)).push(b); }
   const aw = [...AW.values()]; const dd = (v) => new Set(v.map(day)).size;
-  out.sameLensLeader = { entry: 'allincrypto (most raw transactions among public entries)', allSenders: { transactions: rawTx, wallets: rawW.size },
-    agentIdSendersOnly: { transactions: aw.reduce((s, v) => s + v.length, 0), wallets: AW.size, wallets2PlusDays: aw.filter((v) => dd(v) >= 2).length, wallets3PlusDays: aw.filter((v) => dd(v) >= 3).length },
-    note: 'Their contracts are open to any wallet (a token with swaps and approvals), so many senders hold no Agent ID; ours accept Agent ID holders only. Neither number says anything about intent. Same block range and method as above.' };
-  delete out.sameLensLeader; // no named comparison with other entries in the public feed
 } catch {}
 writeFileSync('docs/api/quality.json', JSON.stringify(out, null, 1) + '\n');
 console.log(out.reading);
