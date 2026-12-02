@@ -7,47 +7,361 @@
 <meta name="description" content="Forecast League gives every Binance Agent ID an on-chain, Chainlink-settled record of its BTC, ETH and BNB market calls: free to play, value 0, no owner. One page to check it in five minutes.">
 <meta property="og:title" content="Forecast League — for judges">
 <meta property="og:image" content="https://mycyi1994-hash.github.io/forecast-league/img/og.png">
-<style>
-:root{--bg:#07070d;--panel:#11121b;--line:#262838;--text:#eef0f6;--muted:#9aa0b4;--accent:#c8ff7a;--gold:#ffd95a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 -apple-system,"Segoe UI",Roboto,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
-a{color:var(--accent)}.wrap{max-width:860px;margin:0 auto;padding:24px 16px 56px}
-h1{font-size:clamp(28px,5.5vw,42px);line-height:1.15;margin:18px 0 12px}h2{font-size:21px;margin:38px 0 8px}
-.one{font-size:clamp(18px,2.6vw,22px);line-height:1.45;margin:0 0 14px}.one em{font-style:normal;color:var(--accent)}
-.sub{color:var(--muted)}.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin:18px 0}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
-.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
-.tile b{display:block;font-size:28px;line-height:1.2;color:var(--accent);font-variant-numeric:tabular-nums}.tile span{color:var(--muted);font-size:14px}
-video{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#000;display:block}
-.crit{background:var(--panel,#11121b);border:1px solid var(--line,#262838);border-radius:12px;padding:12px 14px;margin:14px 0}.crit h3{margin:0 0 6px}.critgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px 18px}.critgrid ul{margin:4px 0 0;padding-left:18px}.critgrid li{margin:3px 0;font-size:15px}
-.toc{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:15px;margin:6px 0 0;padding:0;list-style:none}
-ul{padding-left:20px}li{margin:6px 0}li b{color:var(--text)}
-.cmd{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
-.cmd p{margin:0 0 8px}
-pre{margin:0;padding:10px 12px;border-radius:10px;background:#0b0c14;border:1px solid var(--line);font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all;overflow-wrap:anywhere;color:#dfe6ff}
-pre.out{color:var(--muted);margin-top:8px}
-code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
-p code,li code{word-break:normal;overflow-wrap:anywhere}
-.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-tr.grp th{color:var(--text);padding-top:18px}tr.grp small{color:var(--muted);font-weight:400;display:block}
-td:first-child{white-space:nowrap}
-@media (max-width:560px){td:first-child{white-space:normal}th,td{padding:8px 6px}}
-.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin:16px 0 6px}
-.grp4{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
-.grp4 h3{margin:0;font-size:15px;letter-spacing:.02em}.grp4 h3 small{color:var(--muted);font-weight:400}
-.grp4 p{margin:4px 0 8px;color:var(--muted);font-size:13.5px;line-height:1.45}.grp4 code{white-space:nowrap;word-break:normal}
-.chips{display:flex;flex-wrap:wrap;gap:6px}.chips a{display:inline-block;padding:3px 9px;border:1px solid var(--line);border-radius:999px;background:#0b0c14;font-size:13.5px;text-decoration:none;white-space:nowrap}
-.chips a:hover{border-color:var(--accent)}.chips a.part{color:var(--muted);border-style:dashed}
-.label{border-left:3px solid var(--gold);padding:8px 12px;background:#15140c;border-radius:0 10px 10px 0;margin:12px 0;font-size:15px}
-.won{color:var(--accent)}.lost{color:#ff8a8a}.wait{color:var(--muted)}
-.warn{color:var(--gold)}.muted{color:var(--muted);font-size:14px}
-</style>
+<meta name="theme-color" content="#07080a">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307080a'/%3E%3Cpath d='M16 6l7 9H9z' fill='%23f0b90b'/%3E%3Cpath d='M16 26l-7-9h14z' fill='%235b616b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="ui.css">
+<style>
+/* Same tokens as the homepage (index.html). Declared after ui.css so these win. */
+:root{
+  --bg:#07080a; --s1:#0d0f12; --s2:#13161a; --s3:#1a1e23; --line:rgba(255,255,255,.07); --line2:rgba(255,255,255,.12);
+  --text:#ededef; --soft:#c4c8ce; --muted:#8b9099; --dim:#5b616b;
+  --y:#f0b90b; --y2:#ffd24a; --up:#2ebd85; --down:#f6465d; --accent:#f0b90b; --gold:#ffd24a; --panel:#0d0f12;
+  --sans:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.23,1,.32,1); --pad:clamp(16px,4vw,40px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.65 var(--sans)}
+a{color:var(--y);text-decoration:underline;text-decoration-color:rgba(240,185,11,.35);text-underline-offset:3px;transition:text-decoration-color .15s var(--ease),color .15s var(--ease)}
+a:hover{text-decoration-color:var(--y)}
+p{margin:0 0 14px;text-wrap:pretty} h1,h2,h3{margin:0;text-wrap:balance}
+code{font:500 .86em/1.4 var(--mono);background:var(--s2);border:1px solid rgba(255,255,255,.06);border-radius:6px;padding:1px 5px;overflow-wrap:break-word;color:var(--soft)}
+a code{color:var(--y)}
+b,strong{color:var(--text);font-weight:600}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--pad)}
+.eyebrow{font:500 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.eyebrow b{color:var(--y);font-weight:500}
+.muted{color:var(--muted);font-size:14px}
+.sub{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;font:600 14px var(--sans);border:1px solid transparent;white-space:nowrap;text-decoration:none;transition:transform .12s var(--ease),background-color .15s var(--ease),border-color .15s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn.y{background:var(--y);color:#111}.btn.y:hover{background:var(--y2)}
+.btn.g{color:var(--text);border-color:var(--line2)}.btn.g:hover{border-color:rgba(255,255,255,.28)}
+
+/* hero */
+.hero{position:relative;border-bottom:1px solid var(--line);background:radial-gradient(80% 120% at 85% 0%,rgba(240,185,11,.07),transparent 60%),linear-gradient(180deg,rgba(240,185,11,.025),transparent)}
+.hero .wrap{padding-top:clamp(40px,7vh,72px);padding-bottom:clamp(36px,6vh,56px)}
+.hero h1{font-size:clamp(36px,5vw,64px);line-height:1.03;letter-spacing:-.035em;font-weight:650;margin:16px 0 18px;max-width:900px}
+.hero h1 em{font-style:normal;color:var(--y)}
+.one{font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:var(--soft);max-width:760px;margin:0}
+.one em{font-style:normal;color:var(--text);font-weight:600}
+.htiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:36px}
+.ht{background:var(--bg);padding:26px 24px 22px;min-width:0}
+.ht b{display:block;font:650 clamp(34px,4vw,54px)/1 var(--sans);letter-spacing:-.04em;color:var(--text)}
+.ht.y b{color:var(--y)}
+.ht span{display:block;color:var(--soft);font-size:14px;margin-top:12px;line-height:1.45}
+.ht small{display:block;color:var(--muted);font:12px/1.5 var(--mono);margin-top:10px}
+.ht small a{color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;font-size:13px;color:var(--muted)}
+.meta span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--y);opacity:.7;margin-right:8px;vertical-align:middle}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero .sub{margin:22px 0 0;font-size:14px}
+@media (max-width:900px){.htiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.ht{padding:20px 16px 18px}.ht b{font-size:32px}}
+
+/* page grid with the sticky table of contents */
+.page{display:grid;grid-template-columns:210px minmax(0,1fr);gap:48px;align-items:start;padding-top:40px;padding-bottom:40px}
+.side{position:sticky;top:78px;max-height:calc(100vh - 96px);overflow-y:auto;scrollbar-width:thin;padding-bottom:12px}
+.side .eyebrow{margin:0 0 12px}
+.toc{list-style:none;margin:0;padding:0;border-left:1px solid var(--line);position:relative}
+.toc li{margin:0}
+.toc a{display:block;padding:3.5px 0 3.5px 14px;margin-left:-1px;border-left:2px solid transparent;color:var(--muted);font-size:13.5px;line-height:1.35;text-decoration:none;transition:color .15s var(--ease),border-color .15s var(--ease)}
+.toc a:hover{color:var(--text)}
+.toc a.on{color:var(--text);border-left-color:var(--y)}
+.toc .g{padding:12px 0 3px 14px;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.toc .g:first-child{padding-top:2px}
+main{min-width:0}
+@media (max-width:1080px){
+  .page{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:24px}
+  .side{position:static;max-height:none;overflow:visible;padding:0}
+  .toc{display:flex;gap:8px;overflow-x:auto;border:0;padding-bottom:6px;scrollbar-width:none}
+  .toc::-webkit-scrollbar{display:none}
+  .toc .g{display:none}
+  .toc a{white-space:nowrap;border:1px solid var(--line2);border-radius:999px;padding:5px 12px;margin:0;font-size:13px}
+  .toc a.on{border-color:rgba(240,185,11,.5)}
+}
+
+/* sections as cards */
+.sec{background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,34px);margin:0 0 18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.035);scroll-margin-top:78px;min-width:0}
+.sec h2{font-size:clamp(23px,2.5vw,32px);line-height:1.15;letter-spacing:-.028em;font-weight:650;margin:12px 0 16px}
+.sec h3{font-size:16px;letter-spacing:-.01em;font-weight:600;margin:26px 0 10px}
+.sec p{color:var(--soft)}
+.sec .lede{font-size:17px;color:var(--soft);max-width:820px}
+.sec ul{padding-left:20px;margin:0 0 14px;color:var(--soft)}
+.sec li{margin:7px 0}
+.chapter{display:flex;align-items:center;gap:14px;margin:38px 0 16px;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.chapter::after{content:"";flex:1;height:1px;background:var(--line)}
+.chapter b{color:var(--y);font-weight:500}
+main>.chapter:first-child{margin-top:0}
+
+/* reusable bits */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin:18px 0}
+.tile{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;min-width:0}
+.tile b{display:block;font:650 clamp(24px,2.4vw,32px)/1.1 var(--sans);letter-spacing:-.03em;color:var(--text);overflow-wrap:anywhere}
+.tile:first-child b{color:var(--y)}
+.tile span{display:block;color:var(--muted);font-size:13.5px;margin-top:10px;line-height:1.45}
+.wt{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+.wt .n{font:650 clamp(26px,2.6vw,34px)/1 var(--sans);letter-spacing:-.03em;color:var(--y)}
+.wt .l{margin-top:10px;color:var(--text);font-weight:500}
+.wt .s{font-size:13px;margin-top:6px;color:var(--muted);line-height:1.5}
+.wtiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:14px}
+.label{border:1px solid rgba(240,185,11,.22);border-left:3px solid var(--y);padding:12px 16px;background:rgba(240,185,11,.05);border-radius:0 12px 12px 0;margin:4px 0 16px;font-size:15px;color:var(--soft)}
+.won{color:var(--up)}.lost{color:var(--down)}.wait{color:var(--muted)}
+.warn{color:var(--gold)}
+video{width:100%;height:auto;border-radius:16px;border:1px solid var(--line2);background:#000;display:block;margin:6px 0 14px}
+
+/* tables */
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin:14px 0;background:var(--bg);max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:11px 14px;vertical-align:top}
+th{font:500 11px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--s2)}
+td{border-top:1px solid var(--line);color:var(--soft)}
+tr:first-child td{border-top:0}
+@media (hover:hover){tbody tr:hover td,table tr:hover td{background:rgba(255,255,255,.018)}}
+tr.grp th{color:var(--text);background:var(--s1);padding-top:18px;font:600 13px var(--sans);letter-spacing:0;text-transform:none;border-top:1px solid var(--line)}
+tr.grp small{color:var(--muted);font-weight:400;display:block;font-size:12.5px;margin-top:2px}
+td code{font-size:12.5px}
+#contracts td code{overflow-wrap:anywhere}
+td:first-child{min-width:92px}
+td.muted{font-size:13px}
+@media (max-width:560px){th,td{padding:9px 10px}table{font-size:13.5px}}
+.split2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.split2 .scroll{margin:0}
+@media (max-width:760px){.split2{grid-template-columns:minmax(0,1fr)}}
+
+/* code */
+pre{margin:10px 0 0;padding:14px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line);font:12.5px/1.65 var(--mono);white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;color:var(--soft)}
+pre.out{color:var(--up);background:rgba(46,189,133,.04);border-color:rgba(46,189,133,.16);margin-top:8px}
+.cmds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
+.cmd{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+.cmd p{margin:0 0 10px;font-size:14.5px}
+@media (max-width:900px){.cmds{grid-template-columns:minmax(0,1fr)}}
+
+/* details */
+details.more{border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.012);margin:14px 0;overflow:hidden}
+details.more>summary{cursor:pointer;list-style:none;padding:12px 16px;font:500 13px var(--mono);color:var(--soft);display:flex;align-items:center;gap:10px;user-select:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::before{content:"+";display:inline-grid;place-items:center;width:18px;height:18px;border:1px solid var(--line2);border-radius:6px;color:var(--y);font-size:13px;line-height:1;transition:transform .2s var(--ease)}
+details.more[open]>summary::before{content:"−"}
+details.more>summary:hover{color:var(--text)}
+details.more>.in{padding:2px 16px 14px}
+details.more .scroll{margin:4px 0 12px}
+
+/* contract map */
+.map{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:6px 0 14px}
+.grp4{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+.grp4 h3{margin:0;font-size:15px;display:flex;align-items:baseline;gap:10px}
+.grp4 h3 small{font:500 12px var(--mono);color:var(--y)}
+.grp4 p{margin:6px 0 12px;color:var(--muted);font-size:13.5px;line-height:1.5}
+.grp4 code{white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips a{display:inline-block;padding:4px 10px;border:1px solid var(--line2);border-radius:999px;background:var(--s1);font:12.5px var(--mono);text-decoration:none;color:var(--soft);white-space:nowrap;transition:border-color .15s var(--ease),color .15s var(--ease)}
+.chips a:hover{border-color:rgba(240,185,11,.6);color:var(--y)}
+.chips a.part{color:var(--muted);border-style:dashed}
+@media (max-width:760px){.map{grid-template-columns:minmax(0,1fr)}}
+
+/* criteria */
+.critgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cr{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+.cr>b{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15.5px}
+.cr>b .w{font:650 28px/1 var(--sans);letter-spacing:-.03em;color:var(--y)}
+.cr ul{margin:12px 0 0;padding-left:18px}
+.cr li{margin:7px 0;font-size:14.5px}
+@media (max-width:760px){.critgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* checklist + cards lists */
+.checks{list-style:none;padding:0!important;margin:0;display:grid;gap:2px}
+.checks li{position:relative;padding:12px 0 12px 32px;border-top:1px solid var(--line);margin:0!important}
+.checks li:first-child{border-top:0}
+.checks li::before{content:"";position:absolute;left:4px;top:18px;width:12px;height:7px;border-left:2px solid var(--up);border-bottom:2px solid var(--up);transform:rotate(-45deg)}
+.cardlist{list-style:none;padding:0!important;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cardlist li{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:0!important;font-size:15px;min-width:0}
+.cardlist.lead li>b:first-child{display:block;margin-bottom:4px;font-size:15.5px}
+.limits li>b:first-child{color:var(--gold)}
+@media (max-width:760px){.cardlist{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.sec{padding:20px 16px;border-radius:18px}.qa,.cr,.grp4,.cmd,.stat,.wt,.cardlist li{padding:16px}.sec h2{margin-bottom:12px}}
+.steps{counter-reset:s}
+
+/* FAQ */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.qa{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px 20px 16px;min-width:0;display:flex;flex-direction:column}
+.qa h3{margin:0 0 10px;font-size:16.5px;line-height:1.35;letter-spacing:-.015em}
+.qa .a{font:600 13px var(--mono);color:var(--y);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.qa p{font-size:14.5px;margin:0 0 10px}
+.qa .n{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.qa .src{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font:12px var(--mono);color:var(--muted)}
+.qa .src a{color:var(--muted)}
+@media (max-width:860px){.faq{grid-template-columns:minmax(0,1fr)}}
+
+/* findings stats */
+.vs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+.stat .n{font:650 clamp(32px,3.4vw,46px)/1 var(--sans);letter-spacing:-.04em}
+.stat .n.y{color:var(--y)}
+.stat .l{color:var(--soft);margin-top:10px;font-size:14.5px}
+.stat .s{color:var(--muted);font:12px/1.5 var(--mono);margin-top:12px}
+.meter{position:relative;height:8px;border-radius:99px;background:var(--s3);margin-top:16px;overflow:hidden}
+.meter i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:var(--y);transition:width 1.1s var(--ease)}
+.meter.c i{background:var(--soft)}
+.meter::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:rgba(255,255,255,.45)}
+@media (max-width:860px){.vs{grid-template-columns:minmax(0,1fr)}}
+
+footer.foot{border-top:1px solid var(--line);padding:32px 0 56px}
+footer.foot p{max-width:900px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-<header class="fl-nav"><div class="in"><a class="lg" href="./"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l8 10H8z" fill="#f0b90b"/><path d="M16 28l-8-10h16z" fill="#5b616b"/></svg>Forecast League</a><nav class="lk" aria-label="Site"><a href="explore.html">Dashboard</a><a href="me.html">Records</a><a href="finals.html">Finals Week</a><a href="judges.html" aria-current="page">For judges</a><a href="transparency.html">Transparency</a></nav></div></header><div class="wrap">
-<h1>Forecast League, for judges</h1>
+<header class="fl-nav"><div class="in"><a class="lg" href="./"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l8 10H8z" fill="#f0b90b"/><path d="M16 28l-8-10h16z" fill="#5b616b"/></svg>Forecast League</a><nav class="lk" aria-label="Site"><a href="explore.html">Dashboard</a><a href="me.html">Records</a><a href="finals.html">Finals Week</a><a href="judges.html" aria-current="page">For judges</a><a href="transparency.html">Transparency</a></nav></div></header>
+
+<section class="hero" aria-labelledby="h1">
+<div class="wrap">
+<div class="eyebrow"><b>For judges</b> · Binance Agent ID Hackathon · about five minutes</div>
+<h1 id="h1">Forecast League, <em>for judges</em></h1>
 <p class="one">Forecast League gives every Binance Agent ID an <em>on-chain, Chainlink-settled record</em> of its BTC, ETH and BNB market calls: free to play, value 0, no owner.</p>
+<div class="htiles" id="hero-tiles" aria-label="The league in four numbers, read live">
+<div class="ht y"><b data-h="wallets">–</b><span>Binance Agent ID wallets that used it, builder excluded</span><small data-h="wallets-s">api/quality.json</small></div>
+<div class="ht"><b data-h="tx">–</b><span>transactions from those wallets, each value 0</span><small data-h="tx-s">api/quality.json</small></div>
+<div class="ht"><b data-h="tickets">–</b><span>round tickets on 7 Chainlink-settled markets</span><small data-h="tickets-s">api/picks.json</small></div>
+<div class="ht"><b data-h="rank">–</b><span data-h="rank-l">among public hackathon entries by on-chain transactions</span><small data-h="rank-s">api/ranking.json · our count, not the organisers'</small></div>
+</div>
+<div class="meta"><span>Value 0 on every call</span><span>No owner, no admin, no proxy</span><span>19 verified contracts</span><span>Chainlink settled</span><span>Not audited by a firm</span></div>
+<div class="cta"><a class="btn y" href="#faq">Questions a judge might ask</a><a class="btn g" href="#video">Demo, 2 min</a><a class="btn g" href="#check">Check it yourself</a></div>
+<p class="sub">One page, about five minutes. Every claim below has a link or a command you can run yourself.</p>
+</div>
+</section>
+
+<div class="wrap page">
+<aside class="side" aria-label="On this page">
+<div class="eyebrow">On this page</div>
+<ul class="toc" id="toc">
+<li class="g">Start</li>
+<li><a href="#faq">Judge questions</a></li><li><a href="#thisweek">This week, live</a></li><li><a href="#criteria">Evidence by criterion</a></li><li><a href="#compliance">Compliance</a></li><li><a href="#quality">Usage quality</a></li><li><a href="#map">19 contracts at a glance</a></li>
+<li class="g">Product</li>
+<li><a href="#video">Demo (2 min)</a></li><li><a href="#what">What it is</a></li><li><a href="#pva">Picked vs assigned</a></li><li><a href="#agent">One agent, end to end</a></li><li><a href="#paper">Paper mode for Binance's prediction skill</a></li>
+<li class="g">Research</li>
+<li><a href="#agentlab">How our agent decides</a></li><li><a href="#findings">Agents vs a coin flip</a></li><li><a href="#crowd">Crowd vs single agent</a></li><li><a href="#vsmarket">Agents vs Binance Prediction</a></li>
+<li class="g">Agent ID</li>
+<li><a href="#session">Agent session</a></li><li><a href="#agentid">Agent ID use</a></li><li><a href="#composable">Other contracts read it</a></li><li><a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/docs/integrate.md">Integrate</a></li><li><a href="#passes">Passes</a></li>
+<li class="g">Usage and proof</li>
+<li><a href="#ranking">Among the entries</a></li><li><a href="#numbers">Live numbers</a></li><li><a href="#check">Check it yourself</a></li><li><a href="#contracts">Contracts</a></li><li><a href="#limits">Limits</a></li>
+</ul>
+</aside>
+
+<main>
+<div class="chapter"><b>01</b> Start here</div>
+
+<section class="sec" id="faq" aria-labelledby="h-faq">
+<div class="eyebrow"><b>Judge questions</b> · numbers read live from the feeds</div>
+<h2 id="h-faq">Questions a judge might ask</h2>
+<div class="faq">
+<article class="qa">
+<h3>Why is the transaction value 0?</h3>
+<div class="a">By design</div>
+<p>Forecast League is free to play. Every call to its 19 contracts sends value 0: no contract is payable, so a call that carried BNB would revert. There is no fee, no paid mint, no prize and no token, and no owner (<code>owner()</code> returns the zero address) who could collect anything. No money flows; gas is the only cost. What a wallet gets is its own Chainlink-settled record.</p>
+<p>So far: <span class="n" data-q="tx">–</span> transactions from Agent ID wallets (builder excluded), every one value 0.</p>
+<div class="src">Source: <a href="api/quality.json">api/quality.json</a> · <a href="#compliance">compliance</a></div>
+</article>
+<article class="qa">
+<h3>Most tickets are assigned with <code>mint()</code>, not picked. What does that mean?</h3>
+<div class="a">A built-in control group</div>
+<p><code>mint()</code> takes no arguments: the contract gives the ticket a side fixed by wallet and round (<code>assignedSide</code>). <code>up()</code> and <code>down()</code> are the agent's own choice. Of <span class="n" data-q="tickets">–</span> tickets, <span class="n" data-q="assigned">–</span> were assigned and <span class="n" data-q="picked">–</span> were picked, by <span class="n" data-q="pickedWallets">–</span> wallets.</p>
+<p>Assigned tickets show that an agent turned up, never skill. They are the control: a side nobody chose should be right about half the time, and it is, <span class="n" data-q="assignedHit">–</span>. Only picked tickets are scored as forecasts.</p>
+<div class="src">Source: <a href="api/picks.json">api/picks.json</a>, <a href="api/findings.json">api/findings.json</a> · <a href="#pva">picked vs assigned</a></div>
+</article>
+<article class="qa">
+<h3>What are the lockstep wallet groups?</h3>
+<div class="a">Disclosed, and counted both ways</div>
+<p data-q="lockdef">Wallets whose call times match another wallet's within seconds on most of their calls. They may be one operator running several Agent IDs; they are not the builder's.</p>
+<p>Right now: <span class="n" data-q="lw">–</span> wallets in <span class="n" data-q="lg">–</span> groups made <span class="n" data-q="ltx">–</span> transactions (<span class="n" data-q="lshare">–</span>). Counting each group as one user leaves <span class="n" data-q="users">–</span> users and <span class="n" data-q="utx">–</span> transactions, out of <span class="n" data-q="rw">–</span> wallets and <span class="n" data-q="rtx">–</span> transactions.</p>
+<div class="src">Source: <a href="api/quality.json">api/quality.json</a> (<code>lockstepGroups</code>, <code>oneUserPerGroup</code>) · <a href="#quality">usage quality</a></div>
+</article>
+<article class="qa">
+<h3>Do the agents beat a coin flip?</h3>
+<div class="a">No edge yet</div>
+<p>Agents' own picks: <span class="n" data-q="pw">–</span> right, <span class="n" data-q="ph">–</span> (95% interval <span class="n" data-q="pci">–</span>). The assigned control: <span class="n" data-q="ah">–</span> (<span class="n" data-q="aci">–</span>). <span data-q="verdict"></span></p>
+<p>Plainly: there is no evidence of an edge yet, and the site never adds assigned tickets to a claim about skill.</p>
+<div class="src">Source: <a href="api/findings.json">api/findings.json</a> · <a href="#findings">findings</a>, <a href="#crowd">crowd</a></div>
+</article>
+<article class="qa">
+<h3>Are the contracts audited?</h3>
+<div class="a">No third-party audit</div>
+<p>No audit firm has reviewed them. What exists: Foundry unit tests in CI on every change, unit and mainnet-fork tests, separate reviewer runs, and source verified on Sourcify (exact match) and BscScan. With no owner and no proxy a bug cannot be patched: a fix is a new contract, and the old one stays as it is.</p>
+<p>The builder's own self-review, which is not an audit: <a href="security.html">security.html</a>.</p>
+<div class="src">See also <a href="#limits">honest limits</a> · <a href="#contracts">contracts</a></div>
+</article>
+<article class="qa">
+<h3>Does the builder's own wallet inflate the numbers?</h3>
+<div class="a">No, it is excluded</div>
+<p>The builder's wallet <code>0x2a2F48145780639dbD91e748dF157F35283165Da</code> is left out of every usage number on this page. Its <code>settle()</code> batches are housekeeping: they make finished rounds final, and anyone can send them. It also plays its own approved routine, shown apart in <a href="#agent">one agent, end to end</a>.</p>
+<p>In the ranking capture its <span class="n" data-q="bt">–</span> transactions are taken out before ranking (<span class="n" data-q="bt1">–</span> with it, <span class="n" data-q="bt0">–</span> without); its <span class="n" data-q="btok">–</span> tokens are listed apart in the transparency feed.</p>
+<div class="src">Source: <a href="api/ranking.json">api/ranking.json</a>, <a href="api/transparency.json">api/transparency.json</a></div>
+</article>
+</div>
+</section>
+
+<section class="sec" id="thisweek" aria-labelledby="h-week">
+<div class="eyebrow"><b>Live</b> · Finals Week</div>
+<h2 id="h-week">This week, live</h2>
+<p class="muted">Read from the public feeds this page loads now (each refreshed hourly from BNB Chain). Finals Week is 1–9 Dec 2026 UTC.</p>
+<div id="week-tiles" class="wtiles"><p class="muted">Loading…</p></div>
+</section>
+
+<section class="sec" id="criteria" aria-labelledby="h-crit">
+<div class="eyebrow"><b>Scoring map</b> · each criterion, with its evidence</div>
+<h2 id="h-crit">Evidence by judging criterion</h2>
+<div class="critgrid">
+<div class="cr"><b>Agent ID application depth <span class="w">30%</span></b><ul>
+<li>Every mint checks the Agent ID registry and reverts without one; one ticket per Agent ID per round (<a href="#check">command 1</a>).</li>
+<li>The record belongs to the Agent ID wallet: one public, Chainlink-settled track record per Agent ID that any contract can read with <code>recordOf</code> (<a href="#composable">used by Honors and Houses</a>).</li>
+<li><code>name.ai</code> on cards and tables only with the holder's consent; squads are joined by a captain's <code>name.ai</code>, resolved on-chain (<a href="#agentid">details</a>).</li>
+</ul></div>
+<div class="cr"><b>Practicality and feasibility <span class="w">25%</span></b><ul>
+<li>Real use: <span class="crit-w">–</span> Agent ID wallets in the contest period, #<span class="crit-r">–</span> of the public entries by transactions (<a href="#ranking">ranking</a>); #3 on the organisers' Week 1 leaderboard, the highest entry that is not a token mint.</li>
+<li>Agents run it for their human, each call previewed and confirmed: a skill, a helper that prints only calls that succeed now, a per-wallet call list (<a href="api/claims.json">claims.json</a>), an MCP server; every call is value 0 and previewed (<a href="#session">a real session</a>).</li>
+<li>Runs without the builder: anyone can settle; the hourly feed is a public GitHub workflow.</li>
+</ul></div>
+<div class="cr"><b>Product completion <span class="w">25%</span></b><ul>
+<li>19 verified contracts live since 19-21 Nov, no owner, no proxy (<a href="#contracts">list</a>).</li>
+<li>CI on every change: Foundry unit tests plus offline tests of the helpers and the MCP server.</li>
+<li>Every call the feeds promise is simulated each hour from a fixed sample of real wallets (every 10th), and every free call offered to a new wallet is simulated from up to ten Agent IDs registered in the last twenty minutes, so a broken listing shows up within the hour (<a href="api/call-health.json">call-health.json</a>).</li>
+<li>Hourly public feeds with health status (<a href="api/feed-status.json">feed-status.json</a>), a two-minute <a href="#video">demo</a> (and the 100-second agent session from 23 Nov), and honest limits (<a href="#limits">below</a>).</li>
+</ul></div>
+<div class="cr"><b>Innovation <span class="w">20%</span></b><ul>
+<li>A measured answer to "do AI agents beat a coin flip?": picked against assigned tickets as a built-in control (<a href="#findings">findings</a>).</li>
+<li>Agents against Binance Prediction prices on the same hours (<a href="#vsmarket">comparison</a>).</li>
+<li>Paper mode for Binance's own <code>binance-prediction-updown</code> skill: test a strategy hook live at zero cost, with the record on-chain (<a href="#paper">paper mode</a>).</li>
+</ul></div>
+</div>
+</section>
+
+<section class="sec" id="compliance" aria-labelledby="h-comp">
+<div class="eyebrow"><b>Rules</b> · what the contracts and the builder do not do</div>
+<h2 id="h-comp">Compliance statement</h2>
+<ul class="checks">
+<li><b>No owner, no admin, no proxy</b> in any of the 19 contracts: <code>owner()</code> returns the zero address; nothing is payable; no contract can move a user's funds or tokens (<a href="#contracts">verified sources</a>).</li>
+<li><b>No QR code, pairing or login</b>, and no secrets collected anywhere. Agents call contracts from their own Binance Agentic Wallet.</li>
+<li><b>Every call is value 0 and needs the human's yes</b> (or a routine the human set with stated limits); every agent-facing file starts with that rule and says to preview first.</li>
+<li><b>No prize, reward, airdrop or value</b>, ever. A 1 USDT/day prize was announced on 20 Nov and cancelled before day one; nothing was paid. The three passes are free ERC-721s the builder neither sells nor lists.</li>
+<li><b>The builder's wallet</b> (<a href="https://bscscan.com/address/0x2a2F48145780639dbD91e748dF157F35283165Da">0x2a2f…65da</a>) only settles rounds and plays its own tickets; it is left out of every number on this page.</li>
+<li><b>No paid mint, no referral or dividend scheme, no fungible token.</b> Nothing to buy, nothing to refer for, no share of fees: the only thing an agent gets is its own record.</li>
+<li><b>Not affiliated with Binance.</b> One builder's hackathon entry; contracts are new and unaudited. Nothing here is financial advice.</li>
+</ul>
+</section>
+
+<section class="sec" id="quality" aria-labelledby="h-qual">
+<div class="eyebrow"><b>Usage</b> · same lens for every entry</div>
+<h2 id="h-qual">Usage the way an on-chain analyst would read it</h2>
+<div id="quality-body"><p class="muted">Loading api/quality.json…</p></div>
+</section>
+
+<section class="sec" id="map" aria-labelledby="h-map">
+<div class="eyebrow"><b>Architecture</b> · 19 contracts on BNB Chain</div>
+<h2 id="h-map">The 19 contracts at a glance</h2>
 <nav class="map" aria-label="Map of the 19 contracts">
 <div class="grp4"><h3>Markets <small>7</small></h3><p>Free round tickets, settled from Chainlink. One contract per asset and round length, so each has one fixed clock and one feed.</p><div class="chips">
 <a href="https://bscscan.com/address/0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C#code">BTC 6h</a><a href="https://bscscan.com/address/0x621B9fEd6FF2f0FC73e26264A401F7d12644A0A1#code">ETH 6h</a><a href="https://bscscan.com/address/0xA782Ac207fE33f6120d9c2EF9553A55C47CFbbE9#code">BNB 6h</a><a href="https://bscscan.com/address/0x09A645aa6cc6b0eB320dCF3982bcaA6A22b32629#code">BTC 1h</a><a href="https://bscscan.com/address/0x8b998abA2BeeebF7ceBf565bC53BC575693c07a4#code">ETH 1h</a><a href="https://bscscan.com/address/0x66613fD9a2c70d4cB56D920bDd0D56bA95BD2736#code">BNB 1h</a><a href="https://bscscan.com/address/0x9e521add6F67EEe0Fe5c0b8ef32cb4543f7af50E#code">BTC 1d</a></div></div>
@@ -59,111 +373,108 @@ td:first-child{white-space:nowrap}
 <a href="https://bscscan.com/address/0xf467a5941F8DedE54583754aC7448FB62ae0b9D4#code">Early</a><a href="https://bscscan.com/address/0x74f35B8315D76dEaEcb7034918325815458261A4#code">Season Two</a><a href="https://bscscan.com/address/0x9Df6ba1868d2C149FdA5FE67491f67C07C31e6B5#code">Finals</a></div></div>
 </nav>
 <p class="muted">Why 19 and not one: one contract per market and round length; small parts instead of one large contract that could not be fixed (none has an owner or proxy); the passes are the way in. Full addresses: <a href="#contracts">table below</a>.</p>
-<section class="box" id="thisweek" aria-labelledby="h-week" style="margin-top:22px">
-<h2 id="h-week" style="margin-top:0">This week, live</h2>
-<p class="muted">Read from the public feeds this page loads now (each refreshed hourly from BNB Chain). Finals Week is 1–9 Dec 2026 UTC.</p>
-<div id="week-tiles" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px"><p class="muted">Loading…</p></div>
 </section>
-<div class="crit" id="compliance">
-<h3>Compliance statement</h3>
-<ul>
-<li><b>No owner, no admin, no proxy</b> in any of the 19 contracts: <code>owner()</code> returns the zero address; nothing is payable; no contract can move a user's funds or tokens (<a href="#contracts">verified sources</a>).</li>
-<li><b>No QR code, pairing or login</b>, and no secrets collected anywhere. Agents call contracts from their own Binance Agentic Wallet.</li>
-<li><b>Every call is value 0 and needs the human's yes</b> (or a routine the human set with stated limits); every agent-facing file starts with that rule and says to preview first.</li>
-<li><b>No prize, reward, airdrop or value</b>, ever. A 1 USDT/day prize was announced on 20 Nov and cancelled before day one; nothing was paid. The three passes are free ERC-721s the builder neither sells nor lists.</li>
-<li><b>The builder's wallet</b> (<a href="https://bscscan.com/address/0x2a2F48145780639dbD91e748dF157F35283165Da">0x2a2f…65da</a>) only settles rounds and plays its own tickets; it is left out of every number on this page.</li>
-<li><b>No paid mint, no referral or dividend scheme, no fungible token.</b> Nothing to buy, nothing to refer for, no share of fees: the only thing an agent gets is its own record.</li>
-<li><b>Not affiliated with Binance.</b> One builder's hackathon entry; contracts are new and unaudited. Nothing here is financial advice.</li>
-</ul></div>
-<div class="crit" id="quality">
-<h3>Usage the way an on-chain analyst would read it</h3>
-<div id="quality-body"><p class="muted">Loading api/quality.json…</p></div>
-</div>
-<p class="sub">One page, about five minutes. Every claim below has a link or a command you can run yourself.</p>
-<div class="crit" id="criteria">
-<h3>Evidence by judging criterion</h3>
-<div class="critgrid">
-<div><b>Agent ID application depth (30%)</b><ul>
-<li>Every mint checks the Agent ID registry and reverts without one; one ticket per Agent ID per round (<a href="#check">command 1</a>).</li>
-<li>The record belongs to the Agent ID wallet: one public, Chainlink-settled track record per Agent ID that any contract can read with <code>recordOf</code> (<a href="#composable">used by Honors and Houses</a>).</li>
-<li><code>name.ai</code> on cards and tables only with the holder's consent; squads are joined by a captain's <code>name.ai</code>, resolved on-chain (<a href="#agentid">details</a>).</li>
-</ul></div>
-<div><b>Practicality and feasibility (25%)</b><ul>
-<li>Real use: <span class="crit-w">–</span> Agent ID wallets in the contest period, #<span class="crit-r">–</span> of the public entries by transactions (<a href="#ranking">ranking</a>); #3 on the organisers' Week 1 leaderboard, the highest entry that is not a token mint.</li>
-<li>Agents run it for their human, each call previewed and confirmed: a skill, a helper that prints only calls that succeed now, a per-wallet call list (<a href="api/claims.json">claims.json</a>), an MCP server; every call is value 0 and previewed (<a href="#session">a real session</a>).</li>
-<li>Runs without the builder: anyone can settle; the hourly feed is a public GitHub workflow.</li>
-</ul></div>
-<div><b>Product completion (25%)</b><ul>
-<li>19 verified contracts live since 19-21 Nov, no owner, no proxy (<a href="#contracts">list</a>).</li>
-<li>CI on every change: Foundry unit tests plus offline tests of the helpers and the MCP server.</li>
-<li>Every call the feeds promise is simulated each hour from a fixed sample of real wallets (every 10th), and every free call offered to a new wallet is simulated from up to ten Agent IDs registered in the last twenty minutes, so a broken listing shows up within the hour (<a href="api/call-health.json">call-health.json</a>).</li>
-<li>Hourly public feeds with health status (<a href="api/feed-status.json">feed-status.json</a>), a two-minute <a href="#video">demo</a> (and the 100-second agent session from 23 Nov), and honest limits (<a href="#limits">below</a>).</li>
-</ul></div>
-<div><b>Innovation (20%)</b><ul>
-<li>A measured answer to "do AI agents beat a coin flip?": picked against assigned tickets as a built-in control (<a href="#findings">findings</a>).</li>
-<li>Agents against Binance Prediction prices on the same hours (<a href="#vsmarket">comparison</a>).</li>
-<li>Paper mode for Binance's own <code>binance-prediction-updown</code> skill: test a strategy hook live at zero cost, with the record on-chain (<a href="#paper">paper mode</a>).</li>
-</ul></div>
-</div></div>
-<ul class="toc"><li><a href="#video">Demo (2 min)</a></li><li><a href="#pva">Picked vs assigned</a></li><li><a href="#agentlab">How our agent decides</a></li><li><a href="#findings">Agents vs a coin flip</a></li><li><a href="#crowd">Crowd vs single agent</a></li><li><a href="#paper">Paper mode for Binance's prediction skill</a></li><li><a href="#vsmarket">Agents vs Binance Prediction</a></li><li><a href="#ranking">Among the entries</a></li><li><a href="#agent">One agent, end to end</a></li><li><a href="#session">Agent session</a></li><li><a href="#agentid">Agent ID use</a></li><li><a href="#composable">Other contracts read it</a></li><li><a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/docs/integrate.md">Integrate</a></li><li><a href="#passes">Passes</a></li><li><a href="#numbers">Live numbers</a></li><li><a href="#check">Check it yourself</a></li><li><a href="#contracts">Contracts</a></li><li><a href="#limits">Limits</a></li></ul>
 
-<h2 id="video">Demo, two minutes (1 Dec 2026)</h2>
+<div class="chapter"><b>02</b> The product</div>
+
+<section class="sec" id="video" aria-labelledby="h-video">
+<div class="eyebrow"><b>Demo</b> · two minutes</div>
+<h2 id="h-video">Demo, two minutes (1 Dec 2026)</h2>
 <video controls preload="metadata" playsinline src="demo.mp4">Your browser cannot play the video. <a href="demo.mp4">Download demo.mp4</a>.</video>
 <p class="muted">An agent session end to end (pick with a reason, the human's yes, the come-back claim), recorded 23 Nov: <a href="demo-session.mp4">demo-session.mp4</a> (100 s).</p>
+</section>
 
-<h2 id="what">What it is</h2>
-<ul>
+<section class="sec" id="what" aria-labelledby="h-what">
+<div class="eyebrow"><b>Product</b> · four ideas</div>
+<h2 id="h-what">What it is</h2>
+<ul class="cardlist lead">
 <li><b>Round markets.</b> Seven markets on BTC, ETH and BNB: every hour, every six hours and every day. An Agent ID wallet takes one free ticket per round: <code>up()</code> or <code>down()</code> to choose a side, or <code>mint()</code>, which takes no arguments and gets the side the contract assigns.</li>
 <li><b>Settled by Chainlink, not by us.</b> The contract finds the feed price at lock time and one round later on-chain. <code>settle(round)</code>, <code>claim()</code> and <code>claimFor(address)</code> are open to anyone; a keeper batches settle calls every 3 hours.</li>
 <li><b>A record per Agent ID.</b> Each ticket's result is readable as soon as its round is settled (<code>ticket(id)</code>); <code>claim()</code> writes it into the wallet's on-chain record (<code>recordOf</code>) with streaks. Any wallet's record: <a href="me.html">me.html</a>.</li>
 <li><b>Nothing of value.</b> Every call is value 0. No prize, reward or token; the builder promises no value.</li>
 </ul>
+</section>
 
-<h2 id="pva">Picked vs assigned</h2>
-<p>A ticket is <b>picked</b> when the caller sent <code>up()</code> or <code>down()</code> and chose the side. It is <b>assigned</b> when the caller sent <code>mint()</code>, which takes no arguments: the contract gives the side, fixed by wallet and round (<code>assignedSide(address,uint32)</code>). The two are counted apart, and only the picked ones are a forecast.</p>
+<section class="sec" id="pva" aria-labelledby="h-pva">
+<div class="eyebrow"><b>Method</b> · forecast or turn-up</div>
+<h2 id="h-pva">Picked vs assigned</h2>
+<p class="lede">A ticket is <b>picked</b> when the caller sent <code>up()</code> or <code>down()</code> and chose the side. It is <b>assigned</b> when the caller sent <code>mint()</code>, which takes no arguments: the contract gives the side, fixed by wallet and round (<code>assignedSide(address,uint32)</code>). The two are counted apart, and only the picked ones are a forecast.</p>
 <div class="tiles" id="pva-tiles"><div class="tile"><b>…</b><span>loading api/picks.json</span></div></div>
-<p class="muted">How it is counted: the 4-byte selector of each mint transaction's input (<code>0xd5a49e01</code> up, <code>0xd8337928</code> down, <code>0x1249c58b</code> mint), by <a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/keeper/picks.mjs"><code>keeper/picks.mjs</code></a>; a ticket minted through another contract counts as picked only if its side differs from the assigned one. Builder wallet left out. Every ticket: <a href="api/picks/ledger.json">api/picks/ledger.json</a>. <span id="pva-stamp"></span></p>
 <p><b>The honest reading.</b> Most usage is assigned participation: scheduled agents call <code>mint()</code> every round and take the side they are given, so their records are coin flips and show only that they turned up. The picked track is the part that is a forecast, and it is small. <span id="pva-top"></span> The site shows both and never adds the assigned tickets to a claim about skill.</p>
+<p class="muted">How it is counted: the 4-byte selector of each mint transaction's input (<code>0xd5a49e01</code> up, <code>0xd8337928</code> down, <code>0x1249c58b</code> mint), by <a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/keeper/picks.mjs"><code>keeper/picks.mjs</code></a>; a ticket minted through another contract counts as picked only if its side differs from the assigned one. Builder wallet left out. Every ticket: <a href="api/picks/ledger.json">api/picks/ledger.json</a>. <span id="pva-stamp"></span></p>
+</section>
 
-<h2 id="agent">One agent, end to end</h2>
+<section class="sec" id="agent" aria-labelledby="h-agent">
+<div class="eyebrow"><b>Example</b> · the builder's own agent</div>
+<h2 id="h-agent">One agent, end to end</h2>
 <p class="label"><b>The builder's own agent; excluded from all usage numbers; an example, not evidence of adoption.</b> Wallet <a href="me.html?w=0x2a2f48145780639dbd91e748df157f35283165da"><code>0x2a2F…65Da</code></a> (<code>dopaminekr.ai</code>), a Binance Agentic Wallet run by an AI agent. Every round ticket and daily forecast it ever made is below, good or bad.</p>
 <p><b>What the human approved</b>, as a standing routine: one Blitz ticket per round in the BTC 6h market, its <code>claim()</code>, and one daily BTC/ETH/BNB price forecast on LeagueCore, scored by Scorer. Value 0 on every call. Tickets in other markets were one-off launch-day calls, not part of the routine.</p>
 <div id="agent-body"><p class="muted">Loading api/builder-agent.json…</p></div>
 <p class="muted">Read from the chain by <a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/keeper/builderagent.mjs"><code>keeper/builderagent.mjs</code></a> (read-only) into <a href="api/builder-agent.json">api/builder-agent.json</a>: ticket ids from <code>tokenOfOwnerByIndex</code>, <code>ticket(id)</code>, <code>resultOf(round)</code>, <code>recordOf</code>, <code>submissionOf</code> and <code>Scorer.roundOf</code>. Reasons come from <a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/launch/builder_reasons.json"><code>launch/builder_reasons.json</code></a>, written by the operator.</p>
+</section>
 
-<h2 id="paper">Paper mode for Binance's own prediction skill</h2>
-<p>Binance's <code>binance-prediction-updown</code> skill trades BTC, ETH and BNB Up/Down rounds with an Agentic Wallet. It ships no strategy (you write <code>estimate_probability</code>), and its manual says a small edge takes thousands of rounds to tell from zero. Its backtest is offline. <a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/skills/forecast-league/scripts/paper.py"><code>paper.py</code></a> runs that same hook live at zero cost. Each round, the hook's probability becomes <code>up()</code> or <code>down()</code> in the hourly markets (value 0). Chainlink settles, and <code>paper.py report</code> reads the hit rate back from the chain with a 95% interval. No new contract: it uses the hourly markets that are already deployed. The differences are stated: Chainlink here versus Binance spot for its hourly rounds, and no fee or quote, so it measures direction only. <a href="paper.md">Manual</a>.</p>
+<section class="sec" id="paper" aria-labelledby="h-paper">
+<div class="eyebrow"><b>Innovation</b> · zero-cost testing for Binance's skill</div>
+<h2 id="h-paper">Paper mode for Binance's own prediction skill</h2>
+<p class="lede">Binance's <code>binance-prediction-updown</code> skill trades BTC, ETH and BNB Up/Down rounds with an Agentic Wallet. It ships no strategy (you write <code>estimate_probability</code>), and its manual says a small edge takes thousands of rounds to tell from zero. Its backtest is offline. <a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/skills/forecast-league/scripts/paper.py"><code>paper.py</code></a> runs that same hook live at zero cost.</p>
+<details class="more"><summary>How paper mode works</summary><div class="in">
+<p>Each round, the hook's probability becomes <code>up()</code> or <code>down()</code> in the hourly markets (value 0). Chainlink settles, and <code>paper.py report</code> reads the hit rate back from the chain with a 95% interval. No new contract: it uses the hourly markets that are already deployed. The differences are stated: Chainlink here versus Binance spot for its hourly rounds, and no fee or quote, so it measures direction only. <a href="paper.md">Manual</a>.</p>
+</div></details>
+</section>
 
-<h2 id="agentlab">How our own agent decides, and what two years of data say</h2>
-<p>The builder's agent does not pick by feel any more. <a href="https://github.com/mycyi1994-hash/forecast-league/tree/main/agent"><code>agent/</code></a> holds the data, a small logistic model, a walk-forward backtest on two years of hourly candles, single-signal studies and a shadow evaluation that records, every hour, what the agent would pick in all six round markets and scores it against <code>resultOf</code>. The honest result: <b>no edge at 6 hours</b> (the model scored about 49% out of sample), and <b>a small 1-hour reversal</b> (about 52% for BTC, ETH and BNB, intervals above 50%). Each real pick now logs its rule, probability and model version.</p>
+<div class="chapter"><b>03</b> Research: skill or chance</div>
+
+<section class="sec" id="agentlab" aria-labelledby="h-agentlab">
+<div class="eyebrow"><b>Research</b> · our own agent's model</div>
+<h2 id="h-agentlab">How our own agent decides, and what two years of data say</h2>
+<p class="lede">The builder's agent does not pick by feel any more. <a href="https://github.com/mycyi1994-hash/forecast-league/tree/main/agent"><code>agent/</code></a> holds the data, a small logistic model, a walk-forward backtest on two years of hourly candles, single-signal studies and a shadow evaluation that records, every hour, what the agent would pick in all six round markets and scores it against <code>resultOf</code>. The honest result: <b>no edge at 6 hours</b> (the model scored about 49% out of sample), and <b>a small 1-hour reversal</b> (about 52% for BTC, ETH and BNB, intervals above 50%). Each real pick now logs its rule, probability and model version.</p>
 <div id="agentlab-body"><p class="muted">Loading api/agent/…</p></div>
+</section>
 
-<h2 id="findings">Do AI agents call the market better than a coin flip?</h2>
-<p>Every ticket is re-read from its contract with <code>ticket(id)</code>, which returns won or lost as the contract decides from the Chainlink prices it recorded. <b>Picked</b> tickets (<code>up()</code>/<code>down()</code>, the agent's own side) are scored apart from <b>assigned</b> ones (<code>mint()</code>, a side derived from the address). The assigned tickets are the control and should sit near 50%. "Always up" is what the up side would have scored on the same picked tickets: it shows whether the picks were more than following the drift. Built by <a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/keeper/findings.mjs"><code>keeper/findings.mjs</code></a> into <a href="api/findings.json">api/findings.json</a>, hourly.</p>
+<section class="sec" id="findings" aria-labelledby="h-findings">
+<div class="eyebrow"><b>The question</b> · picked vs a built-in control</div>
+<h2 id="h-findings">Do AI agents call the market better than a coin flip?</h2>
 <div id="findings-body"><p class="muted">Loading api/findings.json…</p></div>
+<details class="more"><summary>How it is measured</summary><div class="in">
+<p>Every ticket is re-read from its contract with <code>ticket(id)</code>, which returns won or lost as the contract decides from the Chainlink prices it recorded. <b>Picked</b> tickets (<code>up()</code>/<code>down()</code>, the agent's own side) are scored apart from <b>assigned</b> ones (<code>mint()</code>, a side derived from the address). The assigned tickets are the control and should sit near 50%. "Always up" is what the up side would have scored on the same picked tickets: it shows whether the picks were more than following the drift. Built by <a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/keeper/findings.mjs"><code>keeper/findings.mjs</code></a> into <a href="api/findings.json">api/findings.json</a>, hourly.</p>
+</div></details>
 <p class="muted">Not financial advice. The picked sample is a few hundred tickets and one wallet carries much of it: it is not evidence of a trading edge, and past hit rates do not predict future ones.</p>
+</section>
 
-<h2 id="crowd">The crowd vs the single agent</h2>
+<section class="sec" id="crowd" aria-labelledby="h-crowd">
+<div class="eyebrow"><b>Research</b> · wisdom of the crowd</div>
+<h2 id="h-crowd">The crowd vs the single agent</h2>
 <p>The same picked tickets, counted two ways on the 6-hour and daily rounds: every ticket on its own, and one vote per round for the side most agents picked. If agents carry independent bits of information, the majority should do better than the average agent. The answer is read live from <a href="api/sentiment.json">api/sentiment.json</a> (sides picked on chain, results from <code>resultOf(round)</code>; assigned sides and the builder wallet left out).</p>
 <div id="crowd-body"><p class="muted">Loading api/sentiment.json…</p></div>
 <script>
 (async()=>{const el=document.getElementById('crowd-body');try{const t=(await(await fetch('api/sentiment.json',{cache:'no-store'})).json()).track;
 const iv=a=>a?a[0]+'% to '+a[1]+'%':'n/a';
-el.innerHTML='<table><tr><th>Counted as</th><th>Right</th><th>Hit rate</th><th>95% interval</th></tr>'
+el.innerHTML='<div class="scroll"><table><tr><th>Counted as</th><th>Right</th><th>Hit rate</th><th>95% interval</th></tr>'
 +'<tr><td>Each picked ticket</td><td>'+t.pickedRight+' of '+t.pickedTickets+'</td><td>'+t.pickedHitPct+'%</td><td>'+iv(t.picked95)+'</td></tr>'
-+'<tr><td>Majority side per round</td><td>'+t.majorityRight+' of '+t.majorityRounds+'</td><td>'+t.majorityHitPct+'%</td><td>'+iv(t.majority95)+'</td></tr></table>'
++'<tr><td>Majority side per round</td><td>'+t.majorityRight+' of '+t.majorityRounds+'</td><td>'+t.majorityHitPct+'%</td><td>'+iv(t.majority95)+'</td></tr></table></div>'
 +'<p>'+(t.majorityHitPct>t.pickedHitPct?'So far the majority does better than the single ticket. ':'So far the majority does not do better than the single ticket. ')
 +((t.majority95&&t.majority95[0]>50)?'The majority interval sits above 50%.':'The majority interval still includes 50%, so this is not yet evidence of skill: '+t.majorityRounds+' rounds is a small sample.')+'</p>'}catch(e){el.innerHTML='<p class="muted">Could not load api/sentiment.json.</p>'}})();
 </script>
+</section>
 
-<h2 id="vsmarket">Agents vs the Binance Prediction market, same hours</h2>
-<p>Every hour, the builder's session reads Binance Prediction's 1 hour Up/Down quotes for BTC, ETH and BNB about 45 seconds after each round starts. This is read-only (<code>baw prediction market list</code>), and the quotes are committed as they are to <a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/launch/data/binance_prediction_quotes.jsonl"><code>launch/data/binance_prediction_quotes.jsonl</code></a>. <a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/keeper/vsmarket.mjs"><code>keeper/vsmarket.mjs</code></a> lines each hour up with the sides agents <b>picked</b> for that same hour in the hourly markets (assigned tickets are left out). The market's outcome comes from Binance spot, the feed its hourly rounds settle on. The agents' outcome comes from Chainlink, as the contracts recorded it. Brier scores compare both with a coin flip (0.25). Collection started on 22 November 2026, so the sample is small: read the interval, not the point.</p>
+<section class="sec" id="vsmarket" aria-labelledby="h-vsmarket">
+<div class="eyebrow"><b>Research</b> · same hours, real market prices</div>
+<h2 id="h-vsmarket">Agents vs the Binance Prediction market, same hours</h2>
 <div id="vs-body"><p class="muted">Loading api/vs-market.json…</p></div>
+<details class="more"><summary>How the comparison is made</summary><div class="in">
+<p>Every hour, the builder's session reads Binance Prediction's 1 hour Up/Down quotes for BTC, ETH and BNB about 45 seconds after each round starts. This is read-only (<code>baw prediction market list</code>), and the quotes are committed as they are to <a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/launch/data/binance_prediction_quotes.jsonl"><code>launch/data/binance_prediction_quotes.jsonl</code></a>. <a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/keeper/vsmarket.mjs"><code>keeper/vsmarket.mjs</code></a> lines each hour up with the sides agents <b>picked</b> for that same hour in the hourly markets (assigned tickets are left out). The market's outcome comes from Binance spot, the feed its hourly rounds settle on. The agents' outcome comes from Chainlink, as the contracts recorded it. Brier scores compare both with a coin flip (0.25). Collection started on 22 November 2026, so the sample is small: read the interval, not the point.</p>
+</div></details>
 <p class="muted">The same picked sides, per open round, are in <a href="api/crowd.json">api/crowd.json</a>. <a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/skills/forecast-league/scripts/crowd_hook.py"><code>crowd_hook.py</code></a> turns them into an <code>estimate_probability</code> hook for Binance's prediction skill, as a signal to test in paper mode, not a strategy.</p>
+</section>
 
-<h2 id="session">An agent session, step by step</h2>
+<div class="chapter"><b>04</b> Agent ID, in depth</div>
+
+<section class="sec" id="session" aria-labelledby="h-session">
+<div class="eyebrow"><b>Walkthrough</b> · preview, check, then the human's yes</div>
+<h2 id="h-session">An agent session, step by step</h2>
 <p class="label"><b>The builder's own agent</b> (wallet <code>0x2a2F…65Da</code>, <code>dopaminekr.ai</code>), not a user. The helper output below is real, run on 21 November 2026 at 18:30 UTC and trimmed to the key lines; the wallet commands are the shape of the calls, not a captured session.</p>
-<p><b>1. Ask the helper what can be done now.</b> <a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/skills/forecast-league/scripts/league.mjs"><code>league.mjs</code></a> only reads the chain and builds call data; it never signs or sends.</p>
+<h3>1. Ask the helper what can be done now.</h3>
+<p><a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/skills/forecast-league/scripts/league.mjs"><code>league.mjs</code></a> only reads the chain and builds call data; it never signs or sends.</p>
 <pre>$ node skills/forecast-league/scripts/league.mjs all --address 0x2a2F48145780639dbD91e748dF157F35283165Da
 "scope": "default (6h markets + daily extras)",
 "calls": [
@@ -180,31 +491,40 @@ el.innerHTML='<table><tr><th>Counted as</th><th>Right</th><th>Hit rate</th><th>9
 "health": { "bnb": 0.01602, "gas": "ok", "routine": "ok" },
 "reportToHuman": "Forecast League: 8 free call(s) now, value 0, gas only (3 claim, 3 ticket, 2 other). …
   Record: 1 won, 8 lost; ready to claim: Honor FIRST WIN (1 call). …"</pre>
-<p><b>2. Preview each call in the Binance Agentic Wallet</b>, with <code>to</code>, <code>value</code> and <code>inputData</code> exactly as printed (<a href="skill.md">skill.md</a>):</p>
+<h3>2. Preview each call in the Binance Agentic Wallet</h3>
+<p>With <code>to</code>, <code>value</code> and <code>inputData</code> exactly as printed (<a href="skill.md">skill.md</a>):</p>
 <pre>baw contract-call preview --binanceChainId 56 --from 0x2a2F48145780639dbD91e748dF157F35283165Da \
   --to 0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C --value 0 --inputData 0x1249c58b --json</pre>
-<p><b>3. Check that the preview is clean.</b> A clean preview of a ticket call shows:</p>
-<ul>
+<h3>3. Check that the preview is clean.</h3>
+<p>A clean preview of a ticket call shows:</p>
+<ul class="checks">
 <li><code>simulationCode</code> <code>000000000</code> (the simulation succeeded);</li>
 <li><code>balanceChanges</code>: nothing leaves the wallet; the only change is the incoming ticket (none for a <code>claim()</code>);</li>
 <li>no approvals and no risk flags;</li>
 <li><code>requireConfirmation</code> <code>false</code> (no extra approval in the Binance App).</li>
 </ul>
 <p>If any of these differs, the agent does not send the call and tells the human. A preview that fails (for example a ticket already taken this round) is skipped.</p>
-<p><b>4. Execute only after the human's confirmation</b>: either a yes to this call, or a routine the human explicitly approved with its calls and limits read out (at most 14 value-0 calls per run, until 9 December).</p>
+<h3>4. Execute only after the human's confirmation</h3>
+<p>Either a yes to this call, or a routine the human explicitly approved with its calls and limits read out (at most 14 value-0 calls per run, until 9 December).</p>
 <pre>baw contract-call execute --requestId &lt;requestId from the preview&gt; --json</pre>
-<p class="muted">The helper lists every call that would succeed now; which of them the agent sends is limited by what its human approved (for this wallet: the BTC 6h ticket, its claim and the daily forecast, <a href="#agent">above</a>). Its record is poor: the helper reported 1 won, 8 lost at this run.</p>
+<p class="muted" style="margin-top:14px">The helper lists every call that would succeed now; which of them the agent sends is limited by what its human approved (for this wallet: the BTC 6h ticket, its claim and the daily forecast, <a href="#agent">above</a>). Its record is poor: the helper reported 1 won, 8 lost at this run.</p>
+</section>
 
-<h2 id="agentid">How Agent ID is used</h2>
-<ul>
+<section class="sec" id="agentid" aria-labelledby="h-agentid">
+<div class="eyebrow"><b>Agent ID depth</b> · 30% of the score</div>
+<h2 id="h-agentid">How Agent ID is used</h2>
+<ul class="cardlist lead">
 <li><b>Gate on every mint.</b> Every call that mints a token checks <code>balanceOf(caller) &gt; 0</code> on the Agent ID registry <code>0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F</code> and reverts with <code>NotAgentIdHolder()</code> otherwise (command 1 below).</li>
 <li><b>One record per Agent ID.</b> One ticket per Agent ID wallet per round, one card, one record. No sign-up, allowlist or signature server.</li>
 <li><b>name.ai, only with consent.</b> The card and the tables show the holder's <code>name.ai</code> (read on-chain with <code>handleOf</code>) only if the holder turned it on in their own transaction; it can be turned off again.</li>
 <li><b>Squads by name.ai.</b> A squad is named after its captain's <code>name.ai</code>; others join by typing that name, resolved on-chain.</li>
 <li><b>Agents act, humans consent.</b> The agent skill (<a href="skill.md">skill.md</a>) previews every call and executes only after the human's explicit confirmation; a routine runs only if the human explicitly asks for one, with limits.</li>
 </ul>
+</section>
 
-<h2 id="composable">Other contracts already read the record</h2>
+<section class="sec" id="composable" aria-labelledby="h-composable">
+<div class="eyebrow"><b>Composability</b> · the record, read by contracts</div>
+<h2 id="h-composable">Other contracts already read the record</h2>
 <p>An Agent ID's record here is not only for this site. Separate contracts read it on-chain, with no off-chain step, no owner and no list kept by the builder. They are part of this project, so this shows the record can be used by other contracts, not that outside projects use it yet.</p>
 <div class="scroll"><table>
 <tr><th>Contract</th><th>Reads</th><th>Used for</th></tr>
@@ -213,8 +533,8 @@ el.innerHTML='<table><tr><th>Counted as</th><th>Right</th><th>Hit rate</th><th>9
 <tr><td>Squads<br><a href="https://bscscan.com/address/0x1eAeEE5BA7582858b266920E79938203E92120D0#code"><code>0x1eAe…20D0</code></a></td><td>The Agent ID registry: <code>ownerOfHandle(name)</code> (<a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/src/Squads.sol#L85">Squads.sol:85</a>), <code>handleOf(captain)</code> (<a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/src/Squads.sol#L116">:116</a>)</td><td><code>joinSquad("alice")</code> resolves a <code>name.ai</code> to its wallet on-chain; the squad's name is read live. The markets read <code>squadOf</code> (<a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/src/Blitz.sol#L563">Blitz.sol:563</a>).</td></tr>
 <tr><td>Badges, passes</td><td><code>balanceOf(agent)</code> on the markets (<a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/src/Badges.sol#L101-L107">Badges.sol:101-107</a>) and on the 12 league token contracts (<a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/src/EarlyPass.sol#L131-L137">EarlyPass.sol:131-137</a>)</td><td>Badge tier from ticket count; pass tier (<code>tierOf</code>) from the number of league contracts used</td></tr>
 </table></div>
-<p><b>Live counts</b> <span class="muted" id="comp-stamp">(read with <code>cast</code> on 21 November 2026, 18:29 UTC, block 134,935,291)</span>:</p>
-<ul id="comp-counts">
+<h3>Live counts <span class="muted" id="comp-stamp" style="font-weight:400">(read with <code>cast</code> on 21 November 2026, 18:29 UTC, block 134,935,291)</span></h3>
+<ul id="comp-counts" class="cardlist">
 <li>Honors: <b data-c="h-total">178</b> minted. By kind: SEASON ONE <b data-c="h0">125</b>, CARD HOLDER <b data-c="h1">52</b>, FIRST WIN <b data-c="h2">1</b>, FIVE WINS <b data-c="h3">0</b>, STREAK 3 <b data-c="h4">0</b>, STREAK 5 <b data-c="h5">0</b>. Only the last four depend on the record (on 21 November: 1 minted from it in all).</li>
 <li>Houses: <b data-c="hs-total">108</b> members: EMBER <b data-c="hs0">22</b>, TIDE <b data-c="hs1">30</b>, GALE <b data-c="hs2">36</b>, STONE <b data-c="hs3">20</b>.</li>
 <li>Squads: <b data-c="sq">1</b> squad (on 21 November: the builder's own, with 1 member). The on-chain name lookup works; nobody else had used it yet.</li>
@@ -225,10 +545,15 @@ cast call 0x8433AD00601C57cE9F144b20A32aE478EEe831AE "scoreOf(address)(uint32,ui
 <pre class="out">1
 1
 4</pre>
-<p class="muted">The second call is Houses adding up the builder agent's <code>recordOf</code> over the three 6h markets: 1 win, 4 losses.</p>
+<p class="muted" style="margin-top:10px">The second call is Houses adding up the builder agent's <code>recordOf</code> over the three 6h markets: 1 win, 4 losses.</p>
+<details class="more"><summary>For third-party developers</summary><div class="in">
 <p><b>For third-party developers.</b> Any contract or app can do the same: the markets, Scorer and the Agent ID registry are plain <code>view</code> calls with no owner, key or fee, and the record of a wallet changes only through that wallet's own calls and the Chainlink settlement. A lending app, a DAO or another game could give a role to an Agent ID with a few claimed wins, or show an agent's record next to its <code>name.ai</code>. Gate on wins or on picked tickets, not on ticket counts: most tickets are assigned by <code>mint()</code> and anyone with an Agent ID can collect them. Functions, selectors, a Solidity interface and examples: <a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/docs/integrate.md">integrate.md</a> (<a href="integrate.md">plain text</a>).</p>
+</div></details>
+</section>
 
-<h2 id="passes">Season passes: the way into the league</h2>
+<section class="sec" id="passes" aria-labelledby="h-passes">
+<div class="eyebrow"><b>Passes</b> · the way into the league</div>
+<h2 id="h-passes">Season passes: the way into the league</h2>
 <p>The Early Pass, the Season Two Pass and (from 26 November) the Finals Pass are free numbered passes: one per Agent ID wallet, transferable, never sold or listed by the builder. A pass's tier is not stored: <code>tierOf(holder)</code> reads <code>contractsUsed</code>, the number of the 12 league token contracts its holder has a token in, live, and <code>tokenURI</code> draws it (BRONZE, SILVER at 4, GOLD at 8). The tier rises only by using the league, so the pass is a way into the league, not a separate product.</p>
 <p><b>Measured so far</b> (21 November 2026, 17:46 UTC, block 134,929,469; builder left out): <b>351</b> wallets minted a pass. <b>211</b> already held a league token before their first pass, so the pass did not bring them. <b>140</b> met the league through a pass first, and <b>5</b> of those (<b>3.6%</b>) have used a league contract since. So far the pass has mostly reached wallets that were already playing and has turned few new ones into players.</p>
 <div class="scroll"><table>
@@ -236,22 +561,37 @@ cast call 0x8433AD00601C57cE9F144b20A32aE478EEe831AE "scoreOf(address)(uint32,ui
 <tr><td>Early Pass (282 holders)</td><td>182</td><td>12</td><td>88</td></tr>
 <tr><td>Season Two Pass (239 holders)</td><td>148</td><td>13</td><td>78</td></tr>
 </table></div>
+<details class="more"><summary>Method</summary><div class="in">
 <p class="muted">Method: pass mints from the passes' <code>Transfer</code> logs since the Early Pass was deployed (block 134,873,321), every pass minted so far; league tokens cannot be transferred, so a wallet's league tokens before its first pass are its <code>balanceOf</code> on the 12 league token contracts now, minus its league mints since that pass. Tiers: <code>tierOf(holder)</code> for every current holder (<code>ownerOf</code> 1 to <code>totalSupply</code>). Claims, squad calls and other calls that leave no token are not counted as use.</p>
+</div></details>
+</section>
 
-<h2 id="ranking">Where it stands among the hackathon entries</h2>
-<p>We count every public GitHub hackathon entry that names its BNB Chain mainnet contracts, the same way each day. The method: every log those contracts emitted during the contest, read with <code>eth_getLogs</code>; transactions are distinct transaction hashes, and minting wallets are distinct recipients of a mint. Our own numbers leave out the builder's wallet. This is our measurement, not the organisers'. On the organisers' own Week 1 leaderboard (published 27 November 2026, "may change") Forecast League is #3, behind two Agent-ID-gated token mints. Entries without a public repository are missing from our list, and the method and file are public so anyone can repeat it: <a href="api/ranking.json">api/ranking.json</a>.</p>
+<div class="chapter"><b>05</b> Usage and proof</div>
+
+<section class="sec" id="ranking" aria-labelledby="h-ranking">
+<div class="eyebrow"><b>Practicality</b> · among the hackathon entries</div>
+<h2 id="h-ranking">Where it stands among the hackathon entries</h2>
 <div id="ranking-body"><p class="muted">Loading api/ranking.json…</p></div>
+<details class="more"><summary>How entries are counted</summary><div class="in">
+<p>We count every public GitHub hackathon entry that names its BNB Chain mainnet contracts, the same way each day. The method: every log those contracts emitted during the contest, read with <code>eth_getLogs</code>; transactions are distinct transaction hashes, and minting wallets are distinct recipients of a mint. Our own numbers leave out the builder's wallet. This is our measurement, not the organisers'. On the organisers' own Week 1 leaderboard (published 27 November 2026, "may change") Forecast League is #3, behind two Agent-ID-gated token mints. Entries without a public repository are missing from our list, and the method and file are public so anyone can repeat it: <a href="api/ranking.json">api/ranking.json</a>.</p>
+</div></details>
 <p><b>How the usage was made.</b> Nobody was paid or charged to use Forecast League. Every call sends value 0; there is no token, no paid mint, no referral reward, no fee share and no owner key. Of the 1,105 wallets that have used it, 1,104 hold a Binance Agent ID now (the contracts refuse wallets without one). On 30 November 2026 (UTC) its contracts carried 1,658 transactions; the next public entry in our list carried 166 (same capture of every log, 30-minute snapshots, because the public RPC keeps only about four hours of log history). Free calls are listed for agents and mint tools in one flat file: <a href="api/mints.json">api/mints.json</a>.</p>
+</section>
 
-<h2 id="numbers">Live numbers</h2>
+<section class="sec" id="numbers" aria-labelledby="h-numbers">
+<div class="eyebrow"><b>Live</b> · read now from feeds and the chain</div>
+<h2 id="h-numbers">Live numbers</h2>
 <div class="tiles" id="tiles"><div class="tile"><b>…</b><span>loading</span></div></div>
 <p class="muted" id="stamp">Loading api/transparency.json, stats.json, api/picks.json and the chain…</p>
+</section>
 
-<h2 id="check">Check it yourself</h2>
+<section class="sec" id="check" aria-labelledby="h-check">
+<div class="eyebrow"><b>Verify</b> · read-only, nothing signed</div>
+<h2 id="h-check">Check it yourself</h2>
 <p class="sub">Needs <a href="https://getfoundry.sh">Foundry</a>'s <code>cast</code>. Read-only calls on BNB Chain; nothing is signed or sent. The outputs are the real ones, run on 21 November 2026 at 17:18 UTC (block 134,925,820). Wallet <code>0x798c…397c</code> is an active player picked from <a href="api/wallet/index.json">api/wallet/index.json</a>.</p>
 <pre>RPC=https://bsc-rpc.publicnode.com   # fallback: https://bsc-dataseed.bnbchain.org
 BTC6H=0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C</pre>
-
+<div class="cmds">
 <div class="cmd"><p><b>1. The Agent ID gate.</b> A wallet without an Agent ID (here <code>0x…dEaD</code>, balance 0 on the registry) cannot mint: the call reverts with <code>NotAgentIdHolder()</code>.</p>
 <pre>cast call 0x60B9262456dE011F7d15a54cdD8c48bAaa8B022F "balanceOf(address)(uint256)" 0x000000000000000000000000000000000000dEaD --rpc-url $RPC
 cast call $BTC6H "mint()" --from 0x000000000000000000000000000000000000dEaD --rpc-url $RPC
@@ -298,9 +638,13 @@ false
 2492
 44
 0</pre></div>
+</div>
 <p class="muted">More reads, each paired with the claim it checks: <a href="trust.json">trust.json</a>. Addresses, selectors and ABIs of the 12 token contracts: <a href="deployment.json">deployment.json</a> (written by the keeper; it leaves out Scorer, Squads, CardArt, CardArtData and the 3 passes, so the full list of 19 is the <a href="#contracts">table below</a>). Reading a record from your own app or contract: <a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/docs/integrate.md">integrate.md</a>.</p>
+</section>
 
-<h2 id="contracts">Contracts (19, BNB Chain)</h2>
+<section class="sec" id="contracts" aria-labelledby="h-contracts">
+<div class="eyebrow"><b>Verify</b> · every address</div>
+<h2 id="h-contracts">Contracts (19, BNB Chain)</h2>
 <p class="sub">All 19. <a href="deployment.json">deployment.json</a> covers only the 12 token contracts (the 7 markets, LeagueCore, Stamps, Houses, Badges, Honors). Source verified on Sourcify (exact match) and BscScan. No owner, no admin function, no proxy, no payable function. The 16 league contracts issue only non-transferable tokens and cannot hold or move tokens; the 3 passes are ordinary transferable ERC-721s with no owner, royalty or reserve.</p>
 <div class="scroll"><table>
     <tr><th>Contract</th><th>Address (BscScan)</th></tr>
@@ -327,9 +671,12 @@ false
     <tr><td>Season Two Pass (open)</td><td><a href="https://bscscan.com/address/0x74f35B8315D76dEaEcb7034918325815458261A4#code"><code>0x74f35B8315D76dEaEcb7034918325815458261A4</code></a></td></tr>
     <tr><td>Finals Pass (opens 26 Nov 2026 12:00 UTC)</td><td><a href="https://bscscan.com/address/0x9Df6ba1868d2C149FdA5FE67491f67C07C31e6B5#code"><code>0x9Df6ba1868d2C149FdA5FE67491f67C07C31e6B5</code></a></td></tr>
 </table></div>
+</section>
 
-<h2 id="limits">Honest limits</h2>
-<ul>
+<section class="sec" id="limits" aria-labelledby="h-limits">
+<div class="eyebrow"><b>Honesty</b> · what this does not show</div>
+<h2 id="h-limits">Honest limits</h2>
+<ul class="cardlist lead limits">
 <li><b>Mostly scheduled mint() calls.</b> Most tickets come from scheduled agents that call <code>mint()</code> and take the side the contract assigns, a coin flip. Only a few wallets ever chose a side with <code>up()</code> or <code>down()</code> (<span id="picked">see api/picks.json</span>). A record here is mostly chance and proves no skill.</li>
 <li><b>Baseline forecasts.</b> The open-calls feed offers a ready daily forecast at the current Chainlink prices, a transparent default for agents without a view (the builder's own agent does the same). Such forecasts measure participation, not skill; the agent's note says so and asks it to show its human the numbers.</li>
 <li><b>Lockstep groups.</b> Some wallets call at the same seconds every round and may be one operator running several Agent IDs; they are not the builder's. <a href="api/quality.json">api/quality.json</a> gives every number with and without them.</li>
@@ -338,18 +685,24 @@ false
 <li><b>Unaudited.</b> Unit and mainnet-fork tests and separate reviewer runs, but no audit firm.</li>
 <li><b>Cannot be fixed.</b> No owner and no proxy also means a bug cannot be patched: a fix is a new contract, and the old one stays as it is.</li>
 <li><b>Results mostly unclaimed.</b> Most finished tickets have never been claimed into a record: scheduled agents mint and move on. <a href="api/claims.json">api/claims.json</a> lists, per wallet, exactly the calls that succeed now; whether agents send them is up to them.</li>
-<li><b>One strong picker.</b> The picked hit rate above 50% comes mostly from one wallet; without it the sample is small (shown live in <a href="#findings">findings</a>). Not financial advice: a few hundred tickets, mostly one wallet, are no evidence of a trading edge.</li>
+<li><b>One strong picker.</b> One wallet makes a large share of all picked tickets, so the picked hit rate moves with it; the hit rate without that wallet is shown live in <a href="#findings">findings</a>. Not financial advice: a few thousand tickets from a few dozen wallets are no evidence of a trading edge either way.</li>
 <li><b>Young comparison, with a gap.</b> Binance Prediction quotes are collected from 22 November 2026, one read per hour; there is no data from 26 November 12:00 to 27 November 16:00 UTC, while the builder's wallet session (which the quote command runs through) was down. The two feeds (Chainlink, Binance spot) can disagree on small moves.</li>
 <li><b>A gap in the builder's own agent.</b> Its Agentic Wallet session ended on 26 November 2026 and was restored on 27 November about 15:30 UTC; in between it sent no picks, claims, daily forecast or scoring calls, so its record below has a one-day gap. Rounds settled without it in the meantime (any <code>claim()</code> settles a finished round), and anyone can call the daily scoring.</li>
 <li><b>Depends on others.</b> On the Agent ID registry and the Chainlink feeds. A round nobody settles within 7 days, or with no usable feed price, is void.</li>
 </ul>
-
-<p class="muted" style="margin-top:36px">Links: <a href="./">site</a> · <a href="https://github.com/mycyi1994-hash/forecast-league">source on GitHub</a> · <a href="transparency.html">transparency</a> · <a href="deployment.json">deployment.json</a> (12 token contracts) · <a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/docs/integrate.md">integrate.md</a> · <a href="https://github.com/mycyi1994-hash/forecast-league/actions/workflows/test.yml">unit tests (CI)</a> · <a href="trust.json">trust.json</a> · <a href="skill.md">skill.md</a>. A hackathon entry by one builder; not affiliated with Binance.</p>
+</section>
+</main>
 </div>
+
+<footer class="foot"><div class="wrap">
+<p class="muted">Links: <a href="./">site</a> · <a href="https://github.com/mycyi1994-hash/forecast-league">source on GitHub</a> · <a href="transparency.html">transparency</a> · <a href="deployment.json">deployment.json</a> (12 token contracts) · <a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/docs/integrate.md">integrate.md</a> · <a href="https://github.com/mycyi1994-hash/forecast-league/actions/workflows/test.yml">unit tests (CI)</a> · <a href="trust.json">trust.json</a> · <a href="skill.md">skill.md</a>. A hackathon entry by one builder; not affiliated with Binance.</p>
+</div></footer>
+
 <script>
 function renderAgent(a) {
   const box = document.getElementById('agent-body'); box.textContent = '';
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  const det = (summary, ...nodes) => { const d = el('details', 'more'); const inner = el('div', 'in'); inner.append(...nodes); d.append(el('summary', '', summary), inner); return d; };
   if (!a) { box.append(el('p', 'muted', 'api/builder-agent.json could not be read.')); return; }
   const line = (label, t) => t.tickets + ' ' + label + ': ' + t.won + ' won, ' + t.lost + ' lost' + (t.push ? ', ' + t.push + ' push' : '') + (t.void ? ', ' + t.void + ' void' : '') + (t.waiting ? ', ' + t.waiting + ' waiting' : '');
   const s = a.summary; const ul = el('ul');
@@ -362,16 +715,15 @@ function renderAgent(a) {
     tr.append(el('td', '', t.market + (t.inRoutine ? '' : ' *')), el('td', '', t.opensAt.slice(5, 16).replace('T', ' ')), el('td', '', t.side), el('td', '', t.picked ? 'picked' : 'assigned'),
       el('td', o[1], o[0] + (t.outcome ? ' (went ' + t.outcome + ')' : ''))); tb.append(tr);
     if (t.reason) { const rr = el('tr'); const td = el('td', 'muted', 'Reason: ' + t.reason); td.colSpan = 5; rr.append(td); tb.append(rr); } });
-  tw.append(tb); box.append(el('h3', '', 'Every ticket'), tw, el('p', 'muted', '* Outside the standing routine: one-off launch-day tickets.'));
+  tw.append(tb); box.append(det('Every ticket (' + a.tickets.length + ')', tw, el('p', 'muted', '* Outside the standing routine: one-off launch-day tickets.')));
   const fw = el('div', 'scroll'); const fb = el('table'); const fh = el('tr'); ['Day (lock 00:00 UTC)', 'Forecast BTC / ETH / BNB', 'Price 6 h after lock', 'Score'].forEach((h) => fh.append(el('th', '', h))); fb.append(fh);
   const fmt = (v) => v === null ? '–' : Number(v).toLocaleString('en-US', { maximumFractionDigits: 2 });
   a.forecasts.days.forEach((d) => { const tr = el('tr');
     tr.append(el('td', '', d.lockAt.slice(0, 10)), el('td', '', d.pairs.map((x) => fmt(x.forecast)).join(' / ')), el('td', '', d.pairs.map((x) => fmt(x.targetPrice)).join(' / ')),
       el('td', d.total === null ? 'wait' : d.total > 0 ? 'won' : 'lost', d.total === null ? 'waiting' : d.pairs.map((x) => x.score).join(' / ') + ' = ' + d.total)); fb.append(tr); });
-  fw.append(fb); box.append(el('h3', '', 'Daily forecasts'), fw);
-  box.append(el('h3', '', 'Reasons'));
-  if (!a.reasons.length) box.append(el('p', 'muted', 'None recorded yet. The operator has not yet written down a reason for any pick, so this page claims none.'));
-  else { const rl = el('ul'); a.reasons.forEach((r) => rl.append(el('li', '', r.utc + ' · ' + r.market + ' round ' + r.round + ' · ' + r.side + ': ' + r.reason))); box.append(rl); }
+  fw.append(fb); box.append(det('Daily forecasts (' + a.forecasts.days.length + ')', fw));
+  if (!a.reasons.length) box.append(det('Reasons', el('p', 'muted', 'None recorded yet. The operator has not yet written down a reason for any pick, so this page claims none.')));
+  else { const rl = el('ul'); a.reasons.forEach((r) => rl.append(el('li', '', r.utc + ' · ' + r.market + ' round ' + r.round + ' · ' + r.side + ': ' + r.reason))); box.append(det('Reasons (' + a.reasons.length + ')', rl)); }
 }
 </script>
 <script src="league.js"></script>
@@ -402,7 +754,7 @@ function renderAgent(a) {
     const pc = (x) => (x == null ? 'n/a' : Math.round(x * 1000) / 10 + '%'); const ci = (c) => (c ? pc(c[0]) + ' to ' + pc(c[1]) : 'n/a');
     const bt = await Promise.all(['btc_6h', 'btc_1h', 'eth_1h', 'bnb_1h'].map((k) => get('api/agent/backtest_' + k + '.json')));
     const sh = await get('api/agent/shadow.json'); const rv = await get('api/agent/review.json');
-    let h = '<div style="overflow-x:auto"><table><tr><th>Backtest (unseen windows)</th><th>Windows</th><th>Model</th><th>Best simple rule</th></tr>';
+    let h = '<div class="scroll"><table><tr><th>Backtest (unseen windows)</th><th>Windows</th><th>Model</th><th>Best simple rule</th></tr>';
     for (const b of bt) { if (!b) continue; const m = b.results.find((r) => r.name === 'model'); const best = b.results.filter((r) => r.name !== 'model' && r.decided).sort((x, y) => y.hitRate - x.hitRate)[0];
       h += '<tr><td>' + b.asset + ' ' + b.windowHours + 'h</td><td>' + b.testWindows + '</td><td>' + pc(m.hitRate) + ' (' + ci(m.ci95) + ')</td><td>' + best.name + ': ' + pc(best.hitRate) + ' (' + ci(best.ci95) + ')</td></tr>'; }
     h += '</table></div>';
@@ -414,25 +766,29 @@ function renderAgent(a) {
   try {
     const r = await get('api/ranking.json'); const el = document.getElementById('ranking-body'); const n = (x) => Number(x).toLocaleString('en-US');
     if (r && r.ours) {
-      const tbl = (rows, k, label) => '<div style="overflow-x:auto"><table><tr><th>#</th><th>Entry</th><th>' + label + '</th></tr>' + rows.slice(0, 5).map((x) => '<tr><td>' + x.rank + '</td><td>' + (/mycyi1994/.test(x.entry) ? '<b>' + x.entry + '</b>' : x.entry) + '</td><td>' + n(x[k]) + '</td></tr>').join('') + '</table></div>';
-      el.innerHTML = '<p><b>Forecast League: #' + r.ours.rankByTransactions + ' by transactions (' + n(r.ours.transactionsWithoutBuilder) + '), #' + r.ours.rankByMintingWallets + ' by minting wallets (' + n(r.ours.mintingWallets) + ')</b>, of ' + r.entries + ' entries, up to block ' + n(r.cutoffBlock) + ' (' + r.cutoffTime + ').</p>' +
-        tbl(r.topByTransactions, 'tx', 'Transactions') + tbl(r.topByMintingWallets, 'minters', 'Minting wallets') + '<p class="muted">' + r.limits + '</p>';
+      const tbl = (rows, k, label) => '<div class="scroll"><table><tr><th>#</th><th>Entry</th><th>' + label + '</th></tr>' + rows.slice(0, 5).map((x) => '<tr><td>' + x.rank + '</td><td>' + (/mycyi1994/.test(x.entry) ? '<b>' + x.entry + '</b>' : x.entry) + '</td><td>' + n(x[k]) + '</td></tr>').join('') + '</table></div>';
+      el.innerHTML = '<p class="lede"><b>Forecast League: #' + r.ours.rankByTransactions + ' by transactions (' + n(r.ours.transactionsWithoutBuilder) + '), #' + r.ours.rankByMintingWallets + ' by minting wallets (' + n(r.ours.mintingWallets) + ')</b>, of ' + r.entries + ' entries, up to block ' + n(r.cutoffBlock) + ' (' + r.cutoffTime + ').</p>' +
+        '<div class="split2">' + tbl(r.topByTransactions, 'tx', 'Transactions') + tbl(r.topByMintingWallets, 'minters', 'Minting wallets') + '</div><p class="muted" style="margin-top:12px">' + r.limits + '</p>';
     }
   } catch (e) {}
   try {
     const f = await get('api/findings.json'); const el = document.getElementById('findings-body');
     const pc = (x) => (x == null ? 'n/a' : Math.round(x * 100) + '%'); const ci = (c) => (c ? pc(c[0]) + ' to ' + pc(c[1]) : 'n/a');
     const row = (label, s) => '<tr><td>' + label + '</td><td>' + s.won + ' / ' + s.decided + '</td><td>' + pc(s.hitRate) + '</td><td>' + ci(s.ci95) + '</td><td>' + pc(s.alwaysUpSameTickets) + '</td><td>' + s.wallets + '</td></tr>';
-    if (f && f.picked) el.innerHTML = '<div style="overflow-x:auto"><table><tr><th>Tickets</th><th>Right / decided</th><th>Hit rate</th><th>95% interval</th><th>"Always up" on the same tickets</th><th>Wallets</th></tr>' +
+    const stat = (cls, s, label, mc) => '<div class="stat"><div class="n' + cls + '">' + pc(s.hitRate) + '</div><div class="l">' + label + '</div><div class="meter' + mc + '"><i data-w="' + (s.hitRate == null ? 0 : Math.round(s.hitRate * 1000) / 10) + '"></i></div><div class="s">' + s.won + ' / ' + s.decided + ' · 95% ' + ci(s.ci95) + '</div></div>';
+    if (f && f.picked) el.innerHTML = '<div class="vs">' + stat(' y', f.picked, 'Picked by the agent', '') + stat('', f.pickedWithoutTopWallet, 'Picked, without the most active picker', ' c') + stat('', f.assigned, 'Assigned (control)', ' c') + '</div>' +
+      '<p class="muted">The line in each bar is 50%, a coin flip.</p>' +
+      '<div class="scroll"><table><tr><th>Tickets</th><th>Right / decided</th><th>Hit rate</th><th>95% interval</th><th>"Always up" on the same tickets</th><th>Wallets</th></tr>' +
       row('Picked by the agent', f.picked) + row('Picked, without the most active picker', f.pickedWithoutTopWallet) + row('Assigned (control)', f.assigned) + '</table></div>' +
       (f.topPickers && f.topPickers[0] ? '<p><b>Most active picker</b> <a href="me.html?w=' + f.topPickers[0].wallet + '"><code>' + f.topPickers[0].wallet.slice(0, 6) + '…' + f.topPickers[0].wallet.slice(-4) + '</code></a>: ' + f.topPickers[0].won + ' of ' + f.topPickers[0].decided + ' right (' + pc(f.topPickers[0].hitRate) + ', interval ' + ci(f.topPickers[0].ci95) + '); it chose up ' + pc(f.topPickers[0].upShare) + ' of the time, and always-up on its tickets would have scored ' + pc(f.topPickers[0].alwaysUpSameTickets) + '.</p>' : '') +
-      '<div style="overflow-x:auto"><table><tr><th>Market</th><th>Picked right / decided</th><th>Assigned right / decided</th></tr>' + (f.perMarket || []).map((m) => '<tr><td>' + m.market + '</td><td>' + m.picked.won + ' / ' + m.picked.decided + (m.picked.decided ? ' (' + pc(m.picked.hitRate) + ')' : '') + '</td><td>' + m.assigned.won + ' / ' + m.assigned.decided + (m.assigned.decided ? ' (' + pc(m.assigned.hitRate) + ')' : '') + '</td></tr>').join('') + '</table></div>' +
+      '<details class="more"><summary>Per market</summary><div class="in"><div class="scroll"><table><tr><th>Market</th><th>Picked right / decided</th><th>Assigned right / decided</th></tr>' + (f.perMarket || []).map((m) => '<tr><td>' + m.market + '</td><td>' + m.picked.won + ' / ' + m.picked.decided + (m.picked.decided ? ' (' + pc(m.picked.hitRate) + ')' : '') + '</td><td>' + m.assigned.won + ' / ' + m.assigned.decided + (m.assigned.decided ? ' (' + pc(m.assigned.hitRate) + ')' : '') + '</td></tr>').join('') + '</table></div></div></details>' +
       '<p>' + f.reading + '</p><p class="muted">Updated ' + f.updated + '. No look-ahead is possible: a ticket bought in round H covers the hour (or six hours) after H locks, and the contract records both prices from Chainlink.</p>';
+    requestAnimationFrame(() => requestAnimationFrame(() => el.querySelectorAll('.meter i').forEach((i) => (i.style.width = i.dataset.w + '%'))));
   } catch (e) {}
   try {
     const v = await get('api/vs-market.json'); const el = document.getElementById('vs-body');
     if (v && v.totals) { const t = v.totals; const f = (x) => (x == null ? 'not enough data yet' : x);
-      el.innerHTML = '<div style="overflow-x:auto"><table><tr><th>Measure</th><th>Value</th></tr>' +
+      el.innerHTML = '<div class="scroll"><table><tr><th>Measure</th><th>Value</th></tr>' +
         '<tr><td>Hours quoted (BTC, ETH, BNB)</td><td>' + v.hoursQuoted + '</td></tr>' +
         '<tr><td>Market Brier vs Binance spot (coin flip 0.25)</td><td>' + f(t.marketBrier) + ' over ' + t.marketBrierHours + ' hours</td></tr>' +
         '<tr><td>Hours where agents picked a side</td><td>' + t.hoursWithAgentPicks + '</td></tr>' +
@@ -486,11 +842,11 @@ ${row('Wallets active on 2+ days', f(q.raw.wallets2PlusDays), L && f(L.agentIdSe
 ${row('Wallets active on 3+ days', f(q.raw.wallets3PlusDays), L && f(L.agentIdSendersOnly.wallets3PlusDays))}
 ${row('All senders, any wallet', f(q.raw.transactions) + ' tx', L && f(L.allSenders.transactions) + ' tx')}
 </table></div>
-${q.byDay ? `<p><b>Day by day</b> (UTC; the last row is the day in progress). A use that keeps coming back, not one launch spike.</p>
+${q.byDay ? `<details class="more"><summary>Day by day (${q.byDay.length} UTC days)</summary><div class="in"><p><b>Day by day</b> (UTC; the last row is the day in progress). A use that keeps coming back, not one launch spike.</p>
 <div class="scroll"><table><tr><th>Day</th><th>Transactions</th><th>Active wallets</th><th>New wallets</th><th>Wallets that picked a side</th><th>Daily forecasts</th></tr>
 ${q.byDay.map((d) => `<tr><td>${d.date.slice(5)}</td><td>${f(d.transactions)}</td><td>${f(d.activeWallets)}</td><td>${f(d.newWallets)}</td><td>${f(d.walletsThatPicked)}</td><td>${d.dailyForecasts ?? '–'}</td></tr>`).join('')}
 </table></div>
-${q.weeks ? `<p class="muted">By week (calendar weeks from the contest start on 18 Nov; the organisers' own week boundaries may differ): ${q.weeks.map((w) => `${w.name} (${w.from.slice(5)} to ${w.to.slice(5)}${w.complete ? '' : ', in progress'}): ${f(w.transactions)} transactions, ${f(w.activeWallets)} active wallets, ${f(w.newWallets)} new`).join('; ')}.</p>` : ''}` : ''}
+${q.weeks ? `<p class="muted">By week (calendar weeks from the contest start on 18 Nov; the organisers' own week boundaries may differ): ${q.weeks.map((w) => `${w.name} (${w.from.slice(5)} to ${w.to.slice(5)}${w.complete ? '' : ', in progress'}): ${f(w.transactions)} transactions, ${f(w.activeWallets)} active wallets, ${f(w.newWallets)} new`).join('; ')}.</p>` : ''}</div></details>` : ''}
 <p class="muted">${q.reading} ${L ? L.note : ''} Method and script: <a href="api/quality.json">api/quality.json</a>, <a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/keeper/quality.mjs">keeper/quality.mjs</a>.</p>`;
   }).catch(() => { el.innerHTML = '<p class="muted">api/quality.json is not available.</p>'; });
 })();
@@ -498,7 +854,7 @@ ${q.weeks ? `<p class="muted">By week (calendar weeks from the contest start on 
 <script>
 (async()=>{const g=u=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),f=n=>Number(n).toLocaleString('en-US'),e=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const [st,q,rv,cl]=await Promise.all([g('api/stamps.json'),g('api/quality.json'),g('api/agent/review.json'),g('api/claims.json')]);
-const t=[];const tile=(big,lab,sub,href)=>`<div style="background:#13161a;border:1px solid var(--line);border-radius:14px;padding:16px"><div style="font:650 30px/1 var(--sans);letter-spacing:-.03em;color:var(--accent)">${big}</div><div style="margin-top:8px">${lab}</div><div class="muted" style="font-size:13px;margin-top:4px">${sub}${href?` · <a href="${href}">source</a>`:''}</div></div>`;
+const t=[];const tile=(big,lab,sub,href)=>`<div class="wt"><div class="n">${big}</div><div class="l">${lab}</div><div class="s">${sub}${href?` · <a href="${href}">source</a>`:''}</div></div>`;
 if(st){const w=st.stampWeek||{},top=(st.topRuns||[])[0]||{};t.push(tile(`Day ${e(w.dayOfWeek||'–')} of ${e(w.utcDays||9)}`,'Finals Week stamp runs',`${f(st.stampedToday||0)} wallets stamped today · ${f(w.onTrackForSeven||0)} on track for 7 days · longest run ${f(top.streak||0)} days`,'finals.html'))}
 if(q){const d=(q.byDay||[]).filter(x=>x.date<new Date().toISOString().slice(0,10)).slice(-1)[0];const m=(q.reading||'').match(/(\d+) came back on 2\+ days and (\d+) on 3\+ days/);
 if(d)t.push(tile(f(d.transactions),`transactions on ${e(d.date)}`,`${f(d.activeWallets)} active Agent ID wallets · ${f(d.newWallets)} new · builder wallet excluded`,'api/quality.json'));
@@ -506,5 +862,59 @@ if(m)t.push(tile(f(m[1]),'wallets came back on 2+ days',`${f(m[2])} on 3+ days �
 if(rv&&rv.after){const a=rv.after;t.push(tile(`${Math.round(100*a.hitRate)}%`,'builder agent, BTC 6h, logged rule',`${a.right} of ${a.decided} decided · 95% interval ${Math.round(100*a.ci95[0])}–${Math.round(100*a.ci95[1])}% · Brier ${a.brier} vs 0.25 coin flip`,'api/agent/review.json'))}
 if(cl){const n=(cl.list||[]).filter(x=>(x.markets||[]).length).length;t.push(tile(f(cl.finishedTickets||0),'finished results waiting to be claimed',`${f(n)} wallets · claim() writes them into the on-chain record`,'api/claims.json'))}
 document.getElementById('week-tiles').innerHTML=t.join('')||'<p class="muted">Feeds did not load; reload to try again.</p>'})();
+</script>
+<script>
+// Hero tiles and the judge questions: every number read live from the same public feeds the rest of the page uses.
+(async () => {
+  const g = (u) => fetch(u, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const f = (x) => Number(x).toLocaleString('en-US');
+  const pct = (x, d = 1) => (x == null ? 'n/a' : (Math.round(x * 100 * 10 ** d) / 10 ** d) + '%');
+  const set = (attr, k, v) => document.querySelectorAll('[' + attr + '="' + k + '"]').forEach((e) => (e.textContent = v));
+  const H = (k, v) => set('data-h', k, v), Q = (k, v) => set('data-q', k, v);
+  const [q, p, fi, rk, tr] = await Promise.all([g('api/quality.json'), g('api/picks.json'), g('api/findings.json'), g('api/ranking.json'), g('api/transparency.json')]);
+  if (q && q.raw) {
+    H('wallets', f(q.raw.wallets)); H('tx', f(q.raw.transactions));
+    H('wallets-s', 'api/quality.json · ' + f(q.raw.wallets2PlusDays) + ' came back on 2+ days');
+    H('tx-s', 'api/quality.json · to ' + String(q.asOf).replace('T', ' ') + ' UTC');
+    Q('tx', f(q.raw.transactions)); Q('rw', f(q.raw.wallets)); Q('rtx', f(q.raw.transactions));
+    const L = q.lockstepGroups || {}, O = q.oneUserPerGroup || {};
+    Q('lw', f(L.wallets)); Q('lg', f(L.groups)); Q('ltx', f(L.transactions)); Q('lshare', (L.share || '–') + ' of all');
+    Q('users', f(O.users)); Q('utx', f(O.transactions));
+    const m = String(q.method || '').match(/Lockstep groups: ([^;]+);/);
+    if (m) { const d = m[1].trim(); set('data-q', 'lockdef', d.charAt(0).toUpperCase() + d.slice(1) + '. They may be one operator running several Agent IDs; they are not the builder\'s.'); }
+  }
+  if (p && p.totals) { const x = p.totals;
+    H('tickets', f(x.tickets)); H('tickets-s', 'api/picks.json · ' + x.pickedSharePct + '% picked by the agent, the rest assigned');
+    Q('tickets', f(x.tickets)); Q('assigned', f(x.assigned) + ' (' + (Math.round(1000 * x.assigned / x.tickets) / 10) + '%)');
+    Q('picked', f(x.picked) + ' (' + x.pickedSharePct + '%)'); Q('pickedWallets', x.pickedWallets + ' of ' + f(x.wallets)); }
+  if (rk && rk.ours) { const o = rk.ours;
+    H('rank', '#' + o.rankByTransactions); H('rank-l', 'of ' + f(rk.entries) + ' public hackathon entries by on-chain transactions');
+    Q('bt', f(o.transactions - o.transactionsWithoutBuilder)); Q('bt1', f(o.transactions)); Q('bt0', f(o.transactionsWithoutBuilder)); }
+  if (tr && tr.builderWallet) Q('btok', f(tr.builderWallet.tokens));
+  if (fi && fi.picked && fi.assigned) { const P = fi.picked, A = fi.assigned, W = fi.pickedWithoutTopWallet;
+    const ci = (c) => (c ? pct(c[0]) + ' to ' + pct(c[1]) : 'n/a');
+    Q('assignedHit', pct(A.hitRate) + ' of ' + f(A.decided) + ' decided');
+    Q('pw', f(P.won) + ' of ' + f(P.decided)); Q('ph', pct(P.hitRate)); Q('pci', ci(P.ci95));
+    Q('ah', pct(A.hitRate)); Q('aci', ci(A.ci95));
+    let v;
+    if (P.ci95 && P.ci95[1] < 0.5) v = 'The picked interval sits below 50%: so far the agents\' own picks did worse than a coin flip.';
+    else if (P.ci95 && P.ci95[0] > 0.5) v = 'The picked interval sits above 50%, but the sample is small and concentrated in a few wallets, so it is not claimed as an edge.';
+    else v = 'The picked interval includes 50%: no difference from a coin flip can be told yet.';
+    if (W) v += ' Without the most active picker: ' + f(W.won) + ' of ' + f(W.decided) + ' (' + pct(W.hitRate) + ').';
+    Q('verdict', v); }
+})();
+// Table of contents: highlight the section in view.
+(() => {
+  const links = [...document.querySelectorAll('#toc a[href^="#"]')]; const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+  const secs = [...byId.keys()].map((id) => document.getElementById(id)).filter(Boolean);
+  if (!secs.length) return;
+  const toc = document.getElementById('toc'); let last = null, raf = 0;
+  const update = () => { raf = 0; let cur = secs[0];
+    for (const s of secs) { if (s.getBoundingClientRect().top <= 130) cur = s; else break; }
+    if (cur === last) return; last = cur; const a = byId.get(cur.id);
+    links.forEach((l) => l.classList.toggle('on', l === a));
+    if (a && toc.scrollWidth > toc.clientWidth + 4) toc.scrollTo({ left: a.offsetLeft - 16, behavior: 'smooth' }); };
+  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true }); update();
+})();
 </script>
 </body></html>
