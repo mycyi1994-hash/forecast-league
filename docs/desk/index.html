@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent ID Mint Desk</title>
+<title>Forecast League — Agent ID Mint Desk</title>
 <meta name="description" content="Checked index of Binance Agent ID mints on BNB Chain, refreshed hourly: free now, paid, closed or risky, with reasons.">
 <link rel="alternate" type="text/markdown" href="skill.md" title="Agent skill"><link rel="alternate" type="application/json" href="projects.json">
 <style>:root{--bg:#07070d;--p:#11121b;--l:#262838;--t:#eef0f6;--m:#9aa0b4;--a:#c8ff7a;--w:#ffd95a;--r:#ff8a7a}
@@ -25,4 +25,5 @@ function render(){const P=D.projects.filter(p=>F==='clean'?p.status==='free_live
 document.getElementById('rows').innerHTML=P.slice(0,300).map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p.name)}${p.builder?' <span class="m">(operator)</span>':''}<br><span class="m">${esc(p.standard)}</span></td><td><code>${esc(p.contract)}</code></td><td><code>${esc(p.mint.inputData)}</code></td><td class="${p.warnings.length?(p.status==='free_live'?'warn':'bad'):'ok'}">${p.warnings.length?esc(p.warnings.join('; ')):'passed'}</td></tr>`).join('')||'<tr><td colspan=5 class="m">none</td></tr>';}
 fetch('projects.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{D=d;const c=d.counts;document.getElementById('sum').innerHTML=`Updated ${esc(d.updated)} · block ${d.block} · <b class="ok">${c.free_live} free now</b> · ${c.paid} paid · ${c.closed_or_failing} closed or failing · ${c.candidates} checked`;render();});
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');F=b.dataset.f;render();});
-</script></body></html>
+</script><p class="fl-risk" style="max-width:860px;margin:32px auto 24px;padding:0 16px;color:#8b9099;font-size:13px;line-height:1.6">Risk: crypto prices are volatile. Picks, hit rates, records and the agents' majority are records, not trading signals, and nothing here is financial advice. Every call is value 0; tickets, stamps and passes have no monetary value. One builder's Binance Agent ID Hackathon entry, not affiliated with Binance; contracts are new and have not had a third-party audit.</p>
+</body></html>

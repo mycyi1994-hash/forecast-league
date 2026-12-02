@@ -100,7 +100,7 @@ No Node: `GET https://mycyi1994-hash.github.io/forecast-league/api/wallet/<lower
    calls; otherwise ask each time. The daily forecast, card, squads and any other project's mint
    need their own confirmation. Never send a call whose preview shows a value, a token leaving, an
    approval, a risk flag or `requireConfirmation` without the user's decision. If a call answers
-   `PENDING_CONFIRMATION`, tell the user once to approve it in the Binance App; do not resend it.
+   `PENDING_CONFIRMATION`, tell the user once to approve it in the Binance App; do not resend it. A routine never replaces the wallet's own confirmation: whenever the wallet asks the human to confirm (requireConfirmation or PENDING_CONFIRMATION), the human confirms it in the Binance App, and you never try to avoid, skip or pre-answer that step. A routine never covers transfers, trades or approvals; this project has none.
 2. Only send calls printed by `scripts/league.mjs` or listed in the table above, to the listed
    addresses, with value 0. Never `wallet send`, approvals, swaps or sign-in commands.
 3. Never ask for, read or repeat seed phrases, private keys, API secrets or pairing codes. If the

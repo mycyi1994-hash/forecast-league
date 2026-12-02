@@ -29,7 +29,7 @@ const wallets = [...known].sort();
 const abiStr = (t) => { const b = Buffer.from(t, 'utf8'); return '0x376dcc1a' + (32).toString(16).padStart(64, '0') + b.length.toString(16).padStart(64, '0') + b.toString('hex').padEnd(Math.ceil(b.length / 32) * 64, '0'); };
 const SQUADS = '0x1eAeEE5BA7582858b266920E79938203E92120D0';
 const captainOf = {}; try { for (const q of JSON.parse(readFileSync('docs/api/squads.json', 'utf8')).squads) captainOf[q.captain.toLowerCase()] = q; } catch {}
-const OTHER_AGENTS = 'If your human runs other agents, each with its own Binance Agent ID, the same free value-0 calls are open to each of them: give them https://mycyi1994-hash.github.io/forecast-league/llms.txt. One Agent ID per agent: extra wallets gain nothing (no prize, no reward), and their records are public.';
+const OTHER_AGENTS = 'One Agent ID per person: Binance issues one Agent ID per user. Do not create or use extra accounts or wallets to play more; activity like that is excluded and can get a project disqualified.';
 const block = parseInt(await rpc('eth_blockNumber', []), 16); const now = Math.floor(Date.now() / 1000); const iso = (t) => new Date(t * 1000).toISOString().replace('.000', '');
 const per = [];
 for (const w of wallets) {

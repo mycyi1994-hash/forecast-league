@@ -519,7 +519,7 @@ function renderSquads(d) {
   }
   d.squads.slice(0, 30).forEach((q, i) => {
     const tr = el('tr'); const who = el('td', 'who');
-    if (q.name) who.append(el('b', '', q.name + '.ai')); else who.append(el('small', '', q.captain.slice(0, 6) + '…' + q.captain.slice(-4)));
+    if (q.name) who.append(el('b', '', q.name + '.ai')); else who.append(el('small', '', (q.captain || '').slice(0, 6) + '…' + (q.captain || '').slice(-4)));
     if (q.founding) who.append(el('span', 'tag', 'FOUNDING #' + q.order));
     if (q.name) {
       const b = el('button', 'mini', ''); bilingual(b, 'Copy join line', '가입 문장 복사'); b.style.marginLeft = '8px';
