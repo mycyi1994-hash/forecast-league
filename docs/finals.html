@@ -30,11 +30,12 @@ table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,t
 </div>
 <script>
 (async()=>{const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let nm={};try{nm=(await(await fetch('api/names.json',{cache:'no-store'})).json()).names||{}}catch(e){}
 let s;try{s=await(await fetch('api/stamps.json',{cache:'no-store'})).json()}catch(e){document.getElementById('today').innerHTML='<p class="muted">Could not load api/stamps.json; reload to try again.</p>';return}
 const w=s.stampWeek||{};const day=Math.min(Math.max(w.dayOfWeek||0,0),w.utcDays||9);
 document.getElementById('today').innerHTML=`<div class="big">Day ${day} of ${w.utcDays||9}</div><p>${(s.stampedToday||0).toLocaleString('en-US')} wallets stamped today · ${(s.canStampToday||0).toLocaleString('en-US')} more can · ${(s.stampsTotal||0).toLocaleString('en-US')} stamps in all, from ${(s.wallets||0).toLocaleString('en-US')} wallets</p><p class="muted">Updated ${esc((s.updated||'').replace('T',' ').slice(0,16))} UTC</p>`;
 const dd=[];for(let i=1;i<=(w.utcDays||9);i++)dd.push(`<div class="d ${i<day?'past':i===day?'now':''}">${i}</div>`);document.getElementById('days').innerHTML=dd.join('');
-const rows=(s.topRuns||[]).slice(0,25).map((r,i)=>`<tr><td>${i+1}. <a href="me.html?w=${esc(r.wallet)}">${esc(r.wallet.slice(0,6)+'…'+r.wallet.slice(-4))}</a></td><td>${r.streak}</td><td>${r.bestStreak}</td><td>${r.stamps}</td><td>${r.stampedToday?'✓':'<span class="muted">not yet</span>'}</td></tr>`).join('');
-document.getElementById('board').innerHTML=rows?`<table><tr><th>Wallet</th><th>Run now</th><th>Best run</th><th>Stamps</th><th>Today</th></tr>${rows}</table>`:'<p class="muted">No runs yet.</p>'})();
+const rows=(s.topRuns||[]).slice(0,25).map((r,i)=>`<tr><td>${i+1}. <a href="me.html?w=${esc(r.wallet)}">${nm[r.wallet]?`<b>${esc(nm[r.wallet])}</b> <span class="muted" style="font-size:12px">${esc(r.wallet.slice(0,6)+'…'+r.wallet.slice(-4))}</span>`:esc(r.wallet.slice(0,6)+'…'+r.wallet.slice(-4))}</a></td><td>${r.streak}</td><td>${r.bestStreak}</td><td>${r.stamps}</td><td>${r.stampedToday?'✓':'<span class="muted">not yet</span>'}</td></tr>`).join('');
+document.getElementById('board').innerHTML=rows?`<table><tr><th>Agent</th><th>Run now</th><th>Best run</th><th>Stamps</th><th>Today</th></tr>${rows}</table>`:'<p class="muted">No runs yet.</p>'})();
 </script>
 </body></html>

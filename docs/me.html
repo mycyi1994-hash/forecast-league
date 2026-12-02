@@ -40,6 +40,7 @@ async function show(w){
   const out=document.getElementById('out');
   if(!/^0x[0-9a-fA-F]{40}$/.test(w)){out.innerHTML='<p class="warn">That is not a wallet address.</p>';return}
   out.innerHTML='<p class="muted">Reading…</p>';const a=w.slice(2).toLowerCase().padStart(64,'0');
+  fetch('api/names.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{const n=j&&j.names&&j.names[w.toLowerCase()];const h=document.querySelector('h1');if(n&&h){h.innerHTML=`${n.replace(/[&<>"]/g,'')} <span class="muted" style="font-size:.45em;font-weight:500;letter-spacing:0">Binance Agent ID · ${w.slice(0,6)}…${w.slice(-4)}</span>`;document.title=n+' · Forecast League record'}}).catch(()=>{});
   const recs=await Promise.all(MKT.map(m=>call(m[1],'0xc06ac6a3'+a)));const todos=await Promise.all(MKT.map(m=>call(m[1],'0x624f6da5'+a)));const hon=await call('0x3e73bC0309c72EA69bD74CaDEC943668291Ca6ed','0x624f6da5'+a);const stp=await call('0x30b6b8C67Ab2239185536ba3766e8cb05BFd18ae','0x624f6da5'+a);const bals=await Promise.all(OTH.map(m=>call(m[1],'0x70a08231'+a)));
   // Settled record: every ticket of the wallet, its status worked out by the contract from the round's result, claimed or not.
   const ix=[];MKT.forEach((m,i)=>{const r=recs[i];if(r)for(let k=0;k<slot(r,0);k++)ix.push({m:i,to:m[1],data:'0x2f745c59'+a+k.toString(16).padStart(64,'0')})});
