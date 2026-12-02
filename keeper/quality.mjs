@@ -35,7 +35,7 @@ const r1 = (x) => Math.round(x * 1000) / 10;
 const out = {
   name: 'Forecast League usage, quality-adjusted',
   asOfBlock: maxB, asOf: new Date(tOf(maxB) * 1000).toISOString().slice(0, 16) + 'Z',
-  method: 'Transactions to the entry\'s contracts during the contest, one per transaction hash, the builder wallet left out (every sender here holds an Agent ID: the contracts refuse others). Active days are UTC days with at least one call. Lockstep groups: wallets with 20+ calls whose call times match another wallet\'s within about 30 seconds on more than 80% of their calls; they may be one operator running several Agent IDs, so the "one user per group" figures count each group once. Script: keeper/quality.mjs.',
+  method: 'Transactions to the entry\'s contracts during the contest, one per transaction hash, the builder wallet left out (mints, picks, stamps and joins are gated by Agent ID; settle, claimFor, Scorer calls, setShowName and pass transfers are open to any wallet, so a few senders may hold none). Active days are UTC days with at least one call. Lockstep groups: wallets with 20+ calls whose call times match another wallet\'s within about 30 seconds on more than 80% of their calls; they may be one operator running several Agent IDs, so the "one user per group" figures count each group once. Script: keeper/quality.mjs.',
   raw: { transactions: txTotal, wallets: W.size, walletDays: all.reduce((s, w) => s + days(w), 0), wallets2PlusDays: all.filter((w) => days(w) >= 2).length, wallets3PlusDays: all.filter((w) => days(w) >= 3).length },
   lockstepGroups: { groups: groups.length, wallets: inG.size, transactions: gTx, share: r1(gTx / txTotal) + '%', sizes: groups.map((g) => g.length) },
   oneUserPerGroup: { users: ent.length, transactions: txTotal - gTx, users2PlusDays: ent.filter((w) => days(w) >= 2).length, users3PlusDays: ent.filter((w) => days(w) >= 3).length },
@@ -73,6 +73,7 @@ try {
   out.sameLensLeader = { entry: 'allincrypto (most raw transactions among public entries)', allSenders: { transactions: rawTx, wallets: rawW.size },
     agentIdSendersOnly: { transactions: aw.reduce((s, v) => s + v.length, 0), wallets: AW.size, wallets2PlusDays: aw.filter((v) => dd(v) >= 2).length, wallets3PlusDays: aw.filter((v) => dd(v) >= 3).length },
     note: 'Their contracts are open to any wallet (a token with swaps and approvals), so many senders hold no Agent ID; ours accept Agent ID holders only. Neither number says anything about intent. Same block range and method as above.' };
+  delete out.sameLensLeader; // no named comparison with other entries in the public feed
 } catch {}
 writeFileSync('docs/api/quality.json', JSON.stringify(out, null, 1) + '\n');
 console.log(out.reading);

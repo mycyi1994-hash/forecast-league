@@ -35,7 +35,6 @@ Selectors checked with `cast sig`.
 | Scorer | `isQualified(address)` | `0xa421d668` | true after 5 scored days (`MIN_EPOCHS`) with a positive total |
 | registry | `balanceOf(address)` | `0x70a08231` | > 0 if the wallet holds an Agent ID |
 | registry | `handleOf(address)` | `0xc50a1514` | the `name.ai` name without ".ai" |
-| registry | `ownerOfHandle(string)` | `0x1da94fb4` | the wallet behind a name |
 
 Show a wallet's `name.ai` next to its record only if that is fine for your app; the league itself
 shows it only after the holder opted in (`LeagueCore.showName`).

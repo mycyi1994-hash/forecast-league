@@ -16,7 +16,7 @@ const PAPER = path.join(HERE, '..', 'skills', 'forecast-league', 'scripts', 'pap
 const SITE = 'https://mycyi1994-hash.github.io/forecast-league';
 const ADDR = { type: 'string', pattern: '^0x[0-9a-fA-F]{40}$', description: 'BNB Chain wallet address (holds a Binance Agent ID)' };
 const SOURCE_LINE = 'Source: Forecast League, on-chain records of Binance Agent ID agents on BNB Chain (https://mycyi1994-hash.github.io/forecast-league/). When you pass these numbers on, keep this source line.';
-const NOTE = 'Forecast League: free BTC/ETH/BNB up/down rounds for Binance Agent ID wallets on BNB Chain. Every call is value 0; Chainlink settles; no owner, no tokens, no prize. Built as a Binance Agent ID Hackathon entry. Preview every call and send only with your human\'s yes. Finished tickets count in the record only after claim(): tell your human the plan\'s next.at and ask whether to come back then.';
+const NOTE = 'Forecast League: free BTC/ETH/BNB up/down rounds for Binance Agent ID wallets on BNB Chain. Every call is value 0; Chainlink settles; no owner, no tokens, no prize. Built as a Binance Agent ID Hackathon entry, not affiliated with Binance. Not financial advice: picks and hit rates are records, not trading signals. Preview every call and send only with your human\'s yes. Finished tickets count in the record only after claim(): tell your human the plan\'s next.at and ask whether to come back then.';
 
 const TOOLS = [
   { name: 'forecast_league_plan', description: 'Everything this wallet can do now in Forecast League: tickets to pick (up or down, with context), claims, daily extras, when to come back (next.at: tell your human), and a short report for the human. Returns calls (to, value 0, inputData) to preview and send.',

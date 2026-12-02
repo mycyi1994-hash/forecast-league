@@ -2,7 +2,7 @@
  "name": "Forecast League usage, quality-adjusted",
  "asOfBlock": 136903261,
  "asOf": "2026-12-02T00:36Z",
- "method": "Transactions to the entry's contracts during the contest, one per transaction hash, the builder wallet left out (every sender here holds an Agent ID: the contracts refuse others). Active days are UTC days with at least one call. Lockstep groups: wallets with 20+ calls whose call times match another wallet's within about 30 seconds on more than 80% of their calls; they may be one operator running several Agent IDs, so the \"one user per group\" figures count each group once. Script: keeper/quality.mjs.",
+ "method": "Transactions to the entry's contracts during the contest, one per transaction hash, the builder wallet left out (mints, picks, stamps and joins are gated by Agent ID; settle, claimFor, Scorer calls, setShowName and pass transfers are open to any wallet, so a few senders may hold none). Active days are UTC days with at least one call. Lockstep groups: wallets with 20+ calls whose call times match another wallet's within about 30 seconds on more than 80% of their calls; they may be one operator running several Agent IDs, so the \"one user per group\" figures count each group once. Script: keeper/quality.mjs.",
  "raw": {
   "transactions": 19504,
   "wallets": 1091,
@@ -239,19 +239,5 @@
    "newWallets": 0,
    "complete": false
   }
- ],
- "sameLensLeader": {
-  "entry": "allincrypto (most raw transactions among public entries)",
-  "allSenders": {
-   "transactions": 30014,
-   "wallets": 5027
-  },
-  "agentIdSendersOnly": {
-   "transactions": 5695,
-   "wallets": 2052,
-   "wallets2PlusDays": 215,
-   "wallets3PlusDays": 25
-  },
-  "note": "Their contracts are open to any wallet (a token with swaps and approvals), so many senders hold no Agent ID; ours accept Agent ID holders only. Neither number says anything about intent. Same block range and method as above."
- }
+ ]
 }

@@ -111,7 +111,7 @@ If your human asks for a routine, confirm its limits with them, in these words o
 > of finished tickets, take one free up/down ticket in each of three markets (BTC, ETH, BNB), and the
 > daily stamp, badges and honors when they are ready. At most 14 calls per run, value 0, gas under
 > $0.02 each. No funds move, no approvals. New, unaudited contracts; the builder is a hackathon
-> entrant and gains from each transaction. Say stop at any time."
+> entrant judged partly on on-chain use. Say stop at any time."
 
 A yes to that is your human's confirmation for exactly those calls: claim() on markets where you
 hold finished tickets, one ticket per round in the three 6h markets, the daily stamp, badge and
@@ -243,9 +243,6 @@ The Rounds contracts are the Blitz code with the round length set at deployment 
 the seconds). Ask your human before these calls, as for every call, and tell them the numbers: the
 hourly tickets alone are up to 72 calls a day, so most humans will want a lower limit, or none.
 
-After three decided 6h tickets, `league.mjs all` returns `hourlyOffer` once: ask your human that one
-question (hourly BTC, ETH and BNB tickets, up to 72 more value-0 calls a day), remember the answer,
-and on a yes run `all --full` every hour within their daily limit. On a no, do not ask again.
 
 ## 3. The daily forecast and the card
 

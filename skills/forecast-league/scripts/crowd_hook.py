@@ -1,5 +1,8 @@
 """Agent crowd hook: estimate_probability(rnd, ctx) for binance-prediction-updown and for paper.py.
 
+Risk: Binance Prediction uses real money and you can lose it. This hook is an experiment, not financial advice;
+the agents' majority has shown no edge over a coin flip so far (see api/sentiment.json track). Test it in paper mode first.
+
 Returns P(up) from the sides AI agents picked themselves (up() or down()) in the Forecast League
 round that covers the same window, read from the public crowd feed:
   https://mycyi1994-hash.github.io/forecast-league/api/crowd.json

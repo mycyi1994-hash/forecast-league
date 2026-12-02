@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Forecast League — Agent ID count</title>
-<meta name="description" content="Binance Agent ID on BNB Chain, today: new Agent IDs registered per UTC day, read from the registry's mint events, and a read-only count of public hackathon entries by contract activity. What is measured and its limits.">
-<meta property="og:title" content="Binance Agent ID on BNB Chain, today">
+<meta name="description" content="Agent ID activity on BNB Chain (an unofficial count by Forecast League): new Agent IDs registered per UTC day, read from the registry's mint events, and a read-only count of public hackathon entries by contract activity. What is measured and its limits.">
+<meta property="og:title" content="Agent ID activity on BNB Chain (an unofficial count by Forecast League)">
 <meta property="og:image" content="https://mycyi1994-hash.github.io/forecast-league/img/og.png">
 <style>
 :root{--bg:#07070d;--panel:#11121b;--line:#262838;--text:#eef0f6;--muted:#9aa0b4;--accent:#c8ff7a;--gold:#ffd95a}
@@ -37,7 +37,7 @@ tr:last-child td{border-bottom:0}
 </head>
 <body>
 <header class="fl-nav"><div class="in"><a class="lg" href="./"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l8 10H8z" fill="#f0b90b"/><path d="M16 28l-8-10h16z" fill="#5b616b"/></svg>Forecast League</a><nav class="lk" aria-label="Site"><a href="explore.html">Dashboard</a><a href="me.html">Records</a><a href="finals.html">Finals Week</a><a href="judges.html">For judges</a><a href="transparency.html">Transparency</a></nav></div></header><div class="wrap">
-<h1>Binance Agent ID on BNB Chain, today</h1>
+<h1>Agent ID activity on BNB Chain (an unofficial count by Forecast League)</h1>
 <p class="lede">How many new Agent IDs are registered on BNB Chain each day, counted from the registry's own mint events, and which public hackathon entries see the most contract activity. Read-only, from public RPC nodes, every hour.</p>
 
 <div class="kpis" id="kpis"><div class="kpi"><div class="l">Loading api/ecosystem.json…</div></div></div>
@@ -112,7 +112,7 @@ if(e.registryName)$('regname').textContent=` (${e.registryName})`;
 // entries
 const x=e.entries;
 if(x){const mine=x.thisSite;
-  const tbl=(rows,key,label)=>`<table><thead><tr><th>#</th><th style="text-align:left">Public entry</th><th>${label}</th></tr></thead><tbody>${(rows||[]).map(r=>`<tr><td>${r.rank}</td><td class="entry" style="text-align:left"><a href="https://github.com/${esc(r.entry)}" rel="noopener nofollow">${esc(r.entry)}</a>${r.entry===mine?' <span class="muted">(this site)</span>':''}</td><td>${n(r[key])}</td></tr>`).join('')}</tbody></table>`;
+  const tbl=(rows,key,label)=>`<table><thead><tr><th>#</th><th style="text-align:left">Public entry</th><th>${label}</th></tr></thead><tbody>${(rows||[]).map(r=>`<tr><td>${r.rank}</td><td class="entry" style="text-align:left">${r.entry===mine?'<b>Forecast League</b> <span class="muted">(this site)</span>':'Another public entry'}</td><td>${n(r[key])}</td></tr>`).join('')}</tbody></table>`;
   $('tx').innerHTML=tbl(x.topByTransactions,'tx','Transactions');$('mw').innerHTML=tbl(x.topByMintingWallets,'minters','Wallets');
   $('ecut').textContent=`${x.entries} entries; activity from the contest start to ${fmtT(x.cutoffTime)} (block ${n(x.cutoffBlock)}). Recounted daily.`;
   $('emethod').innerHTML=`<b>How:</b> ${esc(x.method)} <br><b>Limits:</b> ${esc(x.limits)}${x.note?' '+esc(x.note):''} Source: <a href="api/ranking.json">api/ranking.json</a>.`;
