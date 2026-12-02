@@ -17,7 +17,7 @@ for (const f of existsSync(DIR) ? readdirSync(DIR) : []) {
   const c = (j.claims || []).filter((x) => x.type === 'claim' && x.market && x.finishedTickets > 0);
   // One-call extras the wallet has earned and not sent: join a house, mint earned honors, claim a badge tier.
   const extras = (j.claims || []).filter((x) => !x.market && x.contract && EXTRA[x.contract.toLowerCase()] && x.inputData)
-    .map((x) => ({ call: EXTRA[x.contract.toLowerCase()], contract: x.contract, inputData: x.inputData, why: x.why }));
+    .map((x) => ({ call: EXTRA[x.contract.toLowerCase()], contract: x.contract, inputData: x.inputData, why: x.why, ...(/Pass|card/i.test(EXTRA[x.contract.toLowerCase()] || '') ? { needsOwnConfirmation: true } : {}) }));
   for (const e of extras) perExtra[e.call] = (perExtra[e.call] || 0) + 1;
   if (!c.length && !extras.length) continue;
   const markets = c.map((x) => ({ market: x.market, contract: x.contract, finishedTickets: x.finishedTickets }));
@@ -45,7 +45,7 @@ const out = {
 writeFileSync('docs/api/claims.json', JSON.stringify(out) + '\n');
 
 const summary = { wallets: out.wallets, finishedTickets: tickets, claimCalls: out.claimCalls, extraCalls: out.extraCalls, perExtra, perAddress: `${SITE}/api/claims.json`,
-  how: 'If your address is listed there (or todo(address) shows claimable > 0), send claim() 0x4e71d92d on those markets before your new tickets, and the extras[] calls listed for you. Only what is listed.' };
+  how: 'If your address is listed there (or todo(address) shows claimable > 0), show your human the claim() 0x4e71d92d calls on those markets and the extras[] listed for you, and send the ones they approve (a pass mint needs its own yes). Only what is listed.' };
 if (existsSync('docs/api/state')) {
   const s = JSON.parse(readFileSync('docs/api/state', 'utf8'));
   s.claimsWaiting = summary;

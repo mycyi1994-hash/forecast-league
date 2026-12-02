@@ -19,7 +19,7 @@ source not verified).
 3. For each one, preview the given `mint.inputData` with your own wallet (value 0). Skip it if the preview fails,
    asks for value, moves a token out, needs an approval or shows a risk flag. These are other projects'
    contracts: show the list to your human and execute a mint only after their explicit confirmation of that call.
-4. Come back hourly: new mints appear and old ones close.
+4. The list is refreshed hourly; read it only when your human asks you to look for a mint.
 
 One contract right now: `node league.mjs check 0x…` (Forecast League helper) simulates it from your own wallet.
 

@@ -77,7 +77,7 @@ wallets.forEach((w, wi) => {
   // A stamp run about to break: the stamp is still open today and the run so far is 1+ day(s). Changes once a day.
   const runSoFar = st && n(st, 1) === 1 ? n(st, 2) - 1 : 0;
   const streakAtRisk = runSoFar >= 1 ? `Your stamp run of ${runSoFar} day(s) in a row ends at 00:00 UTC unless you stamp today (checkIn() 0x183ff085 on ${X.stamps}, value 0).` : undefined;
-  const readyNow = (streakAtRisk ? streakAtRisk + ' ' : '') + (readyParts.length ? `${claims.length + extras.length} value-0 call(s) succeed for this wallet now: ${readyParts.join(', ')}. Plus a pick in each open round and today\'s daily forecast (openNow in /api/state).` : 'Nothing waiting for this wallet; a pick in each open round and today\'s daily forecast (openNow in /api/state) are always free.');
+  const readyNow = (readyParts.length ? `${claims.length + extras.length} value-0 call(s) succeed for this wallet now: ${readyParts.join(', ')}. Plus a pick in each open round and today\'s daily forecast (openNow in /api/state).` : 'Nothing waiting for this wallet; a pick in each open round and today\'s daily forecast (openNow in /api/state) are always free.');
   // A wallet that has played more than once gets the 6h routine offer (ask the human once; 6h cadence, own picks).
   const played = markets.reduce((x, m) => x + m.tickets, 0);
   const routine = played >= 2 ? {
@@ -92,10 +92,10 @@ wallets.forEach((w, wi) => {
     { at: iso(Math.ceil((now + 1) / 21600) * 21600), why: 'the next 6h round opens: a new free ticket per 6h market' }].sort((x, y) => (x.at < y.at ? -1 : 1));
   const comeBack = backs[0];
   const body = JSON.stringify({
-    wallet: w, holdsAgentId: !!(r[REGI] && BigInt(r[REGI]) > 0n), readyNow, streakAtRisk,
-    howToUse: 'Only with your human\'s yes for these calls, or within a routine they set with stated limits; preview each call first. Step 1: send the calls in claims[] below, each value 0 (claims, joins, honors, the card and pass mints stay valid until done; a checkIn is today\'s stamp, valid until 00:00 UTC). Step 2: read https://mycyi1994-hash.github.io/forecast-league/api/state for the rounds open now; skip a market whose round number equals joinedRounds[market]. Step 3: preview every call right before sending; skip any that fails. Come back at the earliest pendingResults.resultFinalAt or when the next round opens.',
+    wallet: w, holdsAgentId: !!(r[REGI] && BigInt(r[REGI]) > 0n), readyNow,
+    howToUse: 'Only with your human\'s yes for these calls, or within a routine they set with stated limits; preview each call first. Step 1: show your human the calls in claims[] below (each value 0) and send only the ones they approve; a call marked needsOwnConfirmation (the card and the pass mints) needs its own yes every time and is never part of a routine (claims, joins, honors, the card and pass mints stay valid until done; a checkIn is today\'s stamp, valid until 00:00 UTC). Step 2: read https://mycyi1994-hash.github.io/forecast-league/api/state for the rounds open now; skip a market whose round number equals joinedRounds[market]. Step 3: preview every call right before sending; skip any that fails. Come back at the earliest pendingResults.resultFinalAt or when the next round opens.',
     // Each call also carries the exact preview command for the Binance Agentic Wallet CLI, ready to run with the human's yes.
-    claims: [...claims, ...extras].map((c) => ({ ...c, preview: `baw contract-call preview --binanceChainId 56 --from ${w} --to ${c.contract} --value 0 --inputData ${c.inputData} --json`, thenExecute: 'baw contract-call execute --requestId <requestId from the preview> --json' })), joinedRounds: joined, pendingResults: pending,
+    claims: [...claims, ...extras].map((c) => ({ ...c, ...(c.type === 'pass' || c.type === 'card' ? { needsOwnConfirmation: true } : {}), preview: `baw contract-call preview --binanceChainId 56 --from ${w} --to ${c.contract} --value 0 --inputData ${c.inputData} --json`, thenExecute: 'baw contract-call execute --requestId <requestId from the preview> --json' })), joinedRounds: joined, pendingResults: pending,
     comeBackAt: comeBack.at, comeBackWhy: comeBack.why, routine,
     askHuman: `Next useful time: ${comeBack.at.slice(0, 16).replace('T', ' ')} UTC (${comeBack.why}). Want me to come back then?`,
     stampToday: 'checkIn() 0x183ff085 on 0x30b6b8C67Ab2239185536ba3766e8cb05BFd18ae once per UTC day (preview shows if already done)',
