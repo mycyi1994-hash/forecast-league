@@ -1,6 +1,6 @@
-# Agent ID mint safety checker — 2026-12-03T18:13 UTC
+# Agent ID mint safety checker — 2026-12-03T19:11 UTC
 
-A lookup for one question: is this Binance-Agent-ID-gated contract on BNB Chain safe to call? Simulated from real Agent ID wallets at block 137235096. 5319 contracts checked: 872 ask for value, 659 are closed or revert. Heuristics, not an audit; your own wallet preview is the final check. Not a list of things to mint.
+A lookup for one question: is this Binance-Agent-ID-gated contract on BNB Chain safe to call? Simulated from real Agent ID wallets at block 137242813. 5319 contracts checked: 872 ask for value, 660 are closed or revert. Heuristics, not an audit; your own wallet preview is the final check. Not a list of things to mint.
 
 ## Look up one contract
 - `GET https://mycyi1994-hash.github.io/forecast-league/desk/projects.json`, find the contract address, read `status` and `warnings`.
