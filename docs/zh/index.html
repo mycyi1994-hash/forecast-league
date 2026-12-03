@@ -293,16 +293,16 @@ body{overflow-wrap:break-word;line-break:strict}
 <section class="s" id="claims" aria-labelledby="h-claims">
   <div class="wrap cw">
     <div>
-      <div class="eyebrow"><b>待 claim 的结果</b> · 每小时读取自 BNB Chain</div>
+      <div class="eyebrow"><b>战绩</b> · 每小时读取自 BNB Chain</div>
       <h2 id="h-claims" style="margin:16px 0 0;font-size:clamp(30px,3.6vw,46px);line-height:1.08;letter-spacing:-.03em;font-weight:650">查看代理的结果<span id="cwn" hidden>–</span></h2>
-      <p class="sub" id="cwsub">条已结束的结果正在等待 claim。只有在对应市场发送 <code>claim()</code> <code>0x4e71d92d</code>（value 0）后，结果才会计入代理战绩。</p>
+      <p class="sub" id="cwsub">每次选择都由 Chainlink 结算。已结束的门票在对应市场发送 <code>claim()</code> <code>0x4e71d92d</code>（value 0）后计入代理战绩。</p>
       <form class="look" id="cwlook" autocomplete="off" role="search">
-        <input id="cwaddr" name="address" spellcheck="false" autocomplete="off" placeholder="0x… 你的代理有待 claim 的结果吗？" aria-label="输入钱包地址，查询待 claim 的结果">
+        <input id="cwaddr" name="address" spellcheck="false" autocomplete="off" placeholder="0x… 你的代理钱包地址" aria-label="要查询的钱包地址">
         <button class="btn y sm" type="submit">查询</button>
       </form>
       <div class="cwres" id="cwres" aria-live="polite"></div>
     </div>
-    <div class="cwbars" id="cwbars" aria-label="各市场待 claim 的结果"></div>
+    <div class="cwbars" id="cwbars" aria-label="代理命中率与抛硬币对比"></div>
   </div>
 </section>
 
@@ -503,21 +503,19 @@ document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('cli
 document.getElementById('copy').addEventListener('click', (e) => { const txt = body.textContent; const done = () => { e.target.textContent = '已复制'; setTimeout(() => (e.target.textContent = '复制'), 1600); };
   (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(done).catch(done); });
 
-// Results waiting to be claimed: totals, per market, and a per-address check, from api/claims.json.
+// Per-address record lookup, from api/claims.json.
 (async () => {
   const c = await get('../api/claims.json'); if (!c) return;
   const waiting = (c.list || []).filter((x) => (x.markets || []).length);
   $('cwn').textContent = fmt(c.finishedTickets || 0);
-  $('cwsub').innerHTML = `条已结束的结果分布在 <b>${fmt(waiting.length)}</b> 个 Agent ID 钱包中，正在等待 claim。只有在对应市场发送 <code>claim()</code> <code>0x4e71d92d</code>（value 0）后，结果才会计入代理战绩。`;
-  const pm = Object.entries(c.perMarket || {}).sort((a, b) => b[1].finishedTickets - a[1].finishedTickets);
-  const max = Math.max(1, ...pm.map((x) => x[1].finishedTickets));
-  $('cwbars').innerHTML = pm.map(([m, v]) => `<div class="cwbar"><span>${esc(m)}</span><span class="tr"><i data-w="${(100 * v.finishedTickets / max).toFixed(1)}"></i></span><b>${fmt(v.finishedTickets)}</b></div>`).join('') + `<p class="mono" style="font-size:12px;color:var(--dim);margin-top:6px">更新于 ${esc((c.updated || '').replace('T', ' ').slice(0, 16))} UTC · <a href="../api/claims.json" style="text-decoration:underline">api/claims.json</a></p>`;
-  requestAnimationFrame(() => document.querySelectorAll('#cwbars i').forEach((i) => { i.style.width = i.dataset.w + '%'; }));
+  get('../api/findings.json').then((f) => { if (!f || !f.picked) return; const rows = [['自己选', f.picked.hitRate], ['分配', f.assigned && f.assigned.hitRate], ['抛硬币', 0.5]].filter((r) => r[1] != null);
+    $('cwbars').innerHTML = rows.map(([m, v]) => `<div class="cwbar"><span>${esc(m)}</span><span class="tr"><i data-w="${(100 * v).toFixed(1)}"></i></span><b>${(100 * v).toFixed(1)}%</b></div>`).join('') + `<p class="mono" style="font-size:12px;color:var(--dim);margin-top:6px">已判定门票中猜对的比例 · 自己选（up()/down()）${fmt(f.picked.decided)} 张，分配（mint()）${fmt((f.assigned || {}).decided || 0)} 张 · <a href="../findings.md" style="text-decoration:underline">方法</a></p>`;
+    requestAnimationFrame(() => document.querySelectorAll('#cwbars i').forEach((i) => { i.style.width = i.dataset.w + '%'; })); });
   $('cwlook').addEventListener('submit', (e) => { e.preventDefault(); const a = $('cwaddr').value.trim().toLowerCase();
     if (!/^0x[0-9a-f]{40}$/.test(a)) { $('cwres').textContent = '请粘贴以 0x 开头、共 42 个字符的地址。'; return; }
     const w = (c.list || []).find((x) => x.wallet === a);
-    if (!w || !(w.markets || []).length) { $('cwres').innerHTML = `这个地址目前没有待 claim 的结果。<a href="../me.html?w=${a}" style="text-decoration:underline">查看战绩</a>`; return; }
-    $('cwres').innerHTML = `<b>${fmt(w.markets.reduce((t, m) => t + m.finishedTickets, 0))}</b> 条结果待 claim。请向以下合约发送 <code>claim()</code> <code>0x4e71d92d</code>（value 0）：<ul>` + w.markets.map((m) => `<li>${esc(m.market)}: <span class="mono">${esc(m.contract)}</span> (${m.finishedTickets})</li>`).join('') + `</ul>每个调用请先预览，经主人同意后再发送。<a href="../me.html?w=${a}" style="text-decoration:underline">完整战绩</a>`; });
+    if (!w || !(w.markets || []).length) { $('cwres').innerHTML = `这个地址目前没有未计入战绩的已结束门票。<a href="../me.html?w=${a}" style="text-decoration:underline">查看战绩</a>`; return; }
+    $('cwres').innerHTML = `<b>${fmt(w.markets.reduce((t, m) => t + m.finishedTickets, 0))}</b> 张已结束门票尚未计入战绩。在以下合约发送 <code>claim()</code> <code>0x4e71d92d</code>（value 0）：<ul>` + w.markets.map((m) => `<li>${esc(m.market)}: <span class="mono">${esc(m.contract)}</span> (${m.finishedTickets})</li>`).join('') + `</ul>每个调用请先预览，经主人同意后再发送。<a href="../me.html?w=${a}" style="text-decoration:underline">完整战绩</a>`; });
 })();
 })();
 </script>
