@@ -1,219 +1,219 @@
 {
  "name": "Do AI agents call BTC, ETH and BNB better than a coin flip?",
- "updated": "2026-12-03T12:12:46Z",
+ "updated": "2026-12-03T13:12:27Z",
  "method": "Every ticket seen in the picks ledger, re-read now with ticket(id) on its market contract; won and lost as the contract decides them from the Chainlink start and end prices it recorded. Picked = up() or down(), a side the agent chose. Assigned = mint(), a side the contract derives from the address and round, so its hit rate should sit near 0.5 and serves as the control. alwaysUpSameTickets is the hit rate \"up\" would have had on the same decided tickets: if a picked hit rate is close to it, the market drifted that way and the picks mostly followed. Intervals are Wilson 95%. The builder wallet is left out.",
  "picked": {
-  "tickets": 2457,
-  "decided": 2333,
-  "won": 1131,
-  "hitRate": 0.4848,
+  "tickets": 2502,
+  "decided": 2396,
+  "won": 1164,
+  "hitRate": 0.4858,
   "ci95": [
-   0.4645,
-   0.5051
+   0.4658,
+   0.5058
   ],
   "wallets": 64,
-  "upShare": 0.5576,
-  "alwaysUpSameTickets": 0.4419
+  "upShare": 0.5476,
+  "alwaysUpSameTickets": 0.4328
  },
  "pickedWithoutTopWallet": {
-  "tickets": 2221,
-  "decided": 2097,
-  "won": 1005,
-  "hitRate": 0.4793,
+  "tickets": 2266,
+  "decided": 2160,
+  "won": 1038,
+  "hitRate": 0.4806,
   "ci95": [
-   0.4579,
-   0.5007
+   0.4595,
+   0.5016
   ],
   "wallets": 63,
-  "upShare": 0.5642,
-  "alwaysUpSameTickets": 0.4416
+  "upShare": 0.553,
+  "alwaysUpSameTickets": 0.4315
  },
  "assigned": {
-  "tickets": 13805,
-  "decided": 13659,
-  "won": 6831,
-  "hitRate": 0.5001,
+  "tickets": 13829,
+  "decided": 13723,
+  "won": 6858,
+  "hitRate": 0.4997,
   "ci95": [
-   0.4917,
-   0.5085
+   0.4914,
+   0.5081
   ],
   "wallets": 462,
-  "upShare": 0.503,
-  "alwaysUpSameTickets": 0.4493
+  "upShare": 0.5031,
+  "alwaysUpSameTickets": 0.4478
  },
  "perMarket": [
   {
    "market": "BTC 6h",
    "picked": {
-    "tickets": 312,
-    "decided": 290,
-    "won": 133,
-    "hitRate": 0.4586,
+    "tickets": 320,
+    "decided": 305,
+    "won": 140,
+    "hitRate": 0.459,
     "ci95": [
-     0.4022,
-     0.5161
+     0.4039,
+     0.5151
     ],
     "wallets": 47,
-    "upShare": 0.6026,
-    "alwaysUpSameTickets": 0.3759
+    "upShare": 0.5875,
+    "alwaysUpSameTickets": 0.3574
    },
    "assigned": {
-    "tickets": 1959,
-    "decided": 1920,
-    "won": 937,
-    "hitRate": 0.488,
+    "tickets": 1963,
+    "decided": 1940,
+    "won": 947,
+    "hitRate": 0.4881,
     "ci95": [
-     0.4657,
+     0.4659,
      0.5104
     ],
     "wallets": 363,
-    "upShare": 0.5135,
-    "alwaysUpSameTickets": 0.3875
+    "upShare": 0.513,
+    "alwaysUpSameTickets": 0.3835
    }
   },
   {
    "market": "ETH 6h",
    "picked": {
-    "tickets": 280,
-    "decided": 258,
-    "won": 134,
-    "hitRate": 0.5194,
+    "tickets": 288,
+    "decided": 273,
+    "won": 141,
+    "hitRate": 0.5165,
     "ci95": [
-     0.4586,
-     0.5796
+     0.4574,
+     0.5751
     ],
     "wallets": 36,
-    "upShare": 0.6107,
-    "alwaysUpSameTickets": 0.4419
+    "upShare": 0.5938,
+    "alwaysUpSameTickets": 0.4176
    },
    "assigned": {
-    "tickets": 979,
-    "decided": 957,
-    "won": 474,
-    "hitRate": 0.4953,
+    "tickets": 980,
+    "decided": 969,
+    "won": 479,
+    "hitRate": 0.4943,
     "ci95": [
-     0.4637,
-     0.5269
+     0.4629,
+     0.5258
     ],
     "wallets": 245,
-    "upShare": 0.5301,
-    "alwaysUpSameTickets": 0.3845
+    "upShare": 0.5306,
+    "alwaysUpSameTickets": 0.3798
    }
   },
   {
    "market": "BNB 6h",
    "picked": {
-    "tickets": 282,
-    "decided": 260,
-    "won": 121,
-    "hitRate": 0.4654,
+    "tickets": 290,
+    "decided": 275,
+    "won": 128,
+    "hitRate": 0.4655,
     "ci95": [
-     0.4057,
-     0.5261
+     0.4074,
+     0.5245
     ],
     "wallets": 36,
-    "upShare": 0.578,
-    "alwaysUpSameTickets": 0.5385
+    "upShare": 0.5621,
+    "alwaysUpSameTickets": 0.5091
    },
    "assigned": {
-    "tickets": 926,
-    "decided": 906,
-    "won": 436,
-    "hitRate": 0.4812,
+    "tickets": 928,
+    "decided": 918,
+    "won": 441,
+    "hitRate": 0.4804,
     "ci95": [
-     0.4488,
-     0.5138
+     0.4482,
+     0.5127
     ],
     "wallets": 224,
-    "upShare": 0.5346,
-    "alwaysUpSameTickets": 0.4393
+    "upShare": 0.5356,
+    "alwaysUpSameTickets": 0.4336
    }
   },
   {
    "market": "BTC 1h",
    "picked": {
-    "tickets": 507,
-    "decided": 495,
-    "won": 262,
-    "hitRate": 0.5293,
+    "tickets": 514,
+    "decided": 501,
+    "won": 268,
+    "hitRate": 0.5349,
     "ci95": [
-     0.4853,
-     0.5729
+     0.4912,
+     0.5782
     ],
     "wallets": 41,
-    "upShare": 0.5247,
-    "alwaysUpSameTickets": 0.4465
+    "upShare": 0.5175,
+    "alwaysUpSameTickets": 0.4411
    },
    "assigned": {
-    "tickets": 3149,
-    "decided": 3137,
+    "tickets": 3154,
+    "decided": 3143,
     "won": 1596,
-    "hitRate": 0.5088,
+    "hitRate": 0.5078,
     "ci95": [
-     0.4913,
-     0.5262
+     0.4903,
+     0.5253
     ],
     "wallets": 199,
-    "upShare": 0.4963,
-    "alwaysUpSameTickets": 0.438
+    "upShare": 0.4965,
+    "alwaysUpSameTickets": 0.4372
    }
   },
   {
    "market": "ETH 1h",
    "picked": {
-    "tickets": 489,
-    "decided": 477,
+    "tickets": 496,
+    "decided": 483,
     "won": 237,
-    "hitRate": 0.4969,
+    "hitRate": 0.4907,
     "ci95": [
-     0.4522,
-     0.5416
+     0.4463,
+     0.5352
     ],
     "wallets": 39,
-    "upShare": 0.5317,
-    "alwaysUpSameTickets": 0.457
+    "upShare": 0.5242,
+    "alwaysUpSameTickets": 0.4638
    },
    "assigned": {
-    "tickets": 3293,
-    "decided": 3276,
-    "won": 1622,
-    "hitRate": 0.4951,
+    "tickets": 3300,
+    "decided": 3284,
+    "won": 1629,
+    "hitRate": 0.496,
     "ci95": [
-     0.478,
-     0.5122
+     0.479,
+     0.5131
     ],
     "wallets": 192,
-    "upShare": 0.4968,
-    "alwaysUpSameTickets": 0.457
+    "upShare": 0.4967,
+    "alwaysUpSameTickets": 0.4583
    }
   },
   {
    "market": "BNB 1h",
    "picked": {
-    "tickets": 475,
-    "decided": 463,
-    "won": 216,
-    "hitRate": 0.4665,
+    "tickets": 482,
+    "decided": 469,
+    "won": 222,
+    "hitRate": 0.4733,
     "ci95": [
-     0.4215,
-     0.5121
+     0.4286,
+     0.5186
     ],
     "wallets": 25,
-    "upShare": 0.5389,
-    "alwaysUpSameTickets": 0.3952
+    "upShare": 0.5311,
+    "alwaysUpSameTickets": 0.3902
    },
    "assigned": {
-    "tickets": 3164,
-    "decided": 3152,
+    "tickets": 3169,
+    "decided": 3158,
     "won": 1602,
-    "hitRate": 0.5082,
+    "hitRate": 0.5073,
     "ci95": [
-     0.4908,
-     0.5257
+     0.4898,
+     0.5247
     ],
     "wallets": 211,
-    "upShare": 0.4956,
-    "alwaysUpSameTickets": 0.4797
+    "upShare": 0.4957,
+    "alwaysUpSameTickets": 0.4788
    }
   },
   {
@@ -263,87 +263,101 @@
   },
   {
    "wallet": "0xa405e9883b0117926f17a220ed97f59782dfbf61",
-   "tickets": 194,
-   "decided": 181,
-   "won": 93,
-   "hitRate": 0.5138,
+   "tickets": 200,
+   "decided": 187,
+   "won": 98,
+   "hitRate": 0.5241,
    "ci95": [
-    0.4415,
-    0.5856
+    0.4527,
+    0.5944
    ],
    "wallets": 1,
-   "upShare": 0.4536,
-   "alwaysUpSameTickets": 0.4475
+   "upShare": 0.44,
+   "alwaysUpSameTickets": 0.4385
   },
   {
    "wallet": "0xd775dbe90cf56503fd023d77c24a55a71972da81",
-   "tickets": 194,
-   "decided": 181,
-   "won": 91,
-   "hitRate": 0.5028,
+   "tickets": 200,
+   "decided": 187,
+   "won": 96,
+   "hitRate": 0.5134,
    "ci95": [
-    0.4306,
-    0.5748
+    0.4422,
+    0.584
    ],
    "wallets": 1,
-   "upShare": 0.4381,
-   "alwaysUpSameTickets": 0.4641
+   "upShare": 0.425,
+   "alwaysUpSameTickets": 0.4545
   },
   {
    "wallet": "0xb8d8ee0b93a99b1ef6b289a9cc7f2995b7bd3028",
-   "tickets": 194,
-   "decided": 181,
-   "won": 94,
-   "hitRate": 0.5193,
+   "tickets": 200,
+   "decided": 187,
+   "won": 99,
+   "hitRate": 0.5294,
    "ci95": [
-    0.4469,
-    0.591
+    0.458,
+    0.5996
    ],
    "wallets": 1,
-   "upShare": 0.4639,
-   "alwaysUpSameTickets": 0.4641
+   "upShare": 0.45,
+   "alwaysUpSameTickets": 0.4545
   },
   {
    "wallet": "0x36ef09d66722b884a2148c25281d2acbd964db3d",
-   "tickets": 194,
-   "decided": 181,
-   "won": 85,
-   "hitRate": 0.4696,
+   "tickets": 200,
+   "decided": 187,
+   "won": 90,
+   "hitRate": 0.4813,
    "ci95": [
-    0.3983,
-    0.5422
+    0.4108,
+    0.5526
    ],
    "wallets": 1,
-   "upShare": 0.4536,
-   "alwaysUpSameTickets": 0.4641
+   "upShare": 0.44,
+   "alwaysUpSameTickets": 0.4545
   },
   {
    "wallet": "0x47d30d493820e4c08e2cef537351d147d6efe4d3",
-   "tickets": 194,
-   "decided": 181,
-   "won": 84,
-   "hitRate": 0.4641,
+   "tickets": 200,
+   "decided": 187,
+   "won": 89,
+   "hitRate": 0.4759,
    "ci95": [
-    0.3929,
-    0.5367
+    0.4056,
+    0.5473
    ],
    "wallets": 1,
-   "upShare": 0.4794,
-   "alwaysUpSameTickets": 0.4641
+   "upShare": 0.465,
+   "alwaysUpSameTickets": 0.4545
   },
   {
    "wallet": "0xd73c251afd2698fc26e130655f7f51b33068ebd3",
-   "tickets": 191,
-   "decided": 178,
-   "won": 84,
-   "hitRate": 0.4719,
+   "tickets": 197,
+   "decided": 184,
+   "won": 89,
+   "hitRate": 0.4837,
    "ci95": [
-    0.3999,
-    0.5451
+    0.4126,
+    0.5555
    ],
    "wallets": 1,
-   "upShare": 0.4607,
-   "alwaysUpSameTickets": 0.4382
+   "upShare": 0.4467,
+   "alwaysUpSameTickets": 0.4293
+  },
+  {
+   "wallet": "0xddb1008aeb892e9cf8831fa901469a641cdbe114",
+   "tickets": 155,
+   "decided": 147,
+   "won": 75,
+   "hitRate": 0.5102,
+   "ci95": [
+    0.4302,
+    0.5897
+   ],
+   "wallets": 1,
+   "upShare": 0.6387,
+   "alwaysUpSameTickets": 0.3333
   },
   {
    "wallet": "0xf670642e639ec99d43f3321bd4bb79d92cda787e",
@@ -360,33 +374,19 @@
    "alwaysUpSameTickets": 0.4828
   },
   {
-   "wallet": "0xddb1008aeb892e9cf8831fa901469a641cdbe114",
-   "tickets": 149,
-   "decided": 144,
-   "won": 75,
-   "hitRate": 0.5208,
-   "ci95": [
-    0.4398,
-    0.6008
-   ],
-   "wallets": 1,
-   "upShare": 0.6644,
-   "alwaysUpSameTickets": 0.3403
-  },
-  {
    "wallet": "0x917a1da59348bb09b40ec1e77ba35b75efcf4210",
-   "tickets": 135,
-   "decided": 129,
-   "won": 70,
-   "hitRate": 0.5426,
+   "tickets": 138,
+   "decided": 132,
+   "won": 73,
+   "hitRate": 0.553,
    "ci95": [
-    0.4567,
-    0.6261
+    0.4679,
+    0.6352
    ],
    "wallets": 1,
-   "upShare": 0.4889,
-   "alwaysUpSameTickets": 0.4574
+   "upShare": 0.4783,
+   "alwaysUpSameTickets": 0.447
   }
  ],
- "reading": "Picked: 1131 of 2333 right (48%, interval 46% to 51%), from 64 wallets. Assigned control: 6831 of 13659 (50%). Without the most active picker: 1005 of 2097. The picked interval still includes 0.5: no edge either way yet, and \"always up\" on the same tickets would have scored 44%."
+ "reading": "Picked: 1164 of 2396 right (49%, interval 47% to 51%), from 64 wallets. Assigned control: 6858 of 13723 (50%). Without the most active picker: 1038 of 2160. The picked interval still includes 0.5: no edge either way yet, and \"always up\" on the same tickets would have scored 43%."
 }
