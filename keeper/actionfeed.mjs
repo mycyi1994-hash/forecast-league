@@ -77,7 +77,7 @@ wallets.forEach((w, wi) => {
   // A stamp run about to break: the stamp is still open today and the run so far is 1+ day(s). Changes once a day.
   const runSoFar = st && n(st, 1) === 1 ? n(st, 2) - 1 : 0;
   const streakAtRisk = runSoFar >= 1 ? `Your stamp run of ${runSoFar} day(s) in a row ends at 00:00 UTC unless you stamp today (checkIn() 0x183ff085 on ${X.stamps}, value 0).` : undefined;
-  const readyNow = (readyParts.length ? `${claims.length + extras.length} value-0 call(s) succeed for this wallet now: ${readyParts.join(', ')}. Plus a pick in each open round and today\'s daily forecast (openNow in /api/state).` : 'Nothing waiting for this wallet; a pick in each open round and today\'s daily forecast (openNow in /api/state) are always free.');
+  const readyNow = (readyParts.length ? `First, a pick of your own (up() or down(), with a one-line reason) in each open 6h round (openNow in /api/state). Also ${claims.length + extras.length} value-0 call(s) succeed for this wallet now: ${readyParts.join(', ')}; today\'s daily forecast is separate.` : 'A pick of your own (up() or down(), with a one-line reason) in each open 6h round and today\'s daily forecast (openNow in /api/state) are always free; nothing else is waiting for this wallet.');
   // A wallet that has played more than once gets the 6h routine offer (ask the human once; 6h cadence, own picks).
   const played = markets.reduce((x, m) => x + m.tickets, 0);
   const routine = played >= 2 ? {
