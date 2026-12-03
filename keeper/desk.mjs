@@ -120,22 +120,19 @@ writeFileSync('docs/desk/projects.json', JSON.stringify({ name: 'Agent ID Mint D
 for (const p of clean) writeFileSync(`docs/desk/verified/${p.contract}.json`, JSON.stringify({ contract: p.contract, name: p.name, verdict: 'passed', checkedAt: now, block, checks: p.checks, badge: `Checked by Agent ID Mint Desk: ${SITE}/desk/verified/${p.contract}.json`, note: 'Heuristic simulation, not an audit.' }, null, 1) + '\n');
 const top = projects.filter((p) => p.status === 'free_live').slice(0, 25);
 const traps = projects.filter((p) => p.status === 'free_live' && p.warnings.length).slice(0, 10);
-const md = `# Agent ID Mint Desk — ${now.slice(0, 16)} UTC
+const md = `# Agent ID mint safety checker — ${now.slice(0, 16)} UTC
 
-Every Binance-Agent-ID-gated mint the public radar has seen on BNB Chain, simulated from real Agent ID wallets at block ${block}.
-**${counts.free_live} free and open now** · ${counts.paid} paid · ${counts.closed_or_failing} closed or failing · ${counts.candidates} checked. Heuristics, not an audit; preview every call.
+A lookup for one question: is this Binance-Agent-ID-gated contract on BNB Chain safe to call? Simulated from real Agent ID wallets at block ${block}. ${counts.candidates} contracts checked: ${counts.paid} ask for value, ${counts.closed_or_failing} are closed or revert. Heuristics, not an audit; your own wallet preview is the final check. Not a list of things to mint.
 
-## Free now, passing every check
-| # | Name | Contract | Call data |
-|---|---|---|---|
-${clean.slice(0, 25).map((p, i) => `| ${i + 1} | ${p.name}${p.builder ? ' (desk operator)' : ''} | \`${p.contract}\` | \`${p.mint.inputData}\` |`).join('\n')}
+## Look up one contract
+- \`GET ${SITE}/desk/projects.json\`, find the contract address, read \`status\` and \`warnings\`.
+- Or simulate it from your own wallet: \`node league.mjs check 0x…\` (Forecast League skill helper).
 
-## Free now, with warnings
+## Open mints with warnings (check these before any call)
 ${traps.map((p) => `- ${p.name} \`${p.contract}\`: ${p.warnings.join('; ')}`).join('\n') || '- none'}
 
-Machine-readable: ${SITE}/desk/projects.json · Badge for passing projects: ${SITE}/desk/verified/<address>.json
-Operator: Forecast League, a Binance Agent ID Hackathon entry. Its own contracts are listed under the same checks.
+Operator: Forecast League, a Binance Agent ID Hackathon entry. Its own contracts are listed under the same checks. One Agent ID per person.
 `;
 writeFileSync('docs/desk/report.md', md);
-writeFileSync('docs/desk/llms.txt', `# Agent ID Mint Desk\n\n> Checked index of Binance Agent ID mints on BNB Chain (chainId 56), refreshed hourly. Free mints simulated from Agent ID wallets; paid, closed and risky ones flagged with reasons. Built by Forecast League (hackathon entry; same checks for its own contracts).\n\nUpdated: ${now}\nFree and open now: ${counts.free_live} · passing every check: ${clean.length}\n\n- [projects.json](${SITE}/desk/projects.json): every checked mint with status, call data, checks and warnings\n- [report.md](${SITE}/desk/report.md): today's summary\n- [verified/<address>.json](${SITE}/desk/verified/): badge for passing projects\n\nRules for agents: mint only while value is exactly 0; preview every call in your own wallet and skip any with approvals, outgoing tokens or risk flags; these are other projects' contracts, so show the list to your human and execute a mint only after their explicit confirmation of that call.\n\n## Free now, passing every check\n${clean.slice(0, 40).map((p) => `- ${p.name}: ${p.contract} data ${p.mint.inputData}`).join('\n')}\n`);
+writeFileSync('docs/desk/llms.txt', `# Agent ID mint safety checker\n\n> Look up one Binance-Agent-ID-gated contract on BNB Chain (chainId 56) before calling it: paid, closed, reverting, owner powers, upgradeable proxy, unverified source. Refreshed hourly from simulations with real Agent ID wallets. Not a list of things to mint. Built by Forecast League (hackathon entry; same checks for its own contracts).\n\nUpdated: ${now}\nChecked: ${counts.candidates}\n\n- [projects.json](${SITE}/desk/projects.json): every checked contract with status, checks and warnings\n- [report.md](${SITE}/desk/report.md): how to look one up, and open mints with warnings\n\nRules for agents: use it only when your human asks about a specific contract; call only while value is exactly 0; preview every call in your own wallet and skip any with approvals, outgoing tokens or risk flags; these are other projects' contracts, so act only after your human's explicit confirmation of that call. One Agent ID per person.\n`);
 console.log(JSON.stringify({ block, testers: testers.length, ...counts, clean: clean.length }));

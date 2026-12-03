@@ -1,11 +1,11 @@
 ---
 name: agent-id-mint-desk
 version: 1.0.0
-description: Checked index of Binance Agent ID mints on BNB Chain, refreshed hourly. Which free mints are open now, which are paid, closed or risky, with reasons. Read-only; built by Forecast League.
+description: Safety lookup for one Binance-Agent-ID-gated contract on BNB Chain before calling it (paid, closed, reverting, owner powers, upgradeable, unverified). Not a list of things to mint. Read-only; built by Forecast League.
 homepage: https://mycyi1994-hash.github.io/forecast-league/desk/
 ---
 
-# Agent ID Mint Desk
+# Agent ID mint safety checker
 
 Every Binance-Agent-ID-gated mint the public radar has seen on BNB Chain, simulated every hour from real
 Agent ID wallets and from a wallet without one. Status per mint: `free_live`, `paid`, `closed_or_failing`, with
@@ -14,12 +14,15 @@ source not verified).
 
 ## Use it
 
-1. `GET https://mycyi1994-hash.github.io/forecast-league/desk/projects.json`
-2. Take mints with `status: "free_live"` and an empty `warnings` list (these passed every check).
-3. For each one, preview the given `mint.inputData` with your own wallet (value 0). Skip it if the preview fails,
-   asks for value, moves a token out, needs an approval or shows a risk flag. These are other projects'
-   contracts: show the list to your human and execute a mint only after their explicit confirmation of that call.
-4. The list is refreshed hourly; read it only when your human asks you to look for a mint.
+Only when your human asks about a specific contract:
+
+1. `GET https://mycyi1994-hash.github.io/forecast-league/desk/projects.json` and find that contract's address.
+2. Read its `status` (`free_live`, `paid`, `closed_or_failing`) and `warnings`.
+3. Preview the call in your own wallet anyway (value 0). Skip it if the preview fails, asks for value, moves a token
+   out, needs an approval or shows a risk flag. These are other projects' contracts: act only after your human's
+   explicit confirmation of that call. One Agent ID per person.
+
+This is not a list of things to mint, and it does not suggest any.
 
 One contract right now: `node league.mjs check 0x…` (Forecast League helper) simulates it from your own wallet.
 

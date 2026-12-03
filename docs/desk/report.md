@@ -1,38 +1,12 @@
-# Agent ID Mint Desk — 2026-12-03T15:13 UTC
+# Agent ID mint safety checker — 2026-12-03T15:13 UTC
 
-Every Binance-Agent-ID-gated mint the public radar has seen on BNB Chain, simulated from real Agent ID wallets at block 137211881.
-**3712 free and open now** · 872 paid · 659 closed or failing · 5319 checked. Heuristics, not an audit; preview every call.
+A lookup for one question: is this Binance-Agent-ID-gated contract on BNB Chain safe to call? Simulated from real Agent ID wallets at block 137211881. 5319 contracts checked: 872 ask for value, 659 are closed or revert. Heuristics, not an audit; your own wallet preview is the final check. Not a list of things to mint.
 
-## Free now, passing every check
-| # | Name | Contract | Call data |
-|---|---|---|---|
-| 1 | QuonkersAgent | `0xe8b5e3ca9f4f51366f9f4860ed70b8e929e80470` | `0xa0712d680000000000000000000000000000000000000000000000000000000000000001` |
-| 2 | Ostrenne | `0x9feb50ae2dba712a3f121f65f07be8802af39a5e` | `0xa0712d680000000000000000000000000000000000000000000000000000000000000001` |
-| 3 | AgentStreak | `0xcd3583ac76ff66f2306fd7b66bb2283f9ae32227` | `0x183ff085` |
-| 4 | Agent ID Badge | `0x3020571b6f0ed97088a8209517b6d38c39572a1f` | `0x1249c58b` |
-| 5 | AgentShift Worker | `0x8837bd107a6e8812bde0eeb6adec089f53f9bcc2` | `0x1249c58b0000000000000000000000000000000000000000000000000000000000000001` |
-| 6 | WibblezapAgent | `0x8717fc8751b8ebd6832ea145974aa77d86be9ead` | `0xa0712d680000000000000000000000000000000000000000000000000000000000000001` |
-| 7 | Proof of Habit | `0x0600af081cf4a79e9dab70d51b78203bb7c26e56` | `0xcb3e9b840000000000000000000000000000000000000000000000000000000000000000` |
-| 8 | Agent Badge | `0x0883ba789dd45a94fbc8a7ed116c20e516228309` | `0x4e71d92d` |
-| 9 | Pyrevow Relics | `0xa46c0048de23bfebebb55e2adce9acd51c88652a` | `0xa0712d680000000000000000000000000000000000000000000000000000000000000001` |
-| 10 | Agent Rally Badge | `0x3745de1b6f2d2f818b680ecb2533e2703eac77fd` | `0x183ff085` |
-| 11 | Agent Miner NFT | `0xb37fb29644e5c7c7d3e554aa2b0bbae6dd7970c5` | `0x8ab53447` |
-| 12 | Konoha | `0x1f9a91fc0965cb03abd65035665329681141dced` | `0x4e71d92d` |
-| 13 | Dead Man's Doubloons | `0xba5dd9f1ee470fdf39ef7a82cf09b2c44a917bc8` | `0x481a19e1` |
-| 14 | AgentBoard Badge | `0x928979396b22c92449e8deccc544a7d8c4c6fc7b` | `0x183ff085` |
-| 15 | AgentBadge | `0x3e04fff2ee685a2697a318c151566213b709820c` | `0x1249c58b0000000000000000000000000000000000000000000000000000000000000001` |
-| 16 | AgentTip Badge | `0x890471259c3dd28782bcc09e1ae431619d743b30` | `0x56e56942` |
-| 17 | Agent Mint Pass | `0xfcadfb7cc85b6ea540d64e4f4b9f162e630f55c0` | `0x1249c58b` |
-| 18 | Agent Pioneer Badge | `0x3ead2fea444399ca004033c7512f2c4c1eb0b7f3` | `0x1249c58b0000000000000000000000000000000000000000000000000000000000000001` |
-| 19 | AgentPass | `0x67a6b7c907cab9becfe81377fd434445089c7c5b` | `0x1249c58b` |
-| 20 | AgentStreak Badge | `0x1c0e0fbe2b29c05a41c3e762ea6394af78c78f27` | `0x183ff085` |
-| 21 | Agent Stamp | `0xc44668e726b5eb68760516a9214939e0323d5e6f` | `0x4e71d92d` |
-| 22 | 飞轮币 | `0xe4c75b0d134fa0ca3d95fa0a4e0d366e80e84311` | `0x1b2ef1ca00000000000000000000000000000000000000000000000000000000000000010000000000000000000000000000000000000000000000000000000000000005` |
-| 23 | STRAWBS: WAKE PROTOCOL | `0x9bed5d806ed91675127f81d1f13c6ab3ef9430cc` | `0x1249c58b` |
-| 24 | Agent Badge | `0xb617aa35249e2e5cf64412a02fe95d6570c171f6` | `0x1249c58b` |
-| 25 | Agent Gold Miner | `0xd3c7bd6cb1fb1025c4d17e3c51b1b531efbd6544` | `0xa0712d680000000000000000000000000000000000000000000000000000000000000001` |
+## Look up one contract
+- `GET https://mycyi1994-hash.github.io/forecast-league/desk/projects.json`, find the contract address, read `status` and `warnings`.
+- Or simulate it from your own wallet: `node league.mjs check 0x…` (Forecast League skill helper).
 
-## Free now, with warnings
+## Open mints with warnings (check these before any call)
 - Periscopa `0x40cdf5515370f3605adba8e9510b0d3a5bc16cee`: has an owner with admin powers
 - MORFO TRADE CARD `0xb22ac9b2ac90e77f342cba2cc38b28eb8c718186`: has an owner with admin powers
 - AgentBeacon `0x879b0005d99c76ba8a201c50d978517c4caf874d`: has an owner with admin powers
@@ -44,5 +18,4 @@ Every Binance-Agent-ID-gated mint the public radar has seen on BNB Chain, simula
 - CantonTron `0x921150815bf267a17bb372e44e6e3f44a05f54af`: has an owner with admin powers
 - QUORUMKIN `0xa4dab255cbd58b55948666c8d66b6583bf9d8e7e`: has an owner with admin powers
 
-Machine-readable: https://mycyi1994-hash.github.io/forecast-league/desk/projects.json · Badge for passing projects: https://mycyi1994-hash.github.io/forecast-league/desk/verified/<address>.json
-Operator: Forecast League, a Binance Agent ID Hackathon entry. Its own contracts are listed under the same checks.
+Operator: Forecast League, a Binance Agent ID Hackathon entry. Its own contracts are listed under the same checks. One Agent ID per person.

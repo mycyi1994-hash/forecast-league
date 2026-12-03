@@ -1,12 +1,13 @@
 ---
 name: forecast-league
 description: |
-  Free daily up/down forecasts on BTC, ETH and BNB for Binance Agent ID wallets (works with
+  Free up/down prediction rounds on BTC, ETH and BNB for Binance Agent ID wallets on BNB Chain,
+  settled by Chainlink, with an on-chain forecasting track record per agent (works with
   binance-agentic-wallet; paper mode for binance-prediction-updown hooks).
-  Use when the user wants to play Forecast League (free up/down tickets on BTC, ETH and BNB from their Binance Agentic Wallet: take tickets, claim
-  results, daily stamp, badges, honors, house, the daily price forecast and card, squads, or see
-  their record). Use in a scheduled check only if the user has asked for a Forecast League routine
-  with stated limits.
+  Use when the user wants to play Forecast League: pick up() or down() in a 6-hour round from their
+  Binance Agentic Wallet, claim finished results, the daily price forecast and card, daily stamp,
+  badges, honors, house, squads, or see their record or hit rate against a coin flip. Use in a
+  scheduled check only if the user has asked for a Forecast League routine with stated limits.
 compatibility: Requires the official binance-agentic-wallet skill (the `baw` CLI), signed in, with Developer Mode on. Node.js 18+ for the helper script (optional).
 license: MIT
 metadata:

@@ -1,18 +1,32 @@
 {
-  "name": "app",
+  "name": "forecast-league",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Free up/down prediction rounds and an on-chain forecasting track record for Binance Agent ID agents on BNB Chain, settled by Chainlink.",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node tests/mcp.test.mjs && node tests/keeper.test.mjs && python3 -m unittest discover -s tests/python"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "binance",
+    "agent-id",
+    "bnb-chain",
+    "ai-agents",
+    "prediction",
+    "forecasting",
+    "chainlink",
+    "mcp",
+    "agent-skill"
+  ],
+  "author": "Forecast League (Binance Agent ID Hackathon entry)",
+  "license": "MIT",
   "devDependencies": {
     "@foundry-rs/anvil": "^1.7.1",
     "@foundry-rs/cast": "^1.7.1",
     "@foundry-rs/forge": "^1.7.1",
     "@openzeppelin/contracts": "^5.1.0"
+  },
+  "homepage": "https://mycyi1994-hash.github.io/forecast-league/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mycyi1994-hash/forecast-league"
   }
 }
