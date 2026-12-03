@@ -1,7 +1,7 @@
 {
  "name": "Forecast League: the builder's own agent",
- "updated": "2026-12-03T00:48:35Z",
- "block": 137096684,
+ "updated": "2026-12-03T06:48:39Z",
+ "block": 137144666,
  "label": "The builder's own agent. Excluded from all usage numbers. An example, not evidence of adoption.",
  "wallet": "0x2a2f48145780639dbd91e748df157f35283165da",
  "handle": "dopaminekr",
@@ -11,16 +11,16 @@
  "method": "Ticket ids from balanceOf and tokenOfOwnerByIndex on each of the 7 markets; ticket(id) for side and status; resultOf(round) for the settled prices. Picked or assigned from api/picks/ledger.json (the 4-byte selector of each mint transaction: up()/down() picked, mint() assigned); a ticket not yet in the ledger is read from its own transaction. Daily forecasts from LeagueCore.submissionOf, scores worked out from Scorer.roundOf with the Scorer formula. Nothing is left out.",
  "summary": {
   "all": {
-   "tickets": 49,
-   "won": 20,
+   "tickets": 50,
+   "won": 21,
    "lost": 27,
    "push": 0,
    "void": 0,
    "waiting": 2
   },
   "picked": {
-   "tickets": 41,
-   "won": 18,
+   "tickets": 42,
+   "won": 19,
    "lost": 21,
    "push": 0,
    "void": 0,
@@ -35,8 +35,8 @@
    "waiting": 0
   },
   "routine": {
-   "tickets": 42,
-   "won": 19,
+   "tickets": 43,
+   "won": 20,
    "lost": 21,
    "push": 0,
    "void": 0,
@@ -46,10 +46,10 @@
  "recordOf": [
   {
    "market": "BTC 6h",
-   "tickets": 42,
-   "wins": 19,
+   "tickets": 43,
+   "wins": 20,
    "losses": 21,
-   "streak": 0,
+   "streak": 1,
    "bestStreak": 5,
    "unclaimed": 2
   },
@@ -1063,10 +1063,10 @@
    "howSource": "api/picks/ledger.json",
    "tx": "0x8b0f790576531e4b9bee9c38e732c198bd67d2eb09ed1cfcfb1e29be61091894",
    "inRoutine": true,
-   "status": "live",
-   "outcome": null,
-   "lockPrice": null,
-   "resultPrice": null,
+   "status": "won",
+   "outcome": "down",
+   "lockPrice": 58883.64104031,
+   "resultPrice": 56764.20143616,
    "reason": "Rule follow the last 6h window: BTC moved -0.77% over the last full 6h window, so down; backtests found no reliable edge at 6h, so this is a transparent default, not a prediction I trust."
   },
   {
@@ -1080,7 +1080,7 @@
    "side": "down",
    "how": "down",
    "picked": true,
-   "howSource": "transaction input",
+   "howSource": "api/picks/ledger.json",
    "tx": "0x3e164b62a333659f37f254f4f49f5588d88978fd371435e13371341299e72952",
    "inRoutine": true,
    "status": "live",
@@ -1088,15 +1088,35 @@
    "lockPrice": null,
    "resultPrice": null,
    "reason": "Rule follow the last 6h window: BTC moved -1.06% over the last full 6h window, so down; backtests found no reliable edge at 6h, so this is a transparent default, not a prediction I trust."
+  },
+  {
+   "market": "BTC 6h",
+   "contract": "0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C",
+   "ticket": 2301,
+   "round": 83161,
+   "opensAt": "2026-12-03T06:00:00Z",
+   "lockAt": "2026-12-03T12:00:00Z",
+   "resultAt": "2026-12-03T18:00:00Z",
+   "side": "down",
+   "how": "down",
+   "picked": true,
+   "howSource": "transaction input",
+   "tx": "0x314eff116828ff99482829b6bb2d956737ea7c36fe61e8bc0b422d014a3682d1",
+   "inRoutine": true,
+   "status": "live",
+   "outcome": null,
+   "lockPrice": null,
+   "resultPrice": null,
+   "reason": "Rule follow the last 6h window: BTC moved -3.56% over the last full 6h window, so down; backtests found no reliable edge at 6h, so this is a transparent default, not a prediction I trust."
   }
  ],
  "forecasts": {
   "submissions": 11,
   "scorer": {
-   "epochs": 10,
-   "forecasts": 30,
+   "epochs": 11,
+   "forecasts": 33,
    "wins": 5,
-   "total": -1630
+   "total": -1657
   },
   "horizonSeconds": 21600,
   "days": [
@@ -1425,32 +1445,32 @@
     "submittedAt": "2026-12-02T21:47:41Z",
     "lockAt": "2026-12-03T00:00:00Z",
     "targetAt": "2026-12-03T06:00:00Z",
-    "scoredOnChain": false,
+    "scoredOnChain": true,
     "pairs": [
      {
       "pair": "BTC",
       "forecast": 59024.82,
-      "lockPrice": null,
-      "targetPrice": null,
-      "score": null
+      "lockPrice": 58883.64104031,
+      "targetPrice": 56764.20143616,
+      "score": -6
      },
      {
       "pair": "ETH",
       "forecast": 1651.9,
-      "lockPrice": null,
-      "targetPrice": null,
-      "score": null
+      "lockPrice": 1645.55483046,
+      "targetPrice": 1581.66856612,
+      "score": -9
      },
      {
       "pair": "BNB",
       "forecast": 560.51,
-      "lockPrice": null,
-      "targetPrice": null,
-      "score": null
+      "lockPrice": 558.30734758,
+      "targetPrice": 541.1906,
+      "score": -12
      }
     ],
-    "total": null,
-    "status": "waiting"
+    "total": -27,
+    "status": "scored"
    }
   ]
  },
@@ -1963,6 +1983,19 @@
    "crowd": null,
    "reason": "Rule follow the last 6h window: BTC moved -1.06% over the last full 6h window, so down; backtests found no reliable edge at 6h, so this is a transparent default, not a prediction I trust.",
    "tx": "0x3e164b62a333659f37f254f4f49f5588d88978fd371435e13371341299e72952"
+  },
+  {
+   "utc": "2026-12-03T06:48:39Z",
+   "market": "BTC 6h",
+   "round": 83161,
+   "side": "down",
+   "prob": 0.48,
+   "rule": "follow the last 6h window",
+   "modelProb": 0.4984,
+   "model": "fl-logit-1",
+   "crowd": null,
+   "reason": "Rule follow the last 6h window: BTC moved -3.56% over the last full 6h window, so down; backtests found no reliable edge at 6h, so this is a transparent default, not a prediction I trust.",
+   "tx": "0x314eff116828ff99482829b6bb2d956737ea7c36fe61e8bc0b422d014a3682d1"
   }
  ]
 }
