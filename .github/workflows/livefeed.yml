@@ -6,7 +6,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ['.github/workflows/livefeed.yml', 'keeper/livefeed.mjs', 'keeper/actionfeed.mjs', 'keeper/desk.mjs', 'keeper/transparency.mjs', 'keeper/rivals.mjs', 'keeper/finalspass.mjs', 'keeper/picks.mjs', 'keeper/vsmarket.mjs', 'keeper/claimsummary.mjs', 'keeper/callhealth.mjs', 'keeper/spread.mjs', 'keeper/brief.mjs', 'keeper/names.mjs', 'keeper/stampboard.mjs', 'keeper/findings.mjs', 'keeper/reports.mjs', 'keeper/ecosystem.mjs', 'keeper/status.mjs', 'agent/shadow.py', 'agent/review.py', 'agent/pick.py', 'launch/data/binance_prediction_quotes.jsonl', 'keeper/tick']
+    paths: ['.github/workflows/livefeed.yml', 'keeper/livefeed.mjs', 'keeper/actionfeed.mjs', 'keeper/desk.mjs', 'keeper/transparency.mjs', 'keeper/finalspass.mjs', 'keeper/picks.mjs', 'keeper/vsmarket.mjs', 'keeper/claimsummary.mjs', 'keeper/callhealth.mjs', 'keeper/spread.mjs', 'keeper/brief.mjs', 'keeper/names.mjs', 'keeper/stampboard.mjs', 'keeper/findings.mjs', 'keeper/reports.mjs', 'keeper/ecosystem.mjs', 'keeper/status.mjs', 'agent/shadow.py', 'agent/review.py', 'agent/pick.py', 'launch/data/binance_prediction_quotes.jsonl', 'keeper/tick']
 permissions:
   contents: write
   pages: write
@@ -43,7 +43,6 @@ jobs:
           FL_DAYS=6 timeout 600 python3 agent/shadow.py || echo "agent shadow skipped"
           timeout 300 python3 agent/review.py || echo "agent review skipped"
           # Once per UTC day, on the first run that finds no row for today (a skipped schedule does not lose the day).
-          if ! grep -q "\"$(date -u +%F)\"" launch/rivals/history.json 2>/dev/null; then timeout 1500 node keeper/rivals.mjs || echo "rivals skipped"; fi
           if [ "$(date -u +%H)" = "03" ]; then timeout 1200 node keeper/desk.mjs --full || echo "desk full sweep failed"; else timeout 600 node keeper/desk.mjs || echo "desk refresh failed"; fi
           node -e "require('fs').writeFileSync('docs/api/feed-status.json', JSON.stringify({lastSuccess:new Date().toISOString(), run:process.env.GITHUB_RUN_ID, state:JSON.parse(require('fs').readFileSync('docs/api/state','utf8')).updated, ...Object.fromEntries(['claims','findings','crowd','vs-market','picks','sentiment'].map((k)=>{try{return [k, JSON.parse(require('fs').readFileSync('docs/api/'+k+'.json','utf8')).updated]}catch(e){return [k,null]}}))}, null, 1)+'\n')"
       - name: Commit changed files
