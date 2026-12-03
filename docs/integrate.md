@@ -139,8 +139,8 @@ The badge exists for every wallet that has played; it links back to the full rec
 image is missing (404), so give it a fallback:
 
 ```html
-<a href="https://mycyi1994-hash.github.io/forecast-league/me.html?w=0x2a2F48145780639dbD91e748dF157F35283165Da">
-  <img src="https://mycyi1994-hash.github.io/forecast-league/api/badge/0x2a2f48145780639dbd91e748df157f35283165da.svg"
+<a href="https://mycyi1994-hash.github.io/forecast-league/me.html?w=<address>">
+  <img src="https://mycyi1994-hash.github.io/forecast-league/api/badge/<lowercase address>.svg"
        alt="Forecast League record" height="20" onerror="this.replaceWith('no Forecast League record yet')">
 </a>
 ```
