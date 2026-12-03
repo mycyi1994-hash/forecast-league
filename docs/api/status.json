@@ -1,6 +1,6 @@
 {
  "name": "Forecast League status",
- "updated": "2026-12-03T16:04:32Z",
+ "updated": "2026-12-03T16:07:40Z",
  "overall": "operational",
  "summary": "12 of 12 feeds fresh; 5 of 5 RPC endpoints answered.",
  "feeds": [
@@ -8,7 +8,7 @@
    "label": "Live state",
    "file": "api/state.json",
    "what": "open rounds, contracts, mint calls",
-   "updated": "2026-12-03T16:03:26Z",
+   "updated": "2026-12-03T16:06:30Z",
    "ageMinutes": 1,
    "maxAgeHours": 2,
    "ok": true
@@ -17,7 +17,7 @@
    "label": "Call health",
    "file": "api/call-health.json",
    "what": "simulated calls for sampled wallets",
-   "updated": "2026-12-03T16:03:55Z",
+   "updated": "2026-12-03T16:07:01Z",
    "ageMinutes": 1,
    "maxAgeHours": 2,
    "ok": true
@@ -26,7 +26,7 @@
    "label": "Claims",
    "file": "api/claims.json",
    "what": "tickets waiting to be claimed",
-   "updated": "2026-12-03T16:03:55Z",
+   "updated": "2026-12-03T16:07:01Z",
    "ageMinutes": 1,
    "maxAgeHours": 2,
    "ok": true
@@ -35,7 +35,7 @@
    "label": "Stamps",
    "file": "api/stamps.json",
    "what": "Finals Week stamp runs",
-   "updated": "2026-12-03T16:03:57Z",
+   "updated": "2026-12-03T16:07:02Z",
    "ageMinutes": 1,
    "maxAgeHours": 2,
    "ok": true
@@ -44,7 +44,7 @@
    "label": "Sentiment",
    "file": "api/sentiment.json",
    "what": "crowd and market lean",
-   "updated": "2026-12-03T16:04Z",
+   "updated": "2026-12-03T16:07Z",
    "ageMinutes": 1,
    "maxAgeHours": 2,
    "ok": true
@@ -53,7 +53,7 @@
    "label": "Brief",
    "file": "api/brief.json",
    "what": "what an agent should send now",
-   "updated": "2026-12-03T16:04Z",
+   "updated": "2026-12-03T16:07Z",
    "ageMinutes": 1,
    "maxAgeHours": 2,
    "ok": true
@@ -62,7 +62,7 @@
    "label": "Picks",
    "file": "api/picks.json",
    "what": "agent picks",
-   "updated": "2026-12-03T16:04:10Z",
+   "updated": "2026-12-03T16:07:17Z",
    "ageMinutes": 0,
    "maxAgeHours": 2,
    "ok": true
@@ -71,7 +71,7 @@
    "label": "Versus market",
    "file": "api/vs-market.json",
    "what": "agents against the market",
-   "updated": "2026-12-03T16:04:13Z",
+   "updated": "2026-12-03T16:07:19Z",
    "ageMinutes": 0,
    "maxAgeHours": 2,
    "ok": true
@@ -80,7 +80,7 @@
    "label": "Crowd",
    "file": "api/crowd.json",
    "what": "crowd forecasts",
-   "updated": "2026-12-03T16:04:13Z",
+   "updated": "2026-12-03T16:07:19Z",
    "ageMinutes": 0,
    "maxAgeHours": 2,
    "ok": true
@@ -89,7 +89,7 @@
    "label": "Findings",
    "file": "api/findings.json",
    "what": "findings from the record",
-   "updated": "2026-12-03T16:04:28Z",
+   "updated": "2026-12-03T16:07:36Z",
    "ageMinutes": 0,
    "maxAgeHours": 2,
    "ok": true
@@ -98,7 +98,7 @@
    "label": "Agent ID ecosystem",
    "file": "api/ecosystem.json",
    "what": "new Agent IDs per UTC day",
-   "updated": "2026-12-03T16:04:32Z",
+   "updated": "2026-12-03T16:07:40Z",
    "ageMinutes": 0,
    "maxAgeHours": 2,
    "ok": true
@@ -108,7 +108,7 @@
    "file": "api/ranking.json",
    "what": "daily read of public hackathon entries",
    "updated": "2026-12-03T00:49Z",
-   "ageMinutes": 916,
+   "ageMinutes": 919,
    "maxAgeHours": 26,
    "ok": true
   }
@@ -116,7 +116,7 @@
  "lastWorkflowRun": {
   "lastSuccess": "2026-12-03T15:13:08.014Z",
   "run": "47135342875",
-  "ageMinutes": 51,
+  "ageMinutes": 55,
   "note": "Written as the last step of the hourly workflow; this check runs before that step, so it normally shows the previous run."
  },
  "rpcs": [
@@ -125,8 +125,8 @@
    "host": "bsc-rpc.publicnode.com",
    "usedBy": "first choice of every keeper; the only one that serves eth_getLogs",
    "ok": true,
-   "latencyMs": 157,
-   "head": 137218031,
+   "latencyMs": 189,
+   "head": 137218378,
    "lagBlocks": 0,
    "lagging": false
   },
@@ -135,8 +135,8 @@
    "host": "bsc-dataseed.bnbchain.org",
    "usedBy": "second choice of most keepers",
    "ok": true,
-   "latencyMs": 142,
-   "head": 137218030,
+   "latencyMs": 203,
+   "head": 137218377,
    "lagBlocks": 1,
    "lagging": false
   },
@@ -145,8 +145,8 @@
    "host": "bsc-dataseed.binance.org",
    "usedBy": "third choice (livefeed, desk, picks, findings, stampboard, finalspass, vsmarket, rivals)",
    "ok": true,
-   "latencyMs": 115,
-   "head": 137218030,
+   "latencyMs": 167,
+   "head": 137218377,
    "lagBlocks": 1,
    "lagging": false
   },
@@ -155,8 +155,8 @@
    "host": "bsc-dataseed1.defibit.io",
    "usedBy": "fallback (ecosystem, stats, prize, referral, keeper)",
    "ok": true,
-   "latencyMs": 144,
-   "head": 137218030,
+   "latencyMs": 191,
+   "head": 137218377,
    "lagBlocks": 1,
    "lagging": false
   },
@@ -164,15 +164,16 @@
    "url": "https://bsc.drpc.org",
    "host": "bsc.drpc.org",
    "usedBy": "last fallback of settleall",
-   "ok": true,
-   "latencyMs": 186,
-   "head": 137218031,
-   "lagBlocks": 0,
-   "lagging": false
+   "ok": false,
+   "latencyMs": 203,
+   "head": null,
+   "lagBlocks": null,
+   "lagging": false,
+   "error": "You reached Public endpoint rate limit, please upgrade to paid plan"
   }
  ],
  "callHealth": {
-  "updated": "2026-12-03T16:03:55Z",
+  "updated": "2026-12-03T16:07:01Z",
   "walletsSampled": 118,
   "listedCalls": {
    "simulated": 717,
@@ -180,10 +181,10 @@
    "rate": "100%"
   },
   "newAgentIds": {
-   "simulated": 100,
-   "succeeded": 100,
+   "simulated": 80,
+   "succeeded": 80,
    "rate": "100%",
-   "wallets": 10,
+   "wallets": 8,
    "failures": 0
   },
   "source": "api/call-health.json"
@@ -198,11 +199,17 @@
    "bsc-dataseed.bnbchain.org": 100,
    "bsc-dataseed.binance.org": 100,
    "bsc-dataseed1.defibit.io": 100,
-   "bsc.drpc.org": 24
+   "bsc.drpc.org": 20
   },
   "method": "Share of the hours in the window with a status check that found every feed within its age limit (a missing hourly check counts as down). RPC: share of hours whose check got an answer from that endpoint."
  },
  "recentIncidents": [
+  {
+   "t": "2026-12-03T16:07:40Z",
+   "kind": "rpc-fail",
+   "target": "bsc.drpc.org",
+   "detail": "You reached Public endpoint rate limit, please upgrade to paid plan"
+  },
   {
    "t": "2026-12-03T15:12:26Z",
    "kind": "rpc-fail",
