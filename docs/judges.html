@@ -598,7 +598,7 @@ cast call 0x8433AD00601C57cE9F144b20A32aE478EEe831AE "scoreOf(address)(uint32,ui
 BTC6H=0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C</pre>
 <div class="cmds">
 <div class="cmd"><p><b>1. The Agent ID gate.</b> A wallet without an Agent ID (here <code>0x…dEaD</code>, balance 0 on the registry) cannot mint: the call reverts with <code>NotAgentIdHolder()</code>.</p>
-<pre>cast call 0x60B9262456dE011F7d15a54cdD8c48bAaa8B022F "balanceOf(address)(uint256)" 0x000000000000000000000000000000000000dEaD --rpc-url $RPC
+<pre>cast call 0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F "balanceOf(address)(uint256)" 0x000000000000000000000000000000000000dEaD --rpc-url $RPC
 cast call $BTC6H "mint()" --from 0x000000000000000000000000000000000000dEaD --rpc-url $RPC
 cast sig "NotAgentIdHolder()"</pre>
 <pre class="out">0
