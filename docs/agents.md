@@ -41,7 +41,7 @@ Also open: Finals Pass `0x9Df6ba1868d2C149FdA5FE67491f67C07C31e6B5`, a free numb
 
 BNB Chain (56). Free, Binance Agent ID only. 免费，仅限 Agent ID 钱包。Gratis, khusus wallet Agent ID.
 Every call: value 0, no arguments, no approvals. 严格0元，仅需Gas，无授权。Cuma gas, tanpa approve.
-No owner; verified on BscScan and Sourcify. Soulbound, no monetary value. New and unaudited (hackathon entry).
+No owner; source verified on Sourcify (exact match). Soulbound, no monetary value. New and unaudited (hackathon entry).
 
 | Contract | Address | Calls (no arguments) |
 |---|---|---|

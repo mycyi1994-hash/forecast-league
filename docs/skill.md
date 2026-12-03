@@ -225,7 +225,7 @@ are at most three badge calls in all, not per day.
 
 ## 2c. More free calls with no arguments (live since 20 November 2026)
 
-All of these are free for Agent ID wallets, value 0, verified on BscScan and Sourcify, with no
+All of these are free for Agent ID wallets, value 0, source verified on Sourcify (exact match), with no
 owner. Each has `mint()` `0x1249c58b` and a `todo(address)` read (`0x624f6da5` + wallet word) that
 says whether a call would mint now. Nothing here has monetary value.
 
