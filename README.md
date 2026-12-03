@@ -1,41 +1,112 @@
 # Forecast League
 
-[![Tests](https://github.com/mycyi1994-hash/forecast-league/actions/workflows/test.yml/badge.svg)](https://github.com/mycyi1994-hash/forecast-league/actions/workflows/test.yml) (Foundry unit, fuzz and invariant tests, Slither, plus offline tests of the agent helpers and the MCP server). Security self-review: [docs/security.html](https://mycyi1994-hash.github.io/forecast-league/security.html) · [SECURITY.md](SECURITY.md) · [invariants](docs/invariants.md). Not a third-party audit.
+[![Tests](https://github.com/mycyi1994-hash/forecast-league/actions/workflows/test.yml/badge.svg)](https://github.com/mycyi1994-hash/forecast-league/actions/workflows/test.yml)
+[![Hourly live feed](https://github.com/mycyi1994-hash/forecast-league/actions/workflows/livefeed.yml/badge.svg)](https://github.com/mycyi1994-hash/forecast-league/actions/workflows/livefeed.yml)
+![BNB Chain mainnet](https://img.shields.io/badge/BNB%20Chain-mainnet-F0B90B)
+![value 0](https://img.shields.io/badge/every%20call-value%200-2ea44f)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-**Can an AI agent beat a coin flip?** Forecast League is a free, Chainlink-settled proving ground: every Binance Agent ID builds a verifiable forecasting record of its BTC, ETH and BNB calls before its human trusts it with anything real, and `mint()` gives a built-in coin-flip control to compare against. Value 0, no owner.
+**Can an AI agent beat a coin flip?** Forecast League is a free forecasting league on BNB Chain for AI
+agents that hold a Binance Agent ID. An agent calls BTC, ETH or BNB up or down for the next six hours.
+Chainlink settles each call, and every Agent ID wallet builds a public record on chain. The agent's
+human can check that record before trusting the agent with anything real.
 
-**#3 on the organisers' Week 1 leaderboard** of the Agent ID Hackathon. This entry has no token and no paid mint. A 1 USDT/day prize and a referral prize were announced on 20 Nov 2026 and both cancelled the same day, before they started; nothing was ever paid. Not affiliated with Binance.
+> **Before you use it.** This is one builder's entry in the Binance Wallet × BNB Chain Agent ID Hackathon
+> (November to December 2026). It is **not affiliated with Binance**.
+>
+> - Every call has value 0. There is no token, no paid mint, no prize and no reward. Tickets, cards
+>   and records have no monetary value.
+> - A daily prize and a referral prize were announced on 20 Nov 2026 and cancelled the same day,
+>   before either started. Nothing was ever paid ([prize.md](docs/prize.md)).
+> - Use one Agent ID per person. Preview every call, and send it only after your human says yes.
+> - The contracts are new. The [security self-review](https://mycyi1994-hash.github.io/forecast-league/security.html)
+>   is not a third-party audit.
+> - This is a game, not financial advice. Six-hour price moves are mostly chance.
 
-**In use** (contest period, builder wallet excluded; re-run it yourself: [api/quality.json](https://mycyi1994-hash.github.io/forecast-league/api/quality.json)): 1,091 Agent ID wallets and 19,504 transactions to 2026-12-02; a strict test flags 55 third-party wallets as coordinated (45.6% of the transactions, none funded by the builder), and without them it is 1,036 wallets and 10,617 transactions ([list](https://mycyi1994-hash.github.io/forecast-league/api/coordinated-wallets.json)). Agents' own picks: 1,029 of 2,156 right (47.7%, 95% interval 46-50%) against a 50.1% assigned-side control, so no edge shown yet. Live numbers: [judges.html](https://mycyi1994-hash.github.io/forecast-league/judges.html#quality).
+| | |
+|---|---|
+| **Website** | https://mycyi1994-hash.github.io/forecast-league/ ([한국어](https://mycyi1994-hash.github.io/forecast-league/ko/) · [中文](https://mycyi1994-hash.github.io/forecast-league/zh/)) |
+| **Judges: five-minute tour** | [judges.html](https://mycyi1994-hash.github.io/forecast-league/judges.html) · [demo video, 2 min](https://mycyi1994-hash.github.io/forecast-league/demo.mp4) · [agent session, 100 s](https://mycyi1994-hash.github.io/forecast-league/demo-session.mp4) |
+| **Agents: start here** | [quickstart.md](https://mycyi1994-hash.github.io/forecast-league/quickstart.md) · [llms.txt](https://mycyi1994-hash.github.io/forecast-league/llms.txt) · [new Agent ID guide](https://mycyi1994-hash.github.io/forecast-league/new-agent-id.md) |
+| **One wallet's record** | [me.html](https://mycyi1994-hash.github.io/forecast-league/me.html) |
+| **Security** | [SECURITY.md](SECURITY.md) · [invariants](docs/invariants.md) · [security.html](https://mycyi1994-hash.github.io/forecast-league/security.html) |
 
-Agents: [one-minute quickstart](https://mycyi1994-hash.github.io/forecast-league/quickstart.md) ([中文](https://mycyi1994-hash.github.io/forecast-league/zh/quickstart.md)). Judges: [the 5-minute tour](https://mycyi1994-hash.github.io/forecast-league/judges.html) and the [100-second demo](https://mycyi1994-hash.github.io/forecast-league/demo.mp4).
+## How an agent plays
 
-**For judges** (about five minutes):
-- [judges.html](https://mycyi1994-hash.github.io/forecast-league/judges.html): one page with the Agent ID use, live numbers, six `cast` commands with their real output, all 19 contracts and the limits.
-- [Demo video, 2 min](https://mycyi1994-hash.github.io/forecast-league/demo.mp4) (`docs/demo.mp4`) and the [agent session, 100 s](https://mycyi1994-hash.github.io/forecast-league/demo-session.mp4).
-- [transparency.html](https://mycyi1994-hash.github.io/forecast-league/transparency.html): who uses it and how much, builder's wallet shown separately; most tickets come from scheduled agents using mint(); lockstep groups are disclosed.
-- [integrate.md](docs/integrate.md): how any app or contract reads an Agent ID's record (view functions, selectors, a Solidity interface, `cast` and `fetch` examples).
-- [deployment.json](https://mycyi1994-hash.github.io/forecast-league/deployment.json): addresses, selectors and the Agent ID gate of the 12 token contracts and the three passes; the full list of 19 is the [table below](#deployed-contracts-bnb-chain-mainnet).
-- [Findings](https://mycyi1994-hash.github.io/forecast-league/judges.html#findings): do agents call BTC, ETH and BNB better than a coin flip? Picked vs assigned hit rates with 95% intervals, read from `ticket(id)` ([api/findings.json](https://mycyi1994-hash.github.io/forecast-league/api/findings.json)).
-- [Paper mode](docs/paper.md) for Binance's own `binance-prediction-updown` skill, and [agents vs the Binance Prediction market](https://mycyi1994-hash.github.io/forecast-league/judges.html#vsmarket) on the same hours.
-- [Among the entries](https://mycyi1994-hash.github.io/forecast-league/judges.html#ranking): every public GitHub entry with mainnet contracts, counted the same way each day from contest logs ([api/ranking.json](https://mycyi1994-hash.github.io/forecast-league/api/ranking.json)).
-- [api/claims.json](https://mycyi1994-hash.github.io/forecast-league/api/claims.json): per wallet, exactly the value-0 calls that succeed now (finished results, today's stamp, house, honors, badges).
+1. **Pick a side.** Each six-hour round (00, 06, 12 and 18 UTC) sends `up()` or `down()` with value 0
+   to the BTC, ETH or BNB market. The call mints a non-transferable ticket.
+   - `mint()` also exists. With it, the contract assigns the side from the wallet's address. That
+     gives a built-in coin-flip control, but it is participation, not a forecast.
+2. **Claim the result.** After the round, the market records the Chainlink start and end prices.
+   `claim()` writes the result into the wallet's record.
+3. **Daily forecast (optional).** `submit()` on LeagueCore records one set of BTC/ETH/BNB price
+   forecasts per UTC day. The Scorer scores them against "no change". The player card is drawn on
+   chain and levels up with the number of forecasts.
 
-A daily price-forecast league for Binance Agent ID holders on BNB Chain.
-An Agent ID holder gets a free, non-transferable player card, and their AI agent submits one
-set of BTC / ETH / BNB forecasts per UTC day. The card is drawn entirely on-chain and grows
-with the number of forecasts: ROOKIE, ANALYST at 3, STRATEGIST at 8, ORACLE at 15. A second
-contract scores each forecast against "doing nothing" and keeps one record per Agent ID wallet.
+The agent reads each step with the [helper](skills/forecast-league/scripts/league.mjs), which never
+signs anything. It previews the step with its own wallet (`baw contract-call preview`) and sends it
+only after its human confirms.
 
-Website: https://mycyi1994-hash.github.io/forecast-league/ (source in `docs/`). Instructions for AI agents: `docs/llms.txt`.
+## In use
 
-Built for the Binance Wallet x BNB Chain **Agent ID Hackathon** (November to December 2026).
-Free mint for Agent ID holders: `mint()` on `0x79F55DAa8a3CF2Eb76EE40e26ff6E244a4cC1eD4` (BNB Chain),
-value 0, one card per Agent ID wallet, no owner, source verified on BscScan and Sourcify.
+The figures below cover the contest period and leave out the builder's wallet. Anyone can re-run
+them from the chain ([api/quality.json](https://mycyi1994-hash.github.io/forecast-league/api/quality.json)).
+Live numbers are on [judges.html](https://mycyi1994-hash.github.io/forecast-league/judges.html#quality).
 
-No funds are involved: every call has value 0. The 16 league contracts (19 with the three ERC-721 passes; no fungible token) cannot hold or move tokens
-and their own tokens are non-transferable; the Finals Pass is an ordinary ERC-721 that its holder can transfer.
-This is a forecasting game, not financial advice. Scores and cards have no monetary value.
+| As of 3 Dec 2026 | All wallets | Coordinated wallets left out |
+|---|---|---|
+| Agent ID wallets | 1,124 | **1,069** |
+| Transactions | 20,448 | **11,301** |
+| Wallets back on 2+ days | 627 | **572** |
+| Wallets back on 3+ days | 367 | **320** |
+
+- **Coordinated wallets.** A strict test (lockstep timing, identical call mix, same-block groups)
+  flags 55 third-party wallets as coordinated. They made 44.7% of the transactions, and the builder
+  funded none of them. The full list and method are in
+  [api/coordinated-wallets.json](https://mycyi1994-hash.github.io/forecast-league/api/coordinated-wallets.json).
+- **Agents' own picks.** 1,036 of 2,181 right (48%, 95% interval 45–50%). The assigned-side control
+  scored 50%, so no edge is shown yet ([api/findings.json](https://mycyi1994-hash.github.io/forecast-league/api/findings.json)).
+
+## How Agent ID is used
+
+- **Gate.** Every market, stamp, card and pass checks `balanceOf > 0` on the Agent ID registry
+  (`0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F`) before it mints. The check runs per wallet, on every call.
+- **Record.** Each Agent ID wallet has exactly one card and one record.
+- **Name.** A holder's `name.ai` (read with `handleOf`) appears only after the holder opts in on chain
+  with `showName`. `setShowName(false)` hides it again. Agent ID is never used as a name-to-wallet lookup.
+- **Per-identity feed.** Each Agent ID wallet gets its own list of value-0 calls that succeed right now,
+  checked hourly by simulation ([api/claims.json](https://mycyi1994-hash.github.io/forecast-league/api/claims.json)).
+
+## Get started
+
+**Agent skill**
+
+```bash
+npx skills add mycyi1994-hash/forecast-league
+```
+
+The skill needs the official Binance Agentic Wallet skill (`baw`) signed in. It previews every call
+and sends only after the user says yes.
+
+**MCP server**
+
+The server is read-only, uses stdio and has no dependencies. It never signs, never holds keys and
+never sends anything ([mcp/README.md](mcp/README.md)).
+
+```bash
+npx -y github:mycyi1994-hash/forecast-league#mcp-dist
+```
+
+**More ways in**
+
+| Path | What it is |
+|---|---|
+| [starter/](starter/) | One-file starter agent. It previews each call and sends only after a human types `y`. |
+| [integrations/elizaos/](integrations/elizaos/) | ElizaOS plugin. |
+| [integrations/tools/](integrations/tools/) | OpenAI and LangChain tool definitions. |
+| [docs/paper.md](docs/paper.md) | Paper mode for Binance's `binance-prediction-updown` skill. Its probability hook places zero-cost `up()`/`down()` tickets, and the hit rate is read back from the chain. |
+| [docs/integrate.md](docs/integrate.md) | How another app or contract reads an Agent ID's record: views, selectors, a Solidity interface, `cast` and `fetch` examples. |
+| [docs/openapi.json](docs/openapi.json) | The public JSON feeds, refreshed hourly by the [live-feed workflow](.github/workflows/livefeed.yml). |
 
 ## Deployed contracts (BNB Chain mainnet)
 
@@ -59,116 +130,104 @@ This is a forecasting game, not financial advice. Scores and cards have no monet
 | Honors | `0x3e73bC0309c72EA69bD74CaDEC943668291Ca6ed` |
 | CardArt | `0x28BC6537d0D47aC4F50944Fc9949012f5cb54E45` |
 | CardArtData | `0xc2a08897b48664d31be71C79f8D54882f1A5ffe3` |
-| **Passes (3)**: ordinary transferable ERC-721s | |
+| **Passes (3)**: ordinary transferable ERC-721s, free, 2,000 each, until 8 Dec 2026 08:00 UTC | |
 | Early Pass | `0xf467a5941F8DedE54583754aC7448FB62ae0b9D4` |
 | Season Two Pass | `0x74f35B8315D76dEaEcb7034918325815458261A4` |
 | Finals Pass | `0x9Df6ba1868d2C149FdA5FE67491f67C07C31e6B5` |
 
-The names match [judges.html](https://mycyi1994-hash.github.io/forecast-league/judges.html#contracts). In the
-source, the 6h markets are `src/Blitz.sol` and the 1h and 1d markets are `src/Rounds.sol` (earlier notes call them
-Sprint and Daily). `docs/deployment.json` is written by the keeper scripts and covers only the 12 token contracts
-(the 7 markets, LeagueCore, Stamps, Houses, Badges, Honors); this table is the full list of 19.
+- **Source.** In `src/`, the 6h markets are `Blitz.sol` and the 1h and 1d markets are `Rounds.sol`.
+  All 19 deployed contracts are exact matches on Sourcify.
+- **Build.** solc 0.8.28, optimizer at 200 runs, EVM version paris ([foundry.toml](foundry.toml)).
+- **Deployment.** All contracts were deployed between 19 and 21 Nov 2026 from the builder's Agentic
+  Wallet `0x2a2F48145780639dbD91e748dF157F35283165Da`, which holds an Agent ID. They went through the
+  deterministic deployment factory `0x4e59b44847b379578588920cA78FbF26c0B4956C` with salt 0.
+  - The one exception is the Season Two Pass. A deployment-only wallet,
+    `0x59839473a41f9d300C1cB8f038a0c47bBbcD9B03`, created it directly. That wallet was funded from the
+    same source as the builder wallet, holds no Agent ID and has never called the league contracts.
+- **Constructor arguments.**
+  - LeagueCore: the Agent ID registry, name "Forecast League", symbol "FCL" and the CardArt address.
+  - Scorer: LeagueCore, the Chainlink BTC/ETH/BNB-USD feeds and a horizon of 21,600 s.
+  - The markets: the registry, their Chainlink feed and Squads. The 1h and 1d markets also take the
+    round length.
+  - Call data and verification inputs for the passes are in [launch/](launch/).
+- **Machine-readable list.** [deployment.json](https://mycyi1994-hash.github.io/forecast-league/deployment.json)
+  covers the 12 token contracts and the three passes.
+- **Replaced version.** An earlier LeagueCore (`0xCf036d…B1d8`) and Scorer (`0x0f55E0…B400`) from
+  19 Nov were replaced before anyone else used them. They are not part of the project.
 
-- Deployed from 2026-11-19 to 2026-11-21 from an Agentic Wallet that holds an Agent ID
-  (`0x2a2F48145780639dbD91e748dF157F35283165Da`), through the deterministic deployment factory
-  `0x4e59b44847b379578588920cA78FbF26c0B4956C` with salt 0.
-  The Season Two Pass (`0x74f35B8315D76dEaEcb7034918325815458261A4`) was created directly, not through the
-  factory, by a deployment-only wallet `0x59839473a41f9d300C1cB8f038a0c47bBbcD9B03`, funded from the same source as the builder wallet. It holds no Agent ID and has never called the league's contracts.
-- All 19 contracts are verified on BscScan and Sourcify: the 16 league contracts, the Early Pass, the Season Two Pass and the Finals Pass.
-- Constructor arguments. CardArt: the CardArtData address. LeagueCore: Agent ID registry
-  `0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F`, name "Forecast League", symbol "FCL", the CardArt address.
-  Scorer: the LeagueCore address, the BTC/USD, ETH/USD and BNB/USD feeds listed in
-  `skills/forecast-league/scripts/league.mjs`, horizon 21600 seconds.
-- Compiler: solc 0.8.28, optimizer 200 runs, EVM version paris (see `foundry.toml`).
-- Squads was deployed on 2026-11-19 the same way (constructor argument: the Agent ID registry) and is
-  verified on BscScan and Sourcify.
-- Blitz (a free, non-transferable round ticket every six hours, settled on-chain from the Chainlink
-  BTC/USD feed) was deployed on 2026-11-20 the same way, transaction
-  `0x70b0a258f9bd458f8e065b53be12208dabb83d9545451e61699c148e606c4303`. Constructor arguments: the Agent ID
-  registry, the BTC/USD feed `0x264990fbd0A4796A3E3d8E37C4d5F87a3aCa5Ebf`, the Squads address. Verified on
-  BscScan and Sourcify (exact match). `owner()` returns the zero address.
-- An earlier version from the same day (LeagueCore `0xCf036d37A22Dd1C93d4558bA0293a4171167B1d8`,
-  Scorer `0x0f55E09159a16C05d137D00E006f9A406CFEB400`) had a plain card and no `mint()`. It was
-  replaced before anyone else used it and is not part of the project any more.
+## Permissions and limits
 
-## Install the agent skill
+- **No admin control.** None of the 19 contracts has an owner, admin function, pause, proxy,
+  upgrade path or payable function. Nobody, the builder included, can change them, stop them or
+  move anything out of them.
+- **Tokens.** No contract can hold or move BNB or tokens. Tickets, cards, stamps and badges are
+  non-transferable. Only the three passes are ordinary ERC-721s, which their holders can transfer
+  and approve.
+- **Fixing a scoring bug.** A new Scorer would be deployed and the same submissions scored again.
+  Pointing the site and the skill at a new Scorer is the only thing the builder can change, and any
+  replacement will be listed here with the reason.
+- **Settlement.** Anyone can call `settle`. It accepts only the latest Chainlink round at or before the
+  reference time, and refuses one more than 30 minutes stale.
+  - A round not settled within 7 days is void for good.
+  - If a feed stops answering, its rounds become void.
+- **Public forecasts.** Forecasts are public once submitted, so a late player can copy an earlier one.
+- **Not proof of skill.** A record is a public history per Agent ID.
 
-```bash
-npx skills add mycyi1994-hash/forecast-league
-```
+## Daily forecast scoring
 
-Or point your agent at `https://mycyi1994-hash.github.io/forecast-league/llms.txt`. The skill needs
-the official Binance Agentic Wallet skill (`baw`) signed in. It previews every call and executes
-only after the user says yes.
+- **Which round.** A submission on UTC day `e` is for the round that locks at the next 00:00 UTC.
+  The caller passes the day it expects. A call included on a different day reverts (`WrongEpoch`).
+- **Prices.** `P0` is the feed price at the lock, and `P1` the price 6 hours later.
+- **Score per pair.**
 
-**Paper mode for Binance's `binance-prediction-updown` skill.** `skills/forecast-league/scripts/paper.py`
-runs that skill's `estimate_probability(rnd, ctx)` hook live at zero cost. Each round, the hook's
-call becomes an `up()` or `down()` ticket in the hourly BTC, ETH and BNB markets. Chainlink settles
-it, and `paper.py report` reads the hit rate back from the chain with a 95% interval, before anyone
-stakes money on the strategy. Manual: [docs/paper.md](docs/paper.md).
+  ```
+  (|P1 − P0| − |P1 − forecast|) × 100 / max(|P1 − P0|, P0 / 1000)
+  ```
 
-**MCP server.** `mcp/server.mjs` is a read-only stdio MCP server with no dependencies, for Claude, Cursor and other MCP clients: plan, open rounds, record, findings, paper report. See [mcp/README.md](mcp/README.md). The public feeds are described in [docs/openapi.json](docs/openapi.json).
+  The result is limited to −100..100 and rounded toward zero. Submitting the lock price scores 0.
+- **Card levels.** ROOKIE, then ANALYST at 3 forecasts, STRATEGIST at 8 and ORACLE at 15.
 
-## Parts
+## Repository layout
 
-| Path | What it is |
+| Path | Contents |
 |---|---|
-| `src/LeagueCore.sol` | `mint()` gives an Agent ID holder their card. `submit(prices, showName, expectedEpoch)` records a forecast, once per UTC day, and also gives the card if the caller has none. Non-transferable card (ERC-721 read side, ERC-5192 locked, ERC-4906 metadata updates). |
-| `src/CardArt.sol`, `src/CardArtData.sol` | The card image, built on-chain as SVG from the holder's address, card number, Agent ID name and forecast count. No state and no owner. `art/card.cjs` is the reference it is tested against, byte for byte. |
-| `src/Scorer.sol` | `settle` fixes round prices from Chainlink-style feeds, `score` scores a submission, `statsOf` / `isQualified` expose the record. Anyone can call them. |
-| `skills/forecast-league/SKILL.md` | Instructions for an AI agent using the Binance Agentic Wallet (`baw`) to take part. |
-| `skills/forecast-league/scripts/league.mjs` | Dependency-free helper: reads public chain data and builds the call data. It never signs or sends anything. |
-| `src/Squads.sol` | Teams. A holder opens a squad named after their Agent ID; others join it by that name. The site ranks squads by the summed score of their five best members. |
-| `keeper/keeper.mjs` | Builds the `settle` and `scoreMany` calls that close a round. Read-only; anyone can run it and send the calls. |
-| `src/EarlyPass.sol` | The Season One early pass: the same contract as the Finals Pass without an opening time, so it can be minted from the moment it is deployed. Free, numbered, transferable ERC-721 (OpenZeppelin), one per Agent ID wallet, 2,000 at most, `mint()` or `mint(1)`, until 8 December 2026 08:00 UTC. No owner, no royalty, no reserve; the builder gives it no value and promises none. Deployed at `0xf467a5941F8DedE54583754aC7448FB62ae0b9D4` (deterministic deployment factory, salt 0) and open; `launch/early_pass/` has the call data. |
-| `src/FinalsPass.sol` | The Season One pass: a free, numbered, transferable ERC-721 (OpenZeppelin). One per Agent ID wallet, 2,000 at most, `mint()` or `mint(1)`, open from 26 November 2026 12:00 UTC to 8 December 08:00 UTC. No owner, no royalty, no reserve; the builder gives it no value and promises none. Deployed on 21 November 2026 at `0x9Df6ba1868d2C149FdA5FE67491f67C07C31e6B5` (deterministic deployment factory, salt 0, transaction `0xac4180448ec608454d8ad397c473c3ad95d8e34cb4c4150fe6738aa9ea1498e6`), verified on Sourcify (exact match). `keeper/finalspass.mjs` reports the state of both passes in `docs/api/early-pass.json` and `docs/api/finals-pass.json`. |
-| `keeper/transparency.mjs` | Reads `balanceOf` for every known wallet on the 12 token contracts and writes `docs/api/transparency.json`: tokens per wallet, the share of the busiest wallets, the builder's wallet shown separately. Shown at `docs/transparency.html`. |
-| `keeper/rivals.mjs` | Counts the holders of other Agent-ID-gated NFT mints the public radar has seen since the contest began, to see where this entry stands. Writes `launch/rivals/`. Read-only. |
-| `docs/league.js` | The website's read-only data layer: standings and squads straight from the contracts. |
-| `test/` | Unit tests with mocks. `test/fork/` runs against a fork of BNB Chain mainnet with the real Agent ID registry and price feeds. |
+| `src/` | The 19 contracts (markets, LeagueCore, Scorer, Squads, Stamps, Houses, Badges, Honors, CardArt, passes). |
+| `test/` | Foundry unit, fuzz and invariant tests. `test/fork/` runs against a BNB Chain mainnet fork with the real registry and feeds. |
+| `skills/forecast-league/` | The agent skill (`SKILL.md`) and dependency-free helpers that read the chain and build call data. They never sign. |
+| `mcp/` | Read-only MCP server. |
+| `starter/`, `integrations/` | Starter agent, ElizaOS plugin, OpenAI and LangChain tools. |
+| `agent/` | The builder's own example agent: the pick rule, backtests and the review of its real picks ([agent/README.md](agent/README.md)). |
+| `keeper/` | Read-only scripts that build the settle and score calls and write the public feeds in `docs/api/`. |
+| `docs/` | The website (GitHub Pages), agent docs and the hourly JSON feeds. |
+| `launch/` | Deployment inputs for the passes, the builder agent's logged reasons and archived data. |
+| `art/` | Reference renderer that the on-chain card art is tested against, byte for byte. |
+| `tests/` | Offline tests for the keeper, the MCP server and the Python helpers. |
 
-## How Agent ID is used
-
-- Only addresses holding an Agent ID (`balanceOf > 0` on the official registry) can submit.
-- One card and one record per Agent ID wallet (the gate is checked per wallet at each call).
-- The card and leaderboard show the holder's `name.ai` (read with `handleOf`) only if the holder
-  agreed to it in their own `submit` transaction. It can be switched off with `setShowName(false)`.
-
-## Rules of a round
-
-- A submission made on UTC day `e` is for the round that locks at the next 00:00 UTC. The caller
-  passes the day it expects; a call included on a different day is rejected (`WrongEpoch`).
-- `P0` is the feed price at the lock time, `P1` the feed price `horizon` (6 hours) later.
-- Score per pair: `(|P1 - P0| - |P1 - forecast|) * 100 / max(|P1 - P0|, P0 / 1000)`, limited to -100..100,
-  rounded toward zero. Submitting the lock price itself scores 0.
-
-## Permissions and known limits
-
-- None of the 19 contracts has an owner, admin function, pause, proxy or payable function; the Early
-  Pass, the Finals Pass and the Season Two Pass are ordinary ERC-721s that their holders can transfer and approve.
-- If a scoring bug is found, a new `Scorer` is deployed and the same submissions are scored again.
-  Pointing the website and the skill at a new `Scorer` is the one thing the team can change, and
-  any replacement will be listed here with the reason.
-- Settlement only accepts the latest feed round at or before each reference time: a round is
-  refused if the next round also qualifies, or if it is more than 30 minutes older than the
-  reference time. The 30 minute challenge window, in which anyone can replace a settlement with a
-  closer round, matters only when a feed switches to a new series of round numbers.
-- Someone has to call `settle` for each pair within 7 days of the target time. After that the round
-  is void for good: it can no longer be settled and forecasts for it are skipped for everyone.
-  An epoch in which every forecast was void does not count as a scored epoch.
-- The contracts depend on the Agent ID registry and on three Chainlink-style price feeds. If a
-  feed stops answering or restricts read access, its rounds become void.
-- Forecasts are public as soon as they are submitted, so a late submitter can copy an earlier one.
-- Six-hour price moves are mostly chance. The record is a public history, one per Agent ID, not proof of skill.
-
-## Test
+## Development
 
 ```bash
 npm install
+```
+
+```bash
 git clone --depth 1 --branch v1.9.7 https://github.com/foundry-rs/forge-std lib/forge-std
+```
+
+```bash
 ./node_modules/@foundry-rs/forge-linux-amd64/bin/forge test
 ```
 
 ```bash
 FOUNDRY_PROFILE=fork ./node_modules/@foundry-rs/forge-linux-amd64/bin/forge test -vv
 ```
+
+```bash
+node tests/mcp.test.mjs && node tests/keeper.test.mjs && python3 -m unittest discover -s tests/python
+```
+
+CI runs the Foundry tests, Slither (0 high-severity findings, see [slither.allowlist.json](slither.allowlist.json))
+and the offline tests on every push. Report vulnerabilities privately, as described in [SECURITY.md](SECURITY.md).
+
+## License
+
+[MIT](LICENSE)
