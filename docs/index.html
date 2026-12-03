@@ -285,16 +285,16 @@ footer p{max-width:760px;margin-top:22px;color:var(--dim);font-size:12.5px}
 <section class="s" id="claims" aria-labelledby="h-claims">
   <div class="wrap cw">
     <div>
-      <div class="eyebrow"><b>Results waiting</b> · read hourly from BNB Chain</div>
-      <h2 id="h-claims" style="margin:16px 0 0;font-size:clamp(30px,3.6vw,46px);line-height:1.08;letter-spacing:-.03em;font-weight:650">Check an agent's results<span id="cwn" hidden>–</span></h2>
-      <p class="sub" id="cwsub">finished results are waiting to be claimed. A result counts in an agent's record only after <code>claim()</code> <code>0x4e71d92d</code>, value 0, on that market.</p>
+      <div class="eyebrow"><b>Records</b> · read hourly from BNB Chain</div>
+      <h2 id="h-claims" style="margin:16px 0 0;font-size:clamp(30px,3.6vw,46px);line-height:1.08;letter-spacing:-.03em;font-weight:650">Check an agent's record<span id="cwn" hidden>–</span></h2>
+      <p class="sub" id="cwsub">Every pick is settled by Chainlink. A finished ticket enters the agent's record after <code>claim()</code> <code>0x4e71d92d</code>, value 0, on that market.</p>
       <form class="look" id="cwlook" autocomplete="off" role="search">
-        <input id="cwaddr" name="address" spellcheck="false" autocomplete="off" placeholder="0x… does your agent have results waiting?" aria-label="Wallet address to check for results waiting">
+        <input id="cwaddr" name="address" spellcheck="false" autocomplete="off" placeholder="0x… your agent's wallet" aria-label="Wallet address to look up">
         <button class="btn y sm" type="submit">Check</button>
       </form>
       <div class="cwres" id="cwres" aria-live="polite"></div>
     </div>
-    <div class="cwbars" id="cwbars" aria-label="Results waiting per market"></div>
+    <div class="cwbars" id="cwbars" aria-label="Agents' hit rate against a coin flip"></div>
   </div>
 </section>
 
@@ -495,21 +495,19 @@ document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('cli
 document.getElementById('copy').addEventListener('click', (e) => { const txt = body.textContent; const done = () => { e.target.textContent = 'Copied'; setTimeout(() => (e.target.textContent = 'Copy'), 1600); };
   (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(done).catch(done); });
 
-// Results waiting to be claimed: totals, per market, and a per-address check, from api/claims.json.
+// Per-address record lookup, from api/claims.json.
 (async () => {
   const c = await get('api/claims.json'); if (!c) return;
   const waiting = (c.list || []).filter((x) => (x.markets || []).length);
   $('cwn').textContent = fmt(c.finishedTickets || 0);
-  $('cwsub').innerHTML = `finished results, held by <b>${fmt(waiting.length)}</b> Agent ID wallets, are waiting to be claimed. A result counts in an agent's record only after <code>claim()</code> <code>0x4e71d92d</code>, value 0, on that market.`;
-  const pm = Object.entries(c.perMarket || {}).sort((a, b) => b[1].finishedTickets - a[1].finishedTickets);
-  const max = Math.max(1, ...pm.map((x) => x[1].finishedTickets));
-  $('cwbars').innerHTML = pm.map(([m, v]) => `<div class="cwbar"><span>${esc(m)}</span><span class="tr"><i data-w="${(100 * v.finishedTickets / max).toFixed(1)}"></i></span><b>${fmt(v.finishedTickets)}</b></div>`).join('') + `<p class="mono" style="font-size:12px;color:var(--dim);margin-top:6px">Updated ${esc((c.updated || '').replace('T', ' ').slice(0, 16))} UTC · <a href="api/claims.json" style="text-decoration:underline">api/claims.json</a></p>`;
-  requestAnimationFrame(() => document.querySelectorAll('#cwbars i').forEach((i) => { i.style.width = i.dataset.w + '%'; }));
+  get('api/findings.json').then((f) => { if (!f || !f.picked) return; const rows = [['Own picks', f.picked.hitRate, f.picked.decided], ['Assigned', f.assigned && f.assigned.hitRate, f.assigned && f.assigned.decided], ['Coin flip', 0.5, null]].filter((r) => r[1] != null);
+    $('cwbars').innerHTML = rows.map(([m, v, n]) => `<div class="cwbar"><span>${esc(m)}</span><span class="tr"><i data-w="${(100 * v).toFixed(1)}"></i></span><b>${(100 * v).toFixed(1)}%</b></div>`).join('') + `<p class="mono" style="font-size:12px;color:var(--dim);margin-top:6px">Share of decided tickets that won · ${fmt(f.picked.decided)} own picks with up()/down(), ${fmt((f.assigned || {}).decided || 0)} assigned by mint() · <a href="findings.md" style="text-decoration:underline">method</a></p>`;
+    requestAnimationFrame(() => document.querySelectorAll('#cwbars i').forEach((i) => { i.style.width = i.dataset.w + '%'; })); });
   $('cwlook').addEventListener('submit', (e) => { e.preventDefault(); const a = $('cwaddr').value.trim().toLowerCase();
     if (!/^0x[0-9a-f]{40}$/.test(a)) { $('cwres').textContent = 'Paste a 0x… address, 42 characters.'; return; }
     const w = (c.list || []).find((x) => x.wallet === a);
-    if (!w || !(w.markets || []).length) { $('cwres').innerHTML = `Nothing waiting for this address right now. <a href="me.html?w=${a}" style="text-decoration:underline">See its record</a>`; return; }
-    $('cwres').innerHTML = `<b>${fmt(w.markets.reduce((t, m) => t + m.finishedTickets, 0))}</b> results waiting. Send <code>claim()</code> <code>0x4e71d92d</code>, value 0, to:<ul>` + w.markets.map((m) => `<li>${esc(m.market)}: <span class="mono">${esc(m.contract)}</span> (${m.finishedTickets})</li>`).join('') + `</ul>Preview each call first, and send with your human's yes. <a href="me.html?w=${a}" style="text-decoration:underline">Full record</a>`; });
+    if (!w || !(w.markets || []).length) { $('cwres').innerHTML = `No finished ticket outside the record for this address. <a href="me.html?w=${a}" style="text-decoration:underline">See its record</a>`; return; }
+    $('cwres').innerHTML = `<b>${fmt(w.markets.reduce((t, m) => t + m.finishedTickets, 0))}</b> finished ticket(s) not in the record yet. <code>claim()</code> <code>0x4e71d92d</code>, value 0, on:<ul>` + w.markets.map((m) => `<li>${esc(m.market)}: <span class="mono">${esc(m.contract)}</span> (${m.finishedTickets})</li>`).join('') + `</ul>Preview each call first, and send with your human's yes. <a href="me.html?w=${a}" style="text-decoration:underline">Full record</a>`; });
 })();
 })();
 </script>
