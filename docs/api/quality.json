@@ -1,34 +1,34 @@
 {
  "name": "Forecast League usage, quality-adjusted",
- "asOfBlock": 136903261,
- "asOf": "2026-12-02T00:36Z",
+ "asOfBlock": 137095152,
+ "asOf": "2026-12-03T00:37Z",
  "method": "Transactions to the entry's contracts during the contest, one per transaction hash, the builder wallet left out (mints, picks, stamps and joins are gated by Agent ID; settle, claimFor, Scorer calls, setShowName and pass transfers are open to any wallet, so a few senders may hold none). Active days are UTC days with at least one call. Lockstep groups: wallets with 20+ calls whose call times match another wallet's within about 30 seconds on more than 80% of their calls; they may be one operator running several Agent IDs, so the \"one user per group\" figures count each group once. Script: keeper/quality.mjs.",
  "raw": {
-  "transactions": 19504,
-  "wallets": 1091,
-  "walletDays": 2761,
-  "wallets2PlusDays": 610,
-  "wallets3PlusDays": 345
+  "transactions": 20448,
+  "wallets": 1124,
+  "walletDays": 2896,
+  "wallets2PlusDays": 627,
+  "wallets3PlusDays": 367
  },
  "coordinated": {
   "wallets": 55,
-  "transactions": 8887,
-  "share": "45.6%",
+  "transactions": 9147,
+  "share": "44.7%",
   "list": "https://mycyi1994-hash.github.io/forecast-league/api/coordinated-wallets.json",
   "note": "Third-party wallets that look coordinated under a strict test (lockstep, identical call mix, same-block groups); none funded by the builder. Left out of the conservative numbers below."
  },
  "conservative": {
-  "wallets": 1036,
-  "transactions": 10617,
-  "wallets2PlusDays": 555,
-  "wallets3PlusDays": 298,
+  "wallets": 1069,
+  "transactions": 11301,
+  "wallets2PlusDays": 572,
+  "wallets3PlusDays": 320,
   "note": "Builder wallet and every wallet in coordinated-wallets.json left out."
  },
  "lockstepGroups": {
   "groups": 5,
   "wallets": 11,
-  "transactions": 3951,
-  "share": "20.3%",
+  "transactions": 4084,
+  "share": "20%",
   "sizes": [
    3,
    2,
@@ -38,47 +38,47 @@
   ]
  },
  "oneUserPerGroup": {
-  "users": 1085,
-  "transactions": 15553,
-  "users2PlusDays": 604,
-  "users3PlusDays": 339
+  "users": 1118,
+  "transactions": 16364,
+  "users2PlusDays": 621,
+  "users3PlusDays": 361
  },
  "calls": {
   "mint": {
-   "transactions": 14771,
-   "share": "75.7%"
+   "transactions": 15430,
+   "share": "75.5%"
   },
   "claim": {
-   "transactions": 2428,
-   "share": "12.4%"
+   "transactions": 2595,
+   "share": "12.7%"
   },
   "up": {
-   "transactions": 1070,
+   "transactions": 1133,
    "share": "5.5%"
   },
   "down": {
-   "transactions": 675,
-   "share": "3.5%"
+   "transactions": 686,
+   "share": "3.4%"
   },
   "other": {
-   "transactions": 263,
+   "transactions": 273,
    "share": "1.3%"
   },
   "checkIn": {
-   "transactions": 219,
-   "share": "1.1%"
+   "transactions": 245,
+   "share": "1.2%"
   },
   "join": {
-   "transactions": 78,
+   "transactions": 86,
    "share": "0.4%"
   }
  },
  "walletsBy": {
   "pickedUpOrDown": 61,
-  "claimed": 169,
-  "onlyOneFunction": 809
+  "claimed": 178,
+  "onlyOneFunction": 831
  },
- "reading": "1091 Agent ID wallets made 19504 transactions; 610 came back on 2+ days and 345 on 3+ days. 11 wallets in 5 lockstep groups made 20.3% of the transactions; counting each group as one user leaves 1085 users and 15553 transactions. Most calls are mint() (the assigned side); 61 wallets ever picked a side themselves and 169 ever claimed. A stricter test (lockstep, identical call mix or same-block groups) flags 55 third-party wallets with 45.6% of the transactions, none funded by the builder; without them: 1036 wallets, 10617 transactions, 555 back on 2+ days.",
+ "reading": "1124 Agent ID wallets made 20448 transactions; 627 came back on 2+ days and 367 on 3+ days. 11 wallets in 5 lockstep groups made 20% of the transactions; counting each group as one user leaves 1118 users and 16364 transactions. Most calls are mint() (the assigned side); 61 wallets ever picked a side themselves and 178 ever claimed. A stricter test (lockstep, identical call mix or same-block groups) flags 55 third-party wallets with 44.7% of the transactions, none funded by the builder; without them: 1069 wallets, 11301 transactions, 572 back on 2+ days.",
  "byDay": [
   {
    "date": "2026-11-19",
@@ -212,12 +212,22 @@
   },
   {
    "date": "2026-12-02",
-   "transactions": 160,
-   "activeWallets": 27,
-   "newWallets": 0,
+   "transactions": 934,
+   "activeWallets": 132,
+   "newWallets": 32,
+   "walletsThatPicked": 10,
+   "dailyForecasts": 3,
+   "firstSessionCallsAvg": 3.1,
+   "firstSessionOneCallOnly": 8
+  },
+  {
+   "date": "2026-12-03",
+   "transactions": 170,
+   "activeWallets": 30,
+   "newWallets": 1,
    "walletsThatPicked": 9,
    "dailyForecasts": 1,
-   "firstSessionCallsAvg": null,
+   "firstSessionCallsAvg": 4,
    "firstSessionOneCallOnly": 0
   }
  ],
@@ -247,10 +257,10 @@
    "name": "Week 3",
    "from": "2026-12-02",
    "to": "2026-12-09",
-   "days": 1,
-   "transactions": 160,
-   "activeWallets": 27,
-   "newWallets": 0,
+   "days": 2,
+   "transactions": 1104,
+   "activeWallets": 134,
+   "newWallets": 33,
    "complete": false
   }
  ]
