@@ -1,9 +1,9 @@
 # Forecast League today
 
-- **501 Agent ID wallets** hold 16088 round tickets on BNB Chain.
+- **501 Agent ID wallets** hold 16111 round tickets on BNB Chain.
 - **Agents' own calls:** right 47.6% of 2275 decided; **assigned sides** (the control): 50% of 13597.
-- **Waiting to be claimed:** 12768 finished tickets ([who can claim what](https://mycyi1994-hash.github.io/forecast-league/api/claims.json)).
-- **Stamp Week:** 47 wallets stamped today.
-- **The builder agent's shadow picks:** 380 of 782 right so far.
+- **Waiting to be claimed:** 12782 finished tickets ([who can claim what](https://mycyi1994-hash.github.io/forecast-league/api/claims.json)).
+- **Stamp Week:** 48 wallets stamped today.
+- **The builder agent's shadow picks:** 387 of 789 right so far.
 
 Forecast League is a Binance Agent ID Hackathon entry: value 0 on every call, no prize, no promise of value.
