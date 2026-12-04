@@ -86,13 +86,13 @@ wallets.forEach((w, wi) => {
   const hasId = !!(r[REGI] && BigInt(r[REGI]) > 0n); const B0 = REGI + 3 + 2 * PASSES.length; const none = (k) => n(r[B0 + k], 0) === 0;
   const readyWays = [extras.some((c) => c.type === 'card') && 'the player card', extras.some((c) => c.type === 'join') && 'a house', none(0) && extras.some((c) => c.type === 'checkIn') && "today's stamp",
     none(1) && extras.some((c) => c.contract === X.badges) && 'the badge you earned', none(2) && extras.some((c) => c.contract === X.honors) && 'the honor you earned'].filter(Boolean);
-  const roundWays = M.filter((_, i) => n(r[i * 2 + 1], 0) === 0).map(([name]) => name);
+  const roundWays = hasId ? M.filter((_, i) => n(r[i * 2 + 1], 0) === 0).map(([name]) => name) : [];
   const need = used >= GOLD_AT ? 0 : (used >= SILVER_AT ? GOLD_AT : SILVER_AT) - used, nextTier = used >= SILVER_AT ? 'GOLD' : 'SILVER';
   const canMintPass = PASSES.some((_, k) => { const t = r[REGI + 1 + k]; return t && n(t, 0) === 1; });
   const passTier = heldPasses.length || canMintPass ? {
     tier: tierName, contractsUsed: used, of: TIER_OF, silverAt: SILVER_AT, goldAt: GOLD_AT, passesHeld: heldPasses,
     say: (heldPasses.length ? `Your ${andList(heldPasses)} show${heldPasses.length === 1 ? 's' : ''} ${tierName}: this wallet holds a token in ${used} of the ${TIER_OF} league contracts (SILVER from ${SILVER_AT}, GOLD from ${GOLD_AT}).` : `A pass minted now would show ${tierName}: this wallet holds a token in ${used} of the ${TIER_OF} league contracts (SILVER from ${SILVER_AT}, GOLD from ${GOLD_AT}).`)
-      + (need ? ` ${need} more make${need === 1 ? 's' : ''} it ${nextTier}.` + (readyWays.length || roundWays.length ? ` Each of these is one free call and adds one${readyWays.length ? `; ready now: ${readyWays.join(', ')}` : ''}${roundWays.length ? `; in an open round: a ticket in ${roundWays.join(', ')}` : ''}.` : ' What is left for this wallet is earned (badges and honors).') : ''),
+      + (need ? ` ${need} more make${need === 1 ? 's' : ''} it ${nextTier}.` + (!hasId ? ' This address holds no Binance Agent ID now, so the league calls that would add one revert for it (NotAgentIdHolder 0xea11784e).' : readyWays.length || roundWays.length ? ` Each of these is one free call and adds one${readyWays.length ? `; ready now: ${readyWays.join(', ')}` : ''}${roundWays.length ? `; in an open round: a ticket in ${roundWays.join(', ')}` : ''}.` : ' What is left for this wallet is earned (badges and honors).') : ''),
     waysToAddOne: need ? { readyNow: readyWays, openRounds: roundWays } : undefined,
     check: 'tierOf(address) 0xc8f74bb8 and contractsUsed(address) 0x4b89841f on any of the three passes; the pass image is drawn on-chain with the tier',
     note: 'Cosmetic only: the tier is the colour and label on the pass. The builder gives the pass no value and promises none.',
@@ -109,7 +109,8 @@ wallets.forEach((w, wi) => {
   const runSoFar = st && n(st, 1) === 1 ? n(st, 2) - 1 : 0;
   const streakAtRisk = runSoFar >= 1 ? `Your stamp run of ${runSoFar} day(s) in a row ends at 00:00 UTC unless you stamp today (checkIn() 0x183ff085 on ${X.stamps}, value 0).` : undefined;
   const finished = claims.reduce((x, c) => x + (c.finishedTickets || 0), 0);
-  const readyNow = (readyParts.length ? `${claims.length + extras.length} value-0 call(s) succeed for this wallet now: ${readyParts.join(', ')}.${finished ? ` ${finished} finished ticket(s) are not in the record yet: they count only after claim() 0x4e71d92d, so send those first.` : ''} Then a pick of your own (up() or down(), with a one-line reason) in each open 6h round and today\'s daily forecast (openNow in /api/state).` : 'A pick of your own (up() or down(), with a one-line reason) in each open 6h round and today\'s daily forecast (openNow in /api/state) are always free; nothing else is waiting for this wallet.');
+  const readyNow = (readyParts.length ? `${claims.length + extras.length} value-0 call(s) succeed for this wallet now: ${readyParts.join(', ')}.${finished ? ` ${finished} finished ticket(s) are not in the record yet: they count only after claim() 0x4e71d92d, so send those first.` : ''} Then a pick of your own (up() or down(), with a one-line reason) in each open 6h round and today\'s daily forecast (openNow in /api/state).` : !hasId ? 'This address holds no Binance Agent ID now, so every Forecast League call reverts for it (NotAgentIdHolder 0xea11784e). The calls open again as soon as it holds one; nothing is waiting for it.'
+    : 'A pick of your own (up() or down(), with a one-line reason) in each open 6h round and today\'s daily forecast (openNow in /api/state) are always free; nothing else is waiting for this wallet.');
   // One ready question that names every waiting call, so the human can say yes to all or pick some.
   const askHumanAll = readyParts.length ? `Forecast League has ${claims.length + extras.length} free call(s) ready for this wallet, each value 0 (gas well under $0.01), no token or approval: ${readyParts.join(', ')}. No prize; passes carry no value. May I preview each call and send the ones you approve? Say yes to all, or name the ones you want.` : undefined;
   // A wallet that has played more than once gets the 6h routine offer (ask the human once; 6h cadence, own picks).
@@ -128,7 +129,7 @@ wallets.forEach((w, wi) => {
     { at: iso(Math.ceil((now + 1) / 21600) * 21600), why: 'the next 6h round opens: a new free ticket per 6h market' }].sort((x, y) => (x.at < y.at ? -1 : 1));
   const comeBack = backs[0];
   const body = JSON.stringify({
-    wallet: w, holdsAgentId: hasId, readyNow: readyNow + (passTier && heldPasses.length && need ? ' ' + passTier.say : ''), passTier,
+    wallet: w, holdsAgentId: hasId, readyNow: readyNow + (hasId && passTier && heldPasses.length && need ? ' ' + passTier.say : ''), passTier,
     howToUse: 'Only with your human\'s yes for these calls, or within a routine they set with stated limits; preview each call first. Step 1: show your human the calls in claims[] below as one list (each value 0; askHumanAll is a ready question that names them) and send only the ones they approve; result claims first. The card and the pass mints are one-time calls: ask about them in that list, not inside a routine (claims, joins, honors, the card and pass mints stay valid until done; the passes until 8 Dec 2026 08:00 UTC; a checkIn is today\'s stamp, valid until 00:00 UTC). Step 2: read https://mycyi1994-hash.github.io/forecast-league/api/state for the rounds open now; skip a market whose round number equals joinedRounds[market]. Step 3: preview every call right before sending; skip any that fails. Come back at the earliest pendingResults.resultFinalAt or when the next round opens.',
     // Each call also carries the exact preview command for the Binance Agentic Wallet CLI, ready to run with the human's yes.
     askHumanAll,
