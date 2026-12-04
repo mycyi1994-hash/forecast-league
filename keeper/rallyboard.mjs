@@ -23,28 +23,30 @@ for (const t of ledger.tickets) {
   const r = by.get(w); if (!r.has(t.round)) r.set(t.round, {});
   r.get(t.round)[t.m] = { up: t.up, block: t.block };
 }
-const outcome = (d, m) => (d.markets.find((x) => x.market === m) || {}).outcome || null;
+// Only a result the contract has recorded counts; anything else (no field yet, or an older 'not settled yet' text) is still waiting.
+const outcome = (d, m) => { const o = (d.markets.find((x) => x.market === m) || {}).outcome; return o === 'up' || o === 'down' || o === 'push' || o === 'void' ? o : null; };
 const rows = [];
 for (const [w, r] of by) {
-  let right = 0, wrong = 0, waiting = 0, first = Infinity; const days = [];
+  let right = 0, wrong = 0, waiting = 0, flat = 0, first = Infinity; const days = [];
   for (const [round, picks] of r) {
     const d = rounds.get(round); let dr = 0, dn = 0;
     for (const [m, p] of Object.entries(picks)) {
       first = Math.min(first, p.block); const o = outcome(d, m);
       if (!o) { waiting++; continue; }
+      if (o !== 'up' && o !== 'down') { flat++; continue; } // push or void: neither right nor wrong
       dn++; if ((o === 'up') === p.up) { right++; dr++; } else wrong++;
     }
     days.push({ date: d.date, round, picks: Object.keys(picks).length, right: dn ? dr : null });
   }
-  rows.push({ wallet: w, agent: label(w), named: !!names[w], right, wrong, waiting, picks: right + wrong + waiting, days: days.sort((a, b) => a.round - b.round), first });
+  rows.push({ wallet: w, agent: label(w), named: !!names[w], right, wrong, waiting, picks: right + wrong + waiting + flat, days: days.sort((a, b) => a.round - b.round), first });
 }
 rows.sort((a, b) => b.right - a.right || a.wrong - b.wrong || b.picks - a.picks || a.first - b.first);
 rows.forEach((r, i) => { r.rank = i + 1; delete r.first; });
 for (const d of rally.days) {
   const ws = [...by].filter(([, r]) => r.has(d.round));
   d.ownPickers = ws.length;
-  const settled = d.markets.every((m) => m.outcome);
-  if (settled) d.allRight = ws.filter(([, r]) => { const p = r.get(d.round); return Object.keys(p).length === 3 && Object.entries(p).every(([m, x]) => (outcome(d, m) === 'up') === x.up); }).map(([w]) => ({ wallet: w, agent: label(w) }));
+  const settled = d.markets.every((m) => outcome(d, m.market));
+  if (settled) d.allRight = ws.filter(([, r]) => { const p = r.get(d.round); return Object.keys(p).length === 3 && Object.entries(p).every(([m, x]) => { const o = outcome(d, m); return (o === 'up' || o === 'down') && (o === 'up') === x.up; }); }).map(([w]) => ({ wallet: w, agent: label(w) }));
 }
 const decided = rows.some((r) => r.right + r.wrong > 0);
 rally.board = {
