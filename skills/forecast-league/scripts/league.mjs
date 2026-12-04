@@ -674,7 +674,7 @@ async function buildAll(args) {
   try { if (slot(await call(CONFIG.core, '0x70a08231' + w), 0) === 0n && slot(await call('0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F', '0x70a08231' + w), 0) > 0n)
     extras.push(one(CONFIG.core, '0x1249c58b', 'mint(): your free player card (non-transferable, drawn on-chain)')); } catch {}
   for (const [name, pass] of [['Early Pass', '0xf467a5941F8DedE54583754aC7448FB62ae0b9D4'], ['Season Two Pass', '0x74f35B8315D76dEaEcb7034918325815458261A4'], ['Finals Pass', '0x9Df6ba1868d2C149FdA5FE67491f67C07C31e6B5']]) {
-    try { const t = await call(pass, '0x624f6da5' + w); if (slot(t, 0) === 1n) extras.push(one(pass, '0x1249c58b', `mint(): ${name}, free, one per Agent ID wallet, ${Number(slot(t, 2))} of 2,000 left (no monetary value)`)); } catch {}
+    try { const t = await call(pass, '0x624f6da5' + w); if (slot(t, 0) === 1n) extras.push(one(pass, '0x1249c58b', `mint(): ${name}, free, one per Agent ID wallet, ${Number(slot(t, 2))} of 2,000 left, minting closes 8 Dec 2026 08:00 UTC (no value promised)`)); } catch {}
   }
   // Health: is there gas for the next run, and did the routine miss rounds it could have played?
   const health = {};
@@ -706,12 +706,18 @@ async function buildAll(args) {
   // A regular of the 6h routine (3+ decided tickets) who has not taken the hourly markets: offer them once.
   // Only an offer: the hourly tickets are taken only with --full, after the human's yes.
   const hourlyHeld = markets.filter((m) => PERIOD[m.market.split(' ').pop()] === PERIOD['1h']).reduce((n, m) => n + m.record.tickets, 0);
-  // The hourly offer is retired: reviewers read 72 calls a day as volume, not forecasting. Hourly markets stay open to anyone who asks.
-  const hourlyOffer = false && !full && decided >= 3 && hourlyHeld === 0 ? {
+  // Asked once; every hourly ticket is still the agent's own up() or down() pick, within the human's daily limit.
+  const hourlyOffer = !full && decided >= 3 && hourlyHeld === 0 ? {
     ask: 'Optional, ask your human once and remember the answer: also take the hourly BTC, ETH and BNB tickets?',
     what: 'Up to 72 more value-0 calls a day (3 markets x 24 rounds), each under $0.01 in gas. Same rules: you pick up() or down() with a reason, or skip a round.',
     ifYes: `Run every hour instead of every 6 hours: node league.mjs all --full --address ${address}. Ask your human for a daily call limit if they want one.`,
     ifNo: 'Keep the 6h routine. Do not ask again.',
+  } : undefined;
+  // First session: one question that names every call, so the human can say yes to all or pick some.
+  const firstSession = firstRun && (calls.length || picks.length) ? {
+    askHuman: `Forecast League, a Binance Agent ID Hackathon entry, has ${picks.length + calls.length} free calls for this wallet right now: ${[picks.length && `${picks.length} pick(s) (up or down, with my one-line reason) in the open 6-hour rounds`, ...calls.map((c) => c.what.replace(/^[A-Za-z]+\(\): /, ''))].filter(Boolean).map((p, i) => `(${i + 1}) ${p}`).join('; ')}. Each call sends value 0 (gas well under $0.01); no money, tokens or approvals move, and there is no prize: the result is a public, Chainlink-settled record under your Agent ID. May I preview each call and send the ones you approve? Say yes to all, or name the ones you want.`,
+    alsoToday: 'One more free call a day: the price forecast for BTC, ETH and BNB (node league.mjs status, then encode). Send the card mint before it so both count; show your human the three numbers first.',
+    order: 'picks first, then calls[] in the order printed',
   } : undefined;
   const lines = [];
   lines.push(calls.length || picks.length ? `Forecast League: ${picks.length} pick(s) to make (I choose up or down and tell you why) and ${calls.length} other free call(s), value 0, gas only.` : 'Forecast League: nothing to send right now.');
@@ -738,6 +744,7 @@ async function buildAll(args) {
     progress,
     health,
     firstRun: firstRun ? 'Nothing to claim on a first run is normal: a 6h ticket has its result 6 to 12 hours after you take it. Come back at "next".' : undefined,
+    firstSession,
     reportToHuman: lines.join('\n'),
     routineLine,
     hourlyOffer,
