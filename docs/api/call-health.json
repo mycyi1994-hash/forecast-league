@@ -1,73 +1,73 @@
 {
  "name": "Forecast League call health",
- "updated": "2026-12-04T09:10:24Z",
+ "updated": "2026-12-04T09:59:57Z",
  "method": "Every 10th wallet in api/wallet/index.json; each call in its claims[] simulated with eth_call from that wallet at the latest block, plus the daily forecast inputData from api/state.json openNow. Listed calls are promised to succeed now; the daily forecast also fails, harmlessly, for a wallet that already forecast today.",
  "walletsSampled": 119,
  "listedCalls": {
-  "simulated": 732,
-  "succeeded": 732,
+  "simulated": 695,
+  "succeeded": 695,
   "rate": "100%"
  },
  "byKind": {
-  "claim BTC 6h": {
-   "simulated": 40,
-   "succeeded": 40
-  },
-  "checkIn": {
-   "simulated": 103,
-   "succeeded": 103
-  },
   "join": {
-   "simulated": 98,
-   "succeeded": 98
+   "simulated": 93,
+   "succeeded": 93
   },
   "honor or badge": {
-   "simulated": 120,
-   "succeeded": 120
+   "simulated": 104,
+   "succeeded": 104
+  },
+  "card": {
+   "simulated": 70,
+   "succeeded": 70
+  },
+  "Early Pass": {
+   "simulated": 49,
+   "succeeded": 49
   },
   "Season Two Pass": {
-   "simulated": 64,
-   "succeeded": 64
-  },
-  "Finals Pass": {
-   "simulated": 57,
-   "succeeded": 57
+   "simulated": 65,
+   "succeeded": 65
   },
   "daily forecast (openNow)": {
    "simulated": 119,
    "succeeded": 118
+  },
+  "checkIn": {
+   "simulated": 101,
+   "succeeded": 101
+  },
+  "Finals Pass": {
+   "simulated": 50,
+   "succeeded": 50
+  },
+  "claim BTC 6h": {
+   "simulated": 34,
+   "succeeded": 34
+  },
+  "claim BTC 1h": {
+   "simulated": 22,
+   "succeeded": 22
+  },
+  "claim ETH 1h": {
+   "simulated": 22,
+   "succeeded": 22
+  },
+  "claim BNB 1h": {
+   "simulated": 22,
+   "succeeded": 22
   },
   "claim ETH 6h": {
    "simulated": 25,
    "succeeded": 25
   },
   "claim BNB 6h": {
-   "simulated": 23,
-   "succeeded": 23
-  },
-  "claim BTC 1h": {
-   "simulated": 19,
-   "succeeded": 19
-  },
-  "claim ETH 1h": {
-   "simulated": 19,
-   "succeeded": 19
-  },
-  "claim BNB 1h": {
    "simulated": 20,
    "succeeded": 20
   },
   "claim BTC 1d": {
    "simulated": 18,
    "succeeded": 18
-  },
-  "card": {
-   "simulated": 77,
-   "succeeded": 77
-  },
-  "Early Pass": {
-   "simulated": 49,
-   "succeeded": 49
   }
  },
  "newAgentIds": {
