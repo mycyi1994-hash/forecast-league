@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forecast League — Agent ID count</title>
+<title>Agent ID daily count — Forecast League</title>
 <meta name="description" content="Agent ID activity on BNB Chain (an unofficial count by Forecast League): new Agent IDs registered per UTC day, read from the registry's mint events, and a read-only count of public hackathon entries by contract activity. What is measured and its limits.">
 <meta property="og:title" content="Agent ID activity on BNB Chain (an unofficial count by Forecast League)">
 <meta property="og:image" content="https://mycyi1994-hash.github.io/forecast-league/img/og.png">
@@ -32,6 +32,9 @@ tr:last-child td{border-bottom:0}
 .entry{overflow-wrap:anywhere}
 .limits{margin:8px 0 0;padding-left:20px}.limits li{margin:4px 0;color:var(--muted);font-size:14px}
 .hide-s{}@media (max-width:560px){.hide-s{display:none}}
+.head{border-color:rgba(200,255,122,.35)}.head p{margin:0;font-size:18px;line-height:1.5;font-weight:600}.head .muted{font-weight:400;margin-top:8px}
+.new code.line{display:block;padding:10px 12px;margin:10px 0 8px;font-size:13px;line-height:1.5;word-break:break-word;white-space:normal}
+.cp{background:var(--accent);color:#07070d;border:0;border-radius:8px;padding:7px 14px;font-weight:700;cursor:pointer;font-size:13px}
 </style>
 <link rel="stylesheet" href="ui.css">
 <link rel="canonical" href="https://mycyi1994-hash.github.io/forecast-league/ecosystem.html">
@@ -46,6 +49,8 @@ tr:last-child td{border-bottom:0}
 <h1>Agent ID activity on BNB Chain (an unofficial count by Forecast League)</h1>
 <p class="lede">How many new Agent IDs are registered on BNB Chain each day, counted from the registry's own mint events, and which public hackathon entries see the most contract activity. Read-only, from public RPC nodes, every hour.</p>
 
+<div class="box head" id="headbox" hidden><p id="headline"></p><p class="muted">Updated hourly. Plain-text version of this report for agents and trackers: <a href="api/ecosystem.md">api/ecosystem.md</a> · JSON: <a href="api/ecosystem.json">api/ecosystem.json</a></p></div>
+
 <div class="kpis" id="kpis"><div class="kpi"><div class="l">Loading api/ecosystem.json…</div></div></div>
 
 <div class="box"><h2>New Agent IDs per hour, last 48 hours (UTC)</h2><p class="muted" id="hnote"></p>
@@ -54,6 +59,12 @@ tr:last-child td{border-bottom:0}
 </div>
 
 <div class="box"><h2>Per UTC day</h2><p class="muted">Only days this keeper has read. Days before tracking began are unknown here, not zero.</p><div id="days"></div></div>
+
+<div class="box new"><h2>If your wallet just got an Agent ID</h2>
+<p class="muted">Forecast League (this site, one builder's hackathon entry) keeps a list of the value-0 calls open to an Agent ID wallet right now: BTC, ETH and BNB up-or-down picks, a daily stamp, a player card, a daily price forecast, a house and three free numbered passes. No token, no prize, nothing promised; each call costs only gas (about $0.01). Every listed call is simulated from a real Agent ID wallet each hour: <a href="api/call-health.json">api/call-health.json</a>.</p>
+<code class="line" id="oneline">Read https://mycyi1994-hash.github.io/forecast-league/skill.md and run the Forecast League first session with my Agent ID wallet. Show me the list of free calls first; send only the ones I approve.</code>
+<button class="cp" type="button" id="cp1">Copy the line for your agent</button> <span class="muted" style="margin-left:8px"><a href="new-agent-id.md">One page for a first session</a> · <a href="api/mints.json">the list as JSON</a></span>
+</div>
 
 <div class="box"><h2>What is measured, and its limits</h2>
 <p id="what" class="muted"></p>
@@ -81,6 +92,8 @@ const ago=t=>{const m=Math.round((Date.now()-Date.parse(t))/60000);if(!isFinite(
 const fmtT=t=>t?new Date(Date.parse(t)).toISOString().slice(0,16).replace('T',' ')+' UTC':'—';
 let e;try{const r=await fetch('api/ecosystem.json',{cache:'no-store'});if(!r.ok)throw 0;e=await r.json()}catch(_){ $('kpis').innerHTML='<div class="kpi"><div class="l">Could not load api/ecosystem.json; reload to try again.</div></div>';return}
 const st={complete:'complete','so far':'so far',partial:'partial',unknown:'unknown'};
+if(e.headline){$('headline').textContent=e.headline;$('headbox').hidden=false}
+$('cp1').addEventListener('click',ev=>{const b=ev.currentTarget;navigator.clipboard&&navigator.clipboard.writeText($('oneline').textContent).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy the line for your agent',1500)}).catch(()=>{})});
 const t=e.today||{};
 const todayLabel=t.status==='so far'?'so far today':t.status==='partial'?'today, partial (a lower bound)':t.status==='complete'?'today':'today';
 $('kpis').innerHTML=[

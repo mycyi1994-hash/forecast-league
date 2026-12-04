@@ -10,6 +10,8 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 const OUT = new URL('../docs/api/ecosystem.json', import.meta.url);
+const OUT_MD = new URL('../docs/api/ecosystem.md', import.meta.url);
+const SITE = 'https://mycyi1994-hash.github.io/forecast-league';
 const RANKING = new URL('../docs/api/ranking.json', import.meta.url);
 const RPCS = ['https://bsc-rpc.publicnode.com', 'https://bsc-dataseed.bnbchain.org', 'https://bsc-dataseed1.defibit.io']; // tried in order
 const REGISTRY = '0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F';
@@ -139,6 +141,42 @@ try {
 } catch {}
 
 const complete = days.filter((d) => d.status === 'complete');
+// Pace: the complete hours of today against the same hours of yesterday (only when every one of them was read whole).
+const fmt = (n) => Number(n).toLocaleString('en-US');
+const todayKey = dayOf(nowS), yKey = dayOf(nowS - 86400);
+const hc = (k) => scan.hourCounts[k] || 0;
+const doneHours = [];
+for (let h = Date.parse(todayKey + 'T00:00:00Z') / 1000; h + 3600 <= nowS; h += 3600) if (status(h, 3600) === 'complete') doneHours.push(h);
+const sameY = doneHours.map((h) => h - 86400);
+const yWhole = sameY.length > 0 && sameY.every((h) => status(h, 3600) === 'complete');
+const todayDone = doneHours.reduce((a, h) => a + hc(hourOf(h)), 0);
+const yDone = yWhole ? sameY.reduce((a, h) => a + hc(hourOf(h)), 0) : null;
+const doneList = hours.filter((h) => h.status === 'complete');
+const peak = doneList.reduce((m, h) => (!m || h.newAgentIds > m.newAgentIds ? h : m), null);
+const lastHour = doneList.at(-1) || null;
+const pace = {
+  day: todayKey,
+  completeHoursToday: doneHours.length,
+  newAgentIdsInThoseHours: todayDone,
+  sameHoursYesterday: yDone,
+  ratio: yDone ? Math.round((todayDone / yDone) * 10) / 10 : null,
+  lastCompleteHour: lastHour ? { hour: lastHour.hour, newAgentIds: lastHour.newAgentIds } : null,
+  peakHour48h: peak ? { hour: peak.hour, newAgentIds: peak.newAgentIds } : null,
+  note: 'Only hours whose every block was read are compared. A mint is a new Agent ID token, not necessarily a new person.',
+};
+const t0 = days[0] || null;
+const headline = t0 && t0.newAgentIds !== null
+  ? `${fmt(t0.newAgentIds)} new Agent IDs on BNB Chain ${t0.status === 'so far' ? 'so far today' : 'today'} (${t0.day} UTC, ${t0.coveredHours} h read)`
+    + (pace.ratio && doneHours.length >= 2 ? `: ${fmt(todayDone)} in the first ${doneHours.length} complete hours against ${fmt(yDone)} in the same hours yesterday (${pace.ratio}x)` : '')
+    + (lastHour ? `; last complete hour ${lastHour.hour.slice(11, 16)} UTC: ${fmt(lastHour.newAgentIds)}` : '') + '.'
+  : null;
+const freeCalls = {
+  what: 'For a wallet that just registered an Agent ID: the value-0 calls open to it right now in Forecast League (one builder\'s hackathon entry; no token, no prize, nothing promised). Each is listed with its contract and selector, and every listed call is simulated from a real Agent ID wallet each hour.',
+  list: `${SITE}/api/mints.json`,
+  health: `${SITE}/api/call-health.json`,
+  firstSession: `${SITE}/new-agent-id.md`,
+  oneLine: `Read ${SITE}/skill.md and run the Forecast League first session with my Agent ID wallet. Show me the list of free calls first; send only the ones I approve.`,
+};
 const out = {
   name: 'Binance Agent ID on BNB Chain, today',
   updated: new Date().toISOString().slice(0, 19) + 'Z',
@@ -155,13 +193,63 @@ const out = {
   totalAgentIds: total === null ? { value: null, note: 'totalSupply() (0x18160ddd) reverts on the registry; no on-chain total is available.' } : { value: total, source: 'totalSupply() 0x18160ddd' },
   countedSinceTracking: Object.values(scan.dayCounts).reduce((a, b) => a + b, 0),
   tracking: { since: segs.length ? iso(Math.min(...segs.map((s) => s.a))) : null, unknownBefore: firstDay, lastBlock: scan.segments.at(-1)?.toBlock ?? null, lastBlockTime: scan.segments.at(-1)?.toTime ?? null, gaps: scan.gaps.length },
+  headline,
   today: days[0] || null,
+  pace,
   completeDays: complete.length,
   averagePerCompleteDay: complete.length ? Math.round(complete.reduce((a, d) => a + d.newAgentIds, 0) / complete.length) : null,
   days: days.slice(0, 90),
   hours,
   entries,
+  freeCalls,
+  report: `${SITE}/api/ecosystem.md`,
   scan,
 };
 writeFileSync(OUT, JSON.stringify(out, null, 1) + '\n');
+// The same report as plain text, for agents and trackers that quote it.
+const pill = (d) => (d.newAgentIds === null ? 'unknown' : (d.status === 'partial' ? '>= ' : '') + fmt(d.newAgentIds));
+const md = [
+  '# Agent ID on BNB Chain: daily count',
+  '',
+  `Updated ${out.updated} (hourly). An unofficial, read-only count by Forecast League, one builder's Binance Agent ID Hackathon entry. Not affiliated with Binance.`,
+  '',
+  headline ? `**${headline}**` : 'No day read yet.',
+  '',
+  '## Per UTC day',
+  '',
+  '| UTC day | New Agent IDs | Read | Hours read |',
+  '|---|---|---|---|',
+  ...days.slice(0, 14).map((d) => `| ${d.day} | ${pill(d)} | ${d.status} | ${d.coveredHours} of 24 |`),
+  `| before ${firstDay} | unknown | not read | |`,
+  '',
+  '## Last 12 hours (UTC)',
+  '',
+  '| Hour | New Agent IDs | Read |',
+  '|---|---|---|',
+  ...hours.slice(-12).map((h) => `| ${h.hour.slice(0, 16).replace('T', ' ')} | ${h.newAgentIds === null ? 'unknown' : fmt(h.newAgentIds)} | ${h.status} |`),
+  '',
+  pace.peakHour48h ? `Busiest complete hour of the last 48: ${pace.peakHour48h.hour.slice(0, 16).replace('T', ' ')} UTC with ${fmt(pace.peakHour48h.newAgentIds)}.` : '',
+  '',
+  '## How it is counted',
+  '',
+  `${out.what} Registry ${REGISTRY}${registryName ? ` (${registryName})` : ''}; event Transfer(address,address,uint256) with from = 0x0.`,
+  '',
+  ...out.limits.map((l) => `- ${l}`),
+  '',
+  '## Public hackathon entries by contract activity (our own read-only count, not an official ranking)',
+  '',
+  entries ? `${entries.entries} public entries; activity from the contest start to ${entries.cutoffTime}. Forecast League is ${(entries.topByTransactions.find((r) => r.entry === entries.thisSite) || {}).rank ? '#' + entries.topByTransactions.find((r) => r.entry === entries.thisSite).rank : 'outside the top 10'} by transactions and ${(entries.topByMintingWallets.find((r) => r.entry === entries.thisSite) || {}).rank ? '#' + entries.topByMintingWallets.find((r) => r.entry === entries.thisSite).rank : 'outside the top 10'} by minting wallets in that count. Method and limits: ${SITE}/api/ranking.json` : 'api/ranking.json not available.',
+  '',
+  '## If your wallet just got an Agent ID',
+  '',
+  `${freeCalls.what}`,
+  '',
+  `- The list: ${freeCalls.list} (hourly simulation of every listed call: ${freeCalls.health})`,
+  `- One page for a first session: ${freeCalls.firstSession}`,
+  `- One line for your agent: "${freeCalls.oneLine}"`,
+  '',
+  `JSON: ${SITE}/api/ecosystem.json · page: ${SITE}/ecosystem.html`,
+  '',
+].filter((l, i, a) => !(l === '' && a[i - 1] === ''));
+writeFileSync(OUT_MD, md.join('\n'));
 console.log(`ecosystem.json: +${found} mints in blocks ${start}-${end}; today ${out.today?.newAgentIds} (${out.today?.status}); tracked since ${out.tracking.since}; total ${total ?? 'n/a'}`);
