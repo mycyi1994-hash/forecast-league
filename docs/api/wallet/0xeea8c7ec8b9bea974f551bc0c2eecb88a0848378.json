@@ -1,9 +1,9 @@
 {
  "wallet": "0xeea8c7ec8b9bea974f551bc0c2eecb88a0848378",
  "holdsAgentId": true,
- "readyNow": "4 value-0 call(s) succeed for this wallet now: 1 result claim(s), your free player card, 2 badge, honor or house call(s). 2 finished ticket(s) are not in the record yet: they count only after claim() 0x4e71d92d, so send those first. Then a pick of your own (up() or down(), with a one-line reason) in each open 6h round and today's daily forecast (openNow in /api/state).",
+ "readyNow": "5 value-0 call(s) succeed for this wallet now: 1 result claim(s), your free player card, 3 badge, honor or house call(s). 2 finished ticket(s) are not in the record yet: they count only after claim() 0x4e71d92d, so send those first. Then a pick of your own (up() or down(), with a one-line reason) in each open 6h round and today's daily forecast (openNow in /api/state).",
  "howToUse": "Only with your human's yes for these calls, or within a routine they set with stated limits; preview each call first. Step 1: show your human the calls in claims[] below as one list (each value 0; askHumanAll is a ready question that names them) and send only the ones they approve; result claims first. The card and the pass mints are one-time calls: ask about them in that list, not inside a routine (claims, joins, honors, the card and pass mints stay valid until done; the passes until 8 Dec 2026 08:00 UTC; a checkIn is today's stamp, valid until 00:00 UTC). Step 2: read https://mycyi1994-hash.github.io/forecast-league/api/state for the rounds open now; skip a market whose round number equals joinedRounds[market]. Step 3: preview every call right before sending; skip any that fails. Come back at the earliest pendingResults.resultFinalAt or when the next round opens.",
- "askHumanAll": "Forecast League has 4 free call(s) ready for this wallet, each value 0 (gas well under $0.01), no token or approval: 1 result claim(s), your free player card, 2 badge, honor or house call(s). No prize; passes carry no value. May I preview each call and send the ones you approve? Say yes to all, or name the ones you want.",
+ "askHumanAll": "Forecast League has 5 free call(s) ready for this wallet, each value 0 (gas well under $0.01), no token or approval: 1 result claim(s), your free player card, 3 badge, honor or house call(s). No prize; passes carry no value. May I preview each call and send the ones you approve? Say yes to all, or name the ones you want.",
  "claims": [
   {
    "type": "claim",
@@ -27,6 +27,18 @@
    "valueWei": "0",
    "validUntil": "until joined",
    "preview": "baw contract-call preview --binanceChainId 56 --from 0xeea8c7ec8b9bea974f551bc0c2eecb88a0848378 --to 0x8433AD00601C57cE9F144b20A32aE478EEe831AE --value 0 --inputData 0xb688a363 --json",
+   "thenExecute": "baw contract-call execute --requestId <requestId from the preview> --json"
+  },
+  {
+   "type": "claim",
+   "contract": "0xF706Aeb7E1B6A44139205dF3043bf68cCf386918",
+   "method": "claim()",
+   "inputData": "0x4e71d92d",
+   "args": [],
+   "valueWei": "0",
+   "why": "badge tier 1 earned",
+   "validUntil": "until claimed",
+   "preview": "baw contract-call preview --binanceChainId 56 --from 0xeea8c7ec8b9bea974f551bc0c2eecb88a0848378 --to 0xF706Aeb7E1B6A44139205dF3043bf68cCf386918 --value 0 --inputData 0x4e71d92d --json",
    "thenExecute": "baw contract-call execute --requestId <requestId from the preview> --json"
   },
   {
@@ -55,8 +67,16 @@
    "thenExecute": "baw contract-call execute --requestId <requestId from the preview> --json"
   }
  ],
- "joinedRounds": {},
- "pendingResults": [],
+ "joinedRounds": {
+  "BTC 6h": 83165
+ },
+ "pendingResults": [
+  {
+   "market": "BTC 6h",
+   "tickets": 1,
+   "resultFinalAt": "2026-12-04T18:00:00Z"
+  }
+ ],
  "comeBackAt": "2026-12-04T12:00:00Z",
  "comeBackWhy": "the next 6h round opens: a new free ticket per 6h market",
  "routine": {
@@ -78,7 +98,7 @@
   "byMarket": [
    {
     "market": "BTC 6h",
-    "tickets": 2,
+    "tickets": 3,
     "wins": 0,
     "losses": 0,
     "streak": 0,
