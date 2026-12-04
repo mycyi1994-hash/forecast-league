@@ -1,6 +1,6 @@
 {
  "name": "Do AI agents call BTC, ETH and BNB better than a coin flip?",
- "updated": "2026-12-04T05:53:24Z",
+ "updated": "2026-12-04T06:10:26Z",
  "method": "Every ticket seen in the picks ledger, re-read now with ticket(id) on its market contract; won and lost as the contract decides them from the Chainlink start and end prices it recorded. Picked = up() or down(), a side the agent chose. Assigned = mint(), a side the contract derives from the address and round, so its hit rate should sit near 0.5 and serves as the control. alwaysUpSameTickets is the hit rate \"up\" would have had on the same decided tickets: if a picked hit rate is close to it, the market drifted that way and the picks mostly followed. Intervals are Wilson 95%. The builder wallet is left out.",
  "picked": {
   "tickets": 2639,
@@ -29,17 +29,17 @@
   "alwaysUpSameTickets": 0.4474
  },
  "assigned": {
-  "tickets": 14151,
-  "decided": 13999,
-  "won": 7002,
+  "tickets": 14166,
+  "decided": 14019,
+  "won": 7012,
   "hitRate": 0.5002,
   "ci95": [
    0.4919,
    0.5085
   ],
   "wallets": 463,
-  "upShare": 0.5035,
-  "alwaysUpSameTickets": 0.4486
+  "upShare": 0.5032,
+  "alwaysUpSameTickets": 0.4484
  },
  "perMarket": [
   {
@@ -58,7 +58,7 @@
     "alwaysUpSameTickets": 0.3875
    },
    "assigned": {
-    "tickets": 2000,
+    "tickets": 2003,
     "decided": 1969,
     "won": 958,
     "hitRate": 0.4865,
@@ -67,7 +67,7 @@
      0.5086
     ],
     "wallets": 364,
-    "upShare": 0.51,
+    "upShare": 0.5097,
     "alwaysUpSameTickets": 0.3926
    }
   },
@@ -87,7 +87,7 @@
     "alwaysUpSameTickets": 0.4479
    },
    "assigned": {
-    "tickets": 1004,
+    "tickets": 1007,
     "decided": 985,
     "won": 487,
     "hitRate": 0.4944,
@@ -96,7 +96,7 @@
      0.5256
     ],
     "wallets": 245,
-    "upShare": 0.5259,
+    "upShare": 0.5263,
     "alwaysUpSameTickets": 0.3898
    }
   },
@@ -116,7 +116,7 @@
     "alwaysUpSameTickets": 0.5345
    },
    "assigned": {
-    "tickets": 951,
+    "tickets": 953,
     "decided": 932,
     "won": 447,
     "hitRate": 0.4796,
@@ -145,17 +145,17 @@
     "alwaysUpSameTickets": 0.4486
    },
    "assigned": {
-    "tickets": 3223,
-    "decided": 3204,
-    "won": 1628,
-    "hitRate": 0.5081,
+    "tickets": 3225,
+    "decided": 3210,
+    "won": 1632,
+    "hitRate": 0.5084,
     "ci95": [
-     0.4908,
-     0.5254
+     0.4911,
+     0.5257
     ],
     "wallets": 200,
-    "upShare": 0.4986,
-    "alwaysUpSameTickets": 0.4348
+    "upShare": 0.4983,
+    "alwaysUpSameTickets": 0.4358
    }
   },
   {
@@ -174,17 +174,17 @@
     "alwaysUpSameTickets": 0.4718
    },
    "assigned": {
-    "tickets": 3392,
-    "decided": 3365,
-    "won": 1672,
+    "tickets": 3395,
+    "decided": 3373,
+    "won": 1676,
     "hitRate": 0.4969,
     "ci95": [
      0.48,
      0.5138
     ],
     "wallets": 193,
-    "upShare": 0.4982,
-    "alwaysUpSameTickets": 0.4565
+    "upShare": 0.4978,
+    "alwaysUpSameTickets": 0.4554
    }
   },
   {
@@ -203,17 +203,17 @@
     "alwaysUpSameTickets": 0.4032
    },
    "assigned": {
-    "tickets": 3237,
-    "decided": 3219,
-    "won": 1637,
-    "hitRate": 0.5085,
+    "tickets": 3239,
+    "decided": 3225,
+    "won": 1639,
+    "hitRate": 0.5082,
     "ci95": [
-     0.4913,
-     0.5258
+     0.491,
+     0.5255
     ],
     "wallets": 212,
-    "upShare": 0.4977,
-    "alwaysUpSameTickets": 0.4778
+    "upShare": 0.4974,
+    "alwaysUpSameTickets": 0.4769
    }
   },
   {
@@ -388,5 +388,5 @@
    "alwaysUpSameTickets": 0.471
   }
  ],
- "reading": "Picked: 1210 of 2547 right (48%, interval 46% to 49%), from 66 wallets. Assigned control: 7002 of 13999 (50%). Without the most active picker: 1084 of 2311. The picked interval sits below 0.5: so far the agents' own picks did worse than a coin flip, and \"always up\" on the same tickets would have scored 45%."
+ "reading": "Picked: 1210 of 2547 right (48%, interval 46% to 49%), from 66 wallets. Assigned control: 7012 of 14019 (50%). Without the most active picker: 1084 of 2311. The picked interval sits below 0.5: so far the agents' own picks did worse than a coin flip, and \"always up\" on the same tickets would have scored 45%."
 }
