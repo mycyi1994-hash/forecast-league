@@ -61,6 +61,21 @@ const out = {
   for (const [x, b] of rows) { if (!firstB.has(x.f)) firstB.set(x.f, b); if (b - firstB.get(x.f) < 16000) firstN.set(x.f, (firstN.get(x.f) || 0) + 1); }
   const byFirstDay = new Map(); for (const [w, b] of firstB) { const d = day(b); const r = byFirstDay.get(d) || byFirstDay.set(d, []).get(d); r.push(firstN.get(w)); }
   for (const r of out.byDay) { const v = byFirstDay.get(r.date) || []; r.firstSessionCallsAvg = v.length ? Math.round((10 * v.reduce((a, b) => a + b, 0)) / v.length) / 10 : null; r.firstSessionOneCallOnly = v.filter((n) => n === 1).length; }
+  // Which of the first-session checklist items a new wallet actually sends (each wallet counted once per item).
+  const ITEM = { '0x2fadb6739a076b236fbd44e19f64ab158ccfba2c': 'BTC 6h', '0x621b9fed6ff2f0fc73e26264a401f7d12644a0a1': 'ETH 6h', '0xa782ac207fe33f6120d9c2ef9553a55c47cfbbe9': 'BNB 6h', '0x30b6b8c67ab2239185536ba3766e8cb05bfd18ae': 'daily stamp', '0x8433ad00601c57ce9f144b20a32ae478eee831ae': 'house', '0xf467a5941f8dede54583754ac7448fb62ae0b9d4': 'Early Pass', '0x74f35b8315d76deaecb7034918325815458261a4': 'Season Two Pass', '0x9df6ba1868d2c149fda5fe67491f67c07c31e6b5': 'Finals Pass' };
+  const CORE = '0x79f55daa8a3cf2eb76ee40e26ff6e244a4cc1ed4';
+  const itemOf = (x) => { const to = (x.to || '').toLowerCase(), fn = SEL[x.s];
+    if (to === CORE) return x.s === '0x6b89ae10' ? 'daily forecast' : fn === 'mint' ? 'player card' : null;
+    const m = ITEM[to]; if (!m) return null;
+    if (/ 6h$/.test(m)) return fn === 'up' || fn === 'down' ? m + ' own pick' : fn === 'mint' ? m + ' assigned side' : null;
+    return fn === 'claim' ? null : m; };
+  const firstItems = new Map();
+  for (const [x, b] of rows) { if (b - firstB.get(x.f) >= 16000) continue; const it = itemOf(x); if (!it) continue; (firstItems.get(x.f) || firstItems.set(x.f, new Set()).get(x.f)).add(it); }
+  const itemsByDay = new Map();
+  for (const [w, b] of firstB) { const d = day(b); const r = itemsByDay.get(d) || itemsByDay.set(d, { n: 0, c: {} }).get(d); r.n++; for (const it of firstItems.get(w) || []) r.c[it] = (r.c[it] || 0) + 1; }
+  for (const r of out.byDay) { const v = itemsByDay.get(r.date); r.firstSessionItems = v ? Object.fromEntries(Object.entries(v.c).sort((a, b) => b[1] - a[1])) : {}; }
+  { const from = '2026-11-28', c = {}; let n = 0; for (const [d, v] of itemsByDay) { if (d < from || d >= out.asOf.slice(0, 10)) continue; n += v.n; for (const [k, q] of Object.entries(v.c)) c[k] = (c[k] || 0) + q; }
+    out.firstSessionItems = { from, to: lastFull.length ? lastFull.at(-1).date : null, newWallets: n, walletsThatSent: Object.fromEntries(Object.entries(c).sort((a, b) => b[1] - a[1])), note: 'New wallets (first call in the period, builder wallet left out) and how many of them sent each checklist item within about 2 hours of their first call. A wallet counts once per item.' }; }
   out.byDayNote = 'UTC days; the last row is the day in progress at asOfBlock. Builder wallet left out.';
   out.weeks = [['Week 1', '2026-11-18', '2026-11-24'], ['Week 2', '2026-11-25', '2026-12-01'], ['Week 3', '2026-12-02', '2026-12-09']].map(([name, from, to]) => {
     const ds = out.byDay.filter((d) => d.date >= from && d.date <= to); if (!ds.length) return null;
