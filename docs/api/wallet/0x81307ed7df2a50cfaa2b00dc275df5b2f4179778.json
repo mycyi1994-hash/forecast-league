@@ -1,7 +1,7 @@
 {
  "wallet": "0x81307ed7df2a50cfaa2b00dc275df5b2f4179778",
  "holdsAgentId": false,
- "readyNow": "A pick of your own (up() or down(), with a one-line reason) in each open 6h round and today's daily forecast (openNow in /api/state) are always free; nothing else is waiting for this wallet. Your Early Pass shows BRONZE: this wallet holds a token in 0 of the 12 league contracts (SILVER from 4, GOLD from 8). 4 more make it SILVER. Each of these is one free call and adds one; in an open round: a ticket in BTC 6h, ETH 6h, BNB 6h, BTC 1h, ETH 1h, BNB 1h, BTC 1d.",
+ "readyNow": "This address holds no Binance Agent ID now, so every Forecast League call reverts for it (NotAgentIdHolder 0xea11784e). The calls open again as soon as it holds one; nothing is waiting for it.",
  "passTier": {
   "tier": "BRONZE",
   "contractsUsed": 0,
@@ -11,18 +11,10 @@
   "passesHeld": [
    "Early Pass"
   ],
-  "say": "Your Early Pass shows BRONZE: this wallet holds a token in 0 of the 12 league contracts (SILVER from 4, GOLD from 8). 4 more make it SILVER. Each of these is one free call and adds one; in an open round: a ticket in BTC 6h, ETH 6h, BNB 6h, BTC 1h, ETH 1h, BNB 1h, BTC 1d.",
+  "say": "Your Early Pass shows BRONZE: this wallet holds a token in 0 of the 12 league contracts (SILVER from 4, GOLD from 8). 4 more make it SILVER. This address holds no Binance Agent ID now, so the league calls that would add one revert for it (NotAgentIdHolder 0xea11784e).",
   "waysToAddOne": {
    "readyNow": [],
-   "openRounds": [
-    "BTC 6h",
-    "ETH 6h",
-    "BNB 6h",
-    "BTC 1h",
-    "ETH 1h",
-    "BNB 1h",
-    "BTC 1d"
-   ]
+   "openRounds": []
   },
   "check": "tierOf(address) 0xc8f74bb8 and contractsUsed(address) 0x4b89841f on any of the three passes; the pass image is drawn on-chain with the tier",
   "note": "Cosmetic only: the tier is the colour and label on the pass. The builder gives the pass no value and promises none."
