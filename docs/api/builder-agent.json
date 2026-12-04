@@ -1,7 +1,7 @@
 {
  "name": "Forecast League: the builder's own agent",
- "updated": "2026-12-04T12:47:16Z",
- "block": 137381606,
+ "updated": "2026-12-04T18:47:41Z",
+ "block": 137429634,
  "label": "The builder's own agent. Excluded from all usage numbers. An example, not evidence of adoption.",
  "wallet": "0x2a2f48145780639dbd91e748df157f35283165da",
  "handle": "dopaminekr",
@@ -11,16 +11,16 @@
  "method": "Ticket ids from balanceOf and tokenOfOwnerByIndex on each of the 7 markets; ticket(id) for side and status; resultOf(round) for the settled prices. Picked or assigned from api/picks/ledger.json (the 4-byte selector of each mint transaction: up()/down() picked, mint() assigned); a ticket not yet in the ledger is read from its own transaction. Daily forecasts from LeagueCore.submissionOf, scores worked out from Scorer.roundOf with the Scorer formula. Nothing is left out.",
  "summary": {
   "all": {
-   "tickets": 54,
-   "won": 22,
+   "tickets": 55,
+   "won": 23,
    "lost": 30,
    "push": 0,
    "void": 0,
    "waiting": 2
   },
   "picked": {
-   "tickets": 46,
-   "won": 20,
+   "tickets": 47,
+   "won": 21,
    "lost": 24,
    "push": 0,
    "void": 0,
@@ -35,8 +35,8 @@
    "waiting": 0
   },
   "routine": {
-   "tickets": 47,
-   "won": 21,
+   "tickets": 48,
+   "won": 22,
    "lost": 24,
    "push": 0,
    "void": 0,
@@ -46,10 +46,10 @@
  "recordOf": [
   {
    "market": "BTC 6h",
-   "tickets": 47,
-   "wins": 21,
+   "tickets": 48,
+   "wins": 22,
    "losses": 24,
-   "streak": 0,
+   "streak": 1,
    "bestStreak": 5,
    "unclaimed": 2
   },
@@ -1163,10 +1163,10 @@
    "howSource": "api/picks/ledger.json",
    "tx": "0x6d98c49f19ce2829a3168dd3ca46475df1d94f1b815876f43b00269c7ab9a3a8",
    "inRoutine": true,
-   "status": "live",
-   "outcome": null,
-   "lockPrice": null,
-   "resultPrice": null,
+   "status": "won",
+   "outcome": "down",
+   "lockPrice": 51018.42,
+   "resultPrice": 50077.92,
    "reason": "Rule follow the last 6h window: BTC moved -2.50% over the last full 6h window, so down; backtests found no reliable edge at 6h, so this is a transparent default, not a prediction I trust."
   },
   {
@@ -1180,7 +1180,7 @@
    "side": "down",
    "how": "down",
    "picked": true,
-   "howSource": "transaction input",
+   "howSource": "api/picks/ledger.json",
    "tx": "0x9a641eb1f5dd602d555172b77fbbfe6c0b73ae9382541edb5ce36a331089155f",
    "inRoutine": true,
    "status": "live",
@@ -1188,6 +1188,26 @@
    "lockPrice": null,
    "resultPrice": null,
    "reason": "Rule follow the last 6h window: BTC moved -0.80% over the last full 6h window, so down; backtests found no reliable edge at 6h, so this is a transparent default, not a prediction I trust."
+  },
+  {
+   "market": "BTC 6h",
+   "contract": "0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C",
+   "ticket": 2449,
+   "round": 83167,
+   "opensAt": "2026-12-04T18:00:00Z",
+   "lockAt": "2026-12-05T00:00:00Z",
+   "resultAt": "2026-12-05T06:00:00Z",
+   "side": "down",
+   "how": "down",
+   "picked": true,
+   "howSource": "transaction input",
+   "tx": "0xded89b2e286abc0fe78c47f680613d2420b90403d0bbb5b561c070fa5ae16003",
+   "inRoutine": true,
+   "status": "live",
+   "outcome": null,
+   "lockPrice": null,
+   "resultPrice": null,
+   "reason": "Rule follow the last 6h window: BTC moved -1.83% over the last full 6h window, so down; backtests found no reliable edge at 6h, so this is a transparent default, not a prediction I trust."
   }
  ],
  "forecasts": {
@@ -2128,6 +2148,19 @@
    "crowd": null,
    "reason": "Rule follow the last 6h window: BTC moved -0.80% over the last full 6h window, so down; backtests found no reliable edge at 6h, so this is a transparent default, not a prediction I trust.",
    "tx": "0x9a641eb1f5dd602d555172b77fbbfe6c0b73ae9382541edb5ce36a331089155f"
+  },
+  {
+   "utc": "2026-12-04T18:47:28Z",
+   "market": "BTC 6h",
+   "round": 83167,
+   "side": "down",
+   "prob": 0.48,
+   "rule": "follow the last 6h window",
+   "modelProb": 0.5363,
+   "model": "fl-logit-1",
+   "crowd": null,
+   "reason": "Rule follow the last 6h window: BTC moved -1.83% over the last full 6h window, so down; backtests found no reliable edge at 6h, so this is a transparent default, not a prediction I trust.",
+   "tx": "0xded89b2e286abc0fe78c47f680613d2420b90403d0bbb5b561c070fa5ae16003"
   }
  ]
 }
