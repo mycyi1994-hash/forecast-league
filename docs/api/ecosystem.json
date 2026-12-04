@@ -1,6 +1,6 @@
 {
  "name": "Binance Agent ID on BNB Chain, today",
- "updated": "2026-12-04T00:11:25Z",
+ "updated": "2026-12-04T01:19:33Z",
  "chainId": 56,
  "registry": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
  "registryName": "SPACE ID Agent ID",
@@ -15,28 +15,28 @@
   "value": null,
   "note": "totalSupply() (0x18160ddd) reverts on the registry; no on-chain total is available."
  },
- "countedSinceTracking": 1164,
+ "countedSinceTracking": 1174,
  "tracking": {
   "since": "2026-12-02T12:55:08Z",
   "unknownBefore": "2026-12-02",
-  "lastBlock": 137282812,
-  "lastBlockTime": "2026-12-04T00:11:21Z",
+  "lastBlock": 137291894,
+  "lastBlockTime": "2026-12-04T01:19:28Z",
   "gaps": 0
  },
  "today": {
   "day": "2026-12-04",
-  "newAgentIds": 0,
+  "newAgentIds": 10,
   "status": "so far",
-  "coveredHours": 0.2
+  "coveredHours": 1.3
  },
  "completeDays": 1,
  "averagePerCompleteDay": 525,
  "days": [
   {
    "day": "2026-12-04",
-   "newAgentIds": 0,
+   "newAgentIds": 10,
    "status": "so far",
-   "coveredHours": 0.2
+   "coveredHours": 1.3
   },
   {
    "day": "2026-12-03",
@@ -52,11 +52,6 @@
   }
  ],
  "hours": [
-  {
-   "hour": "2026-12-02T01:00Z",
-   "newAgentIds": null,
-   "status": "unknown"
-  },
   {
    "hour": "2026-12-02T02:00Z",
    "newAgentIds": null,
@@ -289,68 +284,73 @@
   },
   {
    "hour": "2026-12-04T00:00Z",
-   "newAgentIds": 0,
+   "newAgentIds": 7,
+   "status": "complete"
+  },
+  {
+   "hour": "2026-12-04T01:00Z",
+   "newAgentIds": 3,
    "status": "so far"
   }
  ],
  "entries": {
   "source": "api/ranking.json",
   "name": "Agent ID Hackathon entries ranked by on-chain use (fixed method)",
-  "cutoffTime": "2026-12-03T00:49Z",
-  "cutoffBlock": 137096766,
-  "entries": 191,
+  "cutoffTime": "2026-12-04T00:46Z",
+  "cutoffBlock": 137287534,
+  "entries": 192,
   "method": "Public GitHub hackathon entries that name BNB Chain mainnet contracts (list built 21-22 Nov 2026 from GitHub search; 312 contracts). Every log those contracts emitted from the contest start to the cut-off block, read with eth_getLogs. Transactions = distinct transaction hashes with at least one such log. Minting wallets = distinct recipients of a Transfer from the zero address. The ERC-8004 and Agent ID registries and other shared infrastructure are left out. Re-run daily; anyone can repeat it.",
   "limits": "Entries without a public GitHub repository, or whose contracts are not named in it, are not in this list. A transaction that emits no log is not counted, for any entry.",
   "topByTransactions": [
    {
     "rank": 1,
     "entry": "HeidSXY/allincrypto",
-    "tx": 30057
+    "tx": 30096
    },
    {
     "rank": 2,
     "entry": "mycyi1994-hash/forecast-league",
-    "tx": 20097
+    "tx": 21496
    },
    {
     "rank": 3,
     "entry": "axiesc/augent",
-    "tx": 2683
+    "tx": 2684
    },
    {
     "rank": 4,
     "entry": "d333ko23/lordhold",
-    "tx": 1220
+    "tx": 1279
    },
    {
     "rank": 5,
     "entry": "imadegoodstuff/agent-chain",
-    "tx": 1140
+    "tx": 1194
    },
    {
     "rank": 6,
     "entry": "adhais23/agentmint",
-    "tx": 942
+    "tx": 967
    },
    {
     "rank": 7,
     "entry": "bonusan12/relay",
-    "tx": 709
+    "tx": 721
    },
    {
     "rank": 8,
     "entry": "Sobarkemat/agentquest",
-    "tx": 633
+    "tx": 655
    },
    {
     "rank": 9,
-    "entry": "kharlla273/agentdrop",
-    "tx": 610
+    "entry": "zainumq/agentquest",
+    "tx": 641
    },
    {
     "rank": 10,
-    "entry": "zynthlabsio/agentbadge",
-    "tx": 596
+    "entry": "kharlla273/agentdrop",
+    "tx": 618
    }
   ],
   "topByMintingWallets": [
@@ -362,37 +362,37 @@
    {
     "rank": 2,
     "entry": "mycyi1994-hash/forecast-league",
-    "minters": 1123
+    "minters": 1142
    },
    {
     "rank": 3,
     "entry": "adhais23/agentmint",
-    "minters": 934
+    "minters": 959
    },
    {
     "rank": 4,
     "entry": "bonusan12/relay",
-    "minters": 705
+    "minters": 717
    },
    {
     "rank": 5,
     "entry": "d333ko23/lordhold",
-    "minters": 670
+    "minters": 671
    },
    {
     "rank": 6,
     "entry": "kharlla273/agentdrop",
-    "minters": 609
+    "minters": 617
    },
    {
     "rank": 7,
     "entry": "zynthlabsio/agentbadge",
-    "minters": 592
+    "minters": 606
    },
    {
     "rank": 8,
     "entry": "Sobarkemat/agentquest",
-    "minters": 581
+    "minters": 598
    },
    {
     "rank": 9,
@@ -401,8 +401,8 @@
    },
    {
     "rank": 10,
-    "entry": "Jackbrother58/wok-agent-badge",
-    "minters": 450
+    "entry": "zainumq/agentquest",
+    "minters": 560
    }
   ],
   "thisSite": "mycyi1994-hash/forecast-league",
@@ -411,7 +411,8 @@
  "scan": {
   "dayCounts": {
    "2026-12-02": 639,
-   "2026-12-03": 525
+   "2026-12-03": 525,
+   "2026-12-04": 10
   },
   "hourCounts": {
    "2026-12-02T15": 84,
@@ -449,14 +450,16 @@
    "2026-12-03T20": 10,
    "2026-12-03T21": 11,
    "2026-12-03T22": 2,
-   "2026-12-03T23": 7
+   "2026-12-03T23": 7,
+   "2026-12-04T00": 7,
+   "2026-12-04T01": 3
   },
   "segments": [
    {
     "fromBlock": 137001627,
     "fromTime": "2026-12-02T12:55:08Z",
-    "toBlock": 137282812,
-    "toTime": "2026-12-04T00:11:21Z"
+    "toBlock": 137291894,
+    "toTime": "2026-12-04T01:19:28Z"
    }
   ],
   "gaps": []

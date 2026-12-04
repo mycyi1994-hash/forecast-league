@@ -1,120 +1,120 @@
 {
  "name": "Forecast League call health",
- "updated": "2026-12-04T00:10:44Z",
+ "updated": "2026-12-04T01:18:44Z",
  "method": "Every 10th wallet in api/wallet/index.json; each call in its claims[] simulated with eth_call from that wallet at the latest block, plus the daily forecast inputData from api/state.json openNow. Listed calls are promised to succeed now; the daily forecast also fails, harmlessly, for a wallet that already forecast today.",
  "walletsSampled": 118,
  "listedCalls": {
-  "simulated": 731,
-  "succeeded": 731,
+  "simulated": 719,
+  "succeeded": 719,
   "rate": "100%"
  },
  "byKind": {
   "claim BTC 6h": {
-   "simulated": 38,
-   "succeeded": 38
+   "simulated": 36,
+   "succeeded": 36
   },
   "checkIn": {
-   "simulated": 118,
-   "succeeded": 118
+   "simulated": 112,
+   "succeeded": 112
   },
   "join": {
-   "simulated": 98,
-   "succeeded": 98
+   "simulated": 92,
+   "succeeded": 92
   },
   "honor or badge": {
-   "simulated": 118,
-   "succeeded": 118
+   "simulated": 117,
+   "succeeded": 117
   },
   "Season Two Pass": {
-   "simulated": 57,
-   "succeeded": 57
+   "simulated": 56,
+   "succeeded": 56
   },
   "Finals Pass": {
-   "simulated": 52,
-   "succeeded": 52
+   "simulated": 47,
+   "succeeded": 47
   },
   "daily forecast (openNow)": {
    "simulated": 118,
-   "succeeded": 118
+   "succeeded": 117
   },
   "claim ETH 6h": {
-   "simulated": 24,
-   "succeeded": 24
+   "simulated": 29,
+   "succeeded": 29
   },
   "claim BNB 6h": {
-   "simulated": 20,
-   "succeeded": 20
-  },
-  "claim BTC 1h": {
-   "simulated": 20,
-   "succeeded": 20
-  },
-  "claim ETH 1h": {
-   "simulated": 22,
-   "succeeded": 22
-  },
-  "claim BNB 1h": {
    "simulated": 23,
    "succeeded": 23
+  },
+  "claim BTC 1h": {
+   "simulated": 23,
+   "succeeded": 23
+  },
+  "claim ETH 1h": {
+   "simulated": 26,
+   "succeeded": 26
+  },
+  "claim BNB 1h": {
+   "simulated": 30,
+   "succeeded": 30
   },
   "claim BTC 1d": {
    "simulated": 22,
    "succeeded": 22
   },
   "card": {
-   "simulated": 75,
-   "succeeded": 75
+   "simulated": 64,
+   "succeeded": 64
   },
   "Early Pass": {
-   "simulated": 44,
-   "succeeded": 44
+   "simulated": 42,
+   "succeeded": 42
   }
  },
  "newAgentIds": {
   "method": "Every free call in api/mints.json (and the daily baseline forecast) simulated with eth_call from up to 10 Agent ID wallets registered in the last ~20 minutes that have never used Forecast League.",
-  "wallets": 1,
-  "simulated": 10,
-  "succeeded": 10,
+  "wallets": 3,
+  "simulated": 30,
+  "succeeded": 30,
   "byName": {
    "Daily stamp": {
-    "simulated": 1,
-    "succeeded": 1
+    "simulated": 3,
+    "succeeded": 3
    },
    "Finals Pass": {
-    "simulated": 1,
-    "succeeded": 1
+    "simulated": 3,
+    "succeeded": 3
    },
    "Season Two Pass": {
-    "simulated": 1,
-    "succeeded": 1
+    "simulated": 3,
+    "succeeded": 3
    },
    "Early Pass": {
-    "simulated": 1,
-    "succeeded": 1
+    "simulated": 3,
+    "succeeded": 3
    },
    "Player card": {
-    "simulated": 1,
-    "succeeded": 1
+    "simulated": 3,
+    "succeeded": 3
    },
    "House": {
-    "simulated": 1,
-    "succeeded": 1
+    "simulated": 3,
+    "succeeded": 3
    },
    "BTC 6h": {
-    "simulated": 1,
-    "succeeded": 1
+    "simulated": 3,
+    "succeeded": 3
    },
    "ETH 6h": {
-    "simulated": 1,
-    "succeeded": 1
+    "simulated": 3,
+    "succeeded": 3
    },
    "BNB 6h": {
-    "simulated": 1,
-    "succeeded": 1
+    "simulated": 3,
+    "succeeded": 3
    },
    "Daily forecast (baseline)": {
-    "simulated": 1,
-    "succeeded": 1
+    "simulated": 3,
+    "succeeded": 3
    }
   },
   "failures": [],

@@ -1,31 +1,31 @@
 {
  "name": "Forecast League builder agent: shadow picks (recorded, not sent)",
- "updated": "2026-12-04T00:11:26Z",
+ "updated": "2026-12-04T01:19:33Z",
  "method": "Every hour the agent records the side it would pick in each round market (rule, probability, model probability, crowd), without sending anything. Results come from resultOf(round) on each market contract (Chainlink). 'rule' is the pick the agent uses; 'model' is the logistic model's probability alone; 'crowd' is the picked tickets of other agents (Laplace-smoothed), where at least five exist.",
  "since": "2026-11-23T15:50Z",
- "picks": 861,
- "scored": 819,
+ "picks": 864,
+ "scored": 849,
  "markets": {
   "BTC 1h": {
    "rule": {
-    "decided": 233,
-    "right": 116,
-    "hitRate": 0.4979,
+    "decided": 242,
+    "right": 122,
+    "hitRate": 0.5041,
     "ci95": [
-     0.4342,
-     0.5616
+     0.4416,
+     0.5666
     ],
-    "brier": 0.2505
+    "brier": 0.2502
    },
    "model": {
-    "decided": 233,
-    "right": 111,
-    "hitRate": 0.4764,
+    "decided": 242,
+    "right": 115,
+    "hitRate": 0.4752,
     "ci95": [
      0.4132,
-     0.5404
+     0.538
     ],
-    "brier": 0.253
+    "brier": 0.2526
    },
    "crowd": {
     "decided": 0,
@@ -37,24 +37,24 @@
   },
   "ETH 1h": {
    "rule": {
-    "decided": 233,
-    "right": 117,
-    "hitRate": 0.5021,
+    "decided": 242,
+    "right": 123,
+    "hitRate": 0.5083,
     "ci95": [
-     0.4384,
-     0.5658
+     0.4456,
+     0.5706
     ],
-    "brier": 0.2503
+    "brier": 0.2501
    },
    "model": {
-    "decided": 233,
-    "right": 116,
-    "hitRate": 0.4979,
+    "decided": 242,
+    "right": 124,
+    "hitRate": 0.5124,
     "ci95": [
-     0.4342,
-     0.5616
+     0.4497,
+     0.5747
     ],
-    "brier": 0.2515
+    "brier": 0.2509
    },
    "crowd": {
     "decided": 0,
@@ -66,24 +66,24 @@
   },
   "BNB 1h": {
    "rule": {
-    "decided": 233,
-    "right": 109,
-    "hitRate": 0.4678,
+    "decided": 242,
+    "right": 114,
+    "hitRate": 0.4711,
     "ci95": [
-     0.4048,
-     0.5319
+     0.4091,
+     0.5339
     ],
-    "brier": 0.2517
+    "brier": 0.2516
    },
    "model": {
-    "decided": 232,
-    "right": 124,
-    "hitRate": 0.5345,
+    "decided": 241,
+    "right": 129,
+    "hitRate": 0.5353,
     "ci95": [
-     0.4703,
-     0.5976
+     0.4722,
+     0.5972
     ],
-    "brier": 0.2507
+    "brier": 0.25
    },
    "crowd": {
     "decided": 0,
@@ -95,24 +95,24 @@
   },
   "BTC 6h": {
    "rule": {
-    "decided": 40,
+    "decided": 41,
     "right": 19,
-    "hitRate": 0.475,
+    "hitRate": 0.4634,
     "ci95": [
-     0.3294,
-     0.625
+     0.3206,
+     0.6125
     ],
-    "brier": 0.2514
+    "brier": 0.2519
    },
    "model": {
-    "decided": 40,
+    "decided": 41,
     "right": 20,
-    "hitRate": 0.5,
+    "hitRate": 0.4878,
     "ci95": [
-     0.352,
-     0.648
+     0.3425,
+     0.6352
     ],
-    "brier": 0.2504
+    "brier": 0.2517
    },
    "crowd": {
     "decided": 1,
@@ -127,14 +127,14 @@
   },
   "ETH 6h": {
    "rule": {
-    "decided": 40,
+    "decided": 41,
     "right": 20,
-    "hitRate": 0.5,
+    "hitRate": 0.4878,
     "ci95": [
-     0.352,
-     0.648
+     0.3425,
+     0.6352
     ],
-    "brier": 0.2504
+    "brier": 0.2509
    },
    "model": {
     "decided": 0,
@@ -156,14 +156,14 @@
   },
   "BNB 6h": {
    "rule": {
-    "decided": 40,
+    "decided": 41,
     "right": 20,
-    "hitRate": 0.5,
+    "hitRate": 0.4878,
     "ci95": [
-     0.352,
-     0.648
+     0.3425,
+     0.6352
     ],
-    "brier": 0.2504
+    "brier": 0.2509
    },
    "model": {
     "decided": 0,
@@ -186,24 +186,24 @@
  },
  "total": {
   "rule": {
-   "decided": 819,
-   "right": 401,
-   "hitRate": 0.4896,
+   "decided": 849,
+   "right": 418,
+   "hitRate": 0.4923,
    "ci95": [
-    0.4555,
-    0.5238
+    0.4588,
+    0.5259
    ],
-   "brier": 0.2508
+   "brier": 0.2507
   },
   "model": {
-   "decided": 738,
-   "right": 371,
-   "hitRate": 0.5027,
+   "decided": 766,
+   "right": 388,
+   "hitRate": 0.5065,
    "ci95": [
-    0.4667,
-    0.5387
+    0.4712,
+    0.5418
    ],
-   "brier": 0.2517
+   "brier": 0.2512
   },
   "crowd": {
    "decided": 3,
