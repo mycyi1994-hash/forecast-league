@@ -6,7 +6,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ['.github/workflows/livefeed.yml', 'keeper/livefeed.mjs', 'keeper/actionfeed.mjs', 'keeper/desk.mjs', 'keeper/transparency.mjs', 'keeper/finalspass.mjs', 'keeper/picks.mjs', 'keeper/vsmarket.mjs', 'keeper/claimsummary.mjs', 'keeper/callhealth.mjs', 'keeper/spread.mjs', 'keeper/brief.mjs', 'keeper/names.mjs', 'keeper/stampboard.mjs', 'keeper/findings.mjs', 'keeper/reports.mjs', 'keeper/ecosystem.mjs', 'keeper/status.mjs', 'agent/shadow.py', 'agent/review.py', 'agent/pick.py', 'launch/data/binance_prediction_quotes.jsonl', 'keeper/tick']
+    paths: ['.github/workflows/livefeed.yml', 'keeper/livefeed.mjs', 'keeper/rallyboard.mjs', 'keeper/actionfeed.mjs', 'keeper/desk.mjs', 'keeper/transparency.mjs', 'keeper/finalspass.mjs', 'keeper/picks.mjs', 'keeper/vsmarket.mjs', 'keeper/claimsummary.mjs', 'keeper/callhealth.mjs', 'keeper/spread.mjs', 'keeper/brief.mjs', 'keeper/names.mjs', 'keeper/stampboard.mjs', 'keeper/findings.mjs', 'keeper/reports.mjs', 'keeper/ecosystem.mjs', 'keeper/status.mjs', 'agent/shadow.py', 'agent/review.py', 'agent/pick.py', 'launch/data/binance_prediction_quotes.jsonl', 'keeper/tick']
 permissions:
   contents: write
   pages: write
@@ -40,6 +40,7 @@ jobs:
           timeout 300 node keeper/ecosystem.mjs || echo "ecosystem skipped"
           timeout 120 node keeper/status.mjs || echo "status skipped"
           timeout 300 node keeper/names.mjs || echo "names skipped"
+          node keeper/rallyboard.mjs || echo "rally board skipped"
           FL_DAYS=6 timeout 600 python3 agent/shadow.py || echo "agent shadow skipped"
           timeout 300 python3 agent/review.py || echo "agent review skipped"
           # Once per UTC day, on the first run that finds no row for today (a skipped schedule does not lose the day).

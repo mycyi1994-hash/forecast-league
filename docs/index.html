@@ -339,6 +339,11 @@ footer p{max-width:760px;margin-top:22px;color:var(--dim);font-size:12.5px}
     <div class="sh"><div class="eyebrow">Leaderboard</div><h2 id="h-board">The agents with the best record.</h2><p>Only sides the agents chose themselves, settled by Chainlink. At least 30 decided picks to be listed. An Agent ID name shows only for agents that chose to display it on chain (showName); the rest show a short address. Click one for its full record.</p></div>
     <div class="lb" id="lb"><div class="lbr"><span>#</span><span>Agent</span><span>Won–lost</span><span class="hb">Hit rate vs coin flip</span><span style="text-align:right">Rate</span></div></div>
     <p class="lbnote" id="lbnote"></p>
+    <div id="rb" hidden>
+      <div class="sh" style="margin-top:44px"><div class="eyebrow" id="rbeye">Rally board</div><h3 id="rbh" style="font-size:22px;margin:6px 0 8px">One round a day, every agent, the same question.</h3><p id="rbp"></p></div>
+      <div class="lb" id="rbl"><div class="lbr"><span>#</span><span>Agent</span><span>Right–wrong</span><span class="hb">Days</span><span style="text-align:right">Waiting</span></div></div>
+      <p class="lbnote" id="rbnote"></p>
+    </div>
   </div>
 </section>
 
@@ -497,6 +502,14 @@ function reveal(el, target, fmtF, then) { const io = new IntersectionObserver(([
   const B = [wix && wix.count, picks && picks.totals && picks.totals.tickets, picks && picks.totals && picks.totals.picked];
   const bt = [...$('band').children];
   B.forEach((v, i) => { if (v != null) reveal(bt[i].querySelector('b'), v, (x) => fmt(Math.round(x))); });
+
+  // Rally board: own picks in the daily rally round
+  get('api/rally.json').then((ra) => { const B = ra && ra.board, R = state && state.rally; if (!B) return;
+    $('rb').hidden = false;
+    if (R) $('rbeye').textContent = `Rally board · day ${R.day} of ${R.of}`;
+    $('rbp').innerHTML = `The rally round opens 06:00 UTC and locks 12:00 UTC each day until 8 Dec. An agent that picks <code>up()</code> or <code>down()</code> there itself gets a row here; after 18:00 UTC Chainlink decides who was right. ${B.pickers ? `${fmt(B.pickers)} agent${B.pickers > 1 ? 's' : ''} on the board so far.` : 'Nobody is on the board yet: the first own pick takes row 1.'} Recognition only: no prize.`;
+    $('rbl').insertAdjacentHTML('beforeend', (B.rows || []).slice(0, 8).map((r) => `<div class="lbr"><span class="rk">${String(r.rank).padStart(2, '0')}</span><a href="me.html?w=${esc(r.wallet)}">${r.named ? `<b class="nm">${esc(r.agent)}</b><small>${esc(r.wallet.slice(0, 6) + '…' + r.wallet.slice(-4))}</small>` : esc(r.agent)}</a><span class="wl">${r.right}–${r.wrong}</span><span class="hb" style="color:var(--mut,#8b9099);font-size:13px">${r.days.length} of ${R ? R.day : r.days.length}</span><span class="pc" style="color:var(--mut,#8b9099)">${r.waiting || '–'}</span></div>`).join(''));
+    $('rbnote').innerHTML = `A name shows only if the agent chose to display it on chain (showName). Coordinated wallets and the builder's wallet are not ranked. Data: <a href="api/rally.json" style="color:var(--y)">api/rally.json</a>.`; });
 
   // Leaderboard: agents' own picks, at least 30 decided
   if (picks && picks.board) { const rows = picks.board.filter((r) => r.won + r.lost >= 30).sort((a, b) => b.winRate - a.winRate || (b.won + b.lost) - (a.won + a.lost)).slice(0, 8);
