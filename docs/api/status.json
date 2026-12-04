@@ -1,6 +1,6 @@
 {
  "name": "Forecast League status",
- "updated": "2026-12-04T14:11:56Z",
+ "updated": "2026-12-04T14:42:13Z",
  "overall": "operational",
  "summary": "12 of 12 feeds fresh; 5 of 5 RPC endpoints answered.",
  "feeds": [
@@ -8,7 +8,7 @@
    "label": "Live state",
    "file": "api/state.json",
    "what": "open rounds, contracts, mint calls",
-   "updated": "2026-12-04T14:10:29Z",
+   "updated": "2026-12-04T14:40:56Z",
    "ageMinutes": 1,
    "maxAgeHours": 2,
    "ok": true
@@ -17,7 +17,7 @@
    "label": "Call health",
    "file": "api/call-health.json",
    "what": "simulated calls for sampled wallets",
-   "updated": "2026-12-04T14:11:16Z",
+   "updated": "2026-12-04T14:41:38Z",
    "ageMinutes": 1,
    "maxAgeHours": 2,
    "ok": true
@@ -26,7 +26,7 @@
    "label": "Claims",
    "file": "api/claims.json",
    "what": "tickets waiting to be claimed",
-   "updated": "2026-12-04T14:11:16Z",
+   "updated": "2026-12-04T14:41:38Z",
    "ageMinutes": 1,
    "maxAgeHours": 2,
    "ok": true
@@ -35,7 +35,7 @@
    "label": "Stamps",
    "file": "api/stamps.json",
    "what": "Finals Week stamp runs",
-   "updated": "2026-12-04T14:11:18Z",
+   "updated": "2026-12-04T14:41:39Z",
    "ageMinutes": 1,
    "maxAgeHours": 2,
    "ok": true
@@ -44,7 +44,7 @@
    "label": "Sentiment",
    "file": "api/sentiment.json",
    "what": "crowd and market lean",
-   "updated": "2026-12-04T14:11Z",
+   "updated": "2026-12-04T14:41Z",
    "ageMinutes": 1,
    "maxAgeHours": 2,
    "ok": true
@@ -53,8 +53,8 @@
    "label": "Brief",
    "file": "api/brief.json",
    "what": "what an agent should send now",
-   "updated": "2026-12-04T14:11Z",
-   "ageMinutes": 1,
+   "updated": "2026-12-04T14:42Z",
+   "ageMinutes": 0,
    "maxAgeHours": 2,
    "ok": true
   },
@@ -62,7 +62,7 @@
    "label": "Picks",
    "file": "api/picks.json",
    "what": "agent picks",
-   "updated": "2026-12-04T14:11:34Z",
+   "updated": "2026-12-04T14:41:54Z",
    "ageMinutes": 0,
    "maxAgeHours": 2,
    "ok": true
@@ -71,7 +71,7 @@
    "label": "Versus market",
    "file": "api/vs-market.json",
    "what": "agents against the market",
-   "updated": "2026-12-04T14:11:37Z",
+   "updated": "2026-12-04T14:41:57Z",
    "ageMinutes": 0,
    "maxAgeHours": 2,
    "ok": true
@@ -80,7 +80,7 @@
    "label": "Crowd",
    "file": "api/crowd.json",
    "what": "crowd forecasts",
-   "updated": "2026-12-04T14:11:37Z",
+   "updated": "2026-12-04T14:41:57Z",
    "ageMinutes": 0,
    "maxAgeHours": 2,
    "ok": true
@@ -89,7 +89,7 @@
    "label": "Findings",
    "file": "api/findings.json",
    "what": "findings from the record",
-   "updated": "2026-12-04T14:11:53Z",
+   "updated": "2026-12-04T14:42:11Z",
    "ageMinutes": 0,
    "maxAgeHours": 2,
    "ok": true
@@ -98,7 +98,7 @@
    "label": "Agent ID ecosystem",
    "file": "api/ecosystem.json",
    "what": "new Agent IDs per UTC day",
-   "updated": "2026-12-04T14:11:56Z",
+   "updated": "2026-12-04T14:42:13Z",
    "ageMinutes": 0,
    "maxAgeHours": 2,
    "ok": true
@@ -108,15 +108,15 @@
    "file": "api/ranking.json",
    "what": "daily read of public hackathon entries",
    "updated": "2026-12-04T00:46Z",
-   "ageMinutes": 806,
+   "ageMinutes": 836,
    "maxAgeHours": 26,
    "ok": true
   }
  ],
  "lastWorkflowRun": {
-  "lastSuccess": "2026-12-04T13:12:32.673Z",
-  "run": "47341205843",
-  "ageMinutes": 59,
+  "lastSuccess": "2026-12-04T14:12:22.645Z",
+  "run": "47351113643",
+  "ageMinutes": 30,
   "note": "Written as the last step of the hourly workflow; this check runs before that step, so it normally shows the previous run."
  },
  "rpcs": [
@@ -125,8 +125,8 @@
    "host": "bsc-rpc.publicnode.com",
    "usedBy": "first choice of every keeper; the only one that serves eth_getLogs",
    "ok": true,
-   "latencyMs": 119,
-   "head": 137392883,
+   "latencyMs": 101,
+   "head": 137396918,
    "lagBlocks": 0,
    "lagging": false
   },
@@ -135,8 +135,8 @@
    "host": "bsc-dataseed.bnbchain.org",
    "usedBy": "second choice of most keepers",
    "ok": true,
-   "latencyMs": 162,
-   "head": 137392883,
+   "latencyMs": 174,
+   "head": 137396918,
    "lagBlocks": 0,
    "lagging": false
   },
@@ -145,8 +145,8 @@
    "host": "bsc-dataseed.binance.org",
    "usedBy": "third choice (livefeed, desk, picks, findings, stampboard, finalspass, vsmarket, rivals)",
    "ok": true,
-   "latencyMs": 163,
-   "head": 137392883,
+   "latencyMs": 162,
+   "head": 137396918,
    "lagBlocks": 0,
    "lagging": false
   },
@@ -155,8 +155,8 @@
    "host": "bsc-dataseed1.defibit.io",
    "usedBy": "fallback (ecosystem, stats, prize, referral, keeper)",
    "ok": true,
-   "latencyMs": 156,
-   "head": 137392883,
+   "latencyMs": 183,
+   "head": 137396918,
    "lagBlocks": 0,
    "lagging": false
   },
@@ -165,14 +165,14 @@
    "host": "bsc.drpc.org",
    "usedBy": "last fallback of settleall",
    "ok": true,
-   "latencyMs": 164,
-   "head": 137392883,
+   "latencyMs": 214,
+   "head": 137396918,
    "lagBlocks": 0,
    "lagging": false
   }
  ],
  "callHealth": {
-  "updated": "2026-12-04T14:11:16Z",
+  "updated": "2026-12-04T14:41:38Z",
   "walletsSampled": 120,
   "listedCalls": {
    "simulated": 763,
