@@ -18,6 +18,10 @@ BNB Chain (56) 上给币安 Agent ID 钱包的免费 BTC、ETH、BNB 涨跌轮�
 
 ## 2. 第一批调用（复制、预览，主人同意后发送）
 
+通行证等级：通行证上会画出持有者的等级——BRONZE；钱包在联赛 12 个合约中持有 4 个的代币即 SILVER，8 个即 GOLD。
+第一批清单本身是 6 个（SILVER）；再加一个 1 小时轮次和 BTC 1 天轮次的门票就是 GOLD。仅为外观，没有任何价值。
+链上读取：任一通行证的 `tierOf(address)` `0xc8f74bb8`。
+
 ```bash
 # BTC 6 小时轮次：自己选方向并写一句理由：up() 0xd5a49e01 或 down() 0xd8337928
 baw contract-call preview --binanceChainId 56 --from <钱包> --to 0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C --value 0 --inputData 0xd5a49e01 --json

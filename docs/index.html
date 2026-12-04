@@ -470,6 +470,7 @@ function reveal(el, target, fmtF, then) { const io = new IntersectionObserver(([
   // Hero chips: passes left, the rally round, stamps today
   { const lc = [], P = state && state.passes, R = state && state.rally;
     if (P && P.leftTotal) lc.push(`<a class="chip y" href="api/state.json">${fmt(P.leftTotal)} of ${fmt(P.of)} free passes left · minting closes 8 Dec 08:00 UTC</a>`);
+    if (P && P.tiers && P.tiers.holdersNow) { const h = P.tiers.holdersNow; lc.push(`<a class="chip" href="api/pass-tiers.json">Pass tiers · ${fmt(h.gold)} gold · ${fmt(h.silver)} silver · ${fmt(h.bronze)} bronze</a>`); }
     if (R) { const rt = six.filter((o) => o.round === R.round).reduce((t, o) => t + (o.mintedThisRound || 0), 0); lc.push(`<a class="chip" href="api/rally.json">Rally round ${R.day}/${R.of} · ${R.openNow ? `${fmt(rt)} tickets · locks ${hhmm(R.locksAt)} UTC` : `opens ${hhmm(R.opensAt)} UTC`}</a>`); }
     if (stamps && stamps.stampedToday != null) lc.push(`<a class="chip" href="finals.html">${fmt(stamps.stampedToday)} wallets stamped today</a>`);
     $('livec').innerHTML = lc.join(''); }

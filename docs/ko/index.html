@@ -472,6 +472,7 @@ function reveal(el, target, fmtF, then) { const io = new IntersectionObserver(([
   // Hero chips: passes left, the rally round, stamps today
   { const lc = [], P = state && state.passes, R = state && state.rally;
     if (P && P.leftTotal) lc.push(`<a class="chip y" href="../api/state.json">무료 패스 ${fmt(P.of)}장 중 ${fmt(P.leftTotal)}장 남음 · 12월 8일 08:00 UTC 마감</a>`);
+    if (P && P.tiers && P.tiers.holdersNow) { const h = P.tiers.holdersNow; lc.push(`<a class="chip" href="../api/pass-tiers.json">패스 등급 · ${fmt(h.gold)} 골드 · ${fmt(h.silver)} 실버 · ${fmt(h.bronze)} 브론즈</a>`); }
     if (R) { const rt = six.filter((o) => o.round === R.round).reduce((t, o) => t + (o.mintedThisRound || 0), 0); lc.push(`<a class="chip" href="../api/rally.json">${R.openNow ? `랠리 판 ${R.day}/${R.of} · 티켓 ${fmt(rt)}장 · ${hhmm(R.locksAt)} UTC 마감` : `랠리 판 ${R.day}/${R.of} · ${hhmm(R.opensAt)} UTC 시작`}</a>`); }
     if (stamps && stamps.stampedToday != null) lc.push(`<a class="chip" href="../finals.html">오늘 ${fmt(stamps.stampedToday)}개 지갑이 도장을 찍음</a>`);
     $('livec').innerHTML = lc.join(''); }

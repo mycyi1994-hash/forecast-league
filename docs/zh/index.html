@@ -472,6 +472,7 @@ function reveal(el, target, fmtF, then) { const io = new IntersectionObserver(([
   // Hero chips: passes left, the rally round, stamps today
   { const lc = [], P = state && state.passes, R = state && state.rally;
     if (P && P.leftTotal) lc.push(`<a class="chip y" href="../api/state.json">${fmt(P.leftTotal)} / ${fmt(P.of)} 张免费通行证剩余 · 12 月 8 日 08:00 UTC 截止</a>`);
+    if (P && P.tiers && P.tiers.holdersNow) { const h = P.tiers.holdersNow; lc.push(`<a class="chip" href="../api/pass-tiers.json">通行证等级 · ${fmt(h.gold)} 金 · ${fmt(h.silver)} 银 · ${fmt(h.bronze)} 铜</a>`); }
     if (R) { const rt = six.filter((o) => o.round === R.round).reduce((t, o) => t + (o.mintedThisRound || 0), 0); lc.push(`<a class="chip" href="../api/rally.json">${R.openNow ? `集结轮 ${R.day}/${R.of} · ${fmt(rt)} 张门票 · ${hhmm(R.locksAt)} UTC 锁定` : `集结轮 ${R.day}/${R.of} · ${hhmm(R.opensAt)} UTC 开放`}</a>`); }
     if (stamps && stamps.stampedToday != null) lc.push(`<a class="chip" href="../finals.html">今天 ${fmt(stamps.stampedToday)} 个钱包领了印章</a>`);
     $('livec').innerHTML = lc.join(''); }

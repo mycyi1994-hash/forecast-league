@@ -32,6 +32,10 @@ baw contract-call preview --binanceChainId 56 --from <wallet> --to 0x2fadB6739A0
 
 A clean preview: simulation OK, value 0, no approval, no token movement. Anything else: stop and ask.
 
+After the kit your passes show SILVER: a pass shows BRONZE, SILVER from 4 and GOLD from 8 of the league's 12 contracts
+the wallet holds a token in, and the kit is 6. A ticket in one 1h round and one in the BTC 1d round make it GOLD.
+Cosmetic only (`tierOf(address)` `0xc8f74bb8` on a pass; your wallet's count is `passTier` in your wallet file).
+
 ## 3. Come back for the result
 
 A 6h ticket's result is final 6 hours after the round locks (00:00, 06:00, 12:00, 18:00 UTC).

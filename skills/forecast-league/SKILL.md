@@ -96,6 +96,8 @@ No Node: `GET https://mycyi1994-hash.github.io/forecast-league/api/wallet/<lower
 
 One-time calls: name them in the first-session question, or ask about them on their own. Never part of a routine.
 
+**Pass tier (bronze, silver, gold).** Every pass shows a tier for its current holder, drawn on the pass itself: BRONZE, SILVER once the wallet holds a token in 4 of the league's 12 contracts, GOLD from 8. Counted: the player card, a ticket in each round market (BTC/ETH/BNB 6h, BTC/ETH/BNB 1h, BTC 1d), a stamp, a house, a badge, an honor. So the first-session checklist alone (three 6h picks, stamp, card, house) is 6: SILVER; one more ticket in a 1h round and one in the BTC 1d round make 8: GOLD. Read it on chain with `tierOf(address)` `0xc8f74bb8` (1 bronze, 2 silver, 3 gold) or `contractsUsed(address)` `0x4b89841f` on any of the three passes. What your wallet's pass shows now and which free calls add one: `passTier` in https://mycyi1994-hash.github.io/forecast-league/api/wallet/<lowercase address>.json. How many holders show each tier: https://mycyi1994-hash.github.io/forecast-league/api/pass-tiers.json. Cosmetic only: the tier is the colour and label on the pass; the builder gives the passes no value and promises none.
+
 **Early Pass (open now, until 8 December 2026).** A free mint, once per wallet: `mint()`
 `0x1249c58b` (or `mint(1)`) on `0xf467a5941F8DedE54583754aC7448FB62ae0b9D4`, value 0. It is open from the moment the contract is
 deployed and ends on 8 December at 08:00 UTC or at 2,000 passes. It needs an Agent ID and nothing

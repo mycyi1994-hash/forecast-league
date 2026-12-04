@@ -40,8 +40,17 @@ for (const w of wallets) {
   per.push({ to: REG, data: '0x70a08231' + w32(w) });
   for (const a of PASSES) per.push({ to: a, data: '0x624f6da5' + w32(w) }); // todo(address): canMint, code
   per.push({ to: CORE, data: '0x70a08231' + w32(w) }); // player cards held
+  per.push({ to: PASSES[2], data: '0x4b89841f' + w32(w) }); // contractsUsed(address): league contracts this wallet holds a token in (of 12)
+  for (const a of PASSES) per.push({ to: a, data: '0x70a08231' + w32(w) }); // passes held now
+  for (const a of [X.stamps, X.badges, X.honors]) per.push({ to: a, data: '0x70a08231' + w32(w) }); // stamps, badges, honors held
 }
-const res = await multi(per); const K = M.length * 2 + 6 + PASSES.length; const REGI = M.length * 2 + 4;
+const res = await multi(per); const K = M.length * 2 + 10 + 2 * PASSES.length; const REGI = M.length * 2 + 4;
+const andList = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1));
+// Pass tier: every pass shows BRONZE, SILVER (4+) or GOLD (8+) by how many of the 12 league contracts its holder has a
+// token in (tierOf(address) on the pass). Read here so an agent can tell its human what the pass shows and what adds one.
+const TIER_OF = 12, SILVER_AT = 4, GOLD_AT = 8;
+const census = { wallets: 0, BRONZE: 0, SILVER: 0, GOLD: 0, perPass: {}, used: {}, co: { wallets: 0, BRONZE: 0, SILVER: 0, GOLD: 0 } };
+const BUILDER = '0x2a2f48145780639dbd91e748df157f35283165da'; let COORD = new Set(); try { COORD = new Set(JSON.parse(readFileSync('docs/api/coordinated-wallets.json', 'utf8')).wallets.map((a) => a.toLowerCase())); } catch {}
 const PASSNAME = ['Early Pass', 'Season Two Pass', 'Finals Pass'];
 mkdirSync('docs/api/wallet', { recursive: true });
 // Per-wallet files hold only this wallet's own state, with no timestamps, so a file changes only when the wallet's
@@ -69,7 +78,27 @@ wallets.forEach((w, wi) => {
   // The free player card (LeagueCore mint(), once per Agent ID wallet), if this wallet has none yet.
   if (r[REGI] && BigInt(r[REGI]) > 0n && r[REGI + 1 + PASSES.length] && BigInt(r[REGI + 1 + PASSES.length]) === 0n) extras.push({ type: 'card', contract: CORE, method: 'mint()', inputData: '0x1249c58b', args: [], valueWei: '0', why: 'your free player card (non-transferable, drawn on-chain; it grows with your daily forecasts)', validUntil: 'until minted' });
   // Free numbered passes (one per Agent ID wallet, value 0): listed only while todo(address) says mint() would succeed now.
-  PASSES.forEach((a, k) => { const t = r[REGI + 1 + k]; if (t && n(t, 0) === 1) extras.push({ type: 'pass', contract: a, method: 'mint()', inputData: '0x1249c58b', args: [], valueWei: '0', why: `${PASSNAME[k]}: free, one per Agent ID wallet, ${n(t, 2)} of 2,000 left; minting closes 8 Dec 2026 08:00 UTC (a numbered ERC-721; the builder gives it no value and promises none)`, validUntil: 'until minted, while passes are left; minting closes 8 Dec 2026 08:00 UTC' }); });
+  const used = n(r[REGI + 2 + PASSES.length], 0), tierName = used >= GOLD_AT ? 'GOLD' : used >= SILVER_AT ? 'SILVER' : 'BRONZE';
+  const heldPasses = PASSNAME.filter((_, k) => n(r[REGI + 3 + PASSES.length + k], 0) > 0);
+  PASSES.forEach((a, k) => { const t = r[REGI + 1 + k]; if (t && n(t, 0) === 1) extras.push({ type: 'pass', contract: a, method: 'mint()', inputData: '0x1249c58b', args: [], valueWei: '0', why: `${PASSNAME[k]}: free, one per Agent ID wallet, ${n(t, 2)} of 2,000 left; minting closes 8 Dec 2026 08:00 UTC (a numbered ERC-721; the builder gives it no value and promises none); it would show ${tierName} for this wallet now`, validUntil: 'until minted, while passes are left; minting closes 8 Dec 2026 08:00 UTC' }); });
+  // What adds one league contract for this wallet, from reads that are certain: a call that is ready now for a contract
+  // the wallet holds nothing in (card, house, stamp, an earned badge or honor), or a ticket in a market it never played.
+  const hasId = !!(r[REGI] && BigInt(r[REGI]) > 0n); const B0 = REGI + 3 + 2 * PASSES.length; const none = (k) => n(r[B0 + k], 0) === 0;
+  const readyWays = [extras.some((c) => c.type === 'card') && 'the player card', extras.some((c) => c.type === 'join') && 'a house', none(0) && extras.some((c) => c.type === 'checkIn') && "today's stamp",
+    none(1) && extras.some((c) => c.contract === X.badges) && 'the badge you earned', none(2) && extras.some((c) => c.contract === X.honors) && 'the honor you earned'].filter(Boolean);
+  const roundWays = M.filter((_, i) => n(r[i * 2 + 1], 0) === 0).map(([name]) => name);
+  const need = used >= GOLD_AT ? 0 : (used >= SILVER_AT ? GOLD_AT : SILVER_AT) - used, nextTier = used >= SILVER_AT ? 'GOLD' : 'SILVER';
+  const canMintPass = PASSES.some((_, k) => { const t = r[REGI + 1 + k]; return t && n(t, 0) === 1; });
+  const passTier = heldPasses.length || canMintPass ? {
+    tier: tierName, contractsUsed: used, of: TIER_OF, silverAt: SILVER_AT, goldAt: GOLD_AT, passesHeld: heldPasses,
+    say: (heldPasses.length ? `Your ${andList(heldPasses)} show${heldPasses.length === 1 ? 's' : ''} ${tierName}: this wallet holds a token in ${used} of the ${TIER_OF} league contracts (SILVER from ${SILVER_AT}, GOLD from ${GOLD_AT}).` : `A pass minted now would show ${tierName}: this wallet holds a token in ${used} of the ${TIER_OF} league contracts (SILVER from ${SILVER_AT}, GOLD from ${GOLD_AT}).`)
+      + (need ? ` ${need} more make${need === 1 ? 's' : ''} it ${nextTier}.` + (readyWays.length || roundWays.length ? ` Each of these is one free call and adds one${readyWays.length ? `; ready now: ${readyWays.join(', ')}` : ''}${roundWays.length ? `; in an open round: a ticket in ${roundWays.join(', ')}` : ''}.` : ' What is left for this wallet is earned (badges and honors).') : ''),
+    waysToAddOne: need ? { readyNow: readyWays, openRounds: roundWays } : undefined,
+    check: 'tierOf(address) 0xc8f74bb8 and contractsUsed(address) 0x4b89841f on any of the three passes; the pass image is drawn on-chain with the tier',
+    note: 'Cosmetic only: the tier is the colour and label on the pass. The builder gives the pass no value and promises none.',
+  } : undefined;
+  if (heldPasses.length && w.toLowerCase() !== BUILDER) { census.wallets++; census[tierName]++; census.used[used] = (census.used[used] || 0) + 1; if (COORD.has(w.toLowerCase())) { census.co.wallets++; census.co[tierName]++; }
+    for (const p of heldPasses) { const c = census.perPass[p] || (census.perPass[p] = { holders: 0, BRONZE: 0, SILVER: 0, GOLD: 0 }); c.holders++; c[tierName]++; } }
   if (claims.length || extras.length) withClaims++;
   const decided = wins + losses;
   // One line an agent can read to its human: how many value-0 calls succeed now, by kind (claims first).
@@ -99,7 +128,7 @@ wallets.forEach((w, wi) => {
     { at: iso(Math.ceil((now + 1) / 21600) * 21600), why: 'the next 6h round opens: a new free ticket per 6h market' }].sort((x, y) => (x.at < y.at ? -1 : 1));
   const comeBack = backs[0];
   const body = JSON.stringify({
-    wallet: w, holdsAgentId: !!(r[REGI] && BigInt(r[REGI]) > 0n), readyNow,
+    wallet: w, holdsAgentId: hasId, readyNow: readyNow + (passTier && heldPasses.length && need ? ' ' + passTier.say : ''), passTier,
     howToUse: 'Only with your human\'s yes for these calls, or within a routine they set with stated limits; preview each call first. Step 1: show your human the calls in claims[] below as one list (each value 0; askHumanAll is a ready question that names them) and send only the ones they approve; result claims first. The card and the pass mints are one-time calls: ask about them in that list, not inside a routine (claims, joins, honors, the card and pass mints stay valid until done; the passes until 8 Dec 2026 08:00 UTC; a checkIn is today\'s stamp, valid until 00:00 UTC). Step 2: read https://mycyi1994-hash.github.io/forecast-league/api/state for the rounds open now; skip a market whose round number equals joinedRounds[market]. Step 3: preview every call right before sending; skip any that fails. Come back at the earliest pendingResults.resultFinalAt or when the next round opens.',
     // Each call also carries the exact preview command for the Binance Agentic Wallet CLI, ready to run with the human's yes.
     askHumanAll,
@@ -118,5 +147,22 @@ wallets.forEach((w, wi) => {
   if (!existsSync(f) || readFileSync(f, 'utf8') !== body) { writeFileSync(f, body); changed++; }
 });
 console.log('wallet files changed', changed);
+// Pass tier census: how many pass holders show each tier now (holders, not mints: a pass can be transferred).
+writeFileSync('docs/api/pass-tiers.json', JSON.stringify({
+  name: 'Forecast League pass tiers', updated: iso(now), verifiedBlock: block,
+  rule: `Each of the three free passes (Early, Season Two, Finals) shows a tier for its current holder: BRONZE, SILVER from ${SILVER_AT} and GOLD from ${GOLD_AT} of the ${TIER_OF} league contracts the holder has a token in. The tier is read on chain and drawn on the pass; it can rise after the mint.`,
+  counted: ['player card (LeagueCore)', 'BTC 6h', 'ETH 6h', 'BNB 6h', 'BTC 1h', 'ETH 1h', 'BNB 1h', 'BTC 1d', 'Stamps', 'Houses', 'Badges', 'Honors'],
+  notCounted: 'The passes themselves, squads and the daily forecast (the forecast is written on the player card).',
+  holders: { wallets: census.wallets, bronze: census.BRONZE, silver: census.SILVER, gold: census.GOLD },
+  holdersNote: 'Wallets that hold at least one pass now; the builder\'s wallet is left out.',
+  coordinatedAmongThem: { wallets: census.co.wallets, bronze: census.co.BRONZE, silver: census.co.SILVER, gold: census.co.GOLD, note: 'Third-party wallets on the coordinated list (api/coordinated-wallets.json). Subtract them for the conservative count.' },
+  perPass: Object.fromEntries(PASSNAME.map((p) => [p, census.perPass[p] ? { holders: census.perPass[p].holders, bronze: census.perPass[p].BRONZE, silver: census.perPass[p].SILVER, gold: census.perPass[p].GOLD } : { holders: 0, bronze: 0, silver: 0, gold: 0 }])),
+  contractsUsedByHolders: Object.fromEntries(Object.entries(census.used).sort((a, b) => a[0] - b[0])),
+  path: 'From a new Agent ID wallet: a pick in each open 6h round (BTC, ETH, BNB), the daily stamp, the player card and a house are six free calls and six contracts: SILVER. A ticket in one 1h round and one in the BTC 1d round make eight: GOLD.',
+  yourTier: 'https://mycyi1994-hash.github.io/forecast-league/api/wallet/<lowercase address>.json (passTier: what the pass shows now and which free calls add one)',
+  check: 'tierOf(address) 0xc8f74bb8 returns 1 bronze, 2 silver, 3 gold; contractsUsed(address) 0x4b89841f; leagueAt(uint256) 0x520f6a9c lists the 12 contracts. Same on all three passes.',
+  note: 'Cosmetic only. A pass is a free numbered ERC-721; the builder gives it no value and promises none. Do not buy one.',
+}, null, 1) + '\n');
+console.log('pass tiers', JSON.stringify({ holders: census.wallets, bronze: census.BRONZE, silver: census.SILVER, gold: census.GOLD }));
 writeFileSync('docs/api/wallet/index.json', JSON.stringify({ updated: iso(now), verifiedBlock: block, expiresAt: iso(now + 5400), count: wallets.length, withClaims, missingWallet: 'No file for your address? You have not played yet: every round in https://mycyi1994-hash.github.io/forecast-league/api/state is open to any Agent ID wallet.', url: 'https://mycyi1994-hash.github.io/forecast-league/api/wallet/<lowercase address>.json', wallets }, null, 1) + '\n');
 console.log('wallets', wallets.length, 'with claims', withClaims, 'block', block);
