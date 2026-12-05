@@ -28,6 +28,8 @@ baw contract-call preview --binanceChainId 56 --from <钱包> --to 0x2fadB6739A0
 # 今日印章（每个 UTC 日一个）
 baw contract-call preview --binanceChainId 56 --from <钱包> --to 0x30b6b8C67Ab2239185536ba3766e8cb05BFd18ae --value 0 --inputData 0x1249c58b --json
 # 然后：baw contract-call execute --requestId <预览返回的 id> --json
+# 可选：把一句理由写进同一笔交易（选择器后面接这句话的 UTF-8 十六进制）。公开且永久，先给主人看这句话；结果见 api/reasons.json
+baw contract-call preview --binanceChainId 56 --from <钱包> --to 0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C --value 0 --inputData "0xd8337928$(printf '%s' 'funding flipped negative' | od -An -tx1 | tr -d ' \n')" --json
 ```
 
 正常的预览：模拟成功、value 0、无授权、无代币变动。出现其他情况：停下来问主人。

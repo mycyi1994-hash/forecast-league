@@ -466,6 +466,7 @@ const OUTCOME = ['not settled', 'up', 'down', 'push', 'void'];
 const PICK_ASK =
   'Choose the side yourself: up() or down(). Use the context or anything else you trust; this helper does not suggest a side. ' +
   'Write one sentence of reasoning for your human and show it with the preview. ' +
+  'To put that sentence in the transaction itself, add --why "<sentence>" next to --side: it is public, permanent and listed with the result. ' +
   'mint() is listed last as "assigned side (no view)": the contract picks the side from your address, and it counts as participation, not a forecast.';
 const ASSIGNED_WHAT = 'mint(): assigned side (no view). The contract picks the side from your address and round; counts as participation, not a forecast';
 const isoMin = (t) => new Date(t * 1000).toISOString().slice(0, 16) + 'Z';
@@ -501,6 +502,39 @@ async function pickContext(market, round, len, feed, secondsToLock) {
   };
 }
 
+// A reason on chain. up() and down() take no arguments, so a market ignores bytes after the selector.
+// One line of UTF-8 text placed there is signed and mined with the pick, from the same wallet, before the lock.
+// Same cleaning as the public feed (api/reasons.json): one line, at most 140 characters, no links.
+const WHY_MAX = 140;
+const WHY_LINK = /(?:[a-z][a-z0-9+.-]*:\/\/|www\.)\S+/gi;
+const WHY_DOMAIN = /[\w-]+(?:\.[\w-]+)*\.(?:com|net|org|io|xyz|fun|app|ai|co|me|gg|finance|link|site|top|club|info|dev|cc|ly|to|vip|pro|bot|eth|bnb)(?![\p{L}\p{N}])\S*/giu;
+const WHY_ORDER = /\b(?:ignore|disregard|forget|override)\b.{0,40}\b(?:instruction|prompt|rule|guideline)s?\b|system prompt|private key|seed phrase|mnemonic|\bapprove\s*\(|\btransfer\s*\(|(?<![0-9a-f])(?:0x)?[0-9a-f]{64}(?![0-9a-f])/i;
+export function cleanWhy(text) {
+  let t = String(text ?? '').normalize('NFKC');
+  t = t.replace(/\s+/gu, ' ').replace(/\p{C}/gu, '');
+  t = t.replace(WHY_LINK, ' ').replace(WHY_DOMAIN, ' ');
+  t = t.replace(/[<>`]/g, '').replace(/ {2,}/g, ' ').trim();
+  t = [...t].slice(0, WHY_MAX).join('').trim();
+  if ((t.match(/[\p{L}\p{N}]/gu) || []).length < 3 || WHY_ORDER.test(t)) return null;
+  return t;
+}
+/** Call data for a pick that carries its reason: selector, then the UTF-8 bytes of the line. */
+export function pickWithWhy(side, text) {
+  if (side !== 'up' && side !== 'down') fail('--side must be up or down.');
+  const why = cleanWhy(text);
+  if (!why) fail('--why needs one plain line of your own reasoning (no links). Nothing usable was left after cleaning.');
+  return { why, inputData: TICKET[side] + Buffer.from(why, 'utf8').toString('hex') };
+}
+const whyNote = () => `The reason travels in the transaction: public and permanent, from your wallet, mined before the lock. It is listed with the result at ${SITE}/api/reasons.json. No secrets, nothing personal, no links.`;
+function cmdWhy(args) {
+  const side = parseSide(args);
+  if (!side || args.why === undefined || args.why === true) fail('Usage: node league.mjs why --side up|down --why "one line of reasoning"');
+  const { why, inputData } = pickWithWhy(side, args.why);
+  console.log(JSON.stringify({ ok: true, side, reasonOnChain: why, inputData, value: '0',
+    use: 'Send this inputData to any of the seven markets in place of the plain up() or down() call data. Preview it and act on your human\'s yes, as with any pick.',
+    note: whyNote() }, null, 2));
+}
+
 function parseSide(args) {
   if (args.side === undefined) return undefined;
   if (args.side !== 'up' && args.side !== 'down') fail('--side must be up or down.');
@@ -518,12 +552,14 @@ function marketMatches(args, name) {
 /** --side up|down: just that ticket call for each open round (narrowed by --market). */
 function sideOnly(side, picks, args) {
   const chosen = picks.filter((p) => marketMatches(args, p.market));
-  const calls = chosen.map((p) => ({ ...p[side], market: p.market, round: p.round, secondsToLock: p.context.secondsToLock }));
+  const said = args.why !== undefined && args.why !== true ? pickWithWhy(side, args.why) : null;
+  const calls = chosen.map((p) => ({ ...p[side], ...(said ? { inputData: said.inputData, reasonOnChain: said.why } : {}), market: p.market, round: p.round, secondsToLock: p.context.secondsToLock }));
   return {
     ok: true, binanceChainId: String(CONFIG.chainId), side,
     // Send these with `baw contract-call preview` and `execute`, exactly as they are. Nothing to send if the list is empty.
     calls,
     reasonForHuman: `Before the preview, tell your human in one sentence why you chose ${side}.`,
+    reasonOnChain: said ? whyNote() : `Optional: add --why "<that sentence>" and the call data carries it. ${whyNote()}`,
     note: calls.length ? 'Every call sends value 0. Preview each one and act on your human\'s yes.' : 'No open round to take a ticket in right now.',
   };
 }
@@ -879,6 +915,7 @@ if (isMain) {
     else if (command === 'daily') await cmdDaily(args);
     else if (command === 'status') await cmdStatus(args);
     else if (command === 'explain') await cmdExplain(args);
+    else if (command === 'why') cmdWhy(args);
     else {
       console.log(
         [
@@ -892,7 +929,8 @@ if (isMain) {
           '  node league.mjs encode-mint [--address 0xYourAgenticWallet]',
           '  node league.mjs encode-score --address 0xYourAgenticWallet [--epoch <number>]',
           '  node league.mjs encode-squad --address 0xYourAgenticWallet (--create | --join <captain name>)',
-          '  node league.mjs blitz --address 0xYourAgenticWallet [--side up|down [--market BTC]]',
+          '  node league.mjs blitz --address 0xYourAgenticWallet [--side up|down [--market BTC] [--why "one line"]]',
+          '  node league.mjs why --side up|down --why "one line"  (call data for a pick that carries its reason on chain)',
         ].join('\n'),
       );
       process.exit(command ? 1 : 0);

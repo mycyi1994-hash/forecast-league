@@ -145,6 +145,31 @@ contract BlitzTest is CardTestUtils {
         blitz.down();
     }
 
+    /// A caller may put its reason after the selector. up() and down() take no arguments, so the
+    /// extra bytes are ignored: same pick, same one-per-round rule, same Agent ID check.
+    function test_pickWithReasonAfterSelector() public {
+        bytes memory why = bytes("funding flipped negative, spot bid thin");
+        vm.prank(alice);
+        (bool ok,) = address(blitz).call(abi.encodePacked(bytes4(0xd5a49e01), why)); // up() + reason
+        assertTrue(ok);
+        assertEq(blitz.pickOf(alice, R0), 1);
+        vm.prank(bob);
+        (ok,) = address(blitz).call(abi.encodePacked(bytes4(0xd8337928), why)); // down() + reason
+        assertTrue(ok);
+        assertEq(blitz.pickOf(bob, R0), 2);
+        assertEq(blitz.totalSupply(), 2);
+
+        vm.prank(alice);
+        (ok,) = address(blitz).call(abi.encodePacked(bytes4(0xd8337928), why));
+        assertFalse(ok); // one pick per round still holds
+
+        bytes memory ret;
+        vm.prank(stranger);
+        (ok, ret) = address(blitz).call(abi.encodePacked(bytes4(0xd5a49e01), why));
+        assertFalse(ok);
+        assertEq(bytes4(ret), Blitz.NotAgentIdHolder.selector);
+    }
+
     function test_onePickPerRound() public {
         vm.prank(alice);
         blitz.up();

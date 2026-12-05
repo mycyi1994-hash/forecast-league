@@ -3,9 +3,9 @@ name: Tests
 # default profile in foundry.toml; run them with FOUNDRY_PROFILE=fork forge test.
 on:
   push:
-    paths: ['src/**', 'test/**', 'art/**', 'foundry.toml', 'remappings.txt', 'package.json', 'package-lock.json', 'skills/**', 'mcp/**', 'tests/**', 'agent/**', 'keeper/claimsummary.mjs', 'slither.config.json', 'slither.allowlist.json', '.github/workflows/test.yml']
+    paths: ['src/**', 'test/**', 'art/**', 'foundry.toml', 'remappings.txt', 'package.json', 'package-lock.json', 'skills/**', 'mcp/**', 'tests/**', 'agent/**', 'keeper/claimsummary.mjs', 'keeper/reason.mjs', 'slither.config.json', 'slither.allowlist.json', '.github/workflows/test.yml']
   pull_request:
-    paths: ['src/**', 'test/**', 'art/**', 'foundry.toml', 'remappings.txt', 'package.json', 'package-lock.json', 'skills/**', 'mcp/**', 'tests/**', 'agent/**', 'keeper/claimsummary.mjs', 'slither.config.json', 'slither.allowlist.json', '.github/workflows/test.yml']
+    paths: ['src/**', 'test/**', 'art/**', 'foundry.toml', 'remappings.txt', 'package.json', 'package-lock.json', 'skills/**', 'mcp/**', 'tests/**', 'agent/**', 'keeper/claimsummary.mjs', 'keeper/reason.mjs', 'slither.config.json', 'slither.allowlist.json', '.github/workflows/test.yml']
   workflow_dispatch: {}
 permissions:
   contents: read
@@ -102,3 +102,4 @@ jobs:
           python3 -m unittest discover -s tests/python -v
           node tests/mcp.test.mjs
           node tests/keeper.test.mjs
+          node tests/reason.test.mjs
