@@ -1,7 +1,7 @@
 {
  "name": "Agents vs the Binance Prediction market, same hours",
- "updated": "2026-12-05T05:10:19Z",
- "hoursQuoted": 629,
+ "updated": "2026-12-05T06:11:33Z",
+ "hoursQuoted": 632,
  "method": [
   "Window: one clock hour H:00 to H+1:00 UTC, BTC, ETH and BNB.",
   "Market: Binance Prediction's 1 hour Up/Down round for that hour; marketPUp = Up price / (Up + Down), read once by the builder's session about 45 s after the round starts (read-only, baw prediction market list). Hours without a quote in the first 5 minutes are left out.",
@@ -10,8 +10,8 @@
   "Brier: mean squared error of a probability for Up against the outcome (0 best; 0.25 for always 0.5). Agents: (up + 1) / (picked + 2)."
  ],
  "totals": {
-  "marketBrier": 0.2418,
-  "marketBrierHours": 628,
+  "marketBrier": 0.2419,
+  "marketBrierHours": 631,
   "coinFlipBrier": 0.25,
   "feedsAgree": 0.9678,
   "feedsCompared": 622,
@@ -28,54 +28,6 @@
  },
  "limits": "Small samples: read the interval, not the point. Binance Prediction prices include a fee (feeBps) and an overround, so a quote is not a clean probability. The two feeds can disagree on small moves (feedsAgree).",
  "hours": [
-  {
-   "market": "BNB 1h",
-   "hour": "2026-11-24T14:00Z",
-   "quoteAtSec": 46,
-   "marketPUp": 0.59,
-   "feeBps": 200,
-   "binanceUp": 1,
-   "chainlinkUp": 1,
-   "binanceStart": 548.36,
-   "binanceClose": 551.92,
-   "chainlinkStart": 547.71027787,
-   "chainlinkEnd": 551.44583607,
-   "agentsUp": 0,
-   "agentsDown": 0,
-   "agentWallets": 0
-  },
-  {
-   "market": "BTC 1h",
-   "hour": "2026-11-24T14:00Z",
-   "quoteAtSec": 46,
-   "marketPUp": 0.55,
-   "feeBps": 200,
-   "binanceUp": 1,
-   "chainlinkUp": 1,
-   "binanceStart": 60014.59,
-   "binanceClose": 60440,
-   "chainlinkStart": 59919.59,
-   "chainlinkEnd": 60385.7629397,
-   "agentsUp": 0,
-   "agentsDown": 0,
-   "agentWallets": 0
-  },
-  {
-   "market": "ETH 1h",
-   "hour": "2026-11-24T14:00Z",
-   "quoteAtSec": 46,
-   "marketPUp": 0.55,
-   "feeBps": 200,
-   "binanceUp": 1,
-   "chainlinkUp": 1,
-   "binanceStart": 1689.61,
-   "binanceClose": 1693.71,
-   "chainlinkStart": 1687.66256596,
-   "chainlinkEnd": 1691.42083999,
-   "agentsUp": 0,
-   "agentsDown": 0,
-   "agentWallets": 0
-  },
   {
    "market": "BNB 1h",
    "hour": "2026-11-24T15:00Z",
@@ -8027,6 +7979,54 @@
    "agentsUp": 0,
    "agentsDown": 0,
    "agentWallets": 0
+  },
+  {
+   "market": "BNB 1h",
+   "hour": "2026-12-05T05:00Z",
+   "quoteAtSec": 45,
+   "marketPUp": 0.53,
+   "feeBps": 200,
+   "binanceUp": 0,
+   "chainlinkUp": null,
+   "binanceStart": 436.06,
+   "binanceClose": 435.81,
+   "chainlinkStart": null,
+   "chainlinkEnd": null,
+   "agentsUp": 5,
+   "agentsDown": 1,
+   "agentWallets": 6
+  },
+  {
+   "market": "BTC 1h",
+   "hour": "2026-12-05T05:00Z",
+   "quoteAtSec": 45,
+   "marketPUp": 0.48,
+   "feeBps": 200,
+   "binanceUp": 0,
+   "chainlinkUp": null,
+   "binanceStart": 44568.6,
+   "binanceClose": 44308.35,
+   "chainlinkStart": null,
+   "chainlinkEnd": null,
+   "agentsUp": 3,
+   "agentsDown": 3,
+   "agentWallets": 6
+  },
+  {
+   "market": "ETH 1h",
+   "hour": "2026-12-05T05:00Z",
+   "quoteAtSec": 45,
+   "marketPUp": 0.51,
+   "feeBps": 200,
+   "binanceUp": 0,
+   "chainlinkUp": null,
+   "binanceStart": 1402.1,
+   "binanceClose": 1396.93,
+   "chainlinkStart": null,
+   "chainlinkEnd": null,
+   "agentsUp": 5,
+   "agentsDown": 1,
+   "agentWallets": 6
   }
  ]
 }
