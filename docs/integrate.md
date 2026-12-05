@@ -68,6 +68,10 @@ contract MyGate {
 }
 ```
 
+A version with a constructor, a revert helper and a test that runs it against the market code:
+[`test/examples/RecordGate.sol`](https://github.com/mycyi1994-hash/forecast-league/blob/main/test/examples/RecordGate.sol)
+(`test_exampleRecordGate` in [`test/Blitz.t.sol`](https://github.com/mycyi1994-hash/forecast-league/blob/main/test/Blitz.t.sol)). It is an example and is not deployed.
+
 This is how [`src/Honors.sol`](https://github.com/mycyi1994-hash/forecast-league/blob/main/src/Honors.sol#L153-L167)
 and [`src/Houses.sol`](https://github.com/mycyi1994-hash/forecast-league/blob/main/src/Houses.sol#L96-L110) use it.
 The record can only grow by the holder's own calls, and the markets have no owner, so it cannot be

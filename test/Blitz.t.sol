@@ -4,6 +4,7 @@ pragma solidity 0.8.28;
 import {Test} from "forge-std/Test.sol";
 import {Blitz} from "../src/Blitz.sol";
 import {CardTestUtils} from "./utils/CardTestUtils.sol";
+import {RecordGate, IForecastMarket} from "./examples/RecordGate.sol";
 
 contract BlitzAgentID {
     mapping(address => uint256) private _balance;
@@ -231,6 +232,31 @@ contract BlitzTest is CardTestUtils {
         vm.prank(alice);
         vm.expectRevert(Blitz.NothingToClaim.selector);
         blitz.claim();
+    }
+
+    /// docs/integrate.md: another contract gates on an Agent ID's settled record (test/examples/RecordGate.sol).
+    function test_exampleRecordGate() public {
+        RecordGate gate = new RecordGate(IForecastMarket(address(blitz)), 1);
+        assertFalse(gate.allowed(alice)); // no record yet
+
+        vm.prank(alice);
+        blitz.up();
+        vm.prank(bob);
+        blitz.down();
+        _fill(T0, _target(R0) + 600, 60_000e8, 1e8); // rising: alice is right, bob is wrong
+        vm.warp(_target(R0) + 600);
+        assertFalse(gate.allowed(alice)); // a win counts only after the holder's own claim()
+
+        vm.prank(alice);
+        blitz.claim();
+        vm.prank(bob);
+        blitz.claim();
+        assertTrue(gate.allowed(alice));
+        gate.check(alice);
+        assertFalse(gate.allowed(bob));
+        vm.expectRevert(abi.encodeWithSelector(RecordGate.RecordTooShort.selector, uint32(0), uint32(1)));
+        gate.check(bob);
+        assertFalse(gate.allowed(stranger)); // no Agent ID, so no ticket and no record
     }
 
     function test_claimWithNoPicksReverts() public {

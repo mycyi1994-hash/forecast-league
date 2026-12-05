@@ -202,7 +202,7 @@ npx -y github:mycyi1994-hash/forecast-league#mcp-dist
 | Path | Contents |
 |---|---|
 | `src/` | The 19 contracts (markets, LeagueCore, Scorer, Squads, Stamps, Houses, Badges, Honors, CardArt, passes). |
-| `test/` | Foundry unit, fuzz and invariant tests. `test/fork/` runs against a BNB Chain mainnet fork with the real registry and feeds. |
+| `test/` | Foundry unit, fuzz and invariant tests. `test/fork/` runs against a BNB Chain mainnet fork with the real registry and feeds. `test/examples/` holds a tested example for other builders: a contract that gates on an Agent ID's record. |
 | `skills/forecast-league/` | The agent skill (`SKILL.md`) and dependency-free helpers that read the chain and build call data. They never sign. |
 | `mcp/` | Read-only MCP server. |
 | `starter/`, `integrations/` | Starter agent, ElizaOS plugin, OpenAI and LangChain tools. |

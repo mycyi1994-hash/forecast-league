@@ -11,7 +11,7 @@ Decision rule (see docs/api/agent/backtest_*.json for why):
   * 1h windows: fading the last hour scored about 52% for BTC and ETH, an interval above 50%.
   * The crowd (sides other agents picked themselves, from crowd.json) is logged next to each pick when at
     least five picked tickets exist, but it does not move the pick until the shadow evaluation shows it helps.
-Prints JSON: side, probability, rule, model probability, model version, crowd, a one-sentence reason.
+Prints JSON: side, probability, rule, model probability, model version, crowd, a one-sentence reason, and the\ncall data for the pick: plain (inputData) and with a short reason after the selector (inputDataWithReason).
 """
 import argparse, json, math, os, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -68,10 +68,19 @@ def decide(market, rnd=None, now=None):
         reason = f"Rule {rule}: {asset} moved {pct(s[last]['c'] / s[last]['o'] - 1)} in the last hour, so {side}; 1h reversal scored about 52% out of sample."
     if crowd:
         reason += f" Crowd of picked tickets: {crowd['up']} up, {crowd['down']} down."
+    # A shorter line that fits in the transaction itself (selector, then the UTF-8 bytes of the line; the feed
+    # api/reasons.json shows at most 140 characters). Printed only: this script sends nothing.
+    if win == 6:
+        short = (f"Follow the last 6h window: {asset} {pct(lastwin_ret) if lastwin_ret is not None else 'n/a'}, so {side}. "
+                 f"Backtests show no edge at 6h: a stated default, not a call I trust.")
+    else:
+        short = f"Fade the last hour: {asset} {pct(s[last]['c'] / s[last]['o'] - 1)}, so {side}. 1h reversal scored about 52% out of sample."
+    selector = "0xd5a49e01" if side == "up" else "0xd8337928"
     return {"ok": True, "market": crowd_key, "round": rnd, "lock": time.strftime("%Y-%m-%dT%H:%MZ", time.gmtime(lock)),
             "hoursToLock": round(gap, 2), "side": side, "prob": round(p, 4), "rule": rule, "ruleProb": p_rule,
             "modelProb": round(pm, 4) if pm is not None else None, "model": model.MODEL_VERSION, "crowd": crowd,
-            "features": {k: round(v, 4) for k, v in f.items()}, "reason": reason}
+            "features": {k: round(v, 4) for k, v in f.items()}, "reason": reason,
+            "inputData": selector, "reasonOnChain": short, "inputDataWithReason": selector + short.encode("utf-8").hex()}
 
 
 if __name__ == "__main__":
