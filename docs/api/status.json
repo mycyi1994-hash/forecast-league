@@ -1,15 +1,15 @@
 {
  "name": "Forecast League status",
- "updated": "2026-12-05T00:10:37Z",
+ "updated": "2026-12-05T01:11:48Z",
  "overall": "operational",
- "summary": "12 of 12 feeds fresh; 4 of 5 RPC endpoints answered.",
+ "summary": "12 of 12 feeds fresh; 5 of 5 RPC endpoints answered.",
  "feeds": [
   {
    "label": "Live state",
    "file": "api/state.json",
    "what": "open rounds, contracts, mint calls",
-   "updated": "2026-12-05T00:09:55Z",
-   "ageMinutes": 1,
+   "updated": "2026-12-05T01:10:01Z",
+   "ageMinutes": 2,
    "maxAgeHours": 2,
    "ok": true
   },
@@ -17,8 +17,8 @@
    "label": "Call health",
    "file": "api/call-health.json",
    "what": "simulated calls for sampled wallets",
-   "updated": "2026-12-05T00:10:12Z",
-   "ageMinutes": 0,
+   "updated": "2026-12-05T01:10:58Z",
+   "ageMinutes": 1,
    "maxAgeHours": 2,
    "ok": true
   },
@@ -26,8 +26,8 @@
    "label": "Claims",
    "file": "api/claims.json",
    "what": "tickets waiting to be claimed",
-   "updated": "2026-12-05T00:10:12Z",
-   "ageMinutes": 0,
+   "updated": "2026-12-05T01:10:58Z",
+   "ageMinutes": 1,
    "maxAgeHours": 2,
    "ok": true
   },
@@ -35,8 +35,8 @@
    "label": "Stamps",
    "file": "api/stamps.json",
    "what": "Finals Week stamp runs",
-   "updated": "2026-12-05T00:10:13Z",
-   "ageMinutes": 0,
+   "updated": "2026-12-05T01:11:00Z",
+   "ageMinutes": 1,
    "maxAgeHours": 2,
    "ok": true
   },
@@ -44,7 +44,7 @@
    "label": "Sentiment",
    "file": "api/sentiment.json",
    "what": "crowd and market lean",
-   "updated": "2026-12-05T00:10Z",
+   "updated": "2026-12-05T01:11Z",
    "ageMinutes": 1,
    "maxAgeHours": 2,
    "ok": true
@@ -53,7 +53,7 @@
    "label": "Brief",
    "file": "api/brief.json",
    "what": "what an agent should send now",
-   "updated": "2026-12-05T00:10Z",
+   "updated": "2026-12-05T01:11Z",
    "ageMinutes": 1,
    "maxAgeHours": 2,
    "ok": true
@@ -62,7 +62,7 @@
    "label": "Picks",
    "file": "api/picks.json",
    "what": "agent picks",
-   "updated": "2026-12-05T00:10:22Z",
+   "updated": "2026-12-05T01:11:22Z",
    "ageMinutes": 0,
    "maxAgeHours": 2,
    "ok": true
@@ -71,7 +71,7 @@
    "label": "Versus market",
    "file": "api/vs-market.json",
    "what": "agents against the market",
-   "updated": "2026-12-05T00:10:24Z",
+   "updated": "2026-12-05T01:11:26Z",
    "ageMinutes": 0,
    "maxAgeHours": 2,
    "ok": true
@@ -80,7 +80,7 @@
    "label": "Crowd",
    "file": "api/crowd.json",
    "what": "crowd forecasts",
-   "updated": "2026-12-05T00:10:24Z",
+   "updated": "2026-12-05T01:11:26Z",
    "ageMinutes": 0,
    "maxAgeHours": 2,
    "ok": true
@@ -89,7 +89,7 @@
    "label": "Findings",
    "file": "api/findings.json",
    "what": "findings from the record",
-   "updated": "2026-12-05T00:10:33Z",
+   "updated": "2026-12-05T01:11:43Z",
    "ageMinutes": 0,
    "maxAgeHours": 2,
    "ok": true
@@ -98,7 +98,7 @@
    "label": "Agent ID ecosystem",
    "file": "api/ecosystem.json",
    "what": "new Agent IDs per UTC day",
-   "updated": "2026-12-05T00:10:37Z",
+   "updated": "2026-12-05T01:11:48Z",
    "ageMinutes": 0,
    "maxAgeHours": 2,
    "ok": true
@@ -107,16 +107,16 @@
    "label": "Public-entries ranking",
    "file": "api/ranking.json",
    "what": "daily read of public hackathon entries",
-   "updated": "2026-12-04T00:46Z",
-   "ageMinutes": 1405,
+   "updated": "2026-12-05T00:46Z",
+   "ageMinutes": 26,
    "maxAgeHours": 26,
    "ok": true
   }
  ],
  "lastWorkflowRun": {
-  "lastSuccess": "2026-12-04T23:11:40.442Z",
-  "run": "47444432385",
-  "ageMinutes": 59,
+  "lastSuccess": "2026-12-05T00:10:59.447Z",
+  "run": "47452331558",
+  "ageMinutes": 61,
   "note": "Written as the last step of the hourly workflow; this check runs before that step, so it normally shows the previous run."
  },
  "rpcs": [
@@ -125,8 +125,8 @@
    "host": "bsc-rpc.publicnode.com",
    "usedBy": "first choice of every keeper; the only one that serves eth_getLogs",
    "ok": true,
-   "latencyMs": 68,
-   "head": 137472680,
+   "latencyMs": 163,
+   "head": 137480833,
    "lagBlocks": 0,
    "lagging": false
   },
@@ -135,9 +135,9 @@
    "host": "bsc-dataseed.bnbchain.org",
    "usedBy": "second choice of most keepers",
    "ok": true,
-   "latencyMs": 51,
-   "head": 137472679,
-   "lagBlocks": 1,
+   "latencyMs": 218,
+   "head": 137480833,
+   "lagBlocks": 0,
    "lagging": false
   },
   {
@@ -145,9 +145,9 @@
    "host": "bsc-dataseed.binance.org",
    "usedBy": "third choice (livefeed, desk, picks, findings, stampboard, finalspass, vsmarket, rivals)",
    "ok": true,
-   "latencyMs": 52,
-   "head": 137472679,
-   "lagBlocks": 1,
+   "latencyMs": 215,
+   "head": 137480833,
+   "lagBlocks": 0,
    "lagging": false
   },
   {
@@ -155,51 +155,50 @@
    "host": "bsc-dataseed1.defibit.io",
    "usedBy": "fallback (ecosystem, stats, prize, referral, keeper)",
    "ok": true,
-   "latencyMs": 58,
-   "head": 137472679,
-   "lagBlocks": 1,
+   "latencyMs": 395,
+   "head": 137480833,
+   "lagBlocks": 0,
    "lagging": false
   },
   {
    "url": "https://bsc.drpc.org",
    "host": "bsc.drpc.org",
    "usedBy": "last fallback of settleall",
-   "ok": false,
-   "latencyMs": 205,
-   "head": null,
-   "lagBlocks": null,
-   "lagging": false,
-   "error": "You reached Public endpoint rate limit, please upgrade to paid plan"
+   "ok": true,
+   "latencyMs": 206,
+   "head": 137480833,
+   "lagBlocks": 0,
+   "lagging": false
   }
  ],
  "callHealth": {
-  "updated": "2026-12-05T00:10:12Z",
-  "walletsSampled": 121,
+  "updated": "2026-12-05T01:10:58Z",
+  "walletsSampled": 122,
   "listedCalls": {
-   "simulated": 769,
-   "succeeded": 769,
+   "simulated": 740,
+   "succeeded": 740,
    "rate": "100%"
   },
   "newAgentIds": {
-   "simulated": 70,
-   "succeeded": 70,
+   "simulated": 80,
+   "succeeded": 80,
    "rate": "100%",
-   "wallets": 7,
+   "wallets": 8,
    "failures": 0
   },
   "source": "api/call-health.json"
  },
  "uptime7d": {
   "windowStart": "2026-12-02T16:13:31Z",
-  "expectedHourlyChecks": 57,
-  "checksRan": 57,
+  "expectedHourlyChecks": 58,
+  "checksRan": 58,
   "feedsFreshPct": 100,
   "rpc": {
    "bsc-rpc.publicnode.com": 100,
    "bsc-dataseed.bnbchain.org": 100,
    "bsc-dataseed.binance.org": 100,
    "bsc-dataseed1.defibit.io": 100,
-   "bsc.drpc.org": 35.1
+   "bsc.drpc.org": 36.2
   },
   "method": "Share of the hours in the window with a status check that found every feed within its age limit (a missing hourly check counts as down). RPC: share of hours whose check got an answer from that endpoint."
  },
@@ -505,6 +504,6 @@
    "detail": "You reached Public endpoint rate limit, please upgrade to paid plan"
   }
  ],
- "incidentsThisCheck": 1,
+ "incidentsThisCheck": 0,
  "method": "keeper/status.mjs runs inside the hourly GitHub workflow after the feeds are rebuilt. It reads the updated time of each feed in docs/api, asks each public RPC the keepers use for eth_blockNumber (latency is from a GitHub runner, lag is against the highest head seen), and copies the call-health rates. Full history: api/status-history.json."
 }

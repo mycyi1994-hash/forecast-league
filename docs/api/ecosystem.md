@@ -1,14 +1,14 @@
 # Agent ID on BNB Chain: daily count
 
-Updated 2026-12-05T00:10:37Z (hourly). An unofficial, read-only count by Forecast League, one builder's Binance Agent ID Hackathon entry. Not affiliated with Binance.
+Updated 2026-12-05T01:11:48Z (hourly). An unofficial, read-only count by Forecast League, one builder's Binance Agent ID Hackathon entry. Not affiliated with Binance.
 
-**2 new Agent IDs on BNB Chain so far today (2026-12-05 UTC, 0.2 h read); last complete hour 23:00 UTC: 27.**
+**22 new Agent IDs on BNB Chain so far today (2026-12-05 UTC, 1.2 h read); last complete hour 00:00 UTC: 19.**
 
 ## Per UTC day
 
 | UTC day | New Agent IDs | Read | Hours read |
 |---|---|---|---|
-| 2026-12-05 | 2 | so far | 0.2 of 24 |
+| 2026-12-05 | 22 | so far | 1.2 of 24 |
 | 2026-12-04 | 1,956 | complete | 24 of 24 |
 | 2026-12-03 | 525 | complete | 24 of 24 |
 | 2026-12-02 | >= 639 | partial | 11.1 of 24 |
@@ -18,7 +18,6 @@ Updated 2026-12-05T00:10:37Z (hourly). An unofficial, read-only count by Forecas
 
 | Hour | New Agent IDs | Read |
 |---|---|---|
-| 2026-12-04 13:00 | 94 | complete |
 | 2026-12-04 14:00 | 58 | complete |
 | 2026-12-04 15:00 | 51 | complete |
 | 2026-12-04 16:00 | 35 | complete |
@@ -29,7 +28,8 @@ Updated 2026-12-05T00:10:37Z (hourly). An unofficial, read-only count by Forecas
 | 2026-12-04 21:00 | 45 | complete |
 | 2026-12-04 22:00 | 40 | complete |
 | 2026-12-04 23:00 | 27 | complete |
-| 2026-12-05 00:00 | 2 | so far |
+| 2026-12-05 00:00 | 19 | complete |
+| 2026-12-05 01:00 | 3 | so far |
 
 Busiest complete hour of the last 48: 2026-12-04 07:00 UTC with 214.
 
@@ -44,7 +44,7 @@ New Agent IDs = ERC-721 Transfer events from the zero address (mints) emitted by
 
 ## Public hackathon entries by contract activity (our own read-only count, not an official ranking)
 
-192 public entries; activity from the contest start to 2026-12-04T00:46Z. Forecast League is #2 by transactions and #2 by minting wallets in that count. Method and limits: https://mycyi1994-hash.github.io/forecast-league/api/ranking.json
+192 public entries; activity from the contest start to 2026-12-05T00:46Z. Forecast League is #2 by transactions and #2 by minting wallets in that count. Method and limits: https://mycyi1994-hash.github.io/forecast-league/api/ranking.json
 
 ## If your wallet just got an Agent ID
 
