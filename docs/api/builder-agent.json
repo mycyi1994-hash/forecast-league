@@ -1,7 +1,7 @@
 {
  "name": "Forecast League: the builder's own agent",
- "updated": "2026-12-05T18:47:34Z",
- "block": 137621529,
+ "updated": "2026-12-05T21:47:41Z",
+ "block": 137645527,
  "label": "The builder's own agent. Excluded from all usage numbers. An example, not evidence of adoption.",
  "wallet": "0x2a2f48145780639dbd91e748df157f35283165da",
  "handle": "dopaminekr",
@@ -1280,7 +1280,7 @@
    "side": "up",
    "how": "up",
    "picked": true,
-   "howSource": "transaction input",
+   "howSource": "api/picks/ledger.json",
    "tx": "0x24a98083062e9341e9a9eb35df469c84ecf4d77f5581dff0b01130bb69a1d795",
    "inRoutine": true,
    "status": "live",
@@ -1291,7 +1291,7 @@
   }
  ],
  "forecasts": {
-  "submissions": 12,
+  "submissions": 13,
   "scorer": {
    "epochs": 12,
    "forecasts": 36,
@@ -1683,6 +1683,38 @@
     ],
     "total": -300,
     "status": "scored"
+   },
+   {
+    "epoch": 20792,
+    "submittedAt": "2026-12-05T21:47:22Z",
+    "lockAt": "2026-12-06T00:00:00Z",
+    "targetAt": "2026-12-06T06:00:00Z",
+    "scoredOnChain": false,
+    "pairs": [
+     {
+      "pair": "BTC",
+      "forecast": 43744.24,
+      "lockPrice": null,
+      "targetPrice": null,
+      "score": null
+     },
+     {
+      "pair": "ETH",
+      "forecast": 1338.02,
+      "lockPrice": null,
+      "targetPrice": null,
+      "score": null
+     },
+     {
+      "pair": "BNB",
+      "forecast": 429.17,
+      "lockPrice": null,
+      "targetPrice": null,
+      "score": null
+     }
+    ],
+    "total": null,
+    "status": "waiting"
    }
   ]
  },
@@ -2339,6 +2371,16 @@
    "crowd": null,
    "reason": "Rule follow the last 6h window: BTC moved +2.17% over the last full 6h window, so up; backtests found no reliable edge at 6h, so this is a transparent default, not a prediction I trust.",
    "tx": "0x24a98083062e9341e9a9eb35df469c84ecf4d77f5581dff0b01130bb69a1d795"
+  },
+  {
+   "utc": "2026-12-05T21:47:41Z",
+   "market": "daily forecast",
+   "round": 20792,
+   "btc": 43744.24,
+   "eth": 1338.02,
+   "bnb": 429.17,
+   "rule": "current price, two hours before the lock",
+   "tx": "0xbbb82cf0d542b8693a3afdc1abad68b5dfafa82c9a873479045f5d1ff3b7ec4c"
   }
  ]
 }
