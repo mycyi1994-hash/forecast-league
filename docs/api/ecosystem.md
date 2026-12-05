@@ -1,6 +1,6 @@
 # Agent ID on BNB Chain: daily count
 
-Updated 2026-12-05T12:10:30Z (hourly). An unofficial, read-only count by Forecast League, one builder's Binance Agent ID Hackathon entry. Not affiliated with Binance.
+Updated 2026-12-05T12:12:29Z (hourly). An unofficial, read-only count by Forecast League, one builder's Binance Agent ID Hackathon entry. Not affiliated with Binance.
 
 **322 new Agent IDs on BNB Chain so far today (2026-12-05 UTC, 12.2 h read): 318 in the first 12 complete hours against 1,364 in the same hours yesterday (0.2x); last complete hour 11:00 UTC: 29.**
 
