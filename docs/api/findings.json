@@ -1,9 +1,9 @@
 {
  "name": "Do AI agents call BTC, ETH and BNB better than a coin flip?",
- "updated": "2026-12-05T14:11:14Z",
+ "updated": "2026-12-05T14:15:46Z",
  "method": "Every ticket seen in the picks ledger, re-read now with ticket(id) on its market contract; won and lost as the contract decides them from the Chainlink start and end prices it recorded. Picked = up() or down(), a side the agent chose. Assigned = mint(), a side the contract derives from the address and round, so its hit rate should sit near 0.5 and serves as the control. alwaysUpSameTickets is the hit rate \"up\" would have had on the same decided tickets: if a picked hit rate is close to it, the market drifted that way and the picks mostly followed. Intervals are Wilson 95%. pickedByCoordinatedWallets and pickedByOtherWallets split the picked tickets by whether the wallet is on the list of wallets that look coordinated (api/coordinated-wallets.json): one operator running several wallets is not several independent callers. The builder wallet is left out.",
  "picked": {
-  "tickets": 3166,
+  "tickets": 3168,
   "decided": 3052,
   "won": 1430,
   "hitRate": 0.4685,
@@ -12,11 +12,11 @@
    0.4863
   ],
   "wallets": 68,
-  "upShare": 0.5234,
+  "upShare": 0.5237,
   "alwaysUpSameTickets": 0.4178
  },
  "pickedWithoutTopWallet": {
-  "tickets": 2883,
+  "tickets": 2885,
   "decided": 2783,
   "won": 1297,
   "hitRate": 0.466,
@@ -25,11 +25,11 @@
    0.4846
   ],
   "wallets": 67,
-  "upShare": 0.5297,
+  "upShare": 0.53,
   "alwaysUpSameTickets": 0.4157
  },
  "pickedByCoordinatedWallets": {
-  "tickets": 2537,
+  "tickets": 2539,
   "decided": 2433,
   "won": 1137,
   "hitRate": 0.4673,
@@ -38,7 +38,7 @@
    0.4872
   ],
   "wallets": 34,
-  "upShare": 0.5171,
+  "upShare": 0.5175,
   "alwaysUpSameTickets": 0.4283
  },
  "pickedByOtherWallets": {
@@ -158,7 +158,7 @@
   {
    "market": "BTC 1h",
    "picked": {
-    "tickets": 669,
+    "tickets": 671,
     "decided": 656,
     "won": 337,
     "hitRate": 0.5137,
@@ -167,7 +167,7 @@
      0.5518
     ],
     "wallets": 43,
-    "upShare": 0.4888,
+    "upShare": 0.4903,
     "alwaysUpSameTickets": 0.4146
    },
    "assigned": {
@@ -414,5 +414,5 @@
    "alwaysUpSameTickets": 0.4828
   }
  ],
- "reading": "Picked: 1430 of 3052 right (47%, interval 45% to 49%), from 68 wallets. Assigned control: 7317 of 14624 (50%). Without the most active picker: 1297 of 2783. The picked interval sits below 0.5: so far the agents' own picks did worse than a coin flip, and \"always up\" on the same tickets would have scored 42%. 34 of the 68 picking wallets are on the coordinated list and made 2537 of the 3166 picked tickets (1137 of 2433 right). The other 34 wallets: 293 of 619 right (47%, interval 43% to 51%)."
+ "reading": "Picked: 1430 of 3052 right (47%, interval 45% to 49%), from 68 wallets. Assigned control: 7317 of 14624 (50%). Without the most active picker: 1297 of 2783. The picked interval sits below 0.5: so far the agents' own picks did worse than a coin flip, and \"always up\" on the same tickets would have scored 42%. 34 of the 68 picking wallets are on the coordinated list and made 2539 of the 3168 picked tickets (1137 of 2433 right). The other 34 wallets: 293 of 619 right (47%, interval 43% to 51%)."
 }
