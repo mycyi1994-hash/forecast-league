@@ -47,6 +47,9 @@ function wilson(h, n) {
   const m = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / (1 + (z * z) / n);
   return [r4(c - m), r4(c + m)];
 }
+// Wallets that look coordinated (docs/api/coordinated-wallets.json): the picked tickets are also shown split by this list.
+let COORD = new Set(); try { COORD = new Set(JSON.parse(readFileSync('docs/api/coordinated-wallets.json', 'utf8')).wallets.map((a) => a.toLowerCase())); } catch {}
+const listed = (t) => COORD.has(t.holder.toLowerCase());
 const led = JSON.parse(readFileSync('docs/api/picks/ledger.json', 'utf8'));
 const tix = led.tickets.filter((t) => t.holder && t.holder !== BUILDER && ADDR[t.m]);
 const calls = tix.map((t) => [ADDR[t.m], '0xc129ff32' + word(t.id)]);
@@ -73,21 +76,24 @@ const topWallet = top[0]?.wallet;
 const out = {
   name: 'Do AI agents call BTC, ETH and BNB better than a coin flip?',
   updated: new Date().toISOString().slice(0, 19) + 'Z',
-  method: 'Every ticket seen in the picks ledger, re-read now with ticket(id) on its market contract; won and lost as the contract decides them from the Chainlink start and end prices it recorded. Picked = up() or down(), a side the agent chose. Assigned = mint(), a side the contract derives from the address and round, so its hit rate should sit near 0.5 and serves as the control. alwaysUpSameTickets is the hit rate "up" would have had on the same decided tickets: if a picked hit rate is close to it, the market drifted that way and the picks mostly followed. Intervals are Wilson 95%. The builder wallet is left out.',
+  method: 'Every ticket seen in the picks ledger, re-read now with ticket(id) on its market contract; won and lost as the contract decides them from the Chainlink start and end prices it recorded. Picked = up() or down(), a side the agent chose. Assigned = mint(), a side the contract derives from the address and round, so its hit rate should sit near 0.5 and serves as the control. alwaysUpSameTickets is the hit rate "up" would have had on the same decided tickets: if a picked hit rate is close to it, the market drifted that way and the picks mostly followed. Intervals are Wilson 95%. pickedByCoordinatedWallets and pickedByOtherWallets split the picked tickets by whether the wallet is on the list of wallets that look coordinated (api/coordinated-wallets.json): one operator running several wallets is not several independent callers. The builder wallet is left out.',
   picked: score(P),
   pickedWithoutTopWallet: score(P.filter((t) => t.holder !== topWallet)),
+  pickedByCoordinatedWallets: score(P.filter(listed)),
+  pickedByOtherWallets: score(P.filter((t) => !listed(t))),
   assigned: score(A),
   perMarket: Object.keys(ADDR).map((m) => ({ market: m, picked: score(P.filter((t) => t.m === m)), assigned: score(A.filter((t) => t.m === m)) })),
   topPickers: top.slice(0, 10),
   reading: null,
 };
-const p = out.picked, a = out.assigned;
+const p = out.picked, a = out.assigned, pc = out.pickedByCoordinatedWallets, po = out.pickedByOtherWallets;
 out.reading = !p.decided ? 'No decided picked tickets yet.'
   : `Picked: ${p.won} of ${p.decided} right (${Math.round(p.hitRate * 100)}%, interval ${p.ci95.map((x) => Math.round(x * 100) + '%').join(' to ')}), from ${p.wallets} wallets. `
   + `Assigned control: ${a.won} of ${a.decided} (${a.hitRate == null ? 'n/a' : Math.round(a.hitRate * 100) + '%'}). `
   + `Without the most active picker: ${out.pickedWithoutTopWallet.won} of ${out.pickedWithoutTopWallet.decided}. `
   + (p.ci95[0] > 0.5 ? 'The picked interval sits above 0.5: better than a coin flip so far, ' : p.ci95[1] < 0.5 ? 'The picked interval sits below 0.5: so far the agents\' own picks did worse than a coin flip, ' : 'The picked interval still includes 0.5: no edge either way yet, ')
-  + `and "always up" on the same tickets would have scored ${Math.round(p.alwaysUpSameTickets * 100)}%.` + (p.decided < 300 ? ' Small sample; one wallet carries most of it.' : '');
+  + `and "always up" on the same tickets would have scored ${Math.round(p.alwaysUpSameTickets * 100)}%.` + (p.decided < 300 ? ' Small sample; one wallet carries most of it.' : '')
+  + (pc.tickets ? ` ${pc.wallets} of the ${p.wallets} picking wallets are on the coordinated list and made ${pc.tickets} of the ${p.tickets} picked tickets (${pc.won} of ${pc.decided} right). The other ${po.wallets} wallets: ${po.won} of ${po.decided} right` + (po.decided ? ` (${Math.round(po.hitRate * 100)}%, interval ${po.ci95.map((x) => Math.round(x * 100) + '%').join(' to ')}).` : '.') : '');
 writeFileSync('docs/api/findings.json', JSON.stringify(out, null, 1) + '\n');
 
 // One small SVG per wallet with its record, for agent profiles: docs/api/badge/<lowercase address>.svg
