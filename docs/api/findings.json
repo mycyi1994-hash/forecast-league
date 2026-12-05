@@ -1,6 +1,6 @@
 {
  "name": "Do AI agents call BTC, ETH and BNB better than a coin flip?",
- "updated": "2026-12-05T14:15:46Z",
+ "updated": "2026-12-05T15:11:46Z",
  "method": "Every ticket seen in the picks ledger, re-read now with ticket(id) on its market contract; won and lost as the contract decides them from the Chainlink start and end prices it recorded. Picked = up() or down(), a side the agent chose. Assigned = mint(), a side the contract derives from the address and round, so its hit rate should sit near 0.5 and serves as the control. alwaysUpSameTickets is the hit rate \"up\" would have had on the same decided tickets: if a picked hit rate is close to it, the market drifted that way and the picks mostly followed. Intervals are Wilson 95%. pickedByCoordinatedWallets and pickedByOtherWallets split the picked tickets by whether the wallet is on the list of wallets that look coordinated (api/coordinated-wallets.json): one operator running several wallets is not several independent callers. The builder wallet is left out.",
  "picked": {
   "tickets": 3168,
@@ -55,7 +55,7 @@
   "alwaysUpSameTickets": 0.3764
  },
  "assigned": {
-  "tickets": 14719,
+  "tickets": 14729,
   "decided": 14624,
   "won": 7317,
   "hitRate": 0.5003,
@@ -64,7 +64,7 @@
    0.5084
   ],
   "wallets": 464,
-  "upShare": 0.504,
+  "upShare": 0.5041,
   "alwaysUpSameTickets": 0.4398
  },
  "perMarket": [
@@ -84,7 +84,7 @@
     "alwaysUpSameTickets": 0.328
    },
    "assigned": {
-    "tickets": 2085,
+    "tickets": 2086,
     "decided": 2061,
     "won": 1012,
     "hitRate": 0.491,
@@ -93,7 +93,7 @@
      0.5126
     ],
     "wallets": 365,
-    "upShare": 0.5084,
+    "upShare": 0.5081,
     "alwaysUpSameTickets": 0.3751
    }
   },
@@ -171,7 +171,7 @@
     "alwaysUpSameTickets": 0.4146
    },
    "assigned": {
-    "tickets": 3341,
+    "tickets": 3344,
     "decided": 3332,
     "won": 1692,
     "hitRate": 0.5078,
@@ -180,7 +180,7 @@
      0.5248
     ],
     "wallets": 200,
-    "upShare": 0.4993,
+    "upShare": 0.4994,
     "alwaysUpSameTickets": 0.4289
    }
   },
@@ -200,7 +200,7 @@
     "alwaysUpSameTickets": 0.4567
    },
    "assigned": {
-    "tickets": 3543,
+    "tickets": 3546,
     "decided": 3534,
     "won": 1756,
     "hitRate": 0.4969,
@@ -209,7 +209,7 @@
      0.5134
     ],
     "wallets": 193,
-    "upShare": 0.4996,
+    "upShare": 0.4997,
     "alwaysUpSameTickets": 0.4502
    }
   },
@@ -229,7 +229,7 @@
     "alwaysUpSameTickets": 0.4066
    },
    "assigned": {
-    "tickets": 3359,
+    "tickets": 3362,
     "decided": 3350,
     "won": 1696,
     "hitRate": 0.5063,
@@ -238,7 +238,7 @@
      0.5232
     ],
     "wallets": 212,
-    "upShare": 0.4984,
+    "upShare": 0.4985,
     "alwaysUpSameTickets": 0.4725
    }
   },
