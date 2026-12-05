@@ -1,7 +1,7 @@
 {
  "name": "Wallets that look coordinated (third parties)",
  "method": "Strict test, read from the contest-period transactions of the entry's contracts (builder excluded): wallets that act in lockstep (calls within about 30 seconds of each other), or have an identical call mix and a close first call, or repeatedly act in the same block as each other. Funding checked for these wallets and the 80 busiest: none was funded by the builder, its deployer or the source that funded the builder; most were funded in October to early November, before the contest. These look like third-party mint bots or multi-account operators that the project does not control. They are listed here so their activity can be left out of any headline number.",
- "checkedAt": "2026-12-02",
+ "checkedAt": "2026-12-05",
  "wallets": [
   "0x05a16e4a308337857b4a0c18b577fdeb3f05e4a8",
   "0x0a20797e4b059ed4171f4aba49daf8ecea86e240",
@@ -15,6 +15,7 @@
   "0x30588cfbce27269d4e76128c7ed934e270c9c927",
   "0x3130313d23e4ceb53e111dfb65d568ada79b3f00",
   "0x33b279ef76d80d61e180dedadd634a8031de4a0d",
+  "0x33f7a8de5a307413116054286ca4581611f02573",
   "0x36ef09d66722b884a2148c25281d2acbd964db3d",
   "0x3ace3160faa4aa2cf4bd920097a13d9ae26609f3",
   "0x3cc7a2268cc4ab868b7ff4690cf75e2457eaa8b0",
@@ -36,8 +37,10 @@
   "0x920313c9b95a77d6d1c9e94fa5635c3ccc335a99",
   "0x97450fc5df311f8f36579e2f314654adbaf27199",
   "0xa20fb499dee4815d43665202f6729c69477ecc91",
+  "0xa3b4575c7d5baaf8ad1f0696af176d3e4a456a9c",
   "0xa405e9883b0117926f17a220ed97f59782dfbf61",
   "0xa7d32220a3980d6f29e8f715d63b27dbfdd1b938",
+  "0xa7fe6725aad663504e5b11387537dbdc889493db",
   "0xa96ba2ecacbcc0e986313cbe6d061798d983786f",
   "0xa974e1ea5ffb85eddaa81eb33bfec2e3396e1330",
   "0xb322d9acb2d393e33d728a95d9d33af3761c78e6",
@@ -49,6 +52,7 @@
   "0xce34b5257b6e2174a1e1ca219d0c0f3175e6532f",
   "0xd06297fb0f50942fb8235e22875d886870b2283f",
   "0xd73c251afd2698fc26e130655f7f51b33068ebd3",
+  "0xd775dbe90cf56503fd023d77c24a55a71972da81",
   "0xdb5d735ca8f5285d8c28d51a71c8bec05b222fc3",
   "0xe0df9272b76fa99cf6e3186cbad45d3e9026b937",
   "0xe1e005fa06e1ce43797c5a936ba59b824453d8bb",
@@ -57,6 +61,28 @@
   "0xe6239b5cfc2eac4c442b70e1fbc788f1e1f8fb26",
   "0xe6fb57b0459b9ba51cc6f46a08acabaab5ee5476",
   "0xf008eddbfc6871a2b82d5b2bd50164de7dba7c98",
+  "0xf670642e639ec99d43f3321bd4bb79d92cda787e",
   "0xfcc6573084a4e059cec1ca47a7b7ecd3d998b81c"
- ]
+ ],
+ "recheck": {
+  "date": "2026-12-05",
+  "added": [
+   "0x33f7a8de5a307413116054286ca4581611f02573",
+   "0xa3b4575c7d5baaf8ad1f0696af176d3e4a456a9c",
+   "0xa7fe6725aad663504e5b11387537dbdc889493db",
+   "0xd775dbe90cf56503fd023d77c24a55a71972da81",
+   "0xf670642e639ec99d43f3321bd4bb79d92cda787e"
+  ],
+  "test": "Read from the ticket ledger (api/picks/ledger.json). A wallet is added when at least 90% of its tickets, over at least 20 tickets, were minted within 150 blocks (about 68 seconds) of a listed wallet's ticket in the same market and round, and its first ticket came within 400 blocks (about 3 minutes) of a listed wallet's first ticket. Unlisted wallets have a median of 8% on the first measure; the wallets already listed, 98%.",
+  "evidence": {
+   "0xd775dbe90cf56503fd023d77c24a55a71972da81": "268 of 268 tickets within 68 seconds of a listed wallet (same side in 258); first ticket 75 blocks after the first ticket of 0xa405e988..., and the same market mix as five listed wallets (268 tickets each)",
+   "0xf670642e639ec99d43f3321bd4bb79d92cda787e": "136 of 145 tickets within 68 seconds of a listed wallet (same side in all 136); first ticket 86 blocks after the first ticket of 0x47d30d49...",
+   "0xa7fe6725aad663504e5b11387537dbdc889493db": "60 of 60 tickets within 68 seconds of a listed wallet; first ticket 71 blocks after the first ticket of 0xd73c251a...",
+   "0xa3b4575c7d5baaf8ad1f0696af176d3e4a456a9c": "171 of 178 tickets within 68 seconds of a listed wallet; first ticket 12 blocks after the first ticket of 0x30588cfb...",
+   "0x33f7a8de5a307413116054286ca4581611f02573": "21 of 21 tickets within 68 seconds of a listed wallet (same side in all 21); first ticket 325 blocks after the first ticket of 0x917a1da5..."
+  },
+  "funding": "First funding of the five was traced on 5 Dec. None came from the builder wallet, its deployment-only wallet or the source that funded those two. Two of the five share a first funder with a wallet already on the list: 0xf670642e... and the listed 0x36ef09d6... were both first funded by 0x1aa9c64e..., and 0xa7fe6725... and the listed 0x47d30d49... by 0x7a703214....",
+  "why": "The 2 Dec list missed them. One of the five was being counted as an independent picker in the rally rounds; the rally board, the crowd split and the conservative numbers now leave all five out.",
+  "notAdded": "Two wallets at 52% and 63% on the first measure stay off the list: under the threshold. Pairs of unlisted wallets that act together were not added either."
+ }
 }
