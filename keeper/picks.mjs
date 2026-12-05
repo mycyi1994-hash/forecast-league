@@ -94,7 +94,9 @@ const wallets = {};
 for (const t of ext) { const x = (wallets[t.holder] ||= { picked: 0, assigned: 0, unknown: 0, won: 0, lost: 0, waiting: 0 }); if (isPicked(t.how)) x.picked++; else if (t.how === 'mint') x.assigned++; else x.unknown++; }
 for (const t of picked) { const x = wallets[t.holder]; if (t.status === 'won') x.won++; else if (t.status === 'lost') x.lost++; else if (t.status !== 'void' && t.status !== 'push') x.waiting++; }
 const pickers = Object.entries(wallets).filter(([, x]) => x.picked > 0);
-const board = pickers.map(([wallet, x]) => ({ wallet, picked: x.picked, won: x.won, lost: x.lost, waiting: x.waiting, winRate: x.won + x.lost ? Math.round((1000 * x.won) / (x.won + x.lost)) / 10 : null }))
+// Wallets the builder found acting in lockstep (docs/api/coordinated-wallets.json) are marked on the board and counted apart.
+let COORD = new Set(); try { COORD = new Set(JSON.parse(readFileSync('docs/api/coordinated-wallets.json', 'utf8')).wallets.map((a) => a.toLowerCase())); } catch {}
+const board = pickers.map(([wallet, x]) => ({ wallet, ...(COORD.has(wallet) ? { listed: true } : {}), picked: x.picked, won: x.won, lost: x.lost, waiting: x.waiting, winRate: x.won + x.lost ? Math.round((1000 * x.won) / (x.won + x.lost)) / 10 : null }))
   .sort((a, b) => b.won - a.won || (b.winRate ?? -1) - (a.winRate ?? -1) || b.picked - a.picked);
 const perMarket = M.map(([n]) => { const a = ext.filter((t) => t.m === n); return { market: n, tickets: a.length, picked: count(a, (t) => isPicked(t.how)), assigned: count(a, (t) => t.how === 'mint'), unknown: count(a, (t) => t.how === 'unknown') }; });
 const out = {
@@ -103,12 +105,13 @@ const out = {
   totals: { tickets: ext.length, picked: picked.length, assigned: count(ext, (t) => t.how === 'mint'), unknown: count(ext, (t) => t.how === 'unknown'), pickedSharePct: ext.length ? Math.round((1000 * picked.length) / ext.length) / 10 : 0, wallets: Object.keys(wallets).length, pickedWallets: pickers.length, pickedDecided: count(picked, (t) => t.status === 'won' || t.status === 'lost'), pickedWon: count(picked, (t) => t.status === 'won') },
   perMarket,
   board: board.slice(0, 50),
+  boardNote: 'listed: true marks a wallet on the coordinated list (api/coordinated-wallets.json). The site\'s leaderboard leaves those rows out.',
+  pickedWalletsOnCoordinatedList: pickers.filter(([w]) => COORD.has(w)).length,
   ledger: 'https://mycyi1994-hash.github.io/forecast-league/api/picks/ledger.json',
 };
 writeFileSync('docs/api/picks.json', JSON.stringify(out, null, 1) + '\n');
 
 // 5. Reasons. A pick made with up() or down() may carry one line of text in its call data. Listed here with its result.
-let COORD = new Set(); try { COORD = new Set(JSON.parse(readFileSync('docs/api/coordinated-wallets.json', 'utf8')).wallets.map((a) => a.toLowerCase())); } catch {}
 let HIDDEN = new Set(); try { HIDDEN = new Set(JSON.parse(readFileSync('keeper/reasons-hidden.json', 'utf8')).tx.map((h) => h.toLowerCase())); } catch {}
 const own = led.tickets.filter((t) => t.holder && t.block >= REASONS_FROM && (t.how === 'up' || t.how === 'down'));
 const mine = own.filter((t) => t.holder === BUILDER);

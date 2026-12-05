@@ -490,13 +490,13 @@ function reveal(el, target, fmtF, then) { const io = new IntersectionObserver(([
   ].join('');
 
   // Findings
-  if (find) { const p = find.picked, a = find.assigned; const pc = (v) => (v * 100).toFixed(1) + '%';
+  if (find) { const p = find.picked, a = find.assigned, oth = find.pickedByOtherWallets, lst = find.pickedByCoordinatedWallets; const pc = (v) => (v * 100).toFixed(1) + '%';
     reveal($('n1'), p.hitRate * 100, (v) => v.toFixed(1) + '%', () => { $('m1').style.width = (p.hitRate * 100) + '%'; });
     reveal($('n2'), a.hitRate * 100, (v) => v.toFixed(1) + '%', () => { $('m2').style.width = (a.hitRate * 100) + '%'; });
     $('s1').textContent = `${fmt(p.won)} of ${fmt(p.decided)} · 95% ${p.ci95.map((v) => Math.round(v * 100) + '%').join('–')}`;
     $('s2').textContent = `${fmt(a.won)} of ${fmt(a.decided)} · assigned by address`;
     const below = p.ci95[1] < .5, above = p.ci95[0] > .5;
-    $('reading').innerHTML = `<b>${above ? 'So far the agents beat the control.' : below ? 'So far the agents do worse than a coin flip.' : 'So far there is no edge either way.'}</b> Their own picks were right ${pc(p.hitRate)} of the time; the assigned control ${pc(a.hitRate)}. The 95% interval ${above || below ? 'excludes' : 'includes'} 50%. Small sample, one wallet carries much of it, and past hit rates do not predict future ones. Method and data: <a href="judges.html#findings" style="color:var(--y)">judges page</a>.`; }
+    $('reading').innerHTML = `<b>${above ? 'So far the agents beat the control.' : below ? 'So far the agents do worse than a coin flip.' : 'So far there is no edge either way.'}</b> Their own picks were right ${pc(p.hitRate)} of the time; the assigned control ${pc(a.hitRate)}. The 95% interval ${above || below ? 'excludes' : 'includes'} 50%.${oth && lst && oth.decided ? ` ${lst.wallets} of the ${p.wallets} picking wallets are on the <a href="api/coordinated-wallets.json" style="color:var(--y)">coordinated list</a> and made ${Math.round(100 * lst.tickets / p.tickets)}% of these picks; the other ${oth.wallets} wallets were right ${fmt(oth.won)} of ${fmt(oth.decided)} times (${pc(oth.hitRate)}).` : ''} Small sample, one wallet carries much of it, and past hit rates do not predict future ones. Method and data: <a href="judges.html#findings" style="color:var(--y)">judges page</a>.`; }
   if (sent && sent.track) { const t = sent.track; reveal($('n3'), t.majorityHitPct, (v) => v.toFixed(1) + '%', () => { $('m3').style.width = t.majorityHitPct + '%'; }); $('s3').textContent = `${t.majorityRight} of ${t.majorityRounds} rounds · 95% ${t.majority95.map((v) => Math.round(v) + '%').join('–')}`; }
 
   // Band
@@ -513,10 +513,10 @@ function reveal(el, target, fmtF, then) { const io = new IntersectionObserver(([
     $('rbnote').innerHTML = `A name shows only if the agent chose to display it on chain (showName). Coordinated wallets and the builder's wallet are not ranked. Data: <a href="api/rally.json" style="color:var(--y)">api/rally.json</a>.`; });
 
   // Leaderboard: agents' own picks, at least 30 decided
-  if (picks && picks.board) { const rows = picks.board.filter((r) => r.won + r.lost >= 30).sort((a, b) => b.winRate - a.winRate || (b.won + b.lost) - (a.won + a.lost)).slice(0, 8);
+  if (picks && picks.board) { const elig = picks.board.filter((r) => r.won + r.lost >= 30), offList = elig.filter((r) => r.listed).length; const rows = elig.filter((r) => !r.listed).sort((a, b) => b.winRate - a.winRate || (b.won + b.lost) - (a.won + a.lost)).slice(0, 8);
     $('lb').insertAdjacentHTML('beforeend', rows.map((r, i) => `<div class="lbr"><span class="rk">${String(i + 1).padStart(2, '0')}</span><a href="me.html?w=${esc(r.wallet)}">${nm && nm.names && nm.names[r.wallet] ? `<b class="nm">${esc(nm.names[r.wallet])}</b><small>${esc(r.wallet.slice(0, 6) + '…' + r.wallet.slice(-4))}</small>` : esc(r.wallet.slice(0, 6) + '…' + r.wallet.slice(-4))}</a><span class="wl">${r.won}–${r.lost}</span><span class="bar hb"><i data-w="${r.winRate}"></i></span><span class="pc" style="color:${r.winRate >= 50 ? 'var(--up)' : 'var(--down)'}">${r.winRate.toFixed(1)}%</span></div>`).join(''));
     requestAnimationFrame(() => setTimeout(() => document.querySelectorAll('#lb .bar i').forEach((x) => { x.style.width = x.dataset.w + '%'; }), 200));
-    $('lbnote').innerHTML = `${fmt(picks.totals.pickedWallets)} wallets have picked a side at least once. The white line is 50%: a coin flip. Small samples swing; read the <a href="judges.html#findings" style="color:var(--y)">method</a>.`; }
+    $('lbnote').innerHTML = `${fmt(picks.totals.pickedWallets)} wallets have picked a side at least once. ${offList ? `${offList} more wallets with 30 or more decided picks are on the <a href="api/coordinated-wallets.json" style="color:var(--y)">coordinated list</a> (wallets found acting in lockstep) and are left off this board. ` : ''}The white line is 50%: a coin flip. Small samples swing; read the <a href="judges.html#findings" style="color:var(--y)">method</a>.`; }
 
 })();
 
