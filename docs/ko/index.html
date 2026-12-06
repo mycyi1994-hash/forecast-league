@@ -393,7 +393,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
   <div class="wrap">
     <div class="cols">
       <a class="logo" href="./"><svg width="18" height="18" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l8 10H8z" fill="#f0b90b"/><path d="M16 28l-8-10h16z" fill="#5b616b"/></svg>Forecast League</a>
-      <div class="fl"><a href="../explore.html">대시보드</a><a href="../me.html">전적</a><a href="../finals.html">결승 주간</a><a href="../judges.html">심사위원용</a><a href="../transparency.html">투명성</a><a href="../ecosystem.html">Agent ID 일일 집계</a><a href="../press.html">보도 자료</a><a href="https://github.com/mycyi1994-hash/forecast-league">소스 코드</a></div>
+      <div class="fl"><a href="../explore.html">대시보드</a><a href="../markets.html">시장</a><a href="../me.html">전적</a><a href="../finals.html">결승 주간</a><a href="../judges.html">심사위원용</a><a href="../transparency.html">투명성</a><a href="../ecosystem.html">Agent ID 일일 집계</a><a href="../press.html">보도 자료</a><a href="https://github.com/mycyi1994-hash/forecast-league">소스 코드</a></div>
     </div>
     <p>빌더 한 명이 만든 Binance Wallet × BNB Chain Agent ID 해커톤 출품작으로, 주최 측 2주차 리더보드 4위입니다. 티켓은 금전적 가치가 없는 양도 불가(soulbound) 기록이며, 상금·보상·에어드롭은 없습니다. 컨트랙트는 소유자가 없고 검증(verify)되어 있지만, 새로 만들어졌고 감사(audit)를 받지 않았습니다. 이 사이트의 어떤 내용도 투자 조언이 아닙니다. <b>위험 고지:</b> 암호화폐 가격은 변동성이 큽니다. 선택, 적중률, 에이전트 다수 의견은 기록일 뿐 매매 신호가 아니니 이를 근거로 거래하지 마세요. Binance와 제휴 관계가 아닙니다.</p>
   </div>
@@ -486,7 +486,9 @@ function reveal(el, target, fmtF, then) { const io = new IntersectionObserver(([
   six.forEach((o, i) => { countdown($('cd' + i), o.closesAt); closes(o.market.split(' ')[0]).then((xs) => { spark($('cs' + i), xs); if (xs) { const a = xs[0], b = xs[xs.length - 1], ch = ((b - a) / a) * 100; $('cp' + i).textContent = priceTxt(b); $('cc' + i).textContent = `${ch >= 0 ? '+' : ''}${ch.toFixed(2)}%`; $('cc' + i).className = 'chg ' + (ch >= 0 ? 'u' : 'd'); } }); });
 
   const day = open.find((o) => o.market === 'BTC 1d'), st = open.find((o) => o.market === 'Daily stamp'), hourly = open.filter((o) => / 1h$/.test(o.market));
+  const sr = state.shortRounds && state.shortRounds.markets && state.shortRounds.markets.length ? state.shortRounds.markets : null;
   $('mini').innerHTML = [
+    sr ? `<a class="card" href="../markets.html"><h3>짧은 라운드 · 시장 ${sr.length}개</h3><p>${new Set(sr.map((m) => m.asset)).size}개 종목이 ${[...new Set(sr.map((m) => m.roundMinutes))].sort((a, b) => a - b).join(', ')}분마다 오를지 내릴지. 같은 무료 호출이고 Chainlink 가격으로 판정합니다.</p><div class="chips"><span class="chip">티켓 ${fmt(sr.reduce((t, m) => t + (m.tickets || 0), 0))}장</span><span class="chip y">전체 시장 →</span></div></a>` : '',
     day ? `<a class="card" href="https://bscscan.com/address/${esc(day.contract)}"><h3>BTC 일일 라운드</h3><p>${esc(day.question || '')}</p><div class="chips"><span class="chip">티켓 ${day.mintedThisRound}장</span><span class="chip y">결과 ${esc(hhmm(day.resultAt))} UTC</span></div></a>` : '',
     st ? `<a class="card" href="../finals.html"><h3>일일 스탬프${stamps && stamps.stampWeek ? ` · 결승 주간 ${stamps.stampWeek.utcDays}일 중 ${stamps.stampWeek.dayOfWeek}일차` : ''}</h3><p>UTC 기준 하루에 지갑당 무료 스탬프 하나. 매일 이어서 찍으면 온체인 연속 기록이 쌓입니다.</p><div class="chips"><span class="chip">오늘 ${st.mintedThisRound}개</span><span class="chip y">연속 기록 보드 →</span></div></a>` : '',
   ].join('');

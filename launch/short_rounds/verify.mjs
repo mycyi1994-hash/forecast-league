@@ -6,7 +6,8 @@
 //   node launch/short_rounds/verify.mjs --submit      also submit the source of each market not yet verified to
 //                                                     Sourcify, one at a time, and wait for each result
 //   node launch/short_rounds/verify.mjs --set-from    write the first deployment block (deployed.jsonl) into
-//                                                     keeper/shortmarkets.mjs (SHORT_FROM); --from-block <n> overrides
+//                                                     keeper/shortmarkets.mjs (SHORT_FROM); --from-block <n> overrides.
+//                                                     Also writes each market's creation time into docs/markets.js
 // Options: --rpc <url>   node to read from      --local   rehearsal: reads log/deployed.local.jsonl, skips Sourcify
 //
 // What "the same contract" means here: the code at each address equals the code of this commit's build
@@ -127,5 +128,10 @@ if (SET_FROM) {
   const f = ROOT + 'keeper/shortmarkets.mjs'; const src = readFileSync(f, 'utf8'); const next = src.replace(/export const SHORT_FROM = (null|\d+);/, `export const SHORT_FROM = ${from};`);
   if (next === src && !src.includes(`SHORT_FROM = ${from};`)) { say('SHORT_FROM line not found in keeper/shortmarkets.mjs'); process.exit(1); }
   writeFileSync(f, next); say(`keeper/shortmarkets.mjs: SHORT_FROM = ${from}`);
+  // When each market was created, for the markets page: it shows no round that locked before its market existed.
+  const opened = Object.fromEntries(live.filter((r) => r.rec?.at).map((r) => [r.market, Math.floor(Date.parse(r.rec.at) / 1000)]));
+  const pf = ROOT + 'docs/markets.js'; const page = readFileSync(pf, 'utf8'); const pageNext = page.replace(/const OPENED = \{[^}]*\};/, `const OPENED = ${JSON.stringify(opened)};`);
+  if (pageNext === page && !page.includes(`const OPENED = ${JSON.stringify(opened)};`)) { say('OPENED line not found in docs/markets.js'); process.exit(1); }
+  writeFileSync(pf, pageNext); say(`docs/markets.js: OPENED has ${Object.keys(opened).length} markets`);
 }
 process.exit(failed || (SUBMIT && notExact) ? 1 : 0);

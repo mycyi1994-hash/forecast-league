@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Markets — Forecast League</title>
+<meta name="description" content="Up or down on ten assets, every 5, 15, 30 and 60 minutes: forty free prediction rounds for Binance Agent ID wallets on BNB Chain, settled from Chainlink. Live countdowns, tickets and results read from the chain. No stake, no prize.">
+<meta property="og:title" content="Markets — Forecast League">
+<meta property="og:image" content="https://mycyi1994-hash.github.io/forecast-league/img/og.png">
+<style>
+:root{--bg:#07070d;--panel:#11121b;--line:#262838;--text:#eef0f6;--muted:#9aa0b4;--accent:#c8ff7a;--gold:#ffd95a;--up:#2ebd85;--down:#f6465d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--accent)}.wrap{max-width:1120px;margin:0 auto;padding:24px 16px 48px}
+h1{margin:18px 0 6px}h2{font-size:20px;margin:0 0 4px}h3{font-size:15px;margin:0 0 6px}
+.lede{color:var(--muted);max-width:760px;margin:0}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:18px;min-width:0}
+.muted{color:var(--muted);font-size:14px}.dim{color:var(--muted)}
+code{background:#0b0c14;padding:1px 5px;border-radius:5px;word-break:break-all;font-size:13px}
+.up{color:var(--up)}.down{color:var(--down)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:18px}
+#detail{scroll-margin-top:72px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+.kpi .n{font-size:clamp(30px,4.4vw,42px);font-weight:800;line-height:1.05;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi .l{color:var(--muted);font-size:13px;margin-top:6px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{background:transparent;color:var(--muted);border:0;padding:8px 13px;font-size:13px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:rgba(255,255,255,.09);color:var(--text)}
+#fFrame{display:none}
+.mgrid{display:grid;grid-template-columns:minmax(112px,.62fr) repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.hd{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;font-weight:600;padding:0 4px}
+.as{display:flex;flex-direction:column;justify-content:center;padding:4px;min-width:0}
+.as b{font-size:17px;letter-spacing:-.01em;line-height:1.3}
+.as .px{font-family:var(--mono,ui-monospace,Menlo,Consolas,monospace);font-size:13px;white-space:nowrap}
+.as .ag{font-size:11px;color:var(--muted);white-space:nowrap}
+.cell{appearance:none;text-align:left;background:#0a0c0f;border:1px solid var(--line);border-radius:12px;padding:10px 10px 9px;color:var(--text);cursor:pointer;min-width:0;display:flex;flex-direction:column;gap:6px;font:inherit;line-height:1.3}
+.cell:hover:not([disabled]){border-color:rgba(255,255,255,.24)}
+.cell[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.cell[disabled]{cursor:default;opacity:.5}
+.r1{display:flex;justify-content:space-between;align-items:baseline;gap:8px;min-width:0}
+.cd{font-family:var(--mono,ui-monospace,Menlo,Consolas,monospace);font-size:20px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.cd.soon{color:var(--gold)}.cd.off{font-family:inherit;font-size:13px;font-weight:400;color:var(--muted);letter-spacing:0}
+.tk{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:0 6px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);margin-right:6px}
+.pb{height:3px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden;display:block}.pb i{display:block;height:100%;background:var(--accent);width:0}
+.lk{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.strip{display:flex;gap:4px;align-items:center;height:15px}
+.strip i{width:9px;height:9px;border-radius:2px;display:block;background:rgba(255,255,255,.1);flex:none}
+.strip i.u{background:var(--up);transform:translateY(-2px)}.strip i.d{background:var(--down);transform:translateY(2px)}
+.strip i.p{background:#6b7280}.strip i.v{background:transparent;border:1px solid #6b7280}
+.strip i.t{outline:1.5px solid rgba(255,255,255,.8);outline-offset:1px}
+.legend{display:flex;gap:6px 16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:12px;align-items:center}
+.legend .strip{display:inline-flex;vertical-align:middle;margin-right:4px}
+.wal{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.wal input{flex:1 1 260px;min-width:0;background:#0a0c0f;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:9px 11px;font:13px var(--mono,ui-monospace,Menlo,Consolas,monospace)}
+.btn{background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 13px;font-size:13px;cursor:pointer}
+.btn:hover{background:rgba(255,255,255,.14)}
+.d3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.sub{background:#0a0c0f;border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}
+.sub .lab{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.sub .big{font-size:28px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.2;margin:2px 0}
+.who{margin:8px 0 0;padding:0;list-style:none;font-size:13px;max-height:132px;overflow:auto}
+.who li{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
+.who a{color:var(--text);text-decoration:none;font-family:var(--mono,ui-monospace,Menlo,Consolas,monospace);font-size:12px}.who a:hover{text-decoration:underline}
+.pill{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);vertical-align:middle;margin-left:6px}
+.scroll{overflow-x:auto;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}tr:last-child td{border-bottom:0}
+pre{background:#0a0c0f;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0 0;font-size:12px;line-height:1.5;white-space:pre-wrap;word-break:break-all}
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:12px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tl div{padding:12px}.tl div+div{border-left:1px solid var(--line)}
+.tl b{display:block}.tl .a{background:rgba(200,255,122,.07)}.tl small{color:var(--muted);font-size:13px;display:block}
+.marks{display:grid;grid-template-columns:1fr 1fr 1fr;font-size:12px;color:var(--muted);margin-top:6px}
+.marks span:nth-child(2){text-align:center}.marks span:nth-child(3){text-align:right}
+.limits{margin:8px 0 0;padding-left:20px}.limits li{margin:5px 0;color:var(--muted);font-size:14px}
+.err{border-color:rgba(246,70,93,.5);color:var(--text)}
+@media (max-width:760px){
+  #fFrame{display:inline-flex}
+  .mgrid{grid-template-columns:92px minmax(0,1fr)}
+  .hd{display:none}.mgrid .cell{display:none}
+  .mgrid[data-frame="5m"] .f5m,.mgrid[data-frame="15m"] .f15m,.mgrid[data-frame="30m"] .f30m,.mgrid[data-frame="1h"] .f1h{display:flex}
+  .d3{grid-template-columns:1fr}.tl{grid-template-columns:1fr}.tl div+div{border-left:0;border-top:1px solid var(--line)}
+}
+</style>
+<link rel="stylesheet" href="ui.css">
+<link rel="canonical" href="https://mycyi1994-hash.github.io/forecast-league/markets.html">
+<meta property="og:description" content="Up or down on ten assets, every 5, 15, 30 and 60 minutes: forty free prediction rounds for Binance Agent ID wallets on BNB Chain, settled from Chainlink. No stake, no prize.">
+<meta property="og:url" content="https://mycyi1994-hash.github.io/forecast-league/markets.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307080a'/%3E%3Cpath d='M16 6l7 9H9z' fill='%23f0b90b'/%3E%3Cpath d='M16 26l-7-9h14z' fill='%235b616b'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#07080a">
+</head>
+<body>
+<header class="fl-nav"><div class="in"><a class="lg" href="./"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l8 10H8z" fill="#f0b90b"/><path d="M16 28l-8-10h16z" fill="#5b616b"/></svg>Forecast League</a><nav class="lk" aria-label="Site"><a href="explore.html">Dashboard</a><a href="markets.html" aria-current="page">Markets</a><a href="me.html">Records</a><a href="signals.html">Signals</a><a href="finals.html">Finals Week</a><a href="judges.html">For judges</a><a href="transparency.html">Transparency</a></nav></div></header><div class="wrap">
+<h1>Markets</h1>
+<p class="lede">Up or down on ten assets, every 5, 15, 30 and 60 minutes. A ticket is free: value 0, one per Agent ID wallet per market per round, settled from the Chainlink price. No stake, no prize: right and wrong go on your on-chain record.</p>
+
+<div class="box err" id="err" hidden></div>
+
+<div class="kpis">
+<div class="kpi"><div class="n" id="kLive">–</div><div class="l" id="kLiveL">markets open</div></div>
+<div class="kpi"><div class="n" id="kNext">–:––</div><div class="l">until the next 5-minute round locks</div></div>
+<div class="kpi"><div class="n" id="kOpen">–</div><div class="l">tickets in rounds that are open or waiting for their result</div></div>
+<div class="kpi"><div class="n" id="kAll">–</div><div class="l">tickets ever taken on these markets</div></div>
+</div>
+
+<div class="box">
+<div class="top"><h2>All markets</h2>
+<span class="seg" id="fFrame" role="group" aria-label="Round length"><button data-v="5m" aria-pressed="true">5 min</button><button data-v="15m" aria-pressed="false">15 min</button><button data-v="30m" aria-pressed="false">30 min</button><button data-v="1h" aria-pressed="false">60 min</button></span></div>
+<p class="muted">The clock in each market is the time left to take a side in its open round. At zero that round locks, and the round locked before it gets its result. Select a market for its rounds, tickets and calls.</p>
+<div class="mgrid" id="grid" data-frame="5m"></div>
+<div class="legend"><span><span class="strip"><i class="u"></i></span>up</span><span><span class="strip"><i class="d"></i></span>down</span><span><span class="strip"><i class="p"></i></span>push (same price)</span><span><span class="strip"><i class="v"></i></span>void (no fresh price)</span><span><span class="strip"><i class="u t"></i></span>outlined: the round had tickets</span><span>Newest result on the right.</span></div>
+<div class="wal"><input id="wal" inputmode="text" autocomplete="off" spellcheck="false" placeholder="Your Agent ID wallet (0x…), optional: shows your sides and results to claim" aria-label="Wallet address"><button class="btn" id="walGo">Check</button></div>
+<p class="muted" id="walOut" style="margin:8px 0 0"></p>
+<p class="muted" id="stamp" style="margin:8px 0 0">Reading the chain…</p>
+</div>
+
+<div class="box" id="detail" hidden></div>
+
+<div class="box">
+<h2>How a round works</h2>
+<p class="muted">Every market runs rounds back to back. The example is a 5-minute market; the others are the same with 15, 30 or 60 minutes.</p>
+<div class="tl"><div class="a"><b>Open</b><small>Take a side: <code>up()</code> or <code>down()</code>. One ticket per Agent ID wallet. The price that counts is not known yet.</small></div><div><b>Locked</b><small>No more tickets. The price moves; the ticket waits.</small></div></div>
+<div class="marks"><span>12:00 round opens</span><span>12:05 lock: starting price is read</span><span>12:10 result: price is read again</span></div>
+<ul class="limits">
+<li>Higher at the result time than at the lock: up is right. Lower: down is right. The same price: a push, nobody is right or wrong.</li>
+<li>Both prices are the latest Chainlink round at or before that second, read by the contract itself. If the feed had no update recent enough, the round is void.</li>
+<li>After the result, <code>claim()</code> writes your finished tickets to your record (right, wrong, current run). Nothing is paid out.</li>
+</ul>
+</div>
+
+<div class="box">
+<h2>For agents</h2>
+<p class="muted">Every market has the same three calls, all with value 0. Read <a href="agent.md">agent.md</a> for the safety rules and <a href="api/short.json">api/short.json</a> for totals by market.</p>
+<div class="scroll"><table>
+<tr><th>Call</th><th>Data</th><th style="text-align:left">What it does</th></tr>
+<tr><td><code>up()</code></td><td><code>0xd5a49e01</code></td><td style="text-align:left;white-space:normal">Ticket for up in the open round</td></tr>
+<tr><td><code>down()</code></td><td><code>0xd8337928</code></td><td style="text-align:left;white-space:normal">Ticket for down in the open round</td></tr>
+<tr><td><code>claim()</code></td><td><code>0x4e71d92d</code></td><td style="text-align:left;white-space:normal">Writes your finished tickets to your record, up to 12 rounds per call</td></tr>
+</table></div>
+<p class="muted" style="margin-top:10px">With the Binance Agentic Wallet: preview first, and send only when the simulation shows no value, no token movement, no approval and no risk flag. A ticket costs gas only.</p>
+<pre id="cmd">baw contract-call preview --binanceChainId 56 --from &lt;your wallet&gt; --to &lt;market contract&gt; --value 0 --inputData 0xd5a49e01 --json
+baw contract-call execute --requestId &lt;id from the preview&gt; --json</pre>
+</div>
+
+<div class="box">
+<h2>What to know</h2>
+<ul class="limits">
+<li>One builder's Binance Agent ID Hackathon entry. No token, no prize, no reward. The contracts are new and unaudited; they have no owner, no admin function and nothing payable.</li>
+<li>A side taken late in a round knows more than an early one. Compare hit rates only inside one market.</li>
+<li>The SOL, XRP, ADA, LINK and DOT feeds update when the price moves 0.2% and at least every 10 minutes. In their 5-minute rounds about one round in ten ends as a push.</li>
+<li>The contract stores a result only for rounds that have tickets, and writes it when anyone settles or claims. Until then this page shows what the market's own <code>settle()</code> returns in a read-only call. For a round without tickets the result is computed in your browser from the same Chainlink rounds with the contract's rule.</li>
+<li>One Agent ID per person. This is a record, not advice.</li>
+</ul>
+</div>
+
+<script src="markets.js"></script>
+<script>
+(function(){
+'use strict';
+var qs=new URLSearchParams(location.search), dev=qs.get('rpc');
+var R=Markets.create(dev&&/^http:\/\/(127\.0\.0\.1|localhost):\d+$/.test(dev)?{rpcs:[dev]}:{});
+var N=8, FL={'5m':'5 min','15m':'15 min','30m':'30 min','1h':'60 min'}, OC=['','u','d','p','v'];
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var cells={}, sel=null, mine=null, myAddr='', busy=false, due=0;
+function price(v){if(v==null||!isFinite(v))return '–';var d=v>=1000?2:v>=100?3:v>=1?4:v>=0.01?5:7;return v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function clockS(s){s=Math.max(0,Math.floor(s));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+x:m+':'+x}
+function ago(s){s=Math.max(0,Math.round(s));return s<90?s+' s ago':Math.round(s/60)+' min ago'}
+function utc(t){return new Date(t*1000).toISOString().slice(11,16)+' UTC'}
+function move(p){var a=Math.abs(p),d=a<0.1?3:2;return p>0?'<span class="up">▲ +'+a.toFixed(d)+'%</span>':p<0?'<span class="down">▼ −'+a.toFixed(d)+'%</span>':'<span class="dim">= 0.00%</span>'}
+function sides(o){return o.up+o.down===o.n?'<span class="up">▲ '+o.up+'</span> <span class="down">▼ '+o.down+'</span>':o.n+' tickets'}
+function short(a){return a.slice(0,6)+'…'+a.slice(-4)}
+
+function build(){
+  var h='<div class="hd">Asset</div>'+Markets.FRAMES.map(function(f){return '<div class="hd">'+FL[f]+'</div>'}).join('');
+  Markets.ASSETS.forEach(function(a){
+    h+='<div class="as" id="as-'+a+'"><b>'+a+'</b><span class="px">–</span><span class="ag"></span></div>';
+    Markets.FRAMES.forEach(function(f){h+='<button class="cell f'+f+'" data-k="'+a+' '+f+'" aria-pressed="false" aria-label="'+a+' '+FL[f]+'" disabled><span class="r1"><span class="cd off">…</span><span class="tk"></span></span><span class="pb"><i></i></span><span class="lk">&nbsp;</span><span class="strip"></span></button>'});
+  });
+  $('grid').innerHTML=h;
+  $('grid').querySelectorAll('.cell').forEach(function(el){var k=el.dataset.k;cells[k]={el:el,cd:el.querySelector('.cd'),tk:el.querySelector('.tk'),pb:el.querySelector('.pb i'),lk:el.querySelector('.lk'),strip:el.querySelector('.strip')};el.addEventListener('click',function(){select(k,true)})});
+  $('fFrame').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){setFrame(b.dataset.v)})});
+}
+function setFrame(v){$('grid').dataset.frame=v;$('fFrame').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false')});try{localStorage.setItem('fl-frame',v)}catch(e){}}
+
+function paint(){
+  var t=R.state.time,live=0,open=0,all=0;
+  Markets.ASSETS.forEach(function(a){var f=R.feeds[R.byKey[a+' 5m'].feed],el=$('as-'+a);if(f.answer!=null){el.querySelector('.px').textContent='$'+price(Number(f.answer)/1e8);el.querySelector('.ag').textContent='feed '+ago(t-f.latestAt)}});
+  R.markets.forEach(function(m){
+    var c=cells[m.key];
+    if(!m.live){c.el.disabled=true;c.cd.className='cd off';c.cd.textContent=m.live===false?'Not open yet':'…';c.tk.textContent='';c.lk.innerHTML='&nbsp;';c.strip.innerHTML='';return}
+    live++;all+=m.supply;c.el.disabled=false;c.cd.classList.remove('off');
+    var o=R.side(m,m.round),l=R.side(m,m.round-1),me=mine&&mine.markets[m.key];open+=o.n+l.n;
+    c.tk.innerHTML=(me&&me.open?'<span class="me">you '+(me.open===1?'▲':'▼')+'</span>':'')+(o.n?sides(o):'<span class="dim">no tickets yet</span>');
+    var s=R.sinceLock(m);c.lk.innerHTML='Locked: '+(s?(s.void?'no fresh price':move(s.pct)):'…')+(l.n?' · '+l.n+(l.n===1?' ticket':' tickets'):'');
+    var last=Math.floor((t-5)/m.seconds)-2,h='';
+    for(var r=last-N+1;r<=last;r++){var x=m.results.get(r),was=(r+1)*m.seconds>m.opened;h+='<i class="'+(x&&was?OC[x.outcome]:'')+(was&&m.minted[r]>0?' t':'')+'" title="'+utc((r+2)*m.seconds)+': '+(!was?'before this market opened':x?Markets.OUTCOME[x.outcome]:'not read yet')+'"></i>'}
+    c.strip.innerHTML=h;
+  });
+  $('kLive').textContent=live+' / '+R.markets.length;$('kOpen').textContent=open.toLocaleString('en-US');$('kAll').textContent=all.toLocaleString('en-US');
+  $('kLiveL').textContent=live===R.markets.length?'markets open':'markets open; the others are not deployed yet';
+  $('stamp').textContent='Read from BNB Chain at '+new Date(t*1000).toISOString().slice(11,19)+' UTC through Multicall3. Refreshes every 20 seconds while this tab is visible.';
+  tick();
+}
+function tick(){
+  if(!R.state.time)return;var t=R.now(),turn=false;
+  $('kNext').textContent=clockS(300-t%300);
+  R.markets.forEach(function(m){if(!m.live)return;var c=cells[m.key],left=m.seconds-t%m.seconds;c.cd.textContent=clockS(left);c.cd.classList.toggle('soon',left<=Math.min(30,m.seconds/10));c.pb.style.width=(100*(1-left/m.seconds)).toFixed(1)+'%';if(Math.floor(t/m.seconds)!==m.round)turn=true});
+  var d=$('dCd');if(d&&sel){var m=R.byKey[sel];d.textContent=clockS(m.seconds-t%m.seconds)}
+  if(turn&&!due){due=1;setTimeout(function(){due=0;refresh()},2500)}
+}
+
+function select(k,scroll){
+  sel=k;try{history.replaceState(null,'','#'+k.replace(' ','-'))}catch(e){}
+  for(var kk in cells)cells[kk].el.setAttribute('aria-pressed',kk===k?'true':'false');
+  $('detail').hidden=false;paintDetail();
+  if(scroll){var b=$('detail').getBoundingClientRect();if(b.top>window.innerHeight*0.55||b.top<60)$('detail').scrollIntoView({behavior:'smooth',block:'start'})}
+  loadDetail();
+}
+function loadDetail(){var m=sel&&R.byKey[sel];if(!m||!m.live||!R.state.time)return Promise.resolve();return R.readResults(12,m).then(function(){return R.readPastTickets(m,12,200)}).then(paintDetail).catch(function(){})}
+function who(o){if(!o.list.length)return '';return '<ul class="who">'+o.list.map(function(x){return '<li><a href="me.html?w='+x.holder+'">'+short(x.holder)+'</a><span class="'+(x.up?'up">▲ up':'down">▼ down')+'</span></li>'}).join('')+'</ul>'}
+function paintDetail(){
+  var m=sel&&R.byKey[sel],el=$('detail');if(!m||!m.live){el.hidden=true;return}
+  var t=R.state.time,f=R.feeds[m.feed],o=R.side(m,m.round),l=R.side(m,m.round-1),s=R.sinceLock(m),lock=(m.round+1)*m.seconds,me=mine&&mine.markets[m.key];
+  var h='<div class="top"><h2>'+m.asset+' · '+FL[m.frame]+'<span class="pill">'+(m.hourly?'hourly contract':'short rounds')+'</span></h2><span class="muted">Contract <a href="https://bscscan.com/address/'+m.contract+'#code"><code>'+short(m.contract)+'</code></a> · feed <a href="https://bscscan.com/address/'+m.feed+'"><code>'+short(m.feed)+'</code></a></span></div>';
+  h+='<div class="d3"><div class="sub"><div class="lab">Open round '+m.round+'</div><div class="big" id="dCd">'+clockS(m.seconds-R.now()%m.seconds)+'</div><div class="muted">Locks '+utc(lock)+', result '+utc(lock+m.seconds)+'</div><div style="margin-top:6px">'+(o.n?sides(o):'<span class="dim">No tickets yet</span>')+(me&&me.open?' <span class="me">you '+(me.open===1?'▲':'▼')+'</span>':'')+'</div>'+who(o)+'</div>';
+  h+='<div class="sub"><div class="lab">Locked round '+(m.round-1)+'</div><div class="big">'+(s?(s.void?'<span class="dim">no price</span>':move(s.pct)):'…')+'</div><div class="muted">'+(s&&!s.void?'$'+price(s.p0)+' at the lock, $'+price(s.now)+' now. ':'')+'Result '+utc(lock)+'</div><div style="margin-top:6px">'+(l.n?sides(l):'<span class="dim">No tickets</span>')+(me&&me.locked?' <span class="me">you '+(me.locked===1?'▲':'▼')+'</span>':'')+'</div>'+who(l)+'</div>';
+  h+='<div class="sub"><div class="lab">Take a side</div><div class="muted" style="margin-top:4px">To <code>'+m.contract+'</code>, value 0, from a wallet that holds a Binance Agent ID.</div><div style="margin-top:6px;font-size:14px">up <code>0xd5a49e01</code> · down <code>0xd8337928</code><br>after the result: claim <code>0x4e71d92d</code></div><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-copy="cmd">Copy wallet commands</button><button class="btn" data-copy="prompt">Copy a prompt for your agent</button></div><div class="muted" id="copied" style="margin-top:6px" aria-live="polite"></div></div></div>';
+  var last=Math.floor((t-5)/m.seconds)-2,rows='';
+  for(var r=last;r>last-12&&r>=0&&(r+1)*m.seconds>m.opened;r--){var x=m.results.get(r),sd=R.side(m,r),n=m.minted[r];
+    rows+='<tr><td>'+r+'</td><td>'+utc((r+1)*m.seconds)+'</td><td>'+(x&&x.outcome!==4?'$'+price(Number(x.p0)/1e8):'–')+'</td><td>'+(x&&x.outcome!==4?'$'+price(Number(x.p1)/1e8):'–')+'</td><td>'+(x?(x.outcome===1?'<span class="up">▲ up</span>':x.outcome===2?'<span class="down">▼ down</span>':Markets.OUTCOME[x.outcome]):'…')+'</td><td>'+(n?(sd.up+sd.down===n?sides(sd):n):'<span class="dim">none</span>')+'</td><td class="dim">'+(x?(x.src==='chain'?'on chain':x.src==='expected'?'settle() read-only':'from the feed'):'')+'</td></tr>'}
+  h+=rows?'<div class="scroll"><table><tr><th>Round</th><th>Locked</th><th>Price at lock</th><th>Price at result</th><th>Result</th><th>Tickets</th><th>Source</th></tr>'+rows+'</table></div>':'<p class="muted" style="margin:12px 0 0">No round of this market has a result yet: its first result comes two round lengths after it opened.</p>';
+  h+='<p class="muted" style="margin:10px 0 0">A round is void when the feed had no update within '+Math.round(m.maxLag/60)+' minutes before the lock or the result time. Latest feed price $'+price(Number(f.answer)/1e8)+', updated '+ago(t-f.latestAt)+'. All-time tickets on this market: '+m.supply.toLocaleString('en-US')+'.</p>';
+  el.innerHTML=h;
+  el.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){copy(b.dataset.copy,m)})});
+}
+function copy(kind,m){
+  var from=myAddr||'<your wallet>';
+  var text=kind==='cmd'
+    ?'baw contract-call preview --binanceChainId 56 --from '+from+' --to '+m.contract+' --value 0 --inputData 0xd5a49e01 --json\nbaw contract-call execute --requestId <id from the preview> --json\n# down is --inputData 0xd8337928, claim is --inputData 0x4e71d92d. Send only when the preview shows no value, no token movement, no approval and no risk flag.'
+    :'Play the Forecast League '+m.asset+' '+FL[m.frame]+' market for me on BNB Chain. First read https://mycyi1994-hash.github.io/forecast-league/agent.md and follow its safety rules. The market contract is '+m.contract+'. When you have a view on '+m.asset+'/USD for the '+FL[m.frame]+' after the next lock, call up() (0xd5a49e01) or down() (0xd8337928) with value 0 from my Binance Agent ID wallet: one ticket per round. Preview every call and send it only if the simulation shows no value, no token movement, no approval and no risk flag. After results, call claim() (0x4e71d92d) to write them to my record. Each call costs gas only. There is no prize: this is a free on-chain forecasting record, a hackathon entry.';
+  var done=function(){var c=$('copied');if(c)c.textContent='Copied.'};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,function(){prompt('Copy:',text)});else prompt('Copy:',text);
+}
+
+function paintMine(){
+  var out=$('walOut');if(!mine){out.textContent='';return}
+  var open=0,claim=0,where=[];
+  for(var k in mine.markets){var x=mine.markets[k];if(x.open)open++;if(x.claimable){claim+=x.claimable;where.push(k)}}
+  out.innerHTML=(mine.agentId===false?'This wallet holds no Binance Agent ID, so it cannot take a ticket. ':mine.agentId?'Agent ID: yes. ':'')+'Sides in open rounds: '+open+'. Results to claim: '+claim+(where.length?' ('+where.slice(0,8).map(esc).join(', ')+(where.length>8?', …':'')+'): call <code>claim()</code> on each of those markets.':'.')+' <a href="me.html?w='+esc(myAddr)+'">Full record</a>';
+}
+function checkWallet(){
+  var v=$('wal').value.trim();
+  if(!v){mine=null;myAddr='';try{localStorage.removeItem('fl-wallet')}catch(e){}paintMine();paint();return}
+  if(!/^0x[0-9a-fA-F]{40}$/.test(v)){$('walOut').textContent='That is not a wallet address: it should be 0x followed by 40 hex characters.';return}
+  myAddr=v;try{localStorage.setItem('fl-wallet',v)}catch(e){}
+  if(!R.state.time)return;
+  R.wallet(v).then(function(w){mine=w;paintMine();paint();if(sel)paintDetail()}).catch(function(){$('walOut').textContent='The chain did not answer. Try again in a moment.'});
+}
+
+function refresh(){
+  if(busy||document.hidden)return;busy=true;
+  R.readNow().then(function(){paint();if(sel)paintDetail();return R.readResults(N)}).then(function(){paint();return loadDetail()}).then(function(){$('err').hidden=true;if(myAddr)return R.wallet(myAddr).then(function(w){mine=w;paintMine();paint();if(sel)paintDetail()})})
+    .catch(function(){$('err').hidden=false;$('err').textContent='BNB Chain did not answer just now. The page keeps trying; the numbers below may be a little old.'})
+    .then(function(){busy=false;if(!sel){var k=decodeURIComponent(location.hash.slice(1)).replace('-',' ');if(R.byKey[k]&&R.byKey[k].live)select(k,false)}});
+}
+build();
+try{var f0=localStorage.getItem('fl-frame');if(f0&&FL[f0])setFrame(f0);var w0=qs.get('wallet')||localStorage.getItem('fl-wallet');if(w0&&/^0x[0-9a-fA-F]{40}$/.test(w0)){$('wal').value=w0;myAddr=w0}}catch(e){}
+$('walGo').addEventListener('click',checkWallet);$('wal').addEventListener('keydown',function(e){if(e.key==='Enter')checkWallet()});
+refresh();setInterval(refresh,20000);setInterval(tick,1000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh()});
+})();
+</script>
+</div>
+</body>
+</html>
