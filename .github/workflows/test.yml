@@ -3,9 +3,9 @@ name: Tests
 # default profile in foundry.toml; run them with FOUNDRY_PROFILE=fork forge test.
 on:
   push:
-    paths: ['src/**', 'test/**', 'art/**', 'foundry.toml', 'remappings.txt', 'package.json', 'package-lock.json', 'skills/**', 'mcp/**', 'tests/**', 'agent/**', 'keeper/claimsummary.mjs', 'keeper/reason.mjs', 'keeper/shortmarkets.mjs', 'slither.config.json', 'slither.allowlist.json', '.github/workflows/test.yml']
+    paths: ['src/**', 'test/**', 'art/**', 'foundry.toml', 'remappings.txt', 'package.json', 'package-lock.json', 'skills/**', 'mcp/**', 'tests/**', 'agent/**', 'keeper/claimsummary.mjs', 'keeper/reason.mjs', 'keeper/shortmarkets.mjs', 'launch/short_rounds/**', 'slither.config.json', 'slither.allowlist.json', '.github/workflows/test.yml']
   pull_request:
-    paths: ['src/**', 'test/**', 'art/**', 'foundry.toml', 'remappings.txt', 'package.json', 'package-lock.json', 'skills/**', 'mcp/**', 'tests/**', 'agent/**', 'keeper/claimsummary.mjs', 'keeper/reason.mjs', 'keeper/shortmarkets.mjs', 'slither.config.json', 'slither.allowlist.json', '.github/workflows/test.yml']
+    paths: ['src/**', 'test/**', 'art/**', 'foundry.toml', 'remappings.txt', 'package.json', 'package-lock.json', 'skills/**', 'mcp/**', 'tests/**', 'agent/**', 'keeper/claimsummary.mjs', 'keeper/reason.mjs', 'keeper/shortmarkets.mjs', 'launch/short_rounds/**', 'slither.config.json', 'slither.allowlist.json', '.github/workflows/test.yml']
   workflow_dispatch: {}
 permissions:
   contents: read
@@ -32,6 +32,11 @@ jobs:
         run: |
           forge --version
           forge test
+      # The deployment data kept in launch/short_rounds/ must be exactly this build.
+      - name: Short-round deployment data equals this build
+        run: |
+          node tests/shortdeploy.test.mjs
+          bash launch/short_rounds/gen.sh
   slither:
     # Static analysis of src/ with Slither (settings in slither.config.json). The job fails only on a
     # High-impact finding that is not listed, with a reason, in slither.allowlist.json. Medium, Low and

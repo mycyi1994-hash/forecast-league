@@ -43,3 +43,54 @@ for (const [asset, [feed, pace, contracts]] of Object.entries(table)) SHORT_FRAM
 });
 assert.equal(rows, 37);
 console.log('short markets: ok (37 markets, helper table equal)');
+
+// The deployment table (launch/short_rounds/markets.tsv) and its call data files say the same as the shared list.
+const { loadRows, callData, checkPreview, FACTORY } = await import('../launch/short_rounds/deploy.mjs');
+const table2 = loadRows();
+assert.equal(table2.length, 37);
+const word = (hex, i) => hex.slice(2 + 64 * i, 2 + 64 * (i + 1));
+const codes = new Set();
+table2.forEach((r, i) => {
+  const m = SHORT[i];
+  assert.equal(r.n, i + 1); assert.equal(r.market, m.market, 'same order as the shared list');
+  assert.equal(r.address, m.contract); assert.equal(r.feed, m.feed); assert.equal(r.seconds, m.seconds); assert.equal(r.maxLag, m.maxLag);
+  const data = callData(r); // throws when the file hash, the salt or the constructor arguments differ from the table
+  // Constructor arguments: Agent ID registry, feed, squads, round seconds, price-age limit, label.
+  assert.equal(r.args.length, 2 + 64 * 6);
+  assert.equal('0x' + word(r.args, 0).slice(24), '0x60b9262456de011f7d15a54cdd8c48baaa8b022f');
+  assert.equal('0x' + word(r.args, 1).slice(24), m.feed.toLowerCase());
+  assert.equal('0x' + word(r.args, 2).slice(24), '0x1eaeee5ba7582858b266920e79938203e92120d0');
+  assert.equal(parseInt(word(r.args, 3), 16), m.seconds); assert.equal(parseInt(word(r.args, 4), 16), m.maxLag);
+  assert.equal(Buffer.from(word(r.args, 5), 'hex').toString('utf8').replace(/\0+$/, ''), m.market);
+  codes.add(data.slice(66, data.length - 64 * 6));
+});
+assert.equal(codes.size, 1, 'every market is created from the same code; only the constructor arguments differ');
+
+// The gate in front of every deployment call: a wallet preview is sent only when all of this holds.
+const clean = () => ({ success: true, data: { requestId: 'abc', parsedTx: { transactionType: 'ContractInteraction', contractAddress: FACTORY }, simulationResult: { gasTokenFromData: 0, balanceChanges: [], simulationErrorDetail: null, simulationCode: '000000000', preCheckCode: '', authorityChanges: [], allowanceChanges: [] }, risks: { addresses: [], riskDetails: [], riskBehaviors: [] }, tokenInfos: [], requireConfirmation: false, expiresAt: 1, gasLimit: null } });
+assert.deepEqual(checkPreview(clean()), []);
+const broken = [
+  ['not successful', (j) => { j.success = false; }],
+  ['no request id', (j) => { j.data.requestId = ''; }],
+  ['another contract', (j) => { j.data.parsedTx.contractAddress = '0x000000000000000000000000000000000000dEaD'; }],
+  ['no parsed call', (j) => { delete j.data.parsedTx; }],
+  ['simulation failed', (j) => { j.data.simulationResult.simulationCode = '100000001'; }],
+  ['simulation error text', (j) => { j.data.simulationResult.simulationErrorDetail = 'execution reverted'; }],
+  ['pre-check', (j) => { j.data.simulationResult.preCheckCode = 'X1'; }],
+  ['no simulation', (j) => { delete j.data.simulationResult; }],
+  ['value attached', (j) => { j.data.simulationResult.gasTokenFromData = 1; }],
+  ['balance change', (j) => { j.data.simulationResult.balanceChanges = [{ token: 'BNB', amount: '-1' }]; }],
+  ['balance list missing', (j) => { delete j.data.simulationResult.balanceChanges; }],
+  ['approval', (j) => { j.data.simulationResult.allowanceChanges = [{ spender: '0x1' }]; }],
+  ['authority', (j) => { j.data.simulationResult.authorityChanges = [{ owner: '0x1' }]; }],
+  ['risk address', (j) => { j.data.risks.addresses = ['0x1']; }],
+  ['risk detail', (j) => { j.data.risks.riskDetails = [{ level: 'high' }]; }],
+  ['risk behaviour', (j) => { j.data.risks.riskBehaviors = ['honeypot']; }],
+  ['no risk report', (j) => { delete j.data.risks; }],
+  ['token involved', (j) => { j.data.tokenInfos = [{ symbol: 'X' }]; }],
+  ['extra confirmation', (j) => { j.data.requireConfirmation = true; }],
+  ['confirmation field missing', (j) => { delete j.data.requireConfirmation; }],
+];
+for (const [what, change] of broken) { const j = clean(); change(j); assert.ok(checkPreview(j).length > 0, `a preview with "${what}" must not be sent`); }
+assert.ok(checkPreview(null).length > 0); assert.ok(checkPreview({}).length > 0);
+console.log(`short deployment: ok (37 rows equal to the list, call data checked, ${broken.length} unclean previews refused)`);
