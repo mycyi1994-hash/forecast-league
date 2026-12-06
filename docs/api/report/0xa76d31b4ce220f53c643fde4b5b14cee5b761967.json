@@ -1,15 +1,15 @@
 {
  "wallet": "0xa76d31b4ce220f53c643fde4b5b14cee5b761967",
  "tickets": 61,
- "decided": 59,
- "won": 42,
+ "decided": 60,
+ "won": 43,
  "lost": 17,
- "hitRate": 0.712,
+ "hitRate": 0.717,
  "ci95": [
-  0.586,
-  0.812
+  0.592,
+  0.815
  ],
- "currentWinRun": 1,
+ "currentWinRun": 2,
  "picked": {
   "decided": 0,
   "won": 0,
@@ -17,8 +17,8 @@
   "verdict": null
  },
  "assigned": {
-  "decided": 59,
-  "won": 42
+  "decided": 60,
+  "won": 43
  },
  "byMarket": {
   "BTC 6h": {
@@ -46,12 +46,12 @@
    "lost": 1
   },
   "BTC 1d": {
-   "won": 4,
+   "won": 5,
    "lost": 0
   }
  },
- "waitingTickets": 2,
- "nextResultAt": "2026-12-06T00:00Z",
+ "waitingTickets": 1,
+ "nextResultAt": "2026-12-07T00:00Z",
  "verdict": "no-own-picks",
  "overallAllTickets": "above",
  "todoNow": [
@@ -95,7 +95,13 @@
    "call": "claim()",
    "inputData": "0x4e71d92d",
    "to": "0x9e521add6F67EEe0Fe5c0b8ef32cb4543f7af50E",
-   "what": "write 4 finished BTC 1d ticket(s) into the record"
+   "what": "write 5 finished BTC 1d ticket(s) into the record"
+  },
+  {
+   "call": "Stamps checkIn()",
+   "inputData": "0x183ff085",
+   "to": "0x30b6b8C67Ab2239185536ba3766e8cb05BFd18ae",
+   "what": "today's stamp (streak becomes 3; Finals Week: one stamp every UTC day from 1 to 9 Dec 2026 makes a 9-day run on chain)"
   }
  ],
  "proof": {
