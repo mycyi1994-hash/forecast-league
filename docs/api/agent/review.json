@@ -1,6 +1,6 @@
 {
  "name": "Forecast League builder agent: review of its real picks (BTC 6h)",
- "updated": "2026-12-06T06:09:24Z",
+ "updated": "2026-12-06T07:09:20Z",
  "before": {
   "picks": 8,
   "decided": 8,
@@ -16,35 +16,35 @@
  },
  "after": {
   "picks": 37,
-  "decided": 36,
-  "right": 20,
-  "hitRate": 0.5556,
+  "decided": 37,
+  "right": 21,
+  "hitRate": 0.5676,
   "ci95": [
-   0.3958,
-   0.7046
+   0.4091,
+   0.7133
   ],
-  "brier": 0.2482,
+  "brier": 0.2477,
   "brierCoinFlip": 0.25,
   "how": "the rule in agent/pick.py (follow the last 6h window), probability and model version logged"
  },
  "shadowAllMarkets": {
   "rule": {
-   "decided": 1011,
-   "right": 497,
-   "hitRate": 0.4916,
+   "decided": 1012,
+   "right": 498,
+   "hitRate": 0.4921,
    "ci95": [
-    0.4609,
-    0.5224
+    0.4614,
+    0.5229
    ],
    "brier": 0.2507
   },
   "model": {
-   "decided": 911,
+   "decided": 912,
    "right": 448,
-   "hitRate": 0.4918,
+   "hitRate": 0.4912,
    "ci95": [
-    0.4594,
-    0.5242
+    0.4589,
+    0.5236
    ],
    "brier": 0.2522
   },
@@ -507,7 +507,7 @@
    "prob": 0.52,
    "rule": "follow the last 6h window",
    "model": "fl-logit-1",
-   "result": null,
+   "result": "up",
    "reason": "Rule follow the last 6h window: BTC moved +2.17% over the last full 6h window, so up; backtests found no reliable edge at 6h, so this is a transparent default, not a prediction I trust."
   }
  ]
