@@ -1,21 +1,21 @@
 {
  "wallet": "0x47d30d493820e4c08e2cef537351d147d6efe4d3",
  "tickets": 305,
- "decided": 291,
- "won": 131,
- "lost": 160,
- "hitRate": 0.45,
+ "decided": 294,
+ "won": 132,
+ "lost": 162,
+ "hitRate": 0.449,
  "ci95": [
   0.369,
-  0.531
+  0.529
  ],
- "currentWinRun": 3,
+ "currentWinRun": 1,
  "picked": {
-  "decided": 291,
-  "won": 131,
+  "decided": 294,
+  "won": 132,
   "ci95": [
    0.369,
-   0.531
+   0.529
   ],
   "verdict": "coinflip"
  },
@@ -26,14 +26,14 @@
  "byMarket": {
   "BTC 1h": {
    "won": 34,
-   "lost": 41
+   "lost": 42
   },
   "ETH 1h": {
    "won": 33,
-   "lost": 42
+   "lost": 43
   },
   "BNB 1h": {
-   "won": 31,
+   "won": 32,
    "lost": 44
   },
   "BTC 6h": {
@@ -53,11 +53,30 @@
    "lost": 2
   }
  },
- "waitingTickets": 14,
- "nextResultAt": "2026-12-06T09:00Z",
+ "waitingTickets": 11,
+ "nextResultAt": "2026-12-06T10:00Z",
  "verdict": "coinflip",
  "overallAllTickets": "coinflip",
- "todoNow": [],
+ "todoNow": [
+  {
+   "call": "claim()",
+   "inputData": "0x4e71d92d",
+   "to": "0x09A645aa6cc6b0eB320dCF3982bcaA6A22b32629",
+   "what": "write 1 finished BTC 1h ticket(s) into the record"
+  },
+  {
+   "call": "claim()",
+   "inputData": "0x4e71d92d",
+   "to": "0x8b998abA2BeeebF7ceBf565bC53BC575693c07a4",
+   "what": "write 1 finished ETH 1h ticket(s) into the record"
+  },
+  {
+   "call": "claim()",
+   "inputData": "0x4e71d92d",
+   "to": "0x66613fD9a2c70d4cB56D920bDd0D56bA95BD2736",
+   "what": "write 1 finished BNB 1h ticket(s) into the record"
+  }
+ ],
  "proof": {
   "record": "https://mycyi1994-hash.github.io/forecast-league/me.html?w=0x47d30d493820e4c08e2cef537351d147d6efe4d3",
   "tickets": {
