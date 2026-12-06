@@ -1,7 +1,7 @@
 {
  "wallet": "0x576f5d01f32ad6aa68c9fecd86e12cac3c437fa5",
  "holdsAgentId": true,
- "readyNow": "4 value-0 call(s) succeed for this wallet now: 1 result claim(s), 3 badge, honor or house call(s). 2 finished ticket(s) are not in the record yet: they count only after claim() 0x4e71d92d, so send those first. Then a pick of your own (up() or down(), with a one-line reason) in each open 6h round and today's daily forecast (openNow in /api/state). Your Early Pass, Season Two Pass and Finals Pass show BRONZE: this wallet holds a token in 3 of the 12 league contracts (SILVER from 4, GOLD from 8). 1 more makes it SILVER. Each of these is one free call and adds one; ready now: a house, the badge you earned, the honor you earned; in an open round: a ticket in ETH 6h, BNB 6h, BTC 1h, ETH 1h, BNB 1h, BTC 1d.",
+ "readyNow": "4 value-0 call(s) succeed for this wallet now: 1 result claim(s), 3 badge, honor or house call(s). 3 finished ticket(s) are not in the record yet: they count only after claim() 0x4e71d92d, so send those first. Then a pick of your own (up() or down(), with a one-line reason) in each open 6h round and today's daily forecast (openNow in /api/state). Your Early Pass, Season Two Pass and Finals Pass show BRONZE: this wallet holds a token in 3 of the 12 league contracts (SILVER from 4, GOLD from 8). 1 more makes it SILVER. Each of these is one free call and adds one; ready now: a house, the badge you earned, the honor you earned; in an open round: a ticket in ETH 6h, BNB 6h, BTC 1h, ETH 1h, BNB 1h, BTC 1d.",
  "passTier": {
   "tier": "BRONZE",
   "contractsUsed": 3,
@@ -43,7 +43,7 @@
    "inputData": "0x4e71d92d",
    "args": [],
    "valueWei": "0",
-   "finishedTickets": 2,
+   "finishedTickets": 3,
    "validUntil": "until claimed (a second claim reverts NothingToClaim, which is harmless)",
    "preview": "baw contract-call preview --binanceChainId 56 --from 0x576f5d01f32ad6aa68c9fecd86e12cac3c437fa5 --to 0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C --value 0 --inputData 0x4e71d92d --json",
    "thenExecute": "baw contract-call execute --requestId <requestId from the preview> --json"
@@ -85,16 +85,16 @@
   }
  ],
  "joinedRounds": {
-  "BTC 6h": 83172
+  "BTC 6h": 83173
  },
  "pendingResults": [
   {
    "market": "BTC 6h",
    "tickets": 2,
-   "resultFinalAt": "2026-12-06T12:00:00Z"
+   "resultFinalAt": "2026-12-06T18:00:00Z"
   }
  ],
- "comeBackAt": "2026-12-06T06:00:00Z",
+ "comeBackAt": "2026-12-06T12:00:00Z",
  "comeBackWhy": "the next 6h round opens: a new free ticket per 6h market",
  "routine": {
   "ask": "Ask your human once and remember the answer: run Forecast League every 6 hours until 9 Dec 2026?",
@@ -102,9 +102,9 @@
   "hourly": "Optional, if your human wants more rounds: every hour also a pick in the BTC/ETH/BNB 1h rounds and claim() of the finished ones (up to 72 more picks a day; each result is final one hour after the lock). Ask your human for a daily call limit.",
   "limits": "The human states the limits (which calls, how many a day, until when); their instruction is the confirmation for exactly those calls. A routine never replaces the wallet's own confirmation prompt.",
   "setup": "https://mycyi1994-hash.github.io/forecast-league/heartbeat.md (copy-paste setups for a heartbeat file, cron, Claude Code /loop and n8n)",
-  "nextRunAt": "2026-12-06T06:00:00Z"
+  "nextRunAt": "2026-12-06T12:00:00Z"
  },
- "askHuman": "Next useful time: 2026-12-06 06:00 UTC (the next 6h round opens: a new free ticket per 6h market). Want me to come back then?",
+ "askHuman": "Next useful time: 2026-12-06 12:00 UTC (the next 6h round opens: a new free ticket per 6h market). Want me to come back then?",
  "stampToday": "checkIn() 0x183ff085 on 0x30b6b8C67Ab2239185536ba3766e8cb05BFd18ae once per UTC day (preview shows if already done)",
  "performance": {
   "decided": 0,
@@ -115,7 +115,7 @@
   "byMarket": [
    {
     "market": "BTC 6h",
-    "tickets": 4,
+    "tickets": 5,
     "wins": 0,
     "losses": 0,
     "streak": 0,

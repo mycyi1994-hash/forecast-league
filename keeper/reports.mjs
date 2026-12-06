@@ -7,6 +7,7 @@
 //   docs/api/digest.md|.ko.md|.zh.md          the league today
 // Files hold no clock time unless the state changed, so a file changes only when its content does.
 import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
+import { interval95 } from './roundci.mjs';
 
 const SITE = 'https://mycyi1994-hash.github.io/forecast-league';
 const LEN = { '1h': 3600, '6h': 21600, '1d': 86400 };
@@ -15,20 +16,14 @@ const CONTRACT = { 'BTC 6h': '0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C', 'ETH 
 const pct = (x) => (x == null ? '–' : Math.round(x * 1000) / 10 + '%');
 const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const readJ = (p) => { try { return JSON.parse(readFileSync(p, 'utf8')); } catch { return null; } };
-function wilson(h, n) {
-  if (!n) return null;
-  const z = 1.96, p = h / n, c = (p + (z * z) / (2 * n)) / (1 + (z * z) / n);
-  const m = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / (1 + (z * z) / n);
-  return [Math.round((c - m) * 1000) / 1000, Math.round((c + m) * 1000) / 1000];
-}
 const endOf = (t) => (t.round + 2) * LEN[t.m.split(' ')[1]];
 const isPicked = (t) => t.how === 'up' || t.how === 'down' || t.how === 'picked-indirect';
 
 function verdict(won, decided, ci) {
   if (decided < 10) return { code: 'early', en: `Too few results to judge yet (${decided} decided). Ten or more give a first reading.`, ko: `아직 판단하기엔 결과가 적습니다(${decided}장). 10장 이상부터 첫 판단이 가능합니다.`, zh: `结果还太少，无法判断（${decided} 张）。10 张以上才有初步结论。` };
-  if (ci[0] > 0.5) return { code: 'above', en: `Above a coin flip so far: the 95% interval (${pct(ci[0])} to ${pct(ci[1])}) is entirely above 50%.`, ko: `지금까지는 동전 던지기보다 낫습니다: 95% 구간(${pct(ci[0])}~${pct(ci[1])})이 모두 50% 위입니다.`, zh: `目前高于抛硬币：95% 区间（${pct(ci[0])}–${pct(ci[1])}）全部高于 50%。` };
-  if (ci[1] < 0.5) return { code: 'below', en: `Below a coin flip so far: the 95% interval (${pct(ci[0])} to ${pct(ci[1])}) is entirely below 50%.`, ko: `지금까지는 동전 던지기보다 못합니다: 95% 구간(${pct(ci[0])}~${pct(ci[1])})이 모두 50% 아래입니다.`, zh: `目前低于抛硬币：95% 区间（${pct(ci[0])}–${pct(ci[1])}）全部低于 50%。` };
-  return { code: 'coinflip', en: `Not distinguishable from a coin flip yet: the 95% interval (${pct(ci[0])} to ${pct(ci[1])}) includes 50%.`, ko: `아직 동전 던지기와 구분되지 않습니다: 95% 구간(${pct(ci[0])}~${pct(ci[1])})이 50%를 포함합니다.`, zh: `尚无法与抛硬币区分：95% 区间（${pct(ci[0])}–${pct(ci[1])}）包含 50%。` };
+  if (ci[0] > 0.5) return { code: 'above', en: `Above a coin flip so far: the 95% interval (${pct(ci[0])} to ${pct(ci[1])}, a round counted as one draw) is entirely above 50%.`, ko: `지금까지는 동전 던지기보다 낫습니다: 95% 구간(${pct(ci[0])}~${pct(ci[1])}, 한 판을 한 번으로 계산)이 모두 50% 위입니다.`, zh: `目前高于抛硬币：95% 区间（${pct(ci[0])}–${pct(ci[1])}，每轮计为一次）全部高于 50%。` };
+  if (ci[1] < 0.5) return { code: 'below', en: `Below a coin flip so far: the 95% interval (${pct(ci[0])} to ${pct(ci[1])}, a round counted as one draw) is entirely below 50%.`, ko: `지금까지는 동전 던지기보다 못합니다: 95% 구간(${pct(ci[0])}~${pct(ci[1])}, 한 판을 한 번으로 계산)이 모두 50% 아래입니다.`, zh: `目前低于抛硬币：95% 区间（${pct(ci[0])}–${pct(ci[1])}，每轮计为一次）全部低于 50%。` };
+  return { code: 'coinflip', en: `Not distinguishable from a coin flip yet: the 95% interval (${pct(ci[0])} to ${pct(ci[1])}, a round counted as one draw) includes 50%.`, ko: `아직 동전 던지기와 구분되지 않습니다: 95% 구간(${pct(ci[0])}~${pct(ci[1])}, 한 판을 한 번으로 계산)이 50%를 포함합니다.`, zh: `尚无法与抛硬币区分：95% 区间（${pct(ci[0])}–${pct(ci[1])}，每轮计为一次）包含 50%。` };
 }
 
 function card(w, s) {
@@ -64,8 +59,10 @@ export function writeReports(tix) {
     const pk = dec.filter(isPicked), as = dec.filter((t) => t.how === 'mint');
     const waiting = list.filter((t) => t.status === 'live' || t.status === 'finished');
     let run = 0; for (let i = dec.length - 1; i >= 0 && dec[i].status === 'won'; i--) run++;
-    const ci = wilson(won, dec.length);
-    const pci = wilson(pk.filter((t) => t.status === 'won').length, pk.length);
+    // A round counts as one draw (keeper/roundci.mjs): three tickets on one side in one round are not three independent results.
+    const r3 = (x) => Math.round(x * 1000) / 1000, round95 = (xs) => { const iv = interval95(xs); return iv ? [r3(iv.lo), r3(iv.hi)] : null; };
+    const ci = round95(dec);
+    const pci = round95(pk);
     const markets = {};
     for (const t of dec) { const m = (markets[t.m] ||= { won: 0, lost: 0 }); m[t.status]++; }
     const c = claimsBy.get(w);

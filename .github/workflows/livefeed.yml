@@ -43,6 +43,7 @@ jobs:
           timeout 300 node keeper/ecosystem.mjs || echo "ecosystem skipped"
           timeout 120 node keeper/status.mjs || echo "status skipped"
           timeout 300 node keeper/names.mjs || echo "names skipped"
+          timeout 300 node keeper/buildertx.mjs || echo "builder transaction list skipped"
           node keeper/rallyboard.mjs || echo "rally board skipped"
           FL_DAYS=6 timeout 600 python3 agent/shadow.py || echo "agent shadow skipped"
           timeout 300 python3 agent/review.py || echo "agent review skipped"

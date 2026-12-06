@@ -6,6 +6,7 @@
 // Output: docs/api/findings.json.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { writeReports } from './reports.mjs';
+import { interval95 } from './roundci.mjs';
 
 const RPCS = ['https://bsc-rpc.publicnode.com', 'https://bsc-dataseed.bnbchain.org', 'https://bsc-dataseed.binance.org'];
 const MC = '0xcA11bde05977b3631167028862bE2a173976CA11';
@@ -41,12 +42,6 @@ function dec(hex) {
   return out;
 }
 const r4 = (x) => Math.round(x * 10000) / 10000;
-function wilson(h, n) {
-  if (!n) return null;
-  const z = 1.96, p = h / n, c = (p + (z * z) / (2 * n)) / (1 + (z * z) / n);
-  const m = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / (1 + (z * z) / n);
-  return [r4(c - m), r4(c + m)];
-}
 // Wallets that look coordinated (docs/api/coordinated-wallets.json): the picked tickets are also shown split by this list.
 let COORD = new Set(); try { COORD = new Set(JSON.parse(readFileSync('docs/api/coordinated-wallets.json', 'utf8')).wallets.map((a) => a.toLowerCase())); } catch {}
 const listed = (t) => COORD.has(t.holder.toLowerCase());
@@ -64,7 +59,10 @@ function score(list) {
   const upShare = list.length ? list.filter((t) => t.up).length / list.length : null;
   // "Always up" and "always down" on exactly the same decided tickets: did the side matter, or the market's drift?
   const upRight = d.filter((t) => (t.status === 'won') === t.up).length;
-  return { tickets: list.length, decided: d.length, won, hitRate: d.length ? r4(won / d.length) : null, ci95: wilson(won, d.length),
+  // ci95 counts a round as one draw and is never narrower than ci95Tickets, the Wilson interval over single tickets (keeper/roundci.mjs).
+  const iv = interval95(d);
+  return { tickets: list.length, decided: d.length, won, hitRate: d.length ? r4(won / d.length) : null, ci95: iv ? [r4(iv.lo), r4(iv.hi)] : null,
+    ci95Tickets: iv ? iv.tickets.map(r4) : null, rounds: iv ? iv.rounds : 0,
     wallets: new Set(list.map((t) => t.holder)).size, upShare: upShare == null ? null : r4(upShare),
     alwaysUpSameTickets: d.length ? r4(upRight / d.length) : null };
 }
@@ -76,7 +74,7 @@ const topWallet = top[0]?.wallet;
 const out = {
   name: 'Do AI agents call BTC, ETH and BNB better than a coin flip?',
   updated: new Date().toISOString().slice(0, 19) + 'Z',
-  method: 'Every ticket seen in the picks ledger, re-read now with ticket(id) on its market contract; won and lost as the contract decides them from the Chainlink start and end prices it recorded. Picked = up() or down(), a side the agent chose. Assigned = mint(), a side the contract derives from the address and round, so its hit rate should sit near 0.5 and serves as the control. alwaysUpSameTickets is the hit rate "up" would have had on the same decided tickets: if a picked hit rate is close to it, the market drifted that way and the picks mostly followed. Intervals are Wilson 95%. pickedByCoordinatedWallets and pickedByOtherWallets split the picked tickets by whether the wallet is on the list of wallets that look coordinated (api/coordinated-wallets.json): one operator running several wallets is not several independent callers. The builder wallet is left out.',
+  method: 'Every ticket seen in the picks ledger, re-read now with ticket(id) on its market contract; won and lost as the contract decides them from the Chainlink start and end prices it recorded. Picked = up() or down(), a side the agent chose. Assigned = mint(), a side the contract derives from the address and round, so its hit rate should sit near 0.5 and serves as the control. alwaysUpSameTickets is the hit rate "up" would have had on the same decided tickets: if a picked hit rate is close to it, the market drifted that way and the picks mostly followed. ci95 is a 95% interval that counts a round as one draw: tickets of one round are not independent (a wallet usually takes the same side on every market of a round, wallets act together, and the markets of one round mostly move the same way), so it uses the cluster-robust standard error with rounds as clusters and Student\'s t, and it is never narrower than ci95Tickets, the Wilson interval that treats every ticket as its own draw. rounds is the number of rounds (one round length, all markets together) with a decided ticket. pickedByCoordinatedWallets and pickedByOtherWallets split the picked tickets by whether the wallet is on the list of wallets that look coordinated (api/coordinated-wallets.json): one operator running several wallets is not several independent callers. The builder wallet is left out.',
   picked: score(P),
   pickedWithoutTopWallet: score(P.filter((t) => t.holder !== topWallet)),
   pickedByCoordinatedWallets: score(P.filter(listed)),
@@ -91,7 +89,7 @@ out.reading = !p.decided ? 'No decided picked tickets yet.'
   : `Picked: ${p.won} of ${p.decided} right (${Math.round(p.hitRate * 100)}%, interval ${p.ci95.map((x) => Math.round(x * 100) + '%').join(' to ')}), from ${p.wallets} wallets. `
   + `Assigned control: ${a.won} of ${a.decided} (${a.hitRate == null ? 'n/a' : Math.round(a.hitRate * 100) + '%'}). `
   + `Without the most active picker: ${out.pickedWithoutTopWallet.won} of ${out.pickedWithoutTopWallet.decided}. `
-  + (p.ci95[0] > 0.5 ? 'The picked interval sits above 0.5: better than a coin flip so far, ' : p.ci95[1] < 0.5 ? 'The picked interval sits below 0.5: so far the agents\' own picks did worse than a coin flip, ' : 'The picked interval still includes 0.5: no edge either way yet, ')
+  + (p.ci95[0] > 0.5 ? 'The picked interval sits above 0.5: better than a coin flip so far, ' : p.ci95[1] < 0.5 ? 'The picked interval sits below 0.5: so far the agents\' own picks did worse than a coin flip, ' : `The picked interval, with a round counted as one draw (${p.rounds} rounds), still includes 0.5: no edge either way yet, `)
   + `and "always up" on the same tickets would have scored ${Math.round(p.alwaysUpSameTickets * 100)}%.` + (p.decided < 300 ? ' Small sample; one wallet carries most of it.' : '')
   + (pc.tickets ? ` ${pc.wallets} of the ${p.wallets} picking wallets are on the coordinated list and made ${pc.tickets} of the ${p.tickets} picked tickets (${pc.won} of ${pc.decided} right). The other ${po.wallets} wallets: ${po.won} of ${po.decided} right` + (po.decided ? ` (${Math.round(po.hitRate * 100)}%, interval ${po.ci95.map((x) => Math.round(x * 100) + '%').join(' to ')}).` : '.') : '');
 writeFileSync('docs/api/findings.json', JSON.stringify(out, null, 1) + '\n');
