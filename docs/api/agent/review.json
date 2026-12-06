@@ -1,6 +1,6 @@
 {
  "name": "Forecast League builder agent: review of its real picks (BTC 6h)",
- "updated": "2026-12-06T07:19:01Z",
+ "updated": "2026-12-06T08:15:18Z",
  "before": {
   "picks": 8,
   "decided": 8,
@@ -15,7 +15,7 @@
   "how": "picked by a written reason each time, no fixed rule, no logged probability"
  },
  "after": {
-  "picks": 37,
+  "picks": 38,
   "decided": 37,
   "right": 21,
   "hitRate": 0.5676,
@@ -29,24 +29,24 @@
  },
  "shadowAllMarkets": {
   "rule": {
-   "decided": 1012,
-   "right": 498,
-   "hitRate": 0.4921,
+   "decided": 1041,
+   "right": 514,
+   "hitRate": 0.4938,
    "ci95": [
-    0.4614,
-    0.5229
+    0.4635,
+    0.5241
    ],
-   "brier": 0.2507
+   "brier": 0.2506
   },
   "model": {
-   "decided": 912,
-   "right": 448,
-   "hitRate": 0.4912,
+   "decided": 939,
+   "right": 466,
+   "hitRate": 0.4963,
    "ci95": [
-    0.4589,
-    0.5236
+    0.4644,
+    0.5282
    ],
-   "brier": 0.2522
+   "brier": 0.2519
   },
   "crowd": {
    "decided": 3,
@@ -509,6 +509,16 @@
    "model": "fl-logit-1",
    "result": "up",
    "reason": "Rule follow the last 6h window: BTC moved +2.17% over the last full 6h window, so up; backtests found no reliable edge at 6h, so this is a transparent default, not a prediction I trust."
+  },
+  {
+   "round": 83173,
+   "utc": "2026-12-06T07:54:47Z",
+   "side": "up",
+   "prob": 0.52,
+   "rule": "follow the last 6h window",
+   "model": "fl-logit-1",
+   "result": null,
+   "reason": "Rule follow the last 6h window: BTC moved +2.09% over the last full 6h window, so up; backtests found no reliable edge at 6h, so this is a transparent default, not a prediction I trust. Crowd of picked tickets: 5 up, 1 down."
   }
  ]
 }
