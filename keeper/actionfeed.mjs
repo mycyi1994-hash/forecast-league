@@ -12,6 +12,11 @@ const w32 = (a) => a.slice(2).toLowerCase().padStart(64, '0');
 const n = (h, i) => (h ? Number(BigInt('0x' + (h.slice(2 + i * 64, 2 + (i + 1) * 64) || '0'))) : 0);
 const M = [['BTC 6h', '0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C', 21600], ['ETH 6h', '0x621B9fEd6FF2f0FC73e26264A401F7d12644A0A1', 21600], ['BNB 6h', '0xA782Ac207fE33f6120d9c2EF9553A55C47CFbbE9', 21600],
   ['BTC 1h', '0x09A645aa6cc6b0eB320dCF3982bcaA6A22b32629', 3600], ['ETH 1h', '0x8b998abA2BeeebF7ceBf565bC53BC575693c07a4', 3600], ['BNB 1h', '0x66613fD9a2c70d4cB56D920bDd0D56bA95BD2736', 3600], ['BTC 1d', '0x9e521add6F67EEe0Fe5c0b8ef32cb4543f7af50E', 86400]];
+// Short BTC rounds (5, 15 and 30 minutes; src/ShortRounds.sol). Kept apart from M: they are not among the twelve
+// contracts a pass tier counts, and a file written once an hour cannot name their open round. Read only once the
+// contract answers on chain, so nothing changes here before they are deployed.
+const SHORT = [['BTC 5m', '0xE3Cabfa57aaFBFE8f498bDe098b90e0AD80540a3', 300], ['BTC 15m', '0x83603e6AcA4872042087CB40134778c146a04E58', 900], ['BTC 30m', '0x4C0483B45fe7d0e588D85b40354691B846D261e3', 1800]];
+const SM = []; for (const m of SHORT) { const cur = await rpc('eth_call', [{ to: m[1], data: '0x8a19c8bc' }, 'latest']); if (cur && cur.length >= 66) SM.push(m); }
 const X = { stamps: '0x30b6b8C67Ab2239185536ba3766e8cb05BFd18ae', houses: '0x8433AD00601C57cE9F144b20A32aE478EEe831AE', badges: '0xF706Aeb7E1B6A44139205dF3043bf68cCf386918', honors: '0x3e73bC0309c72EA69bD74CaDEC943668291Ca6ed' };
 const HON = ['SEASON ONE', 'CARD HOLDER', 'FIRST WIN', 'FIVE WINS', 'STREAK 3', 'STREAK 5'];
 // Wallets: every holder of our round markets and extras (ownerOf over each token), plus anything already listed.
@@ -19,7 +24,7 @@ const known = new Set(existsSync('docs/api/wallet/index.json') ? JSON.parse(read
 // Pass holders too (Early Pass, Season Two Pass, Finals Pass): they hold an Agent ID and can play every round for free.
 const CORE = '0x79F55DAa8a3CF2Eb76EE40e26ff6E244a4cC1eD4';
 const PASSES = ['0xf467a5941F8DedE54583754aC7448FB62ae0b9D4', '0x74f35B8315D76dEaEcb7034918325815458261A4', '0x9Df6ba1868d2C149FdA5FE67491f67C07C31e6B5'];
-for (const a of [...M.map((m) => m[1]), ...Object.values(X), '0x79F55DAa8a3CF2Eb76EE40e26ff6E244a4cC1eD4', ...PASSES]) {
+for (const a of [...M.map((m) => m[1]), ...SM.map((m) => m[1]), ...Object.values(X), '0x79F55DAa8a3CF2Eb76EE40e26ff6E244a4cC1eD4', ...PASSES]) {
   const sup = n(await rpc('eth_call', [{ to: a, data: a.startsWith('0x79F5') ? '0xe994c15d' : '0x18160ddd' }, 'latest']), 0);
   const own = await multi(Array.from({ length: sup }, (_, i) => ({ to: a, data: '0x6352211e' + (i + 1).toString(16).padStart(64, '0') })));
   own.forEach((r) => r && known.add('0x' + r.slice(-40).toLowerCase()));
@@ -43,8 +48,10 @@ for (const w of wallets) {
   per.push({ to: PASSES[2], data: '0x4b89841f' + w32(w) }); // contractsUsed(address): league contracts this wallet holds a token in (of 12)
   for (const a of PASSES) per.push({ to: a, data: '0x70a08231' + w32(w) }); // passes held now
   for (const a of [X.stamps, X.badges, X.honors]) per.push({ to: a, data: '0x70a08231' + w32(w) }); // stamps, badges, honors held
+  for (const [, a] of SM) per.push({ to: a, data: '0x624f6da5' + w32(w) }, { to: a, data: '0xc06ac6a3' + w32(w) }); // short rounds, after everything else
 }
-const res = await multi(per); const K = M.length * 2 + 10 + 2 * PASSES.length; const REGI = M.length * 2 + 4;
+const SI = M.length * 2 + 10 + 2 * PASSES.length; // where the short-round reads start within one wallet's block
+const res = await multi(per); const K = SI + SM.length * 2; const REGI = M.length * 2 + 4;
 const andList = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1));
 // Pass tier: every pass shows BRONZE, SILVER (4+) or GOLD (8+) by how many of the 12 league contracts its holder has a
 // token in (tierOf(address) on the pass). Read here so an agent can tell its human what the pass shows and what adds one.
@@ -58,12 +65,12 @@ mkdirSync('docs/api/wallet', { recursive: true });
 let withClaims = 0, changed = 0;
 wallets.forEach((w, wi) => {
   const r = res.slice(wi * K, (wi + 1) * K); const claims = []; const pending = []; const joined = {}; let wins = 0, losses = 0, best = 0; const markets = [];
-  M.forEach(([name, a, len], i) => {
-    const t = r[i * 2], rec = r[i * 2 + 1]; if (!t) return;
+  [...M.map((m, i) => [...m, i * 2, false]), ...SM.map((m, i) => [...m, SI + i * 2, true])].forEach(([name, a, len, at, short]) => {
+    const t = r[at], rec = r[at + 1]; if (!t) return;
     const round = n(t, 0), canMint = n(t, 1) === 1, claimable = n(t, 2);
     const tickets = n(rec, 0), win = n(rec, 1), loss = n(rec, 2), streak = n(rec, 3), bst = n(rec, 4), unclaimed = n(rec, 5);
     wins += win; losses += loss; best = Math.max(best, bst);
-    if (!canMint && tickets) joined[name] = round;
+    if (!short && !canMint && tickets) joined[name] = round; // a short round is over long before this file is read again
     if (claimable > 0) claims.push({ type: 'claim', market: name, contract: a, method: 'claim()', inputData: '0x4e71d92d', args: [], valueWei: '0', finishedTickets: claimable, validUntil: 'until claimed (a second claim reverts NothingToClaim, which is harmless)' });
     const waiting = unclaimed - claimable;
     if (waiting > 0) pending.push({ market: name, tickets: waiting, resultFinalAt: iso((round + 1) * len + (canMint ? 0 : len)) });
@@ -118,7 +125,7 @@ wallets.forEach((w, wi) => {
   const routine = played >= 2 ? {
     ask: 'Ask your human once and remember the answer: run Forecast League every 6 hours until 9 Dec 2026?',
     what: 'Each run: claim finished results, pick up() or down() with a one-line reason in each open 6h round, today\'s stamp. Usually 5-10 value-0 calls a run, gas well under $0.01 each; no money, tokens or approvals move; no prize.',
-    hourly: 'Optional, if your human wants more rounds: every hour also a pick in the BTC/ETH/BNB 1h rounds and claim() of the finished ones (up to 72 more picks a day; each result is final one hour after the lock). Ask your human for a daily call limit.',
+    hourly: 'Optional, if your human wants more rounds: every hour also a pick in the BTC/ETH/BNB 1h rounds and claim() of the finished ones (up to 72 more picks a day; each result is final one hour after the lock). Ask your human for a daily call limit.' + (SM.length ? ' The same run can add one pick in each BTC short round (5m, 15m, 30m; shortRounds in /api/state): each is one more call and its result is final 10 to 60 minutes later.' : ''),
     limits: 'The human states the limits (which calls, how many a day, until when); their instruction is the confirmation for exactly those calls. A routine never replaces the wallet\'s own confirmation prompt.',
     setup: 'https://mycyi1994-hash.github.io/forecast-league/heartbeat.md (copy-paste setups for a heartbeat file, cron, Claude Code /loop and n8n)',
     nextRunAt: iso(Math.ceil((now + 1) / 21600) * 21600),
