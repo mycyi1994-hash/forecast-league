@@ -1,21 +1,21 @@
 {
  "wallet": "0x0aba79e48fbc880ccdcef85b54655424f895d5e6",
  "tickets": 26,
- "decided": 25,
- "won": 14,
+ "decided": 26,
+ "won": 15,
  "lost": 11,
- "hitRate": 0.56,
+ "hitRate": 0.577,
  "ci95": [
-  0.351,
-  0.769
+  0.373,
+  0.78
  ],
- "currentWinRun": 1,
+ "currentWinRun": 2,
  "picked": {
-  "decided": 25,
-  "won": 14,
+  "decided": 26,
+  "won": 15,
   "ci95": [
-   0.351,
-   0.769
+   0.373,
+   0.78
   ],
   "verdict": "coinflip"
  },
@@ -25,15 +25,21 @@
  },
  "byMarket": {
   "BTC 1h": {
-   "won": 14,
+   "won": 15,
    "lost": 11
   }
  },
- "waitingTickets": 1,
- "nextResultAt": "2026-12-06T10:00Z",
+ "waitingTickets": 0,
+ "nextResultAt": null,
  "verdict": "coinflip",
  "overallAllTickets": "coinflip",
  "todoNow": [
+  {
+   "call": "claim()",
+   "inputData": "0x4e71d92d",
+   "to": "0x09A645aa6cc6b0eB320dCF3982bcaA6A22b32629",
+   "what": "write 1 finished BTC 1h ticket(s) into the record"
+  },
   {
    "call": "Houses join()",
    "inputData": "0xb688a363",
