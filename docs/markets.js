@@ -71,7 +71,7 @@
   ];
   // When each short market was created (unix seconds). Written by launch/short_rounds/verify.mjs --set-from from the
   // deployment record; empty before the deployment. A round that locked before its market existed is not shown.
-  const OPENED = {};
+  const OPENED = {"BTC 5m":1796544568,"BTC 15m":1796544602,"BTC 30m":1796544606,"ETH 5m":1796544610,"ETH 15m":1796544614,"ETH 30m":1796544618,"BNB 5m":1796544622,"BNB 15m":1796544627,"BNB 30m":1796544631,"DOGE 5m":1796544635,"DOGE 15m":1796544639,"DOGE 30m":1796544643,"DOGE 1h":1796544647,"CAKE 5m":1796544650,"CAKE 15m":1796544654,"CAKE 30m":1796544659,"CAKE 1h":1796544663,"SOL 5m":1796544667,"SOL 15m":1796544671,"SOL 30m":1796544675,"SOL 1h":1796544679,"XRP 5m":1796544682,"XRP 15m":1796544686,"XRP 30m":1796544690,"XRP 1h":1796544694,"ADA 5m":1796544699,"ADA 15m":1796544702,"ADA 30m":1796544706,"ADA 1h":1796544710,"LINK 5m":1796544714,"LINK 15m":1796544717,"LINK 30m":1796544721,"LINK 1h":1796544725,"DOT 5m":1796544729,"DOT 15m":1796544732,"DOT 30m":1796544736,"DOT 1h":1796544740};
   const ASSETS = [...new Set(TABLE.map((r) => r[0]))];
   const FRAMES = ['5m', '15m', '30m', '1h'];
   const SEL = { now: '0x0f28c97d', latest: '0xfeaf968c', roundData: '0x9a6fc8f5', supply: '0x18160ddd', minted: '0xc31ef0f6', ticket: '0xc129ff32', resultOf: '0xcdd20022', settle: '0x61a6287f', todo: '0x624f6da5', pickOf: '0xc53b35c8', balanceOf: '0x70a08231', up: '0xd5a49e01', down: '0xd8337928', claim: '0x4e71d92d' };

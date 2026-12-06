@@ -57,6 +57,7 @@ all on BNB Chain mainnet (chain id 56), built from the source in `src/`:
 | Finals Pass | `0x9Df6ba1868d2C149FdA5FE67491f67C07C31e6B5` | `src/FinalsPass.sol` |
 
 <!-- short-rounds:begin (written by launch/short_rounds/lists.mjs from what answers on chain) -->
+Also in scope: the 37 short-round markets built from `src/ShortRounds.sol` (rounds of 5, 15, 30 and 60 minutes), listed under "Short-round markets" in [README.md](README.md#short-round-markets-37). Same rules as the other markets; in addition: a round is void when the feed had no update within the market's `MAX_LAG` before the lock time or the result time.
 <!-- short-rounds:end -->
 
 In scope, for example: changing or forging a settled result; settling from anything other than

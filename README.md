@@ -156,6 +156,23 @@ npx -y github:mycyi1994-hash/forecast-league#mcp-dist
 | Finals Pass | `0x9Df6ba1868d2C149FdA5FE67491f67C07C31e6B5` |
 
 <!-- short-rounds:begin (written by launch/short_rounds/lists.mjs from what answers on chain) -->
+### Short-round markets (37)
+
+Up/down rounds of 5, 15, 30 and 60 minutes on ten assets (BTC, ETH, BNB, DOGE, CAKE, SOL, XRP, ADA, LINK, DOT), one contract per market, all built from [`src/ShortRounds.sol`](src/ShortRounds.sol): the hourly contract with the round length, the oldest feed price it accepts and the market's label fixed at deployment. Like the 19 contracts above they have no owner, no admin function and nothing payable; every one is an exact match on Sourcify. They are in addition to the 19. BTC, ETH and BNB use their existing hourly contract for the 60-minute round.
+Live list with rounds and tickets: [api/short.json](https://mycyi1994-hash.github.io/forecast-league/api/short.json). Deployment data and scripts: [launch/short_rounds/](launch/short_rounds/).
+
+| Asset | 5 min | 15 min | 30 min | 60 min |
+|---|---|---|---|---|
+| BTC | `0x5694aAd8D13cb647691E51e135E80F93Db7c389f` | `0x35c66A705e3a6028D51bb52C93F3C37c1aC66bEF` | `0x91c4D15D822e13091607e81ca30d223FAA582DE3` | `0x09A645aa6cc6b0eB320dCF3982bcaA6A22b32629` (Rounds BTC/USD, 1h, above) |
+| ETH | `0x1458f205DF93BeE0ABd8538Fe336e966644b01f5` | `0x2063A4001ED889E42382Df341269AE37764dC34c` | `0x242dFEDb5c60a9253B6589D51174Dfb7f831Bf4b` | `0x8b998abA2BeeebF7ceBf565bC53BC575693c07a4` (Rounds ETH/USD, 1h, above) |
+| BNB | `0x5Fd872159AE2Adb8ab21a875b6316944B9d19862` | `0xF8f085082fad67eC8D41091E6cB4e653059bfC6f` | `0xfee951682A63E177266c64e3014B2745A4c783D5` | `0x66613fD9a2c70d4cB56D920bDd0D56bA95BD2736` (Rounds BNB/USD, 1h, above) |
+| DOGE | `0x6BB9Fa30a1453E0B4762180217EAE30b7d1c23B5` | `0x0BB0056FA02905B6180442B19336B7cf7A493507` | `0x1A8915Bc28A1D037123670128108504d24177675` | `0x42fc86857d58c2dFA25Cc799d775042583F6016D` |
+| CAKE | `0x6dacA36802B386503aEC59aBc9b52d2262eEf92A` | `0xEf939A83cB0048130643Ee35C8D4294b5Df22ffB` | `0x55678aAd3a126f994580911DAb4d814510bD6961` | `0xB242aaEC144F4052f3bBa24d723565eB57ce08Ef` |
+| SOL | `0x928a867D46f2535Fc6A999118E0ba35d933De193` | `0x91A77DE579F9CDAC446a455E7D21177416aa5E8F` | `0x4c2A0b1d3E72f593e6408FAAECee79A214eCD8f6` | `0xF432d66175cDe5503bCA743652975D66C7ae8972` |
+| XRP | `0x417887183e83800f44Bf4Dc766d755B69047D0d7` | `0x84254510F4948874B987b0E4035995e83b895BA2` | `0x94d22CdD3229D7C9de1992c5846fA171950F286D` | `0xc97adb71bEBA9183d8E8Cd8652254Eaee67e82cd` |
+| ADA | `0x56a5Ed211cC0D98207CDb27CB3653d129EB7e579` | `0x45De29a4F35dC0852157316c5aDEa361F4494570` | `0x7EFa1d60482D5c1E931F8db714B1F4a41220e7B6` | `0xB59D85f847fe4771FFA15f8eb4701627617dFa89` |
+| LINK | `0xaE2dd94982D4a9685D964B932E9002075112095B` | `0x2ba01D3EE4043515C9C76a0aC31b915d22636641` | `0x8209A96E9fE0EEdB285EeDe200153950AB3981b1` | `0x7FAbbbf255f4f56B9e89646F59476739191feA23` |
+| DOT | `0xaFC95802Bc20d55fe3e079f69C209AcE7990C670` | `0xfaE91b6594F85cD39a4A1Bc9a8dc715c60bF69A9` | `0xE0Dc20A705733dD12535a24B97Ae28748fC9D2b8` | `0x57C44Fa5fDFd401117D4C9EC71015168DD3dCa3C` |
 <!-- short-rounds:end -->
 
 - **Source.** In `src/`, the 6h markets are `Blitz.sol` and the 1h and 1d markets are `Rounds.sol`.

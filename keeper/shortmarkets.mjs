@@ -53,7 +53,7 @@ export const SHORT = [
 ];
 // The block of the first deployment: where the ticket ledger (keeper/shortpicks.mjs) starts reading mint logs. Set when
 // the markets are created; while it is null the ledger starts about three hours before its first run.
-export const SHORT_FROM = null;
+export const SHORT_FROM = 137728412;
 export const SHORT_ASSETS = [...new Set(SHORT.map((m) => m.asset))];
 export const SHORT_FRAMES = ['5m', '15m', '30m', '1h'];
 // Hourly markets of BTC, ETH and BNB (src/Rounds.sol, live since November 2026), for tables that show all four round lengths.
