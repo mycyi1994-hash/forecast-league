@@ -64,6 +64,7 @@ code{font:13px ui-monospace,Menlo,monospace;word-break:break-all}.warn{color:var
 <h2>What this page does not show</h2>
 <ul>
 <li>Claims, squad calls and the daily price forecast leave no token, so they are not counted. Real transaction counts are higher than the token counts here.</li>
+<li id="shortNote" hidden></li>
 <li>One person can own more than one Agent ID wallet only if they hold more than one Agent ID. This page cannot tell who is behind a wallet.</li>
 <li>Many of these wallets are run by software that takes any free, zero-value mint it finds. A mint is not proof that a person cared.</li>
 </ul>
@@ -85,6 +86,7 @@ code{font:13px ui-monospace,Menlo,monospace;word-break:break-all}.warn{color:var
   const g = document.querySelector('#groups tbody'); Object.keys(names).forEach((k) => { const r = d.groups[k]; row(g, [names[k], n(r.wallets), n(r.tokens), barCell(r.top15SharePct), n(r.mostByOneWallet)]); });
   const used = document.querySelector('#used tbody'); d.contractsUsed.forEach((r) => row(used, [r.range, n(r.wallets), barCell(r.walletsPct)]));
   const top = document.querySelector('#top tbody'); d.concentration.top10.forEach((r) => { const td = el('td'); const a = el('a', r.wallet.slice(0, 8) + '…' + r.wallet.slice(-6), { href: 'me.html?w=' + r.wallet }); td.appendChild(a); row(top, [td, n(r.tokens), r.contractsUsed]); });
+  if (d.shortRounds) { const li = document.getElementById('shortNote'); li.hidden = false; li.textContent = 'Not in these numbers: the short-round markets (rounds of 5, 15, 30 and 60 minutes). They have ' + n(d.shortRounds.tickets) + ' tickets from ' + n(d.shortRounds.wallets) + ' wallets in ' + n(d.shortRounds.markets) + ' markets. '; li.appendChild(el('a', 'api/short.json', { href: 'api/short.json' })); }
   const b = document.getElementById('builder'); b.appendChild(el('code', d.builderWallet.address)); b.appendChild(el('p', 'Tokens minted: ' + n(d.builderWallet.tokens) + ', in ' + d.builderWallet.contractsUsed + ' contracts. This is the only wallet the builder uses. It sends the first call to each new contract and is left out of every number above.'));
 })();
 </script>

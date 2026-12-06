@@ -4,7 +4,7 @@
 // Every Forecast League token is non-transferable, so a wallet's balance in a contract is the number
 // of mints it sent there. Claims and squad calls leave no token and are not counted here.
 // Output: docs/api/transparency.json (shown by docs/transparency.html).
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const L = createRequire(import.meta.url)('../docs/league.js');
 const RPCS = ['https://bsc-rpc.publicnode.com', 'https://bsc-dataseed.bnbchain.org'];
@@ -63,5 +63,10 @@ const out = {
   groups: { hourly: group('hourly'), sixHour: group('sixHour'), daily: group('daily'), card: group('card'), extras: group('extras') },
   byContract: C.map(([id, label, contract], k) => { const per = users.map((r) => r.per[k]).filter((v) => v > 0).sort((a, b) => b - a); return { id, label, contract, wallets: per.length, tokens: per.reduce((s, v) => s + v, 0), top15SharePct: share(per, 15) }; }),
 };
+// The short-round markets (5, 15, 30 and 60 minutes) are not among the 12 contracts read above; their totals come
+// from their own ledger (keeper/shortpicks.mjs) and are shown beside these numbers, not inside them.
+if (existsSync('docs/api/short.json')) {
+  try { const sr = JSON.parse(readFileSync('docs/api/short.json', 'utf8')); out.shortRounds = { markets: sr.totals.markets, tickets: sr.totals.tickets, wallets: sr.totals.wallets, note: 'Tickets of the short-round markets. They are not part of the numbers above; the builder wallet holds none of them.', detail: 'api/short.json' }; } catch {}
+}
 writeFileSync('docs/api/transparency.json', JSON.stringify(out, null, 1) + '\n');
 console.log(JSON.stringify({ ok: true, wallets: out.wallets, tokens: out.tokens, top10SharePct: out.concentration.top10SharePct, hourlyTop15SharePct: out.groups.hourly.top15SharePct, builderTokens: builder.tokens }));

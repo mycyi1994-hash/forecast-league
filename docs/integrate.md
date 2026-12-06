@@ -20,6 +20,9 @@ picked (see "Picked or assigned" below). Read it as participation plus a small f
 All 19 contracts: [README](https://github.com/mycyi1994-hash/forecast-league#deployed-contracts-bnb-chain-mainnet).
 The 7 markets share one interface.
 
+<!-- short-rounds:begin (written by launch/short_rounds/lists.mjs from what answers on chain) -->
+<!-- short-rounds:end -->
+
 ## View functions
 
 Selectors checked with `cast sig`.

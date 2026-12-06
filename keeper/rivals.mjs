@@ -10,6 +10,7 @@
 // Output: launch/rivals/latest.md, launch/rivals/latest.json, launch/rivals/history.json (one row per UTC day).
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { SHORT } from './shortmarkets.mjs';
 const L = createRequire(import.meta.url)('../docs/league.js');
 const RPCS = ['https://bsc-rpc.publicnode.com', 'https://bsc-dataseed.bnbchain.org', 'https://bsc-dataseed.binance.org'];
 const MC = '0xcA11bde05977b3631167028862bE2a173976CA11';
@@ -40,6 +41,7 @@ for (let off = 0; ; off += 150) {
   if (!d.has_more) break;
 }
 const ours = new Set(['0x79f55daa8a3cf2eb76ee40e26ff6e244a4cc1ed4', '0x2fadb6739a076b236fbd44e19f64ab158ccfba2c', '0x621b9fed6ff2f0fc73e26264a401f7d12644a0a1', '0xa782ac207fe33f6120d9c2ef9553a55c47cfbbe9', '0x09a645aa6cc6b0eb320dcf3982bcaa6a22b32629', '0x8b998aba2beeebf7cebf565bc53bc575693c07a4', '0x66613fd9a2c70d4cb56d920bdd0d56ba95bd2736', '0x9e521add6f67eee0fe5c0b8ef32cb4543f7af50e', '0x30b6b8c67ab2239185536ba3766e8cb05bfd18ae', '0x8433ad00601c57ce9f144b20a32ae478eee831ae', '0xf706aeb7e1b6a44139205df3043bf68ccf386918', '0x3e73bc0309c72ea69bd74cadec943668291ca6ed', '0xf467a5941f8dede54583754ac7448fb62ae0b9d4', '0x9df6ba1868d2c149fda5fe67491f67c07c31e6b5']);
+for (const m of SHORT) ours.add(m.contract.toLowerCase()); // the short-round markets (keeper/shortmarkets.mjs)
 const list = [...cand.values()].filter((p) => !ours.has(p.contract));
 // No ranking without the radar: a failed or empty read would otherwise record us as first. Nothing is written; the next run tries again.
 if (radarFailed || list.length === 0) { console.log(JSON.stringify({ ok: false, reason: radarFailed ? 'radar fetch failed' : 'radar returned no contracts', recorded: false })); process.exit(1); }

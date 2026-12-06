@@ -155,6 +155,9 @@ npx -y github:mycyi1994-hash/forecast-league#mcp-dist
 | Season Two Pass | `0x74f35B8315D76dEaEcb7034918325815458261A4` |
 | Finals Pass | `0x9Df6ba1868d2C149FdA5FE67491f67C07C31e6B5` |
 
+<!-- short-rounds:begin (written by launch/short_rounds/lists.mjs from what answers on chain) -->
+<!-- short-rounds:end -->
+
 - **Source.** In `src/`, the 6h markets are `Blitz.sol` and the 1h and 1d markets are `Rounds.sol`.
   All 19 deployed contracts are exact matches on Sourcify.
 - **Build.** solc 0.8.28, optimizer at 200 runs, EVM version paris ([foundry.toml](foundry.toml)).
