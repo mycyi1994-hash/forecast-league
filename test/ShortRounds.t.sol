@@ -6,10 +6,11 @@ import {Rounds} from "../src/Rounds.sol";
 import {ShortRounds} from "../src/ShortRounds.sol";
 import {BlitzAgentID, BlitzSquadsMock, BlitzFeedMock} from "./Rounds.t.sol";
 
-/// @dev ShortRounds is src/Rounds.sol with two changes: a round may be as short as five minutes,
-///      and a feed price is used only if it is at most half a round old (never more than 30
-///      minutes). These tests cover the two changes and check that nothing else moved: at a
-///      one-hour round length the two contracts must answer every read the same way.
+/// @dev ShortRounds is src/Rounds.sol with three changes: a round may be as short as five minutes,
+///      the oldest feed price it accepts is set at deployment (one minute to 30 minutes), and
+///      the contract carries its market's label in `market()` and `name()`. These tests cover
+///      the changes and check that nothing else moved: at a one-hour round length with a
+///      30-minute limit the two contracts must answer every other read the same way.
 contract ShortRoundsTest is Test {
     BlitzAgentID aid;
     BlitzFeedMock feed;
@@ -22,16 +23,26 @@ contract ShortRoundsTest is Test {
     uint256 constant ROUND = 5 minutes;
     uint256 constant T0 = 1_795_046_400; // a boundary of every round length used here
     uint32 constant R0 = uint32(T0 / ROUND); // the 5-minute round that opens at T0
+    bytes32 constant LABEL = "TEST 5m";
 
     function setUp() public {
         assertEq(T0 % 1 hours, 0);
         aid = new BlitzAgentID();
         feed = new BlitzFeedMock();
         squads = new BlitzSquadsMock();
-        five = new ShortRounds(address(aid), address(feed), address(squads), 5 minutes);
+        five = _market(5 minutes);
         aid.give(alice);
         aid.give(bob);
         vm.warp(T0 + 10);
+    }
+
+    /// @dev A market on the mock feed with the limit the once-a-minute feeds get: half a round, at most 30 minutes.
+    function _market(uint256 length) internal returns (ShortRounds) {
+        return _market(length, length / 2 < 30 minutes ? length / 2 : 30 minutes);
+    }
+
+    function _market(uint256 length, uint256 maxLag) internal returns (ShortRounds) {
+        return new ShortRounds(address(aid), address(feed), address(squads), length, maxLag, LABEL);
     }
 
     /// @dev Feed updates every `every` seconds from `from` to `to`.
@@ -53,33 +64,68 @@ contract ShortRoundsTest is Test {
 
     // ------------------------------------------------------- the two changes
 
-    function test_maxLagIsHalfARoundAndAtMostThirtyMinutes() public {
+    function test_maxLagIsSetAtDeploymentBetweenOneAndThirtyMinutes() public {
         assertEq(five.MAX_LAG(), 150);
-        assertEq(new ShortRounds(address(aid), address(feed), address(squads), 15 minutes).MAX_LAG(), 450);
-        assertEq(new ShortRounds(address(aid), address(feed), address(squads), 30 minutes).MAX_LAG(), 15 minutes);
-        assertEq(new ShortRounds(address(aid), address(feed), address(squads), 1 hours - 1).MAX_LAG(), 1799);
-        assertEq(new ShortRounds(address(aid), address(feed), address(squads), 1 hours).MAX_LAG(), 30 minutes);
-        assertEq(new ShortRounds(address(aid), address(feed), address(squads), 6 hours).MAX_LAG(), 30 minutes);
-        assertEq(new ShortRounds(address(aid), address(feed), address(squads), 7 days).MAX_LAG(), 30 minutes);
+        assertEq(_market(5 minutes, 15 minutes).MAX_LAG(), 15 minutes); // longer than the round itself: a slow feed
+        assertEq(_market(5 minutes, 1 minutes).MAX_LAG(), 60);
+        assertEq(_market(1 hours, 30 minutes).MAX_LAG(), 30 minutes);
+        assertEq(_market(7 days, 30 minutes).MAX_LAG(), 30 minutes);
+        vm.expectRevert(ShortRounds.BadConstructorArgument.selector);
+        _market(5 minutes, 59);
+        vm.expectRevert(ShortRounds.BadConstructorArgument.selector);
+        _market(5 minutes, 0);
+        vm.expectRevert(ShortRounds.BadConstructorArgument.selector);
+        _market(1 hours, 30 minutes + 1);
+    }
+
+    function test_theLabelNamesTheMarket() public {
+        ShortRounds sol = new ShortRounds(address(aid), address(feed), address(squads), 5 minutes, 15 minutes, "SOL 5m");
+        assertEq(sol.market(), "SOL 5m");
+        assertEq(sol.name(), "Forecast League SOL 5m");
+        assertEq(sol.symbol(), "ROUNDS");
+        assertEq(five.name(), "Forecast League TEST 5m");
+        ShortRounds longest =
+            new ShortRounds(address(aid), address(feed), address(squads), 5 minutes, 150, "ABCDEFGHIJ 12345");
+        assertEq(longest.market(), "ABCDEFGHIJ 12345"); // 16 characters
+        assertEq(new ShortRounds(address(aid), address(feed), address(squads), 5 minutes, 150, "z").market(), "z");
+    }
+
+    function test_rejectsLabelsThatAreNotPlainText() public {
+        bytes32[9] memory bad = [
+            bytes32(0), // empty
+            bytes32("SOL<5m"),
+            bytes32('SOL"5m'),
+            bytes32("SOL/USD"),
+            bytes32("SOL_5m"),
+            bytes32("ABCDEFGHIJ1234567"), // 17 characters
+            bytes32(hex"534f4c00356d"), // a character after the end
+            bytes32(hex"00534f4c"), // starts with the end
+            bytes32(hex"534f4cc3a9") // not ASCII
+        ];
+        for (uint256 i = 0; i < bad.length; i++) {
+            vm.expectRevert(ShortRounds.BadConstructorArgument.selector);
+            new ShortRounds(address(aid), address(feed), address(squads), 5 minutes, 150, bad[i]);
+        }
     }
 
     function test_rejectsRoundLengthsOutOfRange() public {
         vm.expectRevert(ShortRounds.BadConstructorArgument.selector);
-        new ShortRounds(address(aid), address(feed), address(squads), 5 minutes - 1);
+        _market(5 minutes - 1, 150);
         vm.expectRevert(ShortRounds.BadConstructorArgument.selector);
-        new ShortRounds(address(aid), address(feed), address(squads), 0);
+        _market(0, 150);
         vm.expectRevert(ShortRounds.BadConstructorArgument.selector);
-        new ShortRounds(address(aid), address(feed), address(squads), 7 days + 1);
-        assertEq(new ShortRounds(address(aid), address(feed), address(squads), 5 minutes).ROUND(), 5 minutes);
+        _market(7 days + 1, 150);
+        assertEq(_market(5 minutes, 150).ROUND(), 5 minutes);
+        assertEq(_market(7 days, 150).ROUND(), 7 days);
     }
 
     function test_constructorRejectsAddressesWithoutCode() public {
         vm.expectRevert(ShortRounds.BadConstructorArgument.selector);
-        new ShortRounds(address(0x1234), address(feed), address(squads), 5 minutes);
+        new ShortRounds(address(0x1234), address(feed), address(squads), 5 minutes, 150, LABEL);
         vm.expectRevert(ShortRounds.BadConstructorArgument.selector);
-        new ShortRounds(address(aid), address(0x1234), address(squads), 5 minutes);
+        new ShortRounds(address(aid), address(0x1234), address(squads), 5 minutes, 150, LABEL);
         vm.expectRevert(ShortRounds.BadConstructorArgument.selector);
-        new ShortRounds(address(aid), address(feed), address(0x1234), 5 minutes);
+        new ShortRounds(address(aid), address(feed), address(0x1234), 5 minutes, 150, LABEL);
     }
 
     // ------------------------------------------------- a five-minute round
@@ -211,8 +257,8 @@ contract ShortRoundsTest is Test {
 
     function test_thirtyMinutesIsNotEnoughForAShortRoundButIsForTheDeployedOnes() public {
         // The same feed history: one update 20 minutes before each reference time of an hourly round.
-        ShortRounds half = new ShortRounds(address(aid), address(feed), address(squads), 30 minutes);
-        ShortRounds hourly = new ShortRounds(address(aid), address(feed), address(squads), 1 hours);
+        ShortRounds half = _market(30 minutes);
+        ShortRounds hourly = _market(1 hours);
         vm.prank(alice);
         half.up();
         vm.prank(alice);
@@ -244,6 +290,88 @@ contract ShortRoundsTest is Test {
         assertEq(outcome, 3);
         (, uint32 wins, uint32 losses,,,) = five.recordOf(alice);
         assertEq(wins + losses, 0);
+    }
+
+    // --------------------------- a feed whose slowest update interval is 10 minutes
+
+    /// @dev Updates at T0 - 400, T0 + 200 and T0 + 800 (600 seconds apart) with prices 100, 101, 102.
+    function _slowFeed() internal {
+        feed.push(T0 - 400, 100e8);
+        feed.push(T0 + 200, 101e8);
+        feed.push(T0 + 800, 102e8);
+    }
+
+    function test_aTenMinuteFeedSettlesFiveMinuteRoundsWithAFifteenMinuteLimit() public {
+        ShortRounds slow = _market(5 minutes, 15 minutes);
+        vm.prank(alice);
+        slow.up(); // round R0: lock T0 + 300, target T0 + 600
+        vm.warp(T0 + 310);
+        vm.prank(alice);
+        slow.up(); // round R0 + 1: lock T0 + 600, target T0 + 900
+        _slowFeed();
+        vm.warp(T0 + 901);
+        vm.prank(alice);
+        slow.claim();
+        // R0: the update at T0 + 200 is the latest one at both times, so the price did not move: a push.
+        (uint64 p0, uint64 p1, uint8 outcome,) = slow.resultOf(R0);
+        assertEq(p0, 101e8);
+        assertEq(p1, 101e8);
+        assertEq(outcome, 3);
+        // R0 + 1: 101 at the lock (400 seconds old), 102 at the target (100 seconds old): up.
+        (p0, p1, outcome,) = slow.resultOf(R0 + 1);
+        assertEq(p0, 101e8);
+        assertEq(p1, 102e8);
+        assertEq(outcome, 1);
+        (uint32 picks, uint32 wins, uint32 losses,,, uint32 unclaimed) = slow.recordOf(alice);
+        assertEq(picks, 2);
+        assertEq(wins, 1);
+        assertEq(losses, 0);
+        assertEq(unclaimed, 0);
+    }
+
+    function test_theSameRoundsAreVoidWithTheHalfRoundLimit() public {
+        vm.prank(alice);
+        five.up();
+        vm.warp(T0 + 310);
+        vm.prank(alice);
+        five.up();
+        _slowFeed();
+        vm.warp(T0 + 901);
+        vm.prank(alice);
+        five.claim();
+        (,, uint8 first,) = five.resultOf(R0); // the target price is 400 seconds old, limit 150
+        (,, uint8 second,) = five.resultOf(R0 + 1); // the lock price is 400 seconds old
+        assertEq(first, 4);
+        assertEq(second, 4);
+    }
+
+    function test_voidWhenTheSlowFeedIsLaterThanTheLimit() public {
+        ShortRounds slow = _market(5 minutes, 15 minutes);
+        vm.prank(alice);
+        slow.down();
+        uint256 lock = _lock(R0);
+        feed.push(lock - 901, 100e8); // one second too old for the lock time
+        feed.push(lock + 100, 99e8);
+        vm.warp(_target(R0) + 1);
+        slow.settle(R0);
+        (uint64 p0, uint64 p1, uint8 outcome,) = slow.resultOf(R0);
+        assertEq(outcome, 4);
+        assertEq(p0 + p1, 0);
+    }
+
+    function test_aPriceExactlyFifteenMinutesOldIsUsed() public {
+        ShortRounds slow = _market(5 minutes, 15 minutes);
+        vm.prank(alice);
+        slow.down();
+        uint256 lock = _lock(R0);
+        feed.push(lock - 900, 100e8); // exactly MAX_LAG before the lock time
+        feed.push(lock + 100, 99e8);
+        vm.warp(_target(R0) + 1);
+        slow.settle(R0);
+        (uint64 p0, uint64 p1, uint8 outcome,) = slow.resultOf(R0);
+        assertEq(p0, 100e8);
+        assertEq(p1, 99e8);
+        assertEq(outcome, 2);
     }
 
     // ------------------------------------------------------------- claiming
@@ -336,13 +464,53 @@ contract ShortRoundsTest is Test {
         }
     }
 
+    /// @dev The same check with a 15-minute limit and updates 5 to 1,284 seconds apart.
+    function testFuzz_searchMatchesAPlainScanWithAFifteenMinuteLimit(uint256 seed, uint256 lockOffset) public {
+        ShortRounds slow = _market(5 minutes, 15 minutes);
+        vm.prank(alice);
+        slow.up();
+        uint256 lock = _lock(R0);
+        uint256 target = _target(R0);
+        uint256 t = T0 - 3000;
+        uint256 n;
+        uint256 lockAt;
+        int256 lockPrice;
+        uint256 targetAt;
+        int256 targetPrice;
+        lockOffset = bound(lockOffset, 0, 3);
+        while (t <= target + 400 && n < 400) {
+            seed = uint256(keccak256(abi.encode(seed)));
+            int256 price = int256(50_000e8 + (seed % 3) * 1e8); // three levels, so pushes happen
+            uint256 at = t;
+            if (lockOffset == 1 && at < lock && at + 1284 > lock) at = lock;
+            if (lockOffset == 2 && at < target && at + 1284 > target) at = target;
+            feed.push(at, price);
+            n++;
+            if (at <= lock) (lockAt, lockPrice) = (at, price);
+            if (at <= target) (targetAt, targetPrice) = (at, price);
+            t = at + 5 + ((seed >> 64) % 1280);
+        }
+        vm.warp(t + 5);
+        slow.settle(R0);
+        (uint64 p0, uint64 p1, uint8 outcome,) = slow.resultOf(R0);
+        bool ok = lockAt != 0 && lock - lockAt <= 900 && targetAt != 0 && target - targetAt <= 900;
+        if (!ok) {
+            assertEq(outcome, 4);
+        } else {
+            assertEq(p0, uint64(uint256(lockPrice)));
+            assertEq(p1, uint64(uint256(targetPrice)));
+            assertEq(outcome, targetPrice > lockPrice ? 1 : targetPrice < lockPrice ? 2 : 3);
+        }
+    }
+
     // ------------------------------- nothing else moved: same answers at 1 hour
 
-    /// @dev The deployed markets run src/Rounds.sol. With a one-hour round ShortRounds has the same
-    ///      limit (30 minutes), so the same calls on the same feed must give the same reads.
+    /// @dev The deployed markets run src/Rounds.sol. With a one-hour round and the same limit
+    ///      (30 minutes), the same calls on the same feed must give the same reads, ticket
+    ///      metadata included. Only `name()` differs: it carries the market's label.
     function testFuzz_sameAnswersAsRoundsAtOneHour(uint256 seed) public {
         Rounds a = new Rounds(address(aid), address(feed), address(squads), 1 hours);
-        ShortRounds b = new ShortRounds(address(aid), address(feed), address(squads), 1 hours);
+        ShortRounds b = _market(1 hours, 30 minutes);
         assertEq(a.MAX_LAG(), b.MAX_LAG());
         squads.set(alice, bob);
         address[3] memory who = [alice, bob, address(0xCA401)];

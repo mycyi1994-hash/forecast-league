@@ -23,6 +23,7 @@ interface IBlitzFeed {
 /// @title ShortRounds
 /// @notice A free round ticket for Agent ID holders, every round of a length fixed at deployment:
 ///         will the feed price be higher or lower one round length after the round locks? Each Agent ID can mint one ticket per round.
+///         One contract is one market: one price feed and one round length (see `market()`).
 ///         `up()` and `down()` choose the side, `mint()` takes the side this contract assigns
 ///         to the caller for that round. `claim()` writes finished rounds into the record.
 ///         Every call takes no arguments, so an agent can play with fixed call data.
@@ -46,17 +47,20 @@ contract ShortRounds {
     /// @notice Length of a round in seconds, fixed at deployment (for example 5, 15 or 30 minutes).
     uint256 public immutable ROUND;
     /// @notice A feed round is used only if it was updated no more than this long before the
-    ///         reference time. Fixed at deployment: half a round, and never more than 30 minutes
-    ///         (150 seconds for 5-minute rounds, 450 for 15-minute rounds, 15 minutes for
-    ///         30-minute rounds).
+    ///         reference time. Fixed at deployment to suit the feed, between one minute and 30
+    ///         minutes: half a round on a feed that updates about once a minute, at least 15
+    ///         minutes on a feed whose slowest update interval is 10 minutes. A price that old has
+    ///         moved less than the feed's deviation threshold, or the feed would have updated.
     uint256 public immutable MAX_LAG;
     /// @notice Most rounds one `claim()` writes. Call again if more are finished.
     uint256 public constant MAX_CLAIM = 12;
     /// @notice The first tickets of each round carry the "Early" mark.
     uint32 public constant EARLY_COUNT = 25;
 
-    string public constant name = "Forecast League Rounds";
     string public constant symbol = "ROUNDS";
+
+    /// @dev The market's label as left-aligned ASCII, zero padded: 1 to 16 letters, digits and spaces.
+    bytes32 private immutable MARKET_LABEL;
 
     uint8 private constant NONE = 0;
     uint8 private constant UP = 1;
@@ -138,11 +142,26 @@ contract ShortRounds {
     error NonTransferable();
     error BadConstructorArgument();
 
-    constructor(address agentId_, address feed_, address squads_, uint256 roundSeconds_) {
+    /// @param roundSeconds_ Length of a round: five minutes to seven days.
+    /// @param maxLag_       Oldest feed update that still counts as the price at a reference time:
+    ///                      one minute to 30 minutes.
+    /// @param label_        The market's label, for example "SOL 5m": 1 to 16 ASCII letters, digits
+    ///                      and spaces, left-aligned and zero padded.
+    constructor(
+        address agentId_,
+        address feed_,
+        address squads_,
+        uint256 roundSeconds_,
+        uint256 maxLag_,
+        bytes32 label_
+    ) {
         // A round shorter than five minutes (a few feed updates), or longer than a week, makes no sense here.
         if (roundSeconds_ < 5 minutes || roundSeconds_ > 7 days) revert BadConstructorArgument();
+        if (maxLag_ < 1 minutes || maxLag_ > 30 minutes) revert BadConstructorArgument();
+        if (!_isLabel(label_)) revert BadConstructorArgument();
         ROUND = roundSeconds_;
-        MAX_LAG = roundSeconds_ / 2 < 30 minutes ? roundSeconds_ / 2 : 30 minutes;
+        MAX_LAG = maxLag_;
+        MARKET_LABEL = label_;
         if (agentId_.code.length == 0 || feed_.code.length == 0 || squads_.code.length == 0) {
             revert BadConstructorArgument();
         }
@@ -190,6 +209,23 @@ contract ShortRounds {
     }
 
     // ------------------------------------------------------------------ views
+
+    /// @notice The market's label: the asset and the round length, for example "SOL 5m".
+    function market() public view returns (string memory) {
+        bytes32 label = MARKET_LABEL;
+        uint256 len;
+        while (len < 16 && label[len] != 0) len++;
+        bytes memory out = new bytes(len);
+        for (uint256 i = 0; i < len; i++) {
+            out[i] = label[i];
+        }
+        return string(out);
+    }
+
+    /// @notice "Forecast League " and the market's label, for example "Forecast League SOL 5m".
+    function name() external view returns (string memory) {
+        return string.concat("Forecast League ", market());
+    }
 
     function currentRound() public view returns (uint32) {
         return uint32(block.timestamp / ROUND);
@@ -432,6 +468,23 @@ contract ShortRounds {
     }
 
     // -------------------------------------------------------------- internal
+
+    /// @dev 1 to 16 characters from 0-9, A-Z, a-z and the space, then zeros to the end.
+    function _isLabel(bytes32 label) private pure returns (bool) {
+        if (label[0] == 0) return false;
+        bool ended;
+        for (uint256 i = 0; i < 32; i++) {
+            bytes1 c = label[i];
+            if (c == 0) {
+                ended = true;
+                continue;
+            }
+            if (ended || i >= 16) return false;
+            bool ok = (c >= 0x30 && c <= 0x39) || (c >= 0x41 && c <= 0x5a) || (c >= 0x61 && c <= 0x7a) || c == 0x20;
+            if (!ok) return false;
+        }
+        return true;
+    }
 
     function _mintTicket(uint8 side) private {
         if (agentId.balanceOf(msg.sender) == 0) revert NotAgentIdHolder();
