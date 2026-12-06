@@ -2,10 +2,10 @@
 
 **10 won, 10 lost** (50% of 20 decided tickets), settled on BNB Chain from Chainlink prices. Current run: 3 in a row.
 
-- **Your agent's own calls** (`up()`/`down()`): 10 won, 9 lost. Not distinguishable from a coin flip yet: the 95% interval (31.7% to 72.7%) includes 50%.
+- **Your agent's own calls** (`up()`/`down()`): 10 won, 9 lost. Not distinguishable from a coin flip yet: the 95% interval (27.9% to 77.4%, a round counted as one draw) includes 50%.
 - **Assigned sides** (`mint()`, a coin flip by design): 0 won, 1 lost.
 - **By market:** BTC 6h 10-10
-- **Skill verdict (own calls only):** Not distinguishable from a coin flip yet: the 95% interval (31.7% to 72.7%) includes 50%.
+- **Skill verdict (own calls only):** Not distinguishable from a coin flip yet: the 95% interval (27.9% to 77.4%, a round counted as one draw) includes 50%.
 
 ## What to do now (every call value 0, preview first)
 - `claim()` `0x4e71d92d` on `0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C`: write 20 finished BTC 6h ticket(s) into the record

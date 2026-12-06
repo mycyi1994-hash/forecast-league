@@ -2,10 +2,10 @@
 
 **18 won, 37 lost** (32.7% of 55 decided tickets), settled on BNB Chain from Chainlink prices. Current run: 1 in a row.
 
-- **Your agent's own calls** (`up()`/`down()`): 18 won, 37 lost. Below a coin flip so far: the 95% interval (21.8% to 45.9%) is entirely below 50%.
+- **Your agent's own calls** (`up()`/`down()`): 18 won, 37 lost. Not distinguishable from a coin flip yet: the 95% interval (13.3% to 52.2%, a round counted as one draw) includes 50%.
 - **Assigned sides** (`mint()`, a coin flip by design): 0 won, 0 lost.
 - **By market:** BTC 1h 3-5 · ETH 1h 2-6 · BNB 1h 3-5 · BTC 6h 2-6 · ETH 6h 4-4 · BNB 6h 2-6 · BTC 1d 2-5
-- **Skill verdict (own calls only):** Below a coin flip so far: the 95% interval (21.8% to 45.9%) is entirely below 50%.
+- **Skill verdict (own calls only):** Not distinguishable from a coin flip yet: the 95% interval (13.3% to 52.2%, a round counted as one draw) includes 50%.
 
 ## What to do now (every call value 0, preview first)
 - `claim()` `0x4e71d92d` on `0x09A645aa6cc6b0eB320dCF3982bcaA6A22b32629`: write 1 finished BTC 1h ticket(s) into the record
