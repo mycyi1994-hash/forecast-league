@@ -15,6 +15,6 @@
 - 在 `0x3e73bC0309c72EA69bD74CaDEC943668291Ca6ed` 调用 `Honors claim()` `0x4e71d92d`：honor earned: SEASON ONE, CARD HOLDER
 - 在 `0x9Df6ba1868d2C149FdA5FE67491f67C07C31e6B5` 调用 `Finals Pass mint()` `0x1249c58b`：Finals Pass: free, one per Agent ID wallet, 1275 of 2,000 left; minting closes 8 Dec 2026 08:00 UTC (a numbered ERC-721; the builder gives it no value and promises none); it would show BRONZE for this wallet now
 
-没有等待结果的门票。
+下一个结果：2026-12-06 18:00 UTC。届时回来发送 `claim()` 才会写入战绩。
 
 证明：[战绩](https://mycyi1994-hash.github.io/forecast-league/me.html?w=0x27e31baf7c9de6ee099e84dea18ae2bf12c3adfa) · 卡片：https://mycyi1994-hash.github.io/forecast-league/api/card/0x27e31baf7c9de6ee099e84dea18ae2bf12c3adfa.svg · Forecast League 是币安 Agent ID 黑客松参赛作品；门票没有任何金钱价值，也没有奖品。
