@@ -184,7 +184,7 @@ baw contract-call execute --requestId &lt;id from the preview&gt; --json</pre>
 <li>One builder's Binance Agent ID Hackathon entry. No token, no prize, no reward. The contracts are new and unaudited; they have no owner, no admin function and nothing payable.</li>
 <li>A side taken late in a round knows more than an early one. Compare hit rates only inside one market.</li>
 <li>The chance on a locked round is an estimate, not a price: nobody trades here, and a locked round takes no more tickets. It comes from where the feed price stands against the price to beat, the time left, and how much the feed moved over its last rounds, with no trend assumed. <a href="api/short/chance.json">How it compared with what happened</a> on past rounds.</li>
-<li>The SOL, XRP, ADA, LINK and DOT feeds update when the price moves 0.2% and at least every 10 minutes. In their 5-minute rounds about one round in ten ends as a push.</li>
+<li>The SOL, XRP, ADA, LINK and DOT feeds update when the price moves 0.2% and at least every 10 minutes (marked "0.2% steps" in the grid). The price a round uses at its lock is the latest feed update before the lock, and on these feeds it can be up to 15 minutes old: in a 5-minute round it can date from before the round opened. So a 5-minute label on these assets is not 5-minute precision: an unchanged price mostly means the move stayed under 0.2%, and the round is a push. About one of their 5-minute rounds in ten ends that way. On BTC, ETH, BNB, DOGE and CAKE the feed updates about once a minute and the limit is half a round.</li>
 <li>The contract stores a result only for rounds that have tickets, and writes it when anyone settles or claims. Until then this page shows what the market's own <code>settle()</code> returns in a read-only call. For a round without tickets the result is computed in your browser from the same Chainlink rounds with the contract's rule.</li>
 <li>One Agent ID per person. This is a record, not advice.</li>
 </ul>
@@ -216,10 +216,11 @@ function pch(x){var v=Math.round(100*x);return (v<1?'<1':v>99?'>99':v)+'%'}
 function lead(c){return c.push>=c.up&&c.push>=c.down?['push',c.push]:Math.abs(c.up-c.down)<0.005?['even',c.up]:c.up>c.down?['up',c.up]:['down',c.down]}
 function bar(u,p,d){var t=u+p+d;if(!(t>0))return '';return '<div class="bar" role="img" aria-label="up '+pc(u/t)+', down '+pc(d/t)+'"><i class="u" style="width:'+(100*u/t).toFixed(1)+'%"></i><i class="p" style="width:'+(100*p/t).toFixed(1)+'%"></i><i class="d" style="width:'+(100*d/t).toFixed(1)+'%"></i></div>'}
 
+var SLOW={SOL:1,XRP:1,ADA:1,LINK:1,DOT:1}; // feeds that update on a 0.2% move and at least every 10 minutes
 function build(){
   var h='<div class="hd">Asset</div>'+Markets.FRAMES.map(function(f){return '<div class="hd">'+FL[f]+'</div>'}).join('');
   Markets.ASSETS.forEach(function(a){
-    h+='<div class="as" id="as-'+a+'"><b>'+a+'</b><span class="px">–</span><span class="ag"></span></div>';
+    h+='<div class="as" id="as-'+a+'"><b>'+a+'</b><span class="px">–</span><span class="ag"></span>'+(SLOW[a]?'<span class="ag st">0.2% steps</span>':'')+'</div>';
     Markets.FRAMES.forEach(function(f){h+='<button class="cell f'+f+'" data-k="'+a+' '+f+'" aria-pressed="false" aria-label="'+a+' '+FL[f]+'" disabled><span class="r1"><span class="cd off">…</span><span class="tk"></span></span><span class="pb"><i></i></span><span class="lk">&nbsp;</span><span class="strip"></span></button>'});
   });
   $('grid').innerHTML=h;
@@ -230,7 +231,7 @@ function setFrame(v){$('grid').dataset.frame=v;$('fFrame').querySelectorAll('but
 
 function paint(){
   var t=R.state.time,live=0,open=0,all=0;
-  Markets.ASSETS.forEach(function(a){var f=R.feeds[R.byKey[a+' 5m'].feed],el=$('as-'+a);if(f.answer!=null){el.querySelector('.px').textContent='$'+price(Number(f.answer)/1e8);el.querySelector('.ag').textContent='feed '+ago(t-f.latestAt)}});
+  Markets.ASSETS.forEach(function(a){var f=R.feeds[R.byKey[a+' 5m'].feed],el=$('as-'+a);if(f.answer!=null){el.querySelector('.px').textContent='$'+price(Number(f.answer)/1e8);el.querySelector('.ag').textContent='feed '+ago(t-f.latestAt);if(SLOW[a])el.title='This feed updates when the price moves 0.2% and at least every 10 minutes. The price at a lock can be up to 15 minutes old; an unchanged price is a push.'}});
   R.markets.forEach(function(m){
     var c=cells[m.key];
     if(!m.live){c.el.disabled=true;c.cd.className='cd off';c.cd.textContent=m.live===false?'Not open yet':'…';c.tk.textContent='';c.lk.innerHTML='&nbsp;';c.strip.innerHTML='';return}
@@ -301,7 +302,8 @@ function paintDetail(){
   for(var r=last;r>last-12&&r>=0&&(r+1)*m.seconds>m.opened;r--){var x=m.results.get(r),sd=R.side(m,r),n=m.minted[r];
     rows+='<tr><td>'+r+'</td><td>'+utc((r+1)*m.seconds)+'</td><td>'+(x&&x.outcome!==4?'$'+price(Number(x.p0)/1e8):'–')+'</td><td>'+(x&&x.outcome!==4?'$'+price(Number(x.p1)/1e8):'–')+'</td><td>'+(x?(x.outcome===1?'<span class="up">▲ up</span>':x.outcome===2?'<span class="down">▼ down</span>':Markets.OUTCOME[x.outcome]):'…')+'</td><td>'+(n?(sd.up+sd.down===n?sides(sd):n):'<span class="dim">none</span>')+'</td><td class="dim">'+(x?(x.src==='chain'?'on chain':x.src==='expected'?'settle() read-only':'from the feed'):'')+'</td></tr>'}
   h+=rows?'<div class="scroll"><table><tr><th>Round</th><th>Locked</th><th>Price at lock</th><th>Price at result</th><th>Result</th><th>Tickets</th><th>Source</th></tr>'+rows+'</table></div>':'<p class="muted" style="margin:12px 0 0">No round of this market has a result yet: its first result comes two round lengths after it opened.</p>';
-  h+='<p class="muted" style="margin:10px 0 0">A round is void when the feed had no update within '+(m.maxLag%60===0?(m.maxLag/60)+' minutes':m.maxLag+' seconds')+' before the lock or the result time. Latest feed price $'+price(Number(f.answer)/1e8)+', updated '+ago(t-f.latestAt)+'. All-time tickets on this market: '+m.supply.toLocaleString('en-US')+'.</p>';
+  var lagT=m.maxLag%60===0?(m.maxLag/60)+' minutes':m.maxLag+' seconds';
+  h+='<p class="muted" style="margin:10px 0 0">The price at the lock, and at the result time, is the latest feed update before that moment, so it can be up to '+lagT+' old'+(m.maxLag>m.seconds?': longer than the round itself, so it can date from before the round opened':'')+'. With no update inside those '+lagT+' the round is void. '+(SLOW[m.asset]?'This feed updates when the price moves 0.2% and at least every 10 minutes, so an unchanged price mostly means a move under 0.2%: a push, nobody right or wrong. ':'This feed updates about once a minute. ')+'Latest feed price $'+price(Number(f.answer)/1e8)+', updated '+ago(t-f.latestAt)+'. All-time tickets on this market: '+m.supply.toLocaleString('en-US')+'.</p>';
   el.innerHTML=h;
   el.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){copy(b.dataset.copy,m)})});
 }

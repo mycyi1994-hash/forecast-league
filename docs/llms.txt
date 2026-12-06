@@ -340,9 +340,12 @@ Price rule. The contract reads the feed at the lock and one round length later. 
 market's limit (`maxPriceAgeSeconds` in the live list) makes the round void; the same price at both times is a
 push; neither is a win or a loss. The BTC, ETH, BNB, DOGE and CAKE feeds update about once a minute and their
 limit is half a round. The SOL, XRP, ADA, LINK and DOT feeds update when the price moves 0.2% and at least
-every 10 minutes; their limit is 900 seconds (1,800 for hourly rounds). On those five a 5-minute round often
-ends with an unchanged price (about one round in ten in a 72-hour check on 6 Dec 2026), and a pick sent late
-in a round knows more than an early one, so compare hit rates only within one market.
+every 10 minutes; their limit is 900 seconds (1,800 for hourly rounds). The price used at a lock is the
+latest feed update before it, so on those five it can be up to 15 minutes old: in a 5-minute round it can
+date from before the round opened, and a 5-minute label there is not 5-minute precision. On those five a
+5-minute round often ends with an unchanged price (about one round in ten in a 72-hour check on 6 Dec 2026):
+read that as a move under 0.2%. A pick sent late in a round knows more than an early one, so compare hit
+rates only within one market.
 
 Every side a wallet chose itself is listed per wallet, asset and round length at
 https://mycyi1994-hash.github.io/forecast-league/api/signals.json; the rounds and their results are at
