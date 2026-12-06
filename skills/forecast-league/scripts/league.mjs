@@ -697,6 +697,10 @@ async function buildAll(args) {
     }
     if (inScope && len !== PERIOD['1d']) { const open = (round + 1) * len; if (!nextOpen || open < nextOpen) nextOpen = open; }
   }
+  // Finished tickets of the short BTC rounds are claimed here too; taking them is its own command (`short`).
+  let shortHeld = []; try { shortHeld = (await shortState(address)).filter((m) => m.record.tickets > 0); } catch {}
+  for (const m of shortHeld) { wins += m.record.wins; losses += m.record.losses; held += m.record.tickets; bestEver = Math.max(bestEver, m.record.bestStreak); }
+  claims.push(...shortClaims(shortHeld));
   const progress = {}; const unlocked = [];
   try { const b = await call(EXTRAS.badges, '0x624f6da5' + w); const tier = Number(slot(b, 3));
     if (slot(b, 2) === 1n) { extras.push(one(EXTRAS.badges, '0x4e71d92d', `claim(): badge tier ${tier}`)); unlocked.push(`Badge tier ${tier} (1 call)`); }
@@ -813,6 +817,78 @@ async function cmdAll(args) {
 
 
 
+// ---------------------------------------------------------------- short BTC rounds (5, 15 and 30 minutes)
+// The same contract as the hourly rounds with a shorter round (src/ShortRounds.sol). A new round opens every few
+// minutes, so nothing here comes from a file: the command reads the chain when you ask and prints what is open, what
+// is finished and the calls. A market that is not on chain is left out.
+const SHORT_MARKETS = [
+  ['BTC 5m', '0xE3Cabfa57aaFBFE8f498bDe098b90e0AD80540a3', 300], ['BTC 15m', '0x83603e6AcA4872042087CB40134778c146a04E58', 900],
+  ['BTC 30m', '0x4C0483B45fe7d0e588D85b40354691B846D261e3', 1800],
+];
+const hhmmss = (t) => new Date(t * 1000).toISOString().slice(11, 19) + ' UTC';
+/** State of every short market that exists, for one address. */
+async function shortState(address) {
+  const w = addressWord(address);
+  const out = [];
+  for (const [name, market, len] of SHORT_MARKETS) {
+    let cur; try { cur = await call(market, '0x8a19c8bc'); } catch { continue; } // currentRound()
+    if (!cur || cur.length < 66) continue; // no contract at this address: not listed
+    let t; let r; try { [t, r] = await Promise.all([call(market, '0x624f6da5' + w), call(market, '0xc06ac6a3' + w)]); } catch { continue; }
+    const round = Number(slot(t, 0));
+    out.push({
+      market: name, contract: market, roundSeconds: len, round, canMint: slot(t, 1) === 1n, claimable: Number(slot(t, 2)), secondsToLock: Number(slot(t, 3)),
+      ticketsThisRound: Number(slot(t, 4)), lockAt: (round + 1) * len, resultAt: (round + 2) * len,
+      record: { tickets: Number(slot(r, 0)), wins: Number(slot(r, 1)), losses: Number(slot(r, 2)), streak: Number(slot(r, 3)), bestStreak: Number(slot(r, 4)), unclaimed: Number(slot(r, 5)) },
+    });
+  }
+  return out;
+}
+/** claim() calls for finished short-round tickets (12 rounds per call). */
+const shortClaims = (state) => state.filter((m) => m.claimable > 0).map((m) => ({ to: m.contract, value: '0', inputData: '0x4e71d92d',
+  what: `claim(): ${m.claimable} finished ${m.market} ticket(s) into your record${m.claimable > 12 ? ' (12 per call: send it again for the rest)' : ''}` }));
+async function cmdShort(args) {
+  const address = args.address === true ? undefined : args.address;
+  if (!address) fail('Give --address <your wallet>.');
+  const side = parseSide(args);
+  const state = await shortState(address);
+  if (!state.length) { console.log(JSON.stringify({ ok: true, binanceChainId: String(CONFIG.chainId), markets: [], picks: [], calls: [], note: 'No short-round market is on chain. The 6h, 1h and 1d rounds are in `all`.' }, null, 2)); return; }
+  let price; try { price = slot(await call(CONFIG.feeds.btc, SEL.latestRoundData), 1); } catch {}
+  const picks = [];
+  for (const m of state) {
+    // Under a minute to the lock a transaction may be mined in the next round instead: still a valid ticket, in that round.
+    if (!m.canMint) continue;
+    const mins = m.roundSeconds / 60;
+    const one = (inputData, what) => ({ to: m.contract, value: '0', inputData, what });
+    picks.push({
+      market: m.market, contract: m.contract, round: m.round,
+      question: `Will BTC/USD be higher at ${hhmmss(m.resultAt)} than at the lock, ${hhmmss(m.lockAt)}?`,
+      lockAt: new Date(m.lockAt * 1000).toISOString().replace('.000', ''), resultAt: new Date(m.resultAt * 1000).toISOString().replace('.000', ''),
+      context: await pickContext(m.contract, m.round, m.roundSeconds, price, m.secondsToLock),
+      ask: PICK_ASK,
+      ifMinedLate: `If your transaction is mined after ${hhmmss(m.lockAt)}, the ticket is for the next ${mins}-minute round (lock and result ${mins} minutes later). Tell your human which round it landed in.`,
+      afterSending: `The result is final at ${hhmmss(m.resultAt)}. Send claim() 0x4e71d92d on ${m.contract} (value 0) after that; the ticket counts in the record only after that claim.`,
+      up: one(TICKET.up, `up(): ticket for "BTC higher ${mins} minutes after the lock"`), down: one(TICKET.down, 'down(): ticket for "BTC lower"'),
+      assigned: one(TICKET.assigned, ASSIGNED_WHAT),
+    });
+  }
+  if (side) { console.log(JSON.stringify(sideOnly(side, picks, args), null, 2)); return; }
+  const calls = shortClaims(state);
+  // A ticket of the round before this one is final at this round's lock; a ticket of this round one round later.
+  const nextResult = state.filter((m) => m.record.unclaimed > m.claimable).map((m) => (m.canMint || m.record.unclaimed - m.claimable > 1 ? m.lockAt : m.resultAt)).sort((a, b) => a - b)[0];
+  console.log(JSON.stringify({
+    ok: true, binanceChainId: String(CONFIG.chainId), address,
+    what: 'BTC up/down rounds that open every 5, 15 and 30 minutes. Free, value 0, one ticket per wallet per round; the price is Chainlink BTC/USD at the lock and one round later.',
+    howToPick: PICK_ASK,
+    picks,
+    // Send these with `baw contract-call preview` and `execute`, exactly as they are. Nothing to send if the list is empty.
+    calls,
+    next: nextResult ? { at: new Date(nextResult * 1000).toISOString().replace('.000', ''), why: 'the next result of a ticket you hold is final: claim it' } : undefined,
+    markets: state.map((m) => ({ ...m, lockAt: new Date(m.lockAt * 1000).toISOString().replace('.000', ''), resultAt: new Date(m.resultAt * 1000).toISOString().replace('.000', '') })),
+    limits: 'Ask your human how many short-round picks a day they want before a routine takes them: at one pick per round the three markets hold 288, 96 and 48 rounds a day.',
+    note: 'Every call sends value 0. No prize, no reward. Tickets here do not count toward a pass tier. Preview each call and act on your human\'s yes.',
+  }, null, 2));
+}
+
 // ---------------------------------------------------------------- Agent ID Mint Desk
 const DESK = SITE + '/desk/projects.json';
 async function rawCall(from, to, data) {
@@ -911,6 +987,7 @@ if (isMain) {
     else if (command === 'encode-squad') await cmdEncodeSquad(args);
     else if (command === 'blitz') await cmdBlitz(args);
     else if (command === 'all') await cmdAll(args);
+    else if (command === 'short') await cmdShort(args);
     else if (command === 'check') await cmdCheck(args);
     else if (command === 'daily') await cmdDaily(args);
     else if (command === 'status') await cmdStatus(args);
@@ -930,6 +1007,7 @@ if (isMain) {
           '  node league.mjs encode-score --address 0xYourAgenticWallet [--epoch <number>]',
           '  node league.mjs encode-squad --address 0xYourAgenticWallet (--create | --join <captain name>)',
           '  node league.mjs blitz --address 0xYourAgenticWallet [--side up|down [--market BTC] [--why "one line"]]',
+          '  node league.mjs short --address 0xYourAgenticWallet [--side up|down [--market 5m|15m|30m] [--why "one line"]]  (BTC rounds of 5, 15 and 30 minutes)',
           '  node league.mjs why --side up|down --why "one line"  (call data for a pick that carries its reason on chain)',
         ].join('\n'),
       );
