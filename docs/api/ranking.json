@@ -3,7 +3,7 @@
  "cutoffBlock": 137668523,
  "cutoffTime": "2026-12-06T00:40Z",
  "entries": 192,
- "method": "Public GitHub hackathon entries that name BNB Chain mainnet contracts (list built 21-22 Nov 2026 from GitHub search; 312 contracts). Every log those contracts emitted from the contest start to the cut-off block, read with eth_getLogs. Transactions = distinct transaction hashes with at least one such log. Minting wallets = distinct recipients of a Transfer from the zero address. The ERC-8004 and Agent ID registries and other shared infrastructure are left out. Re-run daily; anyone can repeat it.",
+ "method": "Public GitHub hackathon entries that name BNB Chain mainnet contracts (list built 21-22 Nov 2026 from GitHub search; 312 contracts). Every log those contracts emitted from the contest start to the cut-off block that the capture read with eth_getLogs (three windows were missed, for every entry alike: see limits). Transactions = distinct transaction hashes with at least one such log. Minting wallets = distinct recipients of a Transfer from the zero address. The ERC-8004 and Agent ID registries and other shared infrastructure are left out. Re-run daily; anyone can repeat it.",
  "topByTransactions": [
   {
    "rank": 1,
@@ -118,5 +118,5 @@
   "rankByMintingWallets": 2,
   "note": "Ranks use our numbers without the builder's own wallet (its settle, claim and ticket calls)."
  },
- "limits": "Entries without a public GitHub repository, or whose contracts are not named in it, are not in this list. A transaction that emits no log is not counted, for any entry."
+ "limits": "Entries without a public GitHub repository, or whose contracts are not named in it, are not in this list. A transaction that emits no log is not counted, for any entry. The capture missed three windows, for every entry alike: 24 Nov 14:37 to 17:06, 27 Nov 00:46 to 07:38 and 29 Nov 00:47 to 22:09 UTC (the public node serves logs only for the current 500,000-block segment, and until 30 Nov the capture ran once or twice a day). Counts are therefore lower bounds, and an entry that was busier than the others inside those windows is undercounted more. Our own usage file (api/quality.json) adds back the ticket mints of those windows from a separate hourly ledger; this ranking does not, so that every entry is counted the same way."
 }
