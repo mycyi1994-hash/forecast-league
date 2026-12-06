@@ -1,18 +1,18 @@
 {
  "name": "Forecast League signals by wallet",
- "updated": "2026-12-06T08:14:30Z",
+ "updated": "2026-12-06T08:19:11Z",
  "from": "2026-11-23T00:00:00Z",
- "ledgerScannedToBlock": 137729038,
- "ledgerUpdated": "2026-12-06T08:14:17Z",
- "method": "A signal is a ticket minted with up() or down(): the wallet chose the side itself. mint() takes the side the contract assigns and is counted as the control, not as a signal. Every signal from the round that opened at or after the start (Monday 23 November 2026, 00:00 UTC) to now is counted; results are the ticket status read from each market, settled from Chainlink. right and wrong are decided signals; noResult is a push or a void round; waiting is not finished or not settled yet. The builder wallet is left out. listed: true marks a wallet on the coordinated list (api/coordinated-wallets.json). leanPct is what a wallet's lean alone is worth: the hit rate it would expect with the same number of up and down picks placed blind on the rounds it played (in the totals, summed over wallets). hitPct minus leanPct is what its choice of round added or cost. upShareBeforeUp and upShareBeforeDown are the share of decided signals that said up in rounds that then went up, and in rounds that then went down.",
+ "ledgerScannedToBlock": 137729685,
+ "ledgerUpdated": "2026-12-06T08:19:02Z",
+ "method": "A signal is a ticket minted with up() or down(): the wallet chose the side itself. mint() takes the side the contract assigns and is counted as the control, not as a signal. Every signal from the round that opened at or after the start (Monday 23 November 2026, 00:00 UTC) to now is counted; results are the ticket status read from each market, settled from Chainlink. right and wrong are decided signals; noResult is a push or a void round; waiting is not finished or not settled yet. The builder wallet is left out. listed: true marks a wallet on the coordinated list (api/coordinated-wallets.json). leanPct is what a wallet's lean alone is worth: the hit rate it would expect with the same number of up and down picks placed blind on the rounds it played (in the totals, summed over wallets). hitPct minus leanPct is what its choice of round added or cost. upShareBeforeUp and upShareBeforeDown are the share of decided signals that said up in rounds that then went up, and in rounds that then went down. In the short rounds (5m, 15m, 30m, and 1h on assets other than BTC, ETH and BNB) a finished round that nobody has claimed or settled yet takes the result computed by running the market's own settle(round) in a read-only call (api/short.json); the chain writes the same result when anyone claims.",
  "totals": {
   "wallets": 58,
-  "signals": 3241,
-  "up": 1705,
+  "signals": 3243,
+  "up": 1707,
   "down": 1536,
   "right": 1427,
   "wrong": 1681,
-  "waiting": 133,
+  "waiting": 135,
   "noResult": 0,
   "hitPct": 45.9,
   "hit95": [
@@ -64,12 +64,12 @@
   },
   "listed": {
    "wallets": 36,
-   "signals": 2711,
-   "up": 1417,
+   "signals": 2713,
+   "up": 1419,
    "down": 1294,
    "right": 1196,
    "wrong": 1392,
-   "waiting": 123,
+   "waiting": 125,
    "noResult": 0,
    "hitPct": 46.2,
    "hit95": [
@@ -107,12 +107,12 @@
  },
  "byRoundLength": {
   "1h": {
-   "signals": 1997,
-   "up": 1026,
+   "signals": 1999,
+   "up": 1028,
    "down": 971,
    "right": 916,
    "wrong": 1045,
-   "waiting": 36,
+   "waiting": 38,
    "noResult": 0,
    "hitPct": 46.7
   },
@@ -139,12 +139,12 @@
  },
  "byAsset": {
   "BTC": {
-   "signals": 1237,
-   "up": 637,
+   "signals": 1239,
+   "up": 639,
    "down": 600,
    "right": 558,
    "wrong": 616,
-   "waiting": 63,
+   "waiting": 65,
    "noResult": 0,
    "hitPct": 47.5
   },
@@ -201,12 +201,12 @@
    "hitPct": 42.1
   },
   "BTC 1h": {
-   "signals": 697,
-   "up": 348,
+   "signals": 699,
+   "up": 350,
    "down": 349,
    "right": 344,
    "wrong": 341,
-   "waiting": 12,
+   "waiting": 14,
    "noResult": 0,
    "hitPct": 50.2
   },
@@ -1231,19 +1231,19 @@
   {
    "wallet": "0x61d5353152b2573786bf640e289a12e00c7c3df1",
    "listed": true,
-   "signals": 18,
-   "up": 9,
+   "signals": 19,
+   "up": 10,
    "down": 9,
    "right": 9,
    "wrong": 6,
-   "waiting": 3,
+   "waiting": 4,
    "noResult": 0,
    "hitPct": 60,
    "leanPct": 51.1,
    "days": 3,
    "byRoundLength": {
     "1h": {
-     "signals": 7,
+     "signals": 8,
      "right": 3,
      "wrong": 4
     },
@@ -1255,7 +1255,7 @@
    },
    "byAsset": {
     "BTC": {
-     "signals": 16,
+     "signals": 17,
      "right": 9,
      "wrong": 6
     },
@@ -1266,24 +1266,24 @@
     }
    },
    "first": "2026-12-04T00:00Z",
-   "last": "2026-12-06T06:00Z"
+   "last": "2026-12-06T08:00Z"
   },
   {
    "wallet": "0x86a49a9e391c5dc143d2d8b2e8bb77e8bb61ede9",
    "listed": true,
-   "signals": 18,
-   "up": 9,
+   "signals": 19,
+   "up": 10,
    "down": 9,
    "right": 9,
    "wrong": 6,
-   "waiting": 3,
+   "waiting": 4,
    "noResult": 0,
    "hitPct": 60,
    "leanPct": 51.1,
    "days": 3,
    "byRoundLength": {
     "1h": {
-     "signals": 7,
+     "signals": 8,
      "right": 3,
      "wrong": 4
     },
@@ -1295,7 +1295,7 @@
    },
    "byAsset": {
     "BTC": {
-     "signals": 16,
+     "signals": 17,
      "right": 9,
      "wrong": 6
     },
@@ -1306,7 +1306,7 @@
     }
    },
    "first": "2026-12-04T00:00Z",
-   "last": "2026-12-06T06:00Z"
+   "last": "2026-12-06T08:00Z"
   },
   {
    "wallet": "0xf637a9378d71b5e32bb94ffcfa4ad0cf5fb6bad5",
@@ -2658,5 +2658,6 @@
  ],
  "reading": "A hit rate with few decided signals says little: 30 decided signals give an interval of about plus or minus 18 points. Read hitPct next to leanPct: a wallet that always says down in a falling fortnight has a high hit rate and the same lean-alone rate. For the totals, read hit95Rounds and vsControl, which count a round and not a signal as one draw. This is a record, not advice.",
  "ledger": "https://mycyi1994-hash.github.io/forecast-league/api/picks/ledger.json",
+ "shortLedger": "https://mycyi1994-hash.github.io/forecast-league/api/short/ledger.json",
  "disclosure": "One builder's Binance Agent ID Hackathon entry. No token, no prize, no reward. Contracts are new and unaudited."
 }
