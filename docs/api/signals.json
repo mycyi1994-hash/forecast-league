@@ -1,10 +1,10 @@
 {
  "name": "Forecast League signals by wallet",
- "updated": "2026-12-06T04:41:04Z",
+ "updated": "2026-12-06T04:52:02Z",
  "from": "2026-11-23T00:00:00Z",
  "ledgerScannedToBlock": 137700575,
  "ledgerUpdated": "2026-12-06T04:40:42Z",
- "method": "A signal is a ticket minted with up() or down(): the wallet chose the side itself. mint() takes the side the contract assigns and is counted as the control, not as a signal. Every signal from the round that opened at or after the start (Monday 23 November 2026, 00:00 UTC) to now is counted; results are the ticket status read from each market, settled from Chainlink. right and wrong are decided signals; noResult is a push or a void round; waiting is not finished or not settled yet. The builder wallet is left out. listed: true marks a wallet on the coordinated list (api/coordinated-wallets.json).",
+ "method": "A signal is a ticket minted with up() or down(): the wallet chose the side itself. mint() takes the side the contract assigns and is counted as the control, not as a signal. Every signal from the round that opened at or after the start (Monday 23 November 2026, 00:00 UTC) to now is counted; results are the ticket status read from each market, settled from Chainlink. right and wrong are decided signals; noResult is a push or a void round; waiting is not finished or not settled yet. The builder wallet is left out. listed: true marks a wallet on the coordinated list (api/coordinated-wallets.json). leanPct is what a wallet's lean alone is worth: the hit rate it would expect with the same number of up and down picks placed blind on the rounds it played (in the totals, summed over wallets). hitPct minus leanPct is what its choice of round added or cost. upShareBeforeUp and upShareBeforeDown are the share of decided signals that said up in rounds that then went up, and in rounds that then went down.",
  "totals": {
   "wallets": 58,
   "signals": 3147,
@@ -19,6 +19,9 @@
    44.1,
    47.6
   ],
+  "leanPct": 48.4,
+  "upShareBeforeUp": 46.5,
+  "upShareBeforeDown": 54.6,
   "unlisted": {
    "wallets": 22,
    "signals": 530,
@@ -32,7 +35,10 @@
    "hit95": [
     39.8,
     48.3
-   ]
+   ],
+   "leanPct": 46.3,
+   "upShareBeforeUp": 46,
+   "upShareBeforeDown": 57.1
   },
   "listed": {
    "wallets": 36,
@@ -47,7 +53,10 @@
    "hit95": [
     44.3,
     48.2
-   ]
+   ],
+   "leanPct": 48.8,
+   "upShareBeforeUp": 46.6,
+   "upShareBeforeDown": 54.1
   }
  },
  "control": {
@@ -209,6 +218,7 @@
    "waiting": 8,
    "noResult": 0,
    "hitPct": 49.6,
+   "leanPct": 50.3,
    "days": 8,
    "byRoundLength": {
     "1h": {
@@ -258,6 +268,7 @@
    "waiting": 8,
    "noResult": 0,
    "hitPct": 49.3,
+   "leanPct": 50.5,
    "days": 8,
    "byRoundLength": {
     "1h": {
@@ -307,6 +318,7 @@
    "waiting": 8,
    "noResult": 0,
    "hitPct": 48.6,
+   "leanPct": 50.5,
    "days": 8,
    "byRoundLength": {
     "1h": {
@@ -356,6 +368,7 @@
    "waiting": 8,
    "noResult": 0,
    "hitPct": 48.4,
+   "leanPct": 51.9,
    "days": 8,
    "byRoundLength": {
     "1h": {
@@ -405,6 +418,7 @@
    "waiting": 8,
    "noResult": 0,
    "hitPct": 45.4,
+   "leanPct": 50.8,
    "days": 8,
    "byRoundLength": {
     "1h": {
@@ -454,6 +468,7 @@
    "waiting": 8,
    "noResult": 0,
    "hitPct": 45,
+   "leanPct": 50.7,
    "days": 8,
    "byRoundLength": {
     "1h": {
@@ -502,6 +517,7 @@
    "waiting": 8,
    "noResult": 0,
    "hitPct": 51.7,
+   "leanPct": 47.8,
    "days": 14,
    "byRoundLength": {
     "1h": {
@@ -551,6 +567,7 @@
    "waiting": 6,
    "noResult": 0,
    "hitPct": 54.2,
+   "leanPct": 52.3,
    "days": 14,
    "byRoundLength": {
     "6h": {
@@ -589,6 +606,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 45.3,
+   "leanPct": 51,
    "days": 5,
    "byRoundLength": {
     "1h": {
@@ -638,6 +656,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 46.9,
+   "leanPct": 49.7,
    "days": 4,
    "byRoundLength": {
     "1h": {
@@ -687,6 +706,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 46.7,
+   "leanPct": 50,
    "days": 3,
    "byRoundLength": {
     "1h": {
@@ -735,6 +755,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 73.3,
+   "leanPct": 73.3,
    "days": 5,
    "byRoundLength": {
     "6h": {
@@ -774,6 +795,7 @@
    "waiting": 8,
    "noResult": 0,
    "hitPct": 32.7,
+   "leanPct": 35.2,
    "days": 9,
    "byRoundLength": {
     "1h": {
@@ -823,6 +845,7 @@
    "waiting": 8,
    "noResult": 0,
    "hitPct": 32.7,
+   "leanPct": 35.2,
    "days": 9,
    "byRoundLength": {
     "1h": {
@@ -872,6 +895,7 @@
    "waiting": 8,
    "noResult": 0,
    "hitPct": 32.7,
+   "leanPct": 35.2,
    "days": 9,
    "byRoundLength": {
     "1h": {
@@ -921,6 +945,7 @@
    "waiting": 8,
    "noResult": 0,
    "hitPct": 32.7,
+   "leanPct": 35.2,
    "days": 9,
    "byRoundLength": {
     "1h": {
@@ -970,6 +995,7 @@
    "waiting": 8,
    "noResult": 0,
    "hitPct": 33.3,
+   "leanPct": 35.8,
    "days": 9,
    "byRoundLength": {
     "1h": {
@@ -1019,6 +1045,7 @@
    "waiting": 8,
    "noResult": 0,
    "hitPct": 33.3,
+   "leanPct": 35.8,
    "days": 9,
    "byRoundLength": {
     "1h": {
@@ -1068,6 +1095,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 56.7,
+   "leanPct": 54,
    "days": 3,
    "byRoundLength": {
     "6h": {
@@ -1106,6 +1134,7 @@
    "waiting": 1,
    "noResult": 0,
    "hitPct": 54.2,
+   "leanPct": 59.7,
    "days": 9,
    "byRoundLength": {
     "1h": {
@@ -1135,6 +1164,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 45.8,
+   "leanPct": 47.9,
    "days": 3,
    "byRoundLength": {
     "6h": {
@@ -1173,6 +1203,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 52.9,
+   "leanPct": 47.4,
    "days": 9,
    "byRoundLength": {
     "6h": {
@@ -1202,6 +1233,7 @@
    "waiting": 4,
    "noResult": 0,
    "hitPct": 58.3,
+   "leanPct": 55.6,
    "days": 3,
    "byRoundLength": {
     "1h": {
@@ -1241,6 +1273,7 @@
    "waiting": 4,
    "noResult": 0,
    "hitPct": 58.3,
+   "leanPct": 55.6,
    "days": 3,
    "byRoundLength": {
     "1h": {
@@ -1279,6 +1312,7 @@
    "waiting": 5,
    "noResult": 0,
    "hitPct": 17.1,
+   "leanPct": 17.1,
    "days": 10,
    "byRoundLength": {
     "6h": {
@@ -1323,6 +1357,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 57.1,
+   "leanPct": 57.1,
    "days": 1,
    "byRoundLength": {
     "1h": {
@@ -1372,6 +1407,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 25,
+   "leanPct": 50,
    "days": 2,
    "byRoundLength": {
     "6h": {
@@ -1410,6 +1446,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 33.3,
+   "leanPct": 28.4,
    "days": 1,
    "byRoundLength": {
     "1h": {
@@ -1449,6 +1486,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 42.9,
+   "leanPct": 42.9,
    "days": 1,
    "byRoundLength": {
     "1h": {
@@ -1497,6 +1535,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 28.6,
+   "leanPct": 44.9,
    "days": 1,
    "byRoundLength": {
     "1h": {
@@ -1545,6 +1584,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 66.7,
+   "leanPct": 44.4,
    "days": 1,
    "byRoundLength": {
     "6h": {
@@ -1583,6 +1623,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 66.7,
+   "leanPct": 66.7,
    "days": 1,
    "byRoundLength": {
     "6h": {
@@ -1621,6 +1662,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 66.7,
+   "leanPct": 66.7,
    "days": 1,
    "byRoundLength": {
     "6h": {
@@ -1659,6 +1701,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 33.3,
+   "leanPct": 55.6,
    "days": 1,
    "byRoundLength": {
     "6h": {
@@ -1698,6 +1741,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 50,
+   "leanPct": 50,
    "days": 2,
    "byRoundLength": {
     "1h": {
@@ -1732,6 +1776,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 50,
+   "leanPct": 50,
    "days": 2,
    "byRoundLength": {
     "1h": {
@@ -1766,6 +1811,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 50,
+   "leanPct": 50,
    "days": 2,
    "byRoundLength": {
     "1h": {
@@ -1800,6 +1846,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 50,
+   "leanPct": 50,
    "days": 2,
    "byRoundLength": {
     "1h": {
@@ -1834,6 +1881,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 50,
+   "leanPct": 50,
    "days": 2,
    "byRoundLength": {
     "1h": {
@@ -1868,6 +1916,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 50,
+   "leanPct": 50,
    "days": 2,
    "byRoundLength": {
     "1h": {
@@ -1902,6 +1951,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 50,
+   "leanPct": 50,
    "days": 2,
    "byRoundLength": {
     "1h": {
@@ -1936,6 +1986,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 50,
+   "leanPct": 50,
    "days": 2,
    "byRoundLength": {
     "1h": {
@@ -1970,6 +2021,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 50,
+   "leanPct": 50,
    "days": 2,
    "byRoundLength": {
     "1h": {
@@ -2004,6 +2056,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 50,
+   "leanPct": 50,
    "days": 2,
    "byRoundLength": {
     "1h": {
@@ -2038,6 +2091,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 50,
+   "leanPct": 50,
    "days": 2,
    "byRoundLength": {
     "1h": {
@@ -2072,6 +2126,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 50,
+   "leanPct": 50,
    "days": 2,
    "byRoundLength": {
     "1h": {
@@ -2106,6 +2161,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 50,
+   "leanPct": 50,
    "days": 2,
    "byRoundLength": {
     "1h": {
@@ -2140,6 +2196,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 50,
+   "leanPct": 50,
    "days": 2,
    "byRoundLength": {
     "1h": {
@@ -2173,6 +2230,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 100,
+   "leanPct": 100,
    "days": 1,
    "byRoundLength": {
     "6h": {
@@ -2201,6 +2259,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 100,
+   "leanPct": 100,
    "days": 1,
    "byRoundLength": {
     "6h": {
@@ -2229,6 +2288,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 0,
+   "leanPct": 21.9,
    "days": 2,
    "byRoundLength": {
     "1h": {
@@ -2277,6 +2337,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 0,
+   "leanPct": 21.9,
    "days": 2,
    "byRoundLength": {
     "1h": {
@@ -2325,6 +2386,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 0,
+   "leanPct": 21.9,
    "days": 2,
    "byRoundLength": {
     "1h": {
@@ -2373,6 +2435,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 0,
+   "leanPct": 21.9,
    "days": 2,
    "byRoundLength": {
     "1h": {
@@ -2421,6 +2484,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 0,
+   "leanPct": 21.9,
    "days": 2,
    "byRoundLength": {
     "1h": {
@@ -2469,6 +2533,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 0,
+   "leanPct": 0,
    "days": 1,
    "byRoundLength": {
     "6h": {
@@ -2507,6 +2572,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 0,
+   "leanPct": 0,
    "days": 1,
    "byRoundLength": {
     "1h": {
@@ -2535,6 +2601,7 @@
    "waiting": 0,
    "noResult": 0,
    "hitPct": 0,
+   "leanPct": 0,
    "days": 1,
    "byRoundLength": {
     "6h": {
@@ -2554,7 +2621,7 @@
    "last": "2026-12-05T00:00Z"
   }
  ],
- "reading": "A hit rate with few decided signals says little: 30 decided signals give an interval of about plus or minus 18 points. This is a record, not advice.",
+ "reading": "A hit rate with few decided signals says little: 30 decided signals give an interval of about plus or minus 18 points. Read hitPct next to leanPct: a wallet that always says down in a falling fortnight has a high hit rate and the same lean-alone rate. This is a record, not advice.",
  "ledger": "https://mycyi1994-hash.github.io/forecast-league/api/picks/ledger.json",
  "disclosure": "One builder's Binance Agent ID Hackathon entry. No token, no prize, no reward. Contracts are new and unaudited."
 }
