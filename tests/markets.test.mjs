@@ -55,6 +55,7 @@ const fakeFetch = async (_url, o) => {
   return { json: async () => ({ jsonrpc: '2.0', id: 1, result: answer(res) }) };
 };
 const rd = M.create({ rpcs: ['http://fake'], fetch: fakeFetch, now: () => NOW + 1 });
+for (const m of rd.markets) m.opened = 0; // the made-up chain has no opening times; the real ones (OPENED) would hide its early rounds
 await rd.readNow();
 assert.equal(rd.state.time, NOW); assert.equal(rd.markets.filter((m) => m.live).length, 40, 'all 40 markets answer');
 // the latest feed round at or before T, by brute force
