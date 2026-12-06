@@ -172,9 +172,13 @@
   "asOfBlock": 137668522,
   "checkedAt": "2026-12-06",
   "listedBefore": 60,
-  "groups": 22,
-  "walletsInGroups": 83,
+  "groups": 21,
+  "walletsInGroups": 81,
   "listedOnlyByThisTest": 80,
+  "keptFromEarlierRuns": 2,
+  "keptWhy": "Wallets an earlier run of this test listed that are in no group now, because their first session touches a capture window and is no longer compared. The list never removes a wallet.",
+  "notCompared": 14,
+  "notComparedWhy": "Wallets whose first session touches one of the three windows the log capture missed (24, 27 and 29 Nov 2026, api/quality.json captureGaps): only their ticket mints are known there, so their sequence cannot be compared.",
   "limits": "On a day with a few hundred arrivals two unrelated wallets can meet this rule by chance, and an operator who spaces wallets further apart or varies the order is not caught. Funding was not traced for these wallets; the builder's wallet has never sent BNB or a token to any address (api/builder-transactions.json). A listed wallet loses nothing: the list only decides which numbers the builder shows as conservative.",
   "list": [
    {
@@ -329,16 +333,6 @@
      "0x920e3280e31b7fa647c2b0dd5d65ad9a68411533"
     ],
     "firstSession": "Season Two Pass mint(), Early Pass mint()"
-   },
-   {
-    "day": "2026-11-25",
-    "firstBlock": 135585558,
-    "lastBlock": 135585580,
-    "wallets": [
-     "0x43c5973c95e085299872856d9d953f360da0a59c",
-     "0x1693dc02a00b57b43fd329e50d97d471ff2cda5c"
-    ],
-    "firstSession": "BTC 6h claim(), ETH 6h claim(), BNB 6h claim(), BTC 1h claim(), ETH 1h claim(), BNB 1h claim()"
    },
    {
     "day": "2026-11-26",

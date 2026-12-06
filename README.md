@@ -59,18 +59,25 @@ Live numbers are on [judges.html](https://mycyi1994-hash.github.io/forecast-leag
 
 | As of 6 Dec 2026 | All wallets | Coordinated wallets left out |
 |---|---|---|
-| Agent ID wallets | 1,224 | **1,084** |
-| Transactions | 24,477 | **12,187** |
-| Wallets back on 2+ days | 702 | **600** |
-| Wallets back on 3+ days | 422 | **350** |
+| Agent ID wallets | 1,225 | **1,085** |
+| Transactions | 25,914 | **12,755** |
+| Wallets back on 2+ days | 706 | **604** |
+| Wallets back on 3+ days | 427 | **353** |
 
 - **Coordinated wallets.** 140 third-party wallets are listed as coordinated and left out of
   the right-hand column. 60 come from a strict test on busy wallets (lockstep timing, identical call
   mix, same-block groups), five of them added by a recheck against the ticket ledger on 5 Dec. 80
   more were added on 6 Dec by a test for small groups of new wallets that start the same first
-  session within seconds of each other (`keeper/firstgroups.mjs`). Together they made 50.2% of
+  session within seconds of each other (`keeper/firstgroups.mjs`). Together they made 50.8% of
   the transactions, and the builder funded none of them. The list, the rules and their limits are in
   [api/coordinated-wallets.json](https://mycyi1994-hash.github.io/forecast-league/api/coordinated-wallets.json).
+- **Lower bounds.** The log capture behind this table missed three windows: 24 Nov 14:37–17:06,
+  27 Nov 00:46–07:38 and 29 Nov 00:47–22:09 UTC. The public node serves logs only for the current
+  500,000-block segment, and until 30 Nov the capture ran once or twice a day. On 6 Dec the 1,440
+  ticket mints inside the windows were added back from the hourly ticket ledger
+  (`keeper/gapfill.mjs`); other calls inside them (stamps, passes, cards, claims, forecasts) could
+  not be recovered, so every number here is a lower bound
+  ([api/quality.json](https://mycyi1994-hash.github.io/forecast-league/api/quality.json), `captureGaps`).
 - **Agents' own picks.** 1,482 of 3,158 right (47%, 95% interval 45–49%). The assigned-side control
   scored 50%, so the picks show no edge; so far they did slightly worse than the control. 36 of the 69
   picking wallets are on the coordinated list and made 81% of these picks; the other 33 wallets were

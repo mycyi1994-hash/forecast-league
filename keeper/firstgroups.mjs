@@ -15,11 +15,14 @@
 //   <dir> is the same extract keeper/quality.mjs reads. Without --write it only prints. With --write it adds the
 //   grouped wallets to docs/api/coordinated-wallets.json (it never removes one) and records the groups there.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { loadExtract } from './gapfill.mjs';
 const DIR = process.argv[2]; const WRITE = process.argv.includes('--write');
 if (!DIR) { console.error('usage: node keeper/firstgroups.mjs <dir> [--write]'); process.exit(1); }
 const WINDOW = 60, SESSION = 16000, MIN_CALLS = 2;
-const J = (f) => JSON.parse(readFileSync(`${DIR}/${f}`, 'utf8'));
-const L = J('fl.json'), X = J('fl_tx.json'), ts = J('ts.json');
+// The extract, with the ticket mints of three capture windows added from the hourly ticket ledger (keeper/gapfill.mjs).
+const { L, X, ts, gapfill } = loadExtract(DIR);
+// A first session that touches a capture window is known only by its ticket mints, so it is not compared.
+const inWindow = (b) => gapfill.windows.some((g) => b + SESSION > g.fromBlock && b <= g.toBlock);
 const BUILDER = '0x2a2f48145780639dbd91e748df157f35283165da';
 const tOf = (b) => { for (let i = 1; i < ts.length; i++) if (b <= ts[i][0]) { const [b0, t0] = ts[i - 1], [b1, t1] = ts[i]; return t0 + ((b - b0) * (t1 - t0)) / (b1 - b0); } return ts.at(-1)[1] + (b - ts.at(-1)[0]) * 0.75; };
 const day = (b) => new Date(tOf(b) * 1000).toISOString().slice(0, 10);
@@ -33,8 +36,9 @@ const FN = { '0x1249c58b': 'mint', '0xd5a49e01': 'up', '0xd8337928': 'down', '0x
 const txb = new Map(); for (const l of L) txb.set(l.h, l.b);
 const rows = [...txb].map(([h, b]) => [X[h], b]).filter(([x]) => x && x.f !== BUILDER).sort((a, b) => a[1] - b[1]);
 const by = new Map(); for (const [x, b] of rows) (by.get(x.f) || by.set(x.f, []).get(x.f)).push([b, (x.to || '').toLowerCase(), x.s]);
-const W = [];
+const W = []; let skipped = 0;
 for (const [w, t] of by) {
+  if (inWindow(t[0][0])) { skipped++; continue; }
   const first = t.filter((x) => x[0] - t[0][0] < SESSION);
   W.push({ w, block: t[0][0], calls: first.length, sig: first.map((x) => x[1] + x[2]).join('>'), text: first.map((x) => `${NAME[x[1]] || x[1]} ${FN[x[2]] || x[2]}()`).join(', ') });
 }
@@ -49,7 +53,7 @@ groups.sort((a, b) => a[0].block - b[0].block);
 const maxB = Math.max(...rows.map((r) => r[1]));
 const outGroups = groups.map((g) => ({ day: day(g[0].block), firstBlock: g[0].block, lastBlock: g.at(-1).block, wallets: g.map((o) => o.w), firstSession: g[0].text }));
 const inGroups = new Set(groups.flat().map((o) => o.w));
-console.log(`first-session groups: ${groups.length}, wallets ${inGroups.size} of ${W.length}, as of block ${maxB}`);
+console.log(`first-session groups: ${groups.length}, wallets ${inGroups.size} of ${W.length}, as of block ${maxB}; ${skipped} wallets not compared (first session touches a capture window)`);
 for (const g of outGroups) console.log(`  ${g.day} ${g.wallets.length} wallets, blocks ${g.firstBlock}-${g.lastBlock}: ${g.firstSession}`);
 if (!WRITE) process.exit(0);
 
@@ -59,14 +63,16 @@ const before = d.firstSessionGroups?.listedBefore ?? d.wallets.length; // the li
 const listed = new Set(d.wallets.map((a) => a.toLowerCase()));
 const add = [...inGroups].filter((a) => !listed.has(a)).sort();
 d.wallets = [...d.wallets, ...add];
-const base = new Set(d.wallets.slice(0, before).map((a) => a.toLowerCase()));
 d.checkedAt = new Date().toISOString().slice(0, 10);
 d.firstSessionGroups = {
   rule: `A wallet's first session is every call it sent within ${SESSION.toLocaleString('en-US')} blocks (about two hours) of its first call. Wallets are grouped when their first sessions have the same sequence of calls (same contracts, same functions, same order, ${MIN_CALLS} calls or more) and each starts within ${WINDOW} blocks (about 27 seconds) of the one before. Every wallet of a group is listed.`,
   why: 'The earlier tests looked at wallets with 20 or more transactions. A script that walks several wallets through the same two or three free mints passed under them; this test reads those.',
   script: 'keeper/firstgroups.mjs (reads the same transaction extract as keeper/quality.mjs)',
   asOfBlock: maxB, checkedAt: d.checkedAt, listedBefore: before,
-  groups: outGroups.length, walletsInGroups: inGroups.size, listedOnlyByThisTest: [...inGroups].filter((a) => !base.has(a)).length,
+  groups: outGroups.length, walletsInGroups: inGroups.size, listedOnlyByThisTest: d.wallets.length - before,
+  keptFromEarlierRuns: d.wallets.slice(before).filter((a) => !inGroups.has(a.toLowerCase())).length,
+  keptWhy: 'Wallets an earlier run of this test listed that are in no group now, because their first session touches a capture window and is no longer compared. The list never removes a wallet.',
+  notCompared: skipped, notComparedWhy: 'Wallets whose first session touches one of the three windows the log capture missed (24, 27 and 29 Nov 2026, api/quality.json captureGaps): only their ticket mints are known there, so their sequence cannot be compared.',
   limits: 'On a day with a few hundred arrivals two unrelated wallets can meet this rule by chance, and an operator who spaces wallets further apart or varies the order is not caught. Funding was not traced for these wallets; the builder\'s wallet has never sent BNB or a token to any address (api/builder-transactions.json). A listed wallet loses nothing: the list only decides which numbers the builder shows as conservative.',
   list: outGroups,
 };

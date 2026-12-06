@@ -5,10 +5,12 @@
 // Counts only senders other than the builder; groups wallets whose call times match within ~30 s on 80%+ of their calls
 // ("lockstep groups"), and reports the numbers with and without them.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { loadExtract } from './gapfill.mjs';
 const DIR = process.argv[2];
 if (!DIR) { console.error('usage: node keeper/quality.mjs <data dir>'); process.exit(1); }
 const J = (f) => JSON.parse(readFileSync(`${DIR}/${f}`, 'utf8'));
-const L = J('fl.json'), X = J('fl_tx.json'), ts = J('ts.json');
+// The extract, with the ticket mints of three capture windows added from the hourly ticket ledger (keeper/gapfill.mjs).
+const { L, X, ts, gapfill } = loadExtract(DIR);
 const BUILDER = '0x2a2f48145780639dbd91e748df157f35283165da';
 const tOf = (b) => { for (let i = 1; i < ts.length; i++) if (b <= ts[i][0]) { const [b0, t0] = ts[i - 1], [b1, t1] = ts[i]; return t0 + ((b - b0) * (t1 - t0)) / (b1 - b0); } return ts.at(-1)[1] + (b - ts.at(-1)[0]) * 0.75; };
 const day = (b) => new Date(tOf(b) * 1000).toISOString().slice(0, 10);
@@ -76,7 +78,8 @@ const out = {
   for (const r of out.byDay) { const v = itemsByDay.get(r.date); r.firstSessionItems = v ? Object.fromEntries(Object.entries(v.c).sort((a, b) => b[1] - a[1])) : {}; }
   { const from = '2026-11-28', c = {}; let n = 0; for (const [d, v] of itemsByDay) { if (d < from || d >= out.asOf.slice(0, 10)) continue; n += v.n; for (const [k, q] of Object.entries(v.c)) c[k] = (c[k] || 0) + q; }
     out.firstSessionItems = { from, to: lastFull.length ? lastFull.at(-1).date : null, newWallets: n, walletsThatSent: Object.fromEntries(Object.entries(c).sort((a, b) => b[1] - a[1])), note: 'New wallets (first call in the period, builder wallet left out) and how many of them sent each checklist item within about 2 hours of their first call. A wallet counts once per item.' }; }
-  out.byDayNote = 'UTC days; the last row is the day in progress at asOfBlock. Builder wallet left out.';
+  for (const r of out.byDay) if (gapfill.days.includes(r.date)) r.lowerBound = true;
+  out.byDayNote = 'UTC days; the last row is the day in progress at asOfBlock. Builder wallet left out. lowerBound: true marks a day with a capture window (captureGaps): its ticket mints are complete, its other calls are not.';
   out.weeks = [['Week 1', '2026-11-18', '2026-11-24'], ['Week 2', '2026-11-25', '2026-12-01'], ['Week 3', '2026-12-02', '2026-12-09']].map(([name, from, to]) => {
     const ds = out.byDay.filter((d) => d.date >= from && d.date <= to); if (!ds.length) return null;
     const ws = new Set(rows.filter(([, b]) => day(b) >= from && day(b) <= to).map(([x]) => x.f));
@@ -93,5 +96,7 @@ try {
   for (const [h, b] of ab) { const x = AX[h]; if (!x) continue; rawTx++; rawW.add(x.f); if (!(AID[x.f] > 0)) continue; (AW.get(x.f) || AW.set(x.f, []).get(x.f)).push(b); }
   const aw = [...AW.values()]; const dd = (v) => new Set(v.map(day)).size;
 } catch {}
+out.captureGaps = gapfill;
+out.method += ' The log capture missed three windows on 24, 27 and 29 Nov 2026 (captureGaps): ticket mints inside them are added from the hourly ticket ledger, other calls inside them are not, so the totals are lower bounds.';
 writeFileSync('docs/api/quality.json', JSON.stringify(out, null, 1) + '\n');
 console.log(out.reading);
