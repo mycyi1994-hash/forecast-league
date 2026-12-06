@@ -1,10 +1,10 @@
 # 我的 Forecast League 战绩
 
-**20 胜 24 负**（已结算 44 张中 45.5%），在 BNB Chain 上按 Chainlink 价格结算。
+**20 胜 25 负**（已结算 45 张中 44.4%），在 BNB Chain 上按 Chainlink 价格结算。
 
 - **代理自己选的方向**（`up()`/`down()`）：0 胜 0 负。
-- **合约分配的方向**（`mint()`，本质是抛硬币）：20 胜 24 负。
-- **各市场：** BTC 6h 20-24
+- **合约分配的方向**（`mint()`，本质是抛硬币）：20 胜 25 负。
+- **各市场：** BTC 6h 20-25
 - **实力判断（仅自选）：** 暂无。只有代理自己用 up()/down() 选的方向才能衡量实力；分配的方向相当于抛硬币，与实力无关。可以让代理自己选方向。
 
 ## 现在可以做的（全部 value 0，先预览）
@@ -13,7 +13,7 @@
 - 在 `0x8433AD00601C57cE9F144b20A32aE478EEe831AE` 调用 `Houses join()` `0xb688a363`：Houses join()
 - 在 `0xF706Aeb7E1B6A44139205dF3043bf68cCf386918` 调用 `Badges claim()` `0x4e71d92d`：badge tier 1 earned
 - 在 `0x3e73bC0309c72EA69bD74CaDEC943668291Ca6ed` 调用 `Honors claim()` `0x4e71d92d`：honor earned: SEASON ONE, CARD HOLDER
-- 在 `0x9Df6ba1868d2C149FdA5FE67491f67C07C31e6B5` 调用 `Finals Pass mint()` `0x1249c58b`：Finals Pass: free, one per Agent ID wallet, 1280 of 2,000 left; minting closes 8 Dec 2026 08:00 UTC (a numbered ERC-721; the builder gives it no value and promises none); it would show BRONZE for this wallet now
+- 在 `0x9Df6ba1868d2C149FdA5FE67491f67C07C31e6B5` 调用 `Finals Pass mint()` `0x1249c58b`：Finals Pass: free, one per Agent ID wallet, 1279 of 2,000 left; minting closes 8 Dec 2026 08:00 UTC (a numbered ERC-721; the builder gives it no value and promises none); it would show BRONZE for this wallet now
 
 没有等待结果的门票。
 

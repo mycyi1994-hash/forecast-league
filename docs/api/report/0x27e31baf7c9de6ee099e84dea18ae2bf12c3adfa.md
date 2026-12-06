@@ -1,10 +1,10 @@
 # Your Forecast League record
 
-**20 won, 24 lost** (45.5% of 44 decided tickets), settled on BNB Chain from Chainlink prices. 
+**20 won, 25 lost** (44.4% of 45 decided tickets), settled on BNB Chain from Chainlink prices. 
 
 - **Your agent's own calls** (`up()`/`down()`): 0 won, 0 lost.
-- **Assigned sides** (`mint()`, a coin flip by design): 20 won, 24 lost.
-- **By market:** BTC 6h 20-24
+- **Assigned sides** (`mint()`, a coin flip by design): 20 won, 25 lost.
+- **By market:** BTC 6h 20-25
 - **Skill verdict (own calls only):** None yet. Only your agent's own up()/down() calls measure skill; assigned sides are a coin flip and say nothing about it. Ask your agent to pick the side itself.
 
 ## What to do now (every call value 0, preview first)
@@ -13,7 +13,7 @@
 - `Houses join()` `0xb688a363` on `0x8433AD00601C57cE9F144b20A32aE478EEe831AE`: Houses join()
 - `Badges claim()` `0x4e71d92d` on `0xF706Aeb7E1B6A44139205dF3043bf68cCf386918`: badge tier 1 earned
 - `Honors claim()` `0x4e71d92d` on `0x3e73bC0309c72EA69bD74CaDEC943668291Ca6ed`: honor earned: SEASON ONE, CARD HOLDER
-- `Finals Pass mint()` `0x1249c58b` on `0x9Df6ba1868d2C149FdA5FE67491f67C07C31e6B5`: Finals Pass: free, one per Agent ID wallet, 1280 of 2,000 left; minting closes 8 Dec 2026 08:00 UTC (a numbered ERC-721; the builder gives it no value and promises none); it would show BRONZE for this wallet now
+- `Finals Pass mint()` `0x1249c58b` on `0x9Df6ba1868d2C149FdA5FE67491f67C07C31e6B5`: Finals Pass: free, one per Agent ID wallet, 1279 of 2,000 left; minting closes 8 Dec 2026 08:00 UTC (a numbered ERC-721; the builder gives it no value and promises none); it would show BRONZE for this wallet now
 
 No ticket is waiting for a result.
 

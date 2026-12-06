@@ -1,14 +1,14 @@
 {
  "name": "Forecast League picks",
- "updated": "2026-12-06T01:11:04Z",
+ "updated": "2026-12-06T01:29:59Z",
  "coveredFromBlock": 134590000,
- "scannedToBlock": 137672632,
- "method": "Each ticket is classified by the call that minted it: up() or down() is a side the caller chose, mint() is a side the contract assigned. A ticket minted through another contract counts as picked only if its side differs from the assigned one. The builder wallet is left out.",
+ "scannedToBlock": 137675157,
+ "method": "Each ticket is classified by the call that minted it: up() or down() is a side the caller chose, mint() is a side the contract assigned. A ticket minted through another contract counts as picked only if its side differs from the assigned one; so does a ticket whose mint the hourly scan never saw and that was added later from the contract by its missing id (unread in the ledger). The builder wallet is left out.",
  "totals": {
-  "tickets": 18142,
+  "tickets": 18157,
   "picked": 3234,
-  "assigned": 14908,
-  "unknown": 0,
+  "assigned": 14919,
+  "unknown": 4,
   "pickedSharePct": 17.8,
   "wallets": 507,
   "pickedWallets": 69,
@@ -18,51 +18,51 @@
  "perMarket": [
   {
    "market": "BTC 6h",
-   "tickets": 2516,
+   "tickets": 2519,
    "picked": 409,
-   "assigned": 2107,
-   "unknown": 0
+   "assigned": 2109,
+   "unknown": 1
   },
   {
    "market": "ETH 6h",
-   "tickets": 1422,
+   "tickets": 1423,
    "picked": 361,
-   "assigned": 1061,
+   "assigned": 1062,
    "unknown": 0
   },
   {
    "market": "BNB 6h",
-   "tickets": 1363,
+   "tickets": 1364,
    "picked": 361,
-   "assigned": 1002,
+   "assigned": 1003,
    "unknown": 0
   },
   {
    "market": "BTC 1h",
-   "tickets": 4066,
+   "tickets": 4069,
    "picked": 682,
-   "assigned": 3384,
-   "unknown": 0
+   "assigned": 3386,
+   "unknown": 1
   },
   {
    "market": "ETH 1h",
-   "tickets": 4238,
+   "tickets": 4241,
    "picked": 644,
-   "assigned": 3594,
-   "unknown": 0
+   "assigned": 3596,
+   "unknown": 1
   },
   {
    "market": "BNB 1h",
-   "tickets": 4036,
+   "tickets": 4039,
    "picked": 630,
-   "assigned": 3406,
-   "unknown": 0
+   "assigned": 3408,
+   "unknown": 1
   },
   {
    "market": "BTC 1d",
-   "tickets": 501,
+   "tickets": 502,
    "picked": 147,
-   "assigned": 354,
+   "assigned": 355,
    "unknown": 0
   }
  ],
