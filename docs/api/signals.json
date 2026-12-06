@@ -1,0 +1,1682 @@
+{
+ "name": "Forecast League signals by wallet",
+ "updated": "2026-12-06T02:02:17Z",
+ "from": "2026-11-23T00:00:00Z",
+ "ledgerScannedToBlock": 137675490,
+ "ledgerUpdated": "2026-12-06T01:32:29Z",
+ "method": "A signal is a ticket minted with up() or down(): the wallet chose the side itself. mint() takes the side the contract assigns and is counted as the control, not as a signal. Every signal from the round that opened at or after the start (Monday 23 November 2026, 00:00 UTC) to now is counted; results are the ticket status read from each market, settled from Chainlink. right and wrong are decided signals; noResult is a push or a void round; waiting is not finished or not settled yet. The builder wallet is left out. listed: true marks a wallet on the coordinated list (api/coordinated-wallets.json).",
+ "totals": {
+  "wallets": 58,
+  "signals": 3099,
+  "up": 1594,
+  "down": 1505,
+  "right": 1386,
+  "wrong": 1637,
+  "waiting": 76,
+  "noResult": 0,
+  "hitPct": 45.8,
+  "hit95": [
+   44.1,
+   47.6
+  ],
+  "unlisted": {
+   "wallets": 22,
+   "signals": 526,
+   "up": 284,
+   "down": 242,
+   "right": 227,
+   "wrong": 289,
+   "waiting": 10,
+   "noResult": 0,
+   "hitPct": 44,
+   "hit95": [
+    39.8,
+    48.3
+   ]
+  },
+  "listed": {
+   "wallets": 36,
+   "signals": 2573,
+   "up": 1310,
+   "down": 1263,
+   "right": 1159,
+   "wrong": 1348,
+   "waiting": 66,
+   "noResult": 0,
+   "hitPct": 46.2,
+   "hit95": [
+    44.3,
+    48.2
+   ]
+  }
+ },
+ "control": {
+  "what": "tickets minted with mint() in the same window: the side was assigned by the contract",
+  "tickets": 10236,
+  "right": 5043,
+  "wrong": 5061,
+  "hitPct": 49.9,
+  "hit95": [
+   48.9,
+   50.9
+  ]
+ },
+ "byRoundLength": {
+  "1h": {
+   "signals": 1905,
+   "up": 960,
+   "down": 945,
+   "right": 875,
+   "wrong": 1006,
+   "waiting": 24,
+   "noResult": 0,
+   "hitPct": 46.5
+  },
+  "6h": {
+   "signals": 1050,
+   "up": 554,
+   "down": 496,
+   "right": 459,
+   "wrong": 560,
+   "waiting": 31,
+   "noResult": 0,
+   "hitPct": 45
+  },
+  "1d": {
+   "signals": 144,
+   "up": 80,
+   "down": 64,
+   "right": 52,
+   "wrong": 71,
+   "waiting": 21,
+   "noResult": 0,
+   "hitPct": 42.3
+  }
+ },
+ "byMarket": {
+  "BTC 6h": {
+   "signals": 374,
+   "up": 190,
+   "down": 184,
+   "right": 162,
+   "wrong": 201,
+   "waiting": 11,
+   "noResult": 0,
+   "hitPct": 44.6
+  },
+  "ETH 6h": {
+   "signals": 338,
+   "up": 185,
+   "down": 153,
+   "right": 158,
+   "wrong": 169,
+   "waiting": 11,
+   "noResult": 0,
+   "hitPct": 48.3
+  },
+  "BNB 6h": {
+   "signals": 338,
+   "up": 179,
+   "down": 159,
+   "right": 139,
+   "wrong": 190,
+   "waiting": 9,
+   "noResult": 0,
+   "hitPct": 42.2
+  },
+  "BTC 1h": {
+   "signals": 665,
+   "up": 326,
+   "down": 339,
+   "right": 326,
+   "wrong": 329,
+   "waiting": 10,
+   "noResult": 0,
+   "hitPct": 49.8
+  },
+  "ETH 1h": {
+   "signals": 627,
+   "up": 319,
+   "down": 308,
+   "right": 272,
+   "wrong": 348,
+   "waiting": 7,
+   "noResult": 0,
+   "hitPct": 43.9
+  },
+  "BNB 1h": {
+   "signals": 613,
+   "up": 315,
+   "down": 298,
+   "right": 277,
+   "wrong": 329,
+   "waiting": 7,
+   "noResult": 0,
+   "hitPct": 45.7
+  },
+  "BTC 1d": {
+   "signals": 144,
+   "up": 80,
+   "down": 64,
+   "right": 52,
+   "wrong": 71,
+   "waiting": 21,
+   "noResult": 0,
+   "hitPct": 42.3
+  }
+ },
+ "board": [
+  {
+   "wallet": "0xb8d8ee0b93a99b1ef6b289a9cc7f2995b7bd3028",
+   "listed": true,
+   "signals": 283,
+   "up": 132,
+   "down": 151,
+   "right": 140,
+   "wrong": 142,
+   "waiting": 1,
+   "noResult": 0,
+   "hitPct": 49.6,
+   "days": 7,
+   "byRoundLength": {
+    "1h": {
+     "signals": 216,
+     "right": 109,
+     "wrong": 107
+    },
+    "6h": {
+     "signals": 60,
+     "right": 27,
+     "wrong": 33
+    },
+    "1d": {
+     "signals": 7,
+     "right": 4,
+     "wrong": 2
+    }
+   },
+   "first": "2026-11-28T00:00Z",
+   "last": "2026-12-05T13:00Z"
+  },
+  {
+   "wallet": "0xa405e9883b0117926f17a220ed97f59782dfbf61",
+   "listed": true,
+   "signals": 283,
+   "up": 130,
+   "down": 153,
+   "right": 139,
+   "wrong": 143,
+   "waiting": 1,
+   "noResult": 0,
+   "hitPct": 49.3,
+   "days": 7,
+   "byRoundLength": {
+    "1h": {
+     "signals": 216,
+     "right": 106,
+     "wrong": 110
+    },
+    "6h": {
+     "signals": 60,
+     "right": 29,
+     "wrong": 31
+    },
+    "1d": {
+     "signals": 7,
+     "right": 4,
+     "wrong": 2
+    }
+   },
+   "first": "2026-11-28T00:00Z",
+   "last": "2026-12-05T13:00Z"
+  },
+  {
+   "wallet": "0xd775dbe90cf56503fd023d77c24a55a71972da81",
+   "listed": true,
+   "signals": 283,
+   "up": 127,
+   "down": 156,
+   "right": 137,
+   "wrong": 145,
+   "waiting": 1,
+   "noResult": 0,
+   "hitPct": 48.6,
+   "days": 7,
+   "byRoundLength": {
+    "1h": {
+     "signals": 216,
+     "right": 109,
+     "wrong": 107
+    },
+    "6h": {
+     "signals": 60,
+     "right": 24,
+     "wrong": 36
+    },
+    "1d": {
+     "signals": 7,
+     "right": 4,
+     "wrong": 2
+    }
+   },
+   "first": "2026-11-28T00:00Z",
+   "last": "2026-12-05T13:00Z"
+  },
+  {
+   "wallet": "0xd73c251afd2698fc26e130655f7f51b33068ebd3",
+   "listed": true,
+   "signals": 280,
+   "up": 98,
+   "down": 182,
+   "right": 135,
+   "wrong": 144,
+   "waiting": 1,
+   "noResult": 0,
+   "hitPct": 48.4,
+   "days": 7,
+   "byRoundLength": {
+    "1h": {
+     "signals": 213,
+     "right": 103,
+     "wrong": 110
+    },
+    "6h": {
+     "signals": 60,
+     "right": 27,
+     "wrong": 33
+    },
+    "1d": {
+     "signals": 7,
+     "right": 5,
+     "wrong": 1
+    }
+   },
+   "first": "2026-11-28T00:00Z",
+   "last": "2026-12-05T13:00Z"
+  },
+  {
+   "wallet": "0x36ef09d66722b884a2148c25281d2acbd964db3d",
+   "listed": true,
+   "signals": 283,
+   "up": 115,
+   "down": 168,
+   "right": 128,
+   "wrong": 154,
+   "waiting": 1,
+   "noResult": 0,
+   "hitPct": 45.4,
+   "days": 7,
+   "byRoundLength": {
+    "1h": {
+     "signals": 216,
+     "right": 97,
+     "wrong": 119
+    },
+    "6h": {
+     "signals": 60,
+     "right": 27,
+     "wrong": 33
+    },
+    "1d": {
+     "signals": 7,
+     "right": 4,
+     "wrong": 2
+    }
+   },
+   "first": "2026-11-28T00:00Z",
+   "last": "2026-12-05T13:00Z"
+  },
+  {
+   "wallet": "0x47d30d493820e4c08e2cef537351d147d6efe4d3",
+   "listed": true,
+   "signals": 283,
+   "up": 119,
+   "down": 164,
+   "right": 127,
+   "wrong": 155,
+   "waiting": 1,
+   "noResult": 0,
+   "hitPct": 45,
+   "days": 7,
+   "byRoundLength": {
+    "1h": {
+     "signals": 216,
+     "right": 94,
+     "wrong": 122
+    },
+    "6h": {
+     "signals": 60,
+     "right": 29,
+     "wrong": 31
+    },
+    "1d": {
+     "signals": 7,
+     "right": 4,
+     "wrong": 2
+    }
+   },
+   "first": "2026-11-28T00:00Z",
+   "last": "2026-12-05T13:00Z"
+  },
+  {
+   "wallet": "0xddb1008aeb892e9cf8831fa901469a641cdbe114",
+   "signals": 182,
+   "up": 106,
+   "down": 76,
+   "right": 90,
+   "wrong": 84,
+   "waiting": 8,
+   "noResult": 0,
+   "hitPct": 51.7,
+   "days": 14,
+   "byRoundLength": {
+    "1h": {
+     "signals": 84,
+     "right": 46,
+     "wrong": 35
+    },
+    "6h": {
+     "signals": 84,
+     "right": 37,
+     "wrong": 44
+    },
+    "1d": {
+     "signals": 14,
+     "right": 7,
+     "wrong": 5
+    }
+   },
+   "first": "2026-11-23T00:00Z",
+   "last": "2026-12-06T00:00Z"
+  },
+  {
+   "wallet": "0x917a1da59348bb09b40ec1e77ba35b75efcf4210",
+   "listed": true,
+   "signals": 159,
+   "up": 59,
+   "down": 100,
+   "right": 83,
+   "wrong": 70,
+   "waiting": 6,
+   "noResult": 0,
+   "hitPct": 54.2,
+   "days": 14,
+   "byRoundLength": {
+    "6h": {
+     "signals": 159,
+     "right": 83,
+     "wrong": 70
+    }
+   },
+   "first": "2026-11-23T00:00Z",
+   "last": "2026-12-06T00:00Z"
+  },
+  {
+   "wallet": "0xd301d472f2e469a1aafa1af6f214e312f1858873",
+   "signals": 161,
+   "up": 73,
+   "down": 88,
+   "right": 73,
+   "wrong": 88,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 45.3,
+   "days": 5,
+   "byRoundLength": {
+    "1h": {
+     "signals": 114,
+     "right": 54,
+     "wrong": 60
+    },
+    "6h": {
+     "signals": 42,
+     "right": 18,
+     "wrong": 24
+    },
+    "1d": {
+     "signals": 5,
+     "right": 1,
+     "wrong": 4
+    }
+   },
+   "first": "2026-11-23T00:00Z",
+   "last": "2026-11-27T10:00Z"
+  },
+  {
+   "wallet": "0xf670642e639ec99d43f3321bd4bb79d92cda787e",
+   "listed": true,
+   "signals": 145,
+   "up": 85,
+   "down": 60,
+   "right": 68,
+   "wrong": 77,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 46.9,
+   "days": 4,
+   "byRoundLength": {
+    "1h": {
+     "signals": 111,
+     "right": 54,
+     "wrong": 57
+    },
+    "6h": {
+     "signals": 30,
+     "right": 12,
+     "wrong": 18
+    },
+    "1d": {
+     "signals": 4,
+     "right": 2,
+     "wrong": 2
+    }
+   },
+   "first": "2026-11-28T00:00Z",
+   "last": "2026-12-01T15:00Z"
+  },
+  {
+   "wallet": "0xa7fe6725aad663504e5b11387537dbdc889493db",
+   "listed": true,
+   "signals": 60,
+   "up": 30,
+   "down": 30,
+   "right": 28,
+   "wrong": 32,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 46.7,
+   "days": 3,
+   "byRoundLength": {
+    "1h": {
+     "signals": 42,
+     "right": 19,
+     "wrong": 23
+    },
+    "6h": {
+     "signals": 15,
+     "right": 7,
+     "wrong": 8
+    },
+    "1d": {
+     "signals": 3,
+     "right": 2,
+     "wrong": 1
+    }
+   },
+   "first": "2026-11-28T00:00Z",
+   "last": "2026-11-30T04:00Z"
+  },
+  {
+   "wallet": "0x1ec0855d1548bcd4901d3a17d1d8673831193c47",
+   "signals": 30,
+   "up": 0,
+   "down": 30,
+   "right": 22,
+   "wrong": 8,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 73.3,
+   "days": 5,
+   "byRoundLength": {
+    "6h": {
+     "signals": 30,
+     "right": 22,
+     "wrong": 8
+    }
+   },
+   "first": "2026-11-23T00:00Z",
+   "last": "2026-11-27T12:00Z"
+  },
+  {
+   "wallet": "0x1abe31222d55b592f867dab79be995f2562007cd",
+   "listed": true,
+   "signals": 63,
+   "up": 53,
+   "down": 10,
+   "right": 18,
+   "wrong": 37,
+   "waiting": 8,
+   "noResult": 0,
+   "hitPct": 32.7,
+   "days": 9,
+   "byRoundLength": {
+    "1h": {
+     "signals": 27,
+     "right": 8,
+     "wrong": 16
+    },
+    "6h": {
+     "signals": 27,
+     "right": 8,
+     "wrong": 16
+    },
+    "1d": {
+     "signals": 9,
+     "right": 2,
+     "wrong": 5
+    }
+   },
+   "first": "2026-11-28T00:00Z",
+   "last": "2026-12-06T00:00Z"
+  },
+  {
+   "wallet": "0x3d787e01200693f626cfda0202c3c5da0993e41d",
+   "listed": true,
+   "signals": 63,
+   "up": 53,
+   "down": 10,
+   "right": 18,
+   "wrong": 37,
+   "waiting": 8,
+   "noResult": 0,
+   "hitPct": 32.7,
+   "days": 9,
+   "byRoundLength": {
+    "1h": {
+     "signals": 27,
+     "right": 8,
+     "wrong": 16
+    },
+    "6h": {
+     "signals": 27,
+     "right": 8,
+     "wrong": 16
+    },
+    "1d": {
+     "signals": 9,
+     "right": 2,
+     "wrong": 5
+    }
+   },
+   "first": "2026-11-28T00:00Z",
+   "last": "2026-12-06T00:00Z"
+  },
+  {
+   "wallet": "0x5ef7b4255dfa3deb28d4daccbaa7111f1aec9f17",
+   "listed": true,
+   "signals": 63,
+   "up": 58,
+   "down": 5,
+   "right": 18,
+   "wrong": 37,
+   "waiting": 8,
+   "noResult": 0,
+   "hitPct": 32.7,
+   "days": 9,
+   "byRoundLength": {
+    "1h": {
+     "signals": 27,
+     "right": 8,
+     "wrong": 16
+    },
+    "6h": {
+     "signals": 27,
+     "right": 8,
+     "wrong": 16
+    },
+    "1d": {
+     "signals": 9,
+     "right": 2,
+     "wrong": 5
+    }
+   },
+   "first": "2026-11-28T00:00Z",
+   "last": "2026-12-06T00:00Z"
+  },
+  {
+   "wallet": "0xb8fb53ad3b65f12bfcca4e13018370c36eca603c",
+   "listed": true,
+   "signals": 63,
+   "up": 58,
+   "down": 5,
+   "right": 18,
+   "wrong": 37,
+   "waiting": 8,
+   "noResult": 0,
+   "hitPct": 32.7,
+   "days": 9,
+   "byRoundLength": {
+    "1h": {
+     "signals": 27,
+     "right": 8,
+     "wrong": 16
+    },
+    "6h": {
+     "signals": 27,
+     "right": 8,
+     "wrong": 16
+    },
+    "1d": {
+     "signals": 9,
+     "right": 2,
+     "wrong": 5
+    }
+   },
+   "first": "2026-11-28T00:00Z",
+   "last": "2026-12-06T00:00Z"
+  },
+  {
+   "wallet": "0x4e49e50e43917bf0404f7962192ff01ca1d16871",
+   "listed": true,
+   "signals": 62,
+   "up": 52,
+   "down": 10,
+   "right": 18,
+   "wrong": 36,
+   "waiting": 8,
+   "noResult": 0,
+   "hitPct": 33.3,
+   "days": 9,
+   "byRoundLength": {
+    "1h": {
+     "signals": 27,
+     "right": 8,
+     "wrong": 16
+    },
+    "6h": {
+     "signals": 26,
+     "right": 8,
+     "wrong": 15
+    },
+    "1d": {
+     "signals": 9,
+     "right": 2,
+     "wrong": 5
+    }
+   },
+   "first": "2026-11-28T00:00Z",
+   "last": "2026-12-06T00:00Z"
+  },
+  {
+   "wallet": "0x7aa88294c3fde9f6e6ed6c9e3760a51678291909",
+   "listed": true,
+   "signals": 62,
+   "up": 57,
+   "down": 5,
+   "right": 18,
+   "wrong": 36,
+   "waiting": 8,
+   "noResult": 0,
+   "hitPct": 33.3,
+   "days": 9,
+   "byRoundLength": {
+    "1h": {
+     "signals": 27,
+     "right": 8,
+     "wrong": 16
+    },
+    "6h": {
+     "signals": 26,
+     "right": 8,
+     "wrong": 15
+    },
+    "1d": {
+     "signals": 9,
+     "right": 2,
+     "wrong": 5
+    }
+   },
+   "first": "2026-11-28T00:00Z",
+   "last": "2026-12-06T00:00Z"
+  },
+  {
+   "wallet": "0x0c0b9afc9028392263dd9f3d3ef8c99bf54c11e7",
+   "listed": true,
+   "signals": 30,
+   "up": 13,
+   "down": 17,
+   "right": 17,
+   "wrong": 13,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 56.7,
+   "days": 3,
+   "byRoundLength": {
+    "6h": {
+     "signals": 30,
+     "right": 17,
+     "wrong": 13
+    }
+   },
+   "first": "2026-11-23T00:00Z",
+   "last": "2026-11-25T06:00Z"
+  },
+  {
+   "wallet": "0x0aba79e48fbc880ccdcef85b54655424f895d5e6",
+   "signals": 25,
+   "up": 9,
+   "down": 16,
+   "right": 13,
+   "wrong": 11,
+   "waiting": 1,
+   "noResult": 0,
+   "hitPct": 54.2,
+   "days": 9,
+   "byRoundLength": {
+    "1h": {
+     "signals": 25,
+     "right": 13,
+     "wrong": 11
+    }
+   },
+   "first": "2026-11-28T11:00Z",
+   "last": "2026-12-06T00:00Z"
+  },
+  {
+   "wallet": "0xe0df9272b76fa99cf6e3186cbad45d3e9026b937",
+   "listed": true,
+   "signals": 24,
+   "up": 13,
+   "down": 11,
+   "right": 11,
+   "wrong": 13,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 45.8,
+   "days": 3,
+   "byRoundLength": {
+    "6h": {
+     "signals": 24,
+     "right": 11,
+     "wrong": 13
+    }
+   },
+   "first": "2026-11-23T00:00Z",
+   "last": "2026-11-25T06:00Z"
+  },
+  {
+   "wallet": "0xf637a9378d71b5e32bb94ffcfa4ad0cf5fb6bad5",
+   "signals": 17,
+   "up": 11,
+   "down": 6,
+   "right": 9,
+   "wrong": 8,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 52.9,
+   "days": 9,
+   "byRoundLength": {
+    "6h": {
+     "signals": 17,
+     "right": 9,
+     "wrong": 8
+    }
+   },
+   "first": "2026-11-23T00:00Z",
+   "last": "2026-12-01T00:00Z"
+  },
+  {
+   "wallet": "0x61d5353152b2573786bf640e289a12e00c7c3df1",
+   "listed": true,
+   "signals": 15,
+   "up": 7,
+   "down": 8,
+   "right": 7,
+   "wrong": 5,
+   "waiting": 3,
+   "noResult": 0,
+   "hitPct": 58.3,
+   "days": 3,
+   "byRoundLength": {
+    "1h": {
+     "signals": 6,
+     "right": 1,
+     "wrong": 4
+    },
+    "6h": {
+     "signals": 9,
+     "right": 6,
+     "wrong": 1
+    }
+   },
+   "first": "2026-12-04T00:00Z",
+   "last": "2026-12-06T00:00Z"
+  },
+  {
+   "wallet": "0x86a49a9e391c5dc143d2d8b2e8bb77e8bb61ede9",
+   "listed": true,
+   "signals": 15,
+   "up": 7,
+   "down": 8,
+   "right": 7,
+   "wrong": 5,
+   "waiting": 3,
+   "noResult": 0,
+   "hitPct": 58.3,
+   "days": 3,
+   "byRoundLength": {
+    "1h": {
+     "signals": 6,
+     "right": 1,
+     "wrong": 4
+    },
+    "6h": {
+     "signals": 9,
+     "right": 6,
+     "wrong": 1
+    }
+   },
+   "first": "2026-12-04T00:00Z",
+   "last": "2026-12-06T00:00Z"
+  },
+  {
+   "wallet": "0xa20f7876332cb4eed3dd2b8401eca8ade1446b0d",
+   "signals": 36,
+   "up": 36,
+   "down": 0,
+   "right": 6,
+   "wrong": 29,
+   "waiting": 1,
+   "noResult": 0,
+   "hitPct": 17.1,
+   "days": 9,
+   "byRoundLength": {
+    "6h": {
+     "signals": 27,
+     "right": 4,
+     "wrong": 23
+    },
+    "1d": {
+     "signals": 9,
+     "right": 2,
+     "wrong": 6
+    }
+   },
+   "first": "2026-11-27T00:00Z",
+   "last": "2026-12-05T00:00Z"
+  },
+  {
+   "wallet": "0x43c5973c95e085299872856d9d953f360da0a59c",
+   "listed": true,
+   "signals": 7,
+   "up": 7,
+   "down": 0,
+   "right": 4,
+   "wrong": 3,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 57.1,
+   "days": 1,
+   "byRoundLength": {
+    "1h": {
+     "signals": 3,
+     "right": 3,
+     "wrong": 0
+    },
+    "6h": {
+     "signals": 3,
+     "right": 0,
+     "wrong": 3
+    },
+    "1d": {
+     "signals": 1,
+     "right": 1,
+     "wrong": 0
+    }
+   },
+   "first": "2026-11-24T00:00Z",
+   "last": "2026-11-24T16:00Z"
+  },
+  {
+   "wallet": "0x33f7a8de5a307413116054286ca4581611f02573",
+   "listed": true,
+   "signals": 12,
+   "up": 9,
+   "down": 3,
+   "right": 3,
+   "wrong": 9,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 25,
+   "days": 2,
+   "byRoundLength": {
+    "6h": {
+     "signals": 12,
+     "right": 3,
+     "wrong": 9
+    }
+   },
+   "first": "2026-11-23T00:00Z",
+   "last": "2026-11-25T06:00Z"
+  },
+  {
+   "wallet": "0xa33b900a3a41cbec96a6d3a53d2bea6985a07996",
+   "signals": 9,
+   "up": 2,
+   "down": 7,
+   "right": 3,
+   "wrong": 6,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 33.3,
+   "days": 1,
+   "byRoundLength": {
+    "1h": {
+     "signals": 9,
+     "right": 3,
+     "wrong": 6
+    }
+   },
+   "first": "2026-11-30T15:00Z",
+   "last": "2026-11-30T21:00Z"
+  },
+  {
+   "wallet": "0x1693dc02a00b57b43fd329e50d97d471ff2cda5c",
+   "listed": true,
+   "signals": 7,
+   "up": 0,
+   "down": 7,
+   "right": 3,
+   "wrong": 4,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 42.9,
+   "days": 1,
+   "byRoundLength": {
+    "1h": {
+     "signals": 3,
+     "right": 0,
+     "wrong": 3
+    },
+    "6h": {
+     "signals": 3,
+     "right": 3,
+     "wrong": 0
+    },
+    "1d": {
+     "signals": 1,
+     "right": 0,
+     "wrong": 1
+    }
+   },
+   "first": "2026-11-24T00:00Z",
+   "last": "2026-11-24T16:00Z"
+  },
+  {
+   "wallet": "0x1b61315fd8fe9c5b9aed6926c03ed8fb506d7790",
+   "signals": 7,
+   "up": 6,
+   "down": 1,
+   "right": 2,
+   "wrong": 5,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 28.6,
+   "days": 1,
+   "byRoundLength": {
+    "1h": {
+     "signals": 3,
+     "right": 1,
+     "wrong": 2
+    },
+    "6h": {
+     "signals": 3,
+     "right": 1,
+     "wrong": 2
+    },
+    "1d": {
+     "signals": 1,
+     "right": 0,
+     "wrong": 1
+    }
+   },
+   "first": "2026-11-26T00:00Z",
+   "last": "2026-11-26T12:00Z"
+  },
+  {
+   "wallet": "0x1181bbd8a8b2d3f0d6f9b998ceee0e0f1dd2a723",
+   "signals": 3,
+   "up": 1,
+   "down": 2,
+   "right": 2,
+   "wrong": 1,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 66.7,
+   "days": 1,
+   "byRoundLength": {
+    "6h": {
+     "signals": 3,
+     "right": 2,
+     "wrong": 1
+    }
+   },
+   "first": "2026-11-26T12:00Z",
+   "last": "2026-11-26T12:00Z"
+  },
+  {
+   "wallet": "0xba36d7b50867f6edd6952bd2dda505d99c577378",
+   "signals": 3,
+   "up": 2,
+   "down": 1,
+   "right": 2,
+   "wrong": 1,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 66.7,
+   "days": 1,
+   "byRoundLength": {
+    "6h": {
+     "signals": 3,
+     "right": 2,
+     "wrong": 1
+    }
+   },
+   "first": "2026-12-01T00:00Z",
+   "last": "2026-12-01T00:00Z"
+  },
+  {
+   "wallet": "0xc374536c1ccaa5296523c3100d1980f90bd13a72",
+   "signals": 3,
+   "up": 0,
+   "down": 3,
+   "right": 2,
+   "wrong": 1,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 66.7,
+   "days": 1,
+   "byRoundLength": {
+    "6h": {
+     "signals": 3,
+     "right": 2,
+     "wrong": 1
+    }
+   },
+   "first": "2026-12-04T18:00Z",
+   "last": "2026-12-04T18:00Z"
+  },
+  {
+   "wallet": "0xbc71ed4dfd637a004ad72289af72523dc1b36319",
+   "signals": 3,
+   "up": 1,
+   "down": 2,
+   "right": 1,
+   "wrong": 2,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 33.3,
+   "days": 1,
+   "byRoundLength": {
+    "6h": {
+     "signals": 3,
+     "right": 1,
+     "wrong": 2
+    }
+   },
+   "first": "2026-11-29T12:00Z",
+   "last": "2026-11-29T12:00Z"
+  },
+  {
+   "wallet": "0x0a20797e4b059ed4171f4aba49daf8ecea86e240",
+   "listed": true,
+   "signals": 2,
+   "up": 2,
+   "down": 0,
+   "right": 1,
+   "wrong": 1,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 50,
+   "days": 2,
+   "byRoundLength": {
+    "1h": {
+     "signals": 2,
+     "right": 1,
+     "wrong": 1
+    }
+   },
+   "first": "2026-11-29T14:00Z",
+   "last": "2026-11-30T04:00Z"
+  },
+  {
+   "wallet": "0x2d4f0cd7f4cb32e6813eb290d20455e15fc7b953",
+   "listed": true,
+   "signals": 2,
+   "up": 2,
+   "down": 0,
+   "right": 1,
+   "wrong": 1,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 50,
+   "days": 2,
+   "byRoundLength": {
+    "1h": {
+     "signals": 2,
+     "right": 1,
+     "wrong": 1
+    }
+   },
+   "first": "2026-11-29T14:00Z",
+   "last": "2026-11-30T04:00Z"
+  },
+  {
+   "wallet": "0x3130313d23e4ceb53e111dfb65d568ada79b3f00",
+   "listed": true,
+   "signals": 2,
+   "up": 2,
+   "down": 0,
+   "right": 1,
+   "wrong": 1,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 50,
+   "days": 2,
+   "byRoundLength": {
+    "1h": {
+     "signals": 2,
+     "right": 1,
+     "wrong": 1
+    }
+   },
+   "first": "2026-11-29T14:00Z",
+   "last": "2026-11-30T04:00Z"
+  },
+  {
+   "wallet": "0x3ace3160faa4aa2cf4bd920097a13d9ae26609f3",
+   "listed": true,
+   "signals": 2,
+   "up": 2,
+   "down": 0,
+   "right": 1,
+   "wrong": 1,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 50,
+   "days": 2,
+   "byRoundLength": {
+    "1h": {
+     "signals": 2,
+     "right": 1,
+     "wrong": 1
+    }
+   },
+   "first": "2026-11-29T14:00Z",
+   "last": "2026-11-30T04:00Z"
+  },
+  {
+   "wallet": "0x7e81ef37b2a16657a67fb29493d4f219e775d74c",
+   "listed": true,
+   "signals": 2,
+   "up": 2,
+   "down": 0,
+   "right": 1,
+   "wrong": 1,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 50,
+   "days": 2,
+   "byRoundLength": {
+    "1h": {
+     "signals": 2,
+     "right": 1,
+     "wrong": 1
+    }
+   },
+   "first": "2026-11-29T14:00Z",
+   "last": "2026-11-30T04:00Z"
+  },
+  {
+   "wallet": "0xa20fb499dee4815d43665202f6729c69477ecc91",
+   "listed": true,
+   "signals": 2,
+   "up": 2,
+   "down": 0,
+   "right": 1,
+   "wrong": 1,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 50,
+   "days": 2,
+   "byRoundLength": {
+    "1h": {
+     "signals": 2,
+     "right": 1,
+     "wrong": 1
+    }
+   },
+   "first": "2026-11-29T14:00Z",
+   "last": "2026-11-30T04:00Z"
+  },
+  {
+   "wallet": "0xa974e1ea5ffb85eddaa81eb33bfec2e3396e1330",
+   "listed": true,
+   "signals": 2,
+   "up": 2,
+   "down": 0,
+   "right": 1,
+   "wrong": 1,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 50,
+   "days": 2,
+   "byRoundLength": {
+    "1h": {
+     "signals": 2,
+     "right": 1,
+     "wrong": 1
+    }
+   },
+   "first": "2026-11-29T14:00Z",
+   "last": "2026-11-30T04:00Z"
+  },
+  {
+   "wallet": "0xb322d9acb2d393e33d728a95d9d33af3761c78e6",
+   "listed": true,
+   "signals": 2,
+   "up": 2,
+   "down": 0,
+   "right": 1,
+   "wrong": 1,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 50,
+   "days": 2,
+   "byRoundLength": {
+    "1h": {
+     "signals": 2,
+     "right": 1,
+     "wrong": 1
+    }
+   },
+   "first": "2026-11-29T14:00Z",
+   "last": "2026-11-30T04:00Z"
+  },
+  {
+   "wallet": "0xc855c1bf0b2a7b75112c2f60787757ce82846a3a",
+   "listed": true,
+   "signals": 2,
+   "up": 2,
+   "down": 0,
+   "right": 1,
+   "wrong": 1,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 50,
+   "days": 2,
+   "byRoundLength": {
+    "1h": {
+     "signals": 2,
+     "right": 1,
+     "wrong": 1
+    }
+   },
+   "first": "2026-11-29T14:00Z",
+   "last": "2026-11-30T04:00Z"
+  },
+  {
+   "wallet": "0xce34b5257b6e2174a1e1ca219d0c0f3175e6532f",
+   "listed": true,
+   "signals": 2,
+   "up": 2,
+   "down": 0,
+   "right": 1,
+   "wrong": 1,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 50,
+   "days": 2,
+   "byRoundLength": {
+    "1h": {
+     "signals": 2,
+     "right": 1,
+     "wrong": 1
+    }
+   },
+   "first": "2026-11-29T14:00Z",
+   "last": "2026-11-30T04:00Z"
+  },
+  {
+   "wallet": "0xdb5d735ca8f5285d8c28d51a71c8bec05b222fc3",
+   "listed": true,
+   "signals": 2,
+   "up": 2,
+   "down": 0,
+   "right": 1,
+   "wrong": 1,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 50,
+   "days": 2,
+   "byRoundLength": {
+    "1h": {
+     "signals": 2,
+     "right": 1,
+     "wrong": 1
+    }
+   },
+   "first": "2026-11-29T14:00Z",
+   "last": "2026-11-30T04:00Z"
+  },
+  {
+   "wallet": "0xe6fb57b0459b9ba51cc6f46a08acabaab5ee5476",
+   "listed": true,
+   "signals": 2,
+   "up": 2,
+   "down": 0,
+   "right": 1,
+   "wrong": 1,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 50,
+   "days": 2,
+   "byRoundLength": {
+    "1h": {
+     "signals": 2,
+     "right": 1,
+     "wrong": 1
+    }
+   },
+   "first": "2026-11-29T14:00Z",
+   "last": "2026-11-30T04:00Z"
+  },
+  {
+   "wallet": "0xf008eddbfc6871a2b82d5b2bd50164de7dba7c98",
+   "listed": true,
+   "signals": 2,
+   "up": 2,
+   "down": 0,
+   "right": 1,
+   "wrong": 1,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 50,
+   "days": 2,
+   "byRoundLength": {
+    "1h": {
+     "signals": 2,
+     "right": 1,
+     "wrong": 1
+    }
+   },
+   "first": "2026-11-29T14:00Z",
+   "last": "2026-11-30T04:00Z"
+  },
+  {
+   "wallet": "0xfcc6573084a4e059cec1ca47a7b7ecd3d998b81c",
+   "listed": true,
+   "signals": 2,
+   "up": 2,
+   "down": 0,
+   "right": 1,
+   "wrong": 1,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 50,
+   "days": 2,
+   "byRoundLength": {
+    "1h": {
+     "signals": 2,
+     "right": 1,
+     "wrong": 1
+    }
+   },
+   "first": "2026-11-29T14:00Z",
+   "last": "2026-11-30T04:00Z"
+  },
+  {
+   "wallet": "0xc9cb7bfddf26f4f866f18e5b49b44adc3641f817",
+   "signals": 1,
+   "up": 0,
+   "down": 1,
+   "right": 1,
+   "wrong": 0,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 100,
+   "days": 1,
+   "byRoundLength": {
+    "6h": {
+     "signals": 1,
+     "right": 1,
+     "wrong": 0
+    }
+   },
+   "first": "2026-12-05T12:00Z",
+   "last": "2026-12-05T12:00Z"
+  },
+  {
+   "wallet": "0xd0da555fff9afafc3799e9fce0893a056815a449",
+   "signals": 1,
+   "up": 1,
+   "down": 0,
+   "right": 1,
+   "wrong": 0,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 100,
+   "days": 1,
+   "byRoundLength": {
+    "6h": {
+     "signals": 1,
+     "right": 1,
+     "wrong": 0
+    }
+   },
+   "first": "2026-11-28T06:00Z",
+   "last": "2026-11-28T06:00Z"
+  },
+  {
+   "wallet": "0x40e6437438b4510777c098cacd90cd0478484706",
+   "signals": 8,
+   "up": 7,
+   "down": 1,
+   "right": 0,
+   "wrong": 8,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 0,
+   "days": 2,
+   "byRoundLength": {
+    "1h": {
+     "signals": 3,
+     "right": 0,
+     "wrong": 3
+    },
+    "6h": {
+     "signals": 3,
+     "right": 0,
+     "wrong": 3
+    },
+    "1d": {
+     "signals": 2,
+     "right": 0,
+     "wrong": 2
+    }
+   },
+   "first": "2026-11-27T00:00Z",
+   "last": "2026-11-28T00:00Z"
+  },
+  {
+   "wallet": "0x7442320409939b58009680435289506672e29923",
+   "signals": 8,
+   "up": 7,
+   "down": 1,
+   "right": 0,
+   "wrong": 8,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 0,
+   "days": 2,
+   "byRoundLength": {
+    "1h": {
+     "signals": 3,
+     "right": 0,
+     "wrong": 3
+    },
+    "6h": {
+     "signals": 3,
+     "right": 0,
+     "wrong": 3
+    },
+    "1d": {
+     "signals": 2,
+     "right": 0,
+     "wrong": 2
+    }
+   },
+   "first": "2026-11-27T00:00Z",
+   "last": "2026-11-28T00:00Z"
+  },
+  {
+   "wallet": "0x9ed45228a08e9b7b84ff315fb821adefb70c0912",
+   "signals": 8,
+   "up": 7,
+   "down": 1,
+   "right": 0,
+   "wrong": 8,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 0,
+   "days": 2,
+   "byRoundLength": {
+    "1h": {
+     "signals": 3,
+     "right": 0,
+     "wrong": 3
+    },
+    "6h": {
+     "signals": 3,
+     "right": 0,
+     "wrong": 3
+    },
+    "1d": {
+     "signals": 2,
+     "right": 0,
+     "wrong": 2
+    }
+   },
+   "first": "2026-11-27T00:00Z",
+   "last": "2026-11-28T00:00Z"
+  },
+  {
+   "wallet": "0xb172d28cc9706095b70ddf7768e70ef696eb5b07",
+   "signals": 8,
+   "up": 7,
+   "down": 1,
+   "right": 0,
+   "wrong": 8,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 0,
+   "days": 2,
+   "byRoundLength": {
+    "1h": {
+     "signals": 3,
+     "right": 0,
+     "wrong": 3
+    },
+    "6h": {
+     "signals": 3,
+     "right": 0,
+     "wrong": 3
+    },
+    "1d": {
+     "signals": 2,
+     "right": 0,
+     "wrong": 2
+    }
+   },
+   "first": "2026-11-27T00:00Z",
+   "last": "2026-11-28T00:00Z"
+  },
+  {
+   "wallet": "0xcc41d4f24f4e974b1368925c7d4a797e48385378",
+   "signals": 8,
+   "up": 7,
+   "down": 1,
+   "right": 0,
+   "wrong": 8,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 0,
+   "days": 2,
+   "byRoundLength": {
+    "1h": {
+     "signals": 3,
+     "right": 0,
+     "wrong": 3
+    },
+    "6h": {
+     "signals": 3,
+     "right": 0,
+     "wrong": 3
+    },
+    "1d": {
+     "signals": 2,
+     "right": 0,
+     "wrong": 2
+    }
+   },
+   "first": "2026-11-27T00:00Z",
+   "last": "2026-11-28T00:00Z"
+  },
+  {
+   "wallet": "0xd8accae35e223d68eb344ffdcee88a4a2f39341f",
+   "signals": 3,
+   "up": 0,
+   "down": 3,
+   "right": 0,
+   "wrong": 3,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 0,
+   "days": 1,
+   "byRoundLength": {
+    "6h": {
+     "signals": 3,
+     "right": 0,
+     "wrong": 3
+    }
+   },
+   "first": "2026-11-26T18:00Z",
+   "last": "2026-11-26T18:00Z"
+  },
+  {
+   "wallet": "0x472640e9df1f79e915a5cc7e5ffea5d161bfeb0e",
+   "signals": 1,
+   "up": 0,
+   "down": 1,
+   "right": 0,
+   "wrong": 1,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 0,
+   "days": 1,
+   "byRoundLength": {
+    "1h": {
+     "signals": 1,
+     "right": 0,
+     "wrong": 1
+    }
+   },
+   "first": "2026-11-23T04:00Z",
+   "last": "2026-11-23T04:00Z"
+  },
+  {
+   "wallet": "0xc715cd64b3c6bc3c5a34ff84752d3b62c781e9ea",
+   "signals": 1,
+   "up": 1,
+   "down": 0,
+   "right": 0,
+   "wrong": 1,
+   "waiting": 0,
+   "noResult": 0,
+   "hitPct": 0,
+   "days": 1,
+   "byRoundLength": {
+    "6h": {
+     "signals": 1,
+     "right": 0,
+     "wrong": 1
+    }
+   },
+   "first": "2026-12-05T00:00Z",
+   "last": "2026-12-05T00:00Z"
+  }
+ ],
+ "reading": "A hit rate with few decided signals says little: 30 decided signals give an interval of about plus or minus 18 points. This is a record, not advice.",
+ "ledger": "https://mycyi1994-hash.github.io/forecast-league/api/picks/ledger.json",
+ "disclosure": "One builder's Binance Agent ID Hackathon entry. No token, no prize, no reward. Contracts are new and unaudited."
+}

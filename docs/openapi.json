@@ -151,6 +151,24 @@
     }
    }
   },
+  "/api/signals.json": {
+   "get": {
+    "summary": "Signals by wallet",
+    "description": "Every side a wallet chose itself (up or down) since Monday 23 November 2026, with right, wrong and hit rate per wallet, per round length and per market, next to the assigned-side control.",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/stats.json": {
    "get": {
     "summary": "Rounds and leaders",

@@ -1,0 +1,89 @@
+#!/usr/bin/env node
+// Signals by wallet: every side a wallet chose itself (up() or down()) since a fixed start, with what became of it.
+// Read-only (eth_call). Input: the ticket ledgers that keeper/picks.mjs keeps. Output: docs/api/signals.json.
+//
+// A signal is a ticket minted with up() or down(): the caller chose the side. mint() takes the side the contract
+// assigns and is the control group, not a signal. The builder's wallet is left out. Wallets on the coordinated list
+// (docs/api/coordinated-wallets.json) are marked and summed apart.
+//
+// The window starts on Monday 23 November 2026, 00:00 UTC, and runs to now: a ticket belongs to the round it was
+// minted in, and a round belongs to the window when it opened at or after the start.
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { createRequire } from 'node:module';
+const L = createRequire(import.meta.url)('../docs/league.js');
+const RPCS = ['https://bsc-rpc.publicnode.com', 'https://bsc-dataseed.bnbchain.org', 'https://bsc-dataseed.binance.org'];
+const MC = '0xcA11bde05977b3631167028862bE2a173976CA11';
+const BUILDER = '0x2a2f48145780639dbd91e748df157f35283165da';
+const FROM = '2026-11-23T00:00:00Z';
+// Market label -> [contract, round length in seconds]. The short markets are added from their own list once they exist.
+const M = { 'BTC 6h': ['0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C', 21600], 'ETH 6h': ['0x621B9fEd6FF2f0FC73e26264A401F7d12644A0A1', 21600], 'BNB 6h': ['0xA782Ac207fE33f6120d9c2EF9553A55C47CFbbE9', 21600],
+  'BTC 1h': ['0x09A645aa6cc6b0eB320dCF3982bcaA6A22b32629', 3600], 'ETH 1h': ['0x8b998abA2BeeebF7ceBf565bC53BC575693c07a4', 3600], 'BNB 1h': ['0x66613fD9a2c70d4cB56D920bDd0D56bA95BD2736', 3600], 'BTC 1d': ['0x9e521add6F67EEe0Fe5c0b8ef32cb4543f7af50E', 86400] };
+const LEDGERS = ['docs/api/picks/ledger.json'];
+if (existsSync('docs/api/short/ledger.json')) {
+  LEDGERS.push('docs/api/short/ledger.json');
+  try { const { SHORT } = await import('./shortmarkets.mjs'); for (const m of SHORT) M[m.market] = [m.contract, m.seconds]; } catch {}
+}
+const STATUS = ['live', 'finished', 'won', 'lost', 'push', 'void'];
+const TF_ORDER = ['5m', '15m', '30m', '1h', '6h', '1d'];
+
+let rr = 0;
+async function rpc(method, params) {
+  for (let a = 0; a < 6; a++) {
+    const u = RPCS[rr++ % RPCS.length];
+    try {
+      const r = await (await fetch(u, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }), signal: AbortSignal.timeout(45000) })).json();
+      if (r.result !== undefined && r.result !== null) return r.result;
+    } catch {}
+    await new Promise((s) => setTimeout(s, 500 * (a + 1)));
+  }
+  throw new Error('rpc failed: ' + method);
+}
+const multi = async (calls) => { const out = []; for (let i = 0; i < calls.length; i += 200) out.push(...L.decodeAggregate3(await rpc('eth_call', [{ to: MC, data: L.encodeAggregate3(calls.slice(i, i + 200)) }, 'latest']))); return out; };
+const w = (n) => BigInt(n).toString(16).padStart(64, '0');
+const pct = (a, b) => (a + b ? Math.round((1000 * a) / (a + b)) / 10 : null);
+// 95% Wilson interval of a share, in percent.
+const wilson = (k, n) => { if (!n) return null; const z = 1.96, p = k / n, d = 1 + (z * z) / n, c = p + (z * z) / (2 * n), h = z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n)); return [Math.round((1000 * (c - h)) / d) / 10, Math.round((1000 * (c + h)) / d) / 10]; };
+
+const t0 = Date.parse(FROM) / 1000;
+let scannedTo = 0, ledgerUpdated = null; const tickets = [];
+for (const f of LEDGERS) { const led = JSON.parse(readFileSync(f, 'utf8')); tickets.push(...led.tickets); scannedTo = Math.max(scannedTo, led.scannedTo || 0); if (!ledgerUpdated || led.updated > ledgerUpdated) ledgerUpdated = led.updated; }
+let COORD = new Set(); try { COORD = new Set(JSON.parse(readFileSync('docs/api/coordinated-wallets.json', 'utf8')).wallets.map((a) => a.toLowerCase())); } catch {}
+const inWindow = (t) => t.holder && t.holder !== BUILDER && M[t.m] && t.round != null && t.round * M[t.m][1] >= t0;
+const isSignal = (h) => h === 'up' || h === 'down' || h === 'picked-indirect';
+const sig = tickets.filter((t) => inWindow(t) && isSignal(t.how));
+const ctl = tickets.filter((t) => inWindow(t) && t.how === 'mint');
+const st = await multi([...sig, ...ctl].map((t) => ({ to: M[t.m][0], data: '0xc129ff32' + w(t.id) })));
+const statusOf = (i) => (st[i] ? STATUS[parseInt(st[i].slice(258, 322), 16)] || 'live' : 'live');
+
+const blank = () => ({ signals: 0, up: 0, down: 0, right: 0, wrong: 0, waiting: 0, noResult: 0 });
+const add = (x, t, s) => { x.signals++; t.up ? x.up++ : x.down++; if (s === 'won') x.right++; else if (s === 'lost') x.wrong++; else if (s === 'push' || s === 'void') x.noResult++; else x.waiting++; };
+const fin = (x) => ({ ...x, hitPct: pct(x.right, x.wrong) });
+const W = new Map(); const tf = {}, perMarket = {}, all = blank(), listed = blank(), unlisted = blank();
+sig.forEach((t, i) => {
+  const s = statusOf(i); const frame = t.m.split(' ')[1]; const open = t.round * M[t.m][1];
+  let x = W.get(t.holder); if (!x) W.set(t.holder, (x = { ...blank(), tf: {}, days: new Set(), first: open, last: open }));
+  add(x, t, s); add((x.tf[frame] ||= blank()), t, s); add((tf[frame] ||= blank()), t, s); add((perMarket[t.m] ||= blank()), t, s); add(all, t, s); add(COORD.has(t.holder) ? listed : unlisted, t, s);
+  x.days.add(new Date(open * 1000).toISOString().slice(0, 10)); x.first = Math.min(x.first, open); x.last = Math.max(x.last, open);
+});
+let cr = 0, cw = 0; ctl.forEach((t, i) => { const s = statusOf(sig.length + i); if (s === 'won') cr++; else if (s === 'lost') cw++; });
+const iso = (s) => new Date(s * 1000).toISOString().slice(0, 16) + 'Z';
+const board = [...W.entries()].map(([wallet, x]) => ({ wallet, ...(COORD.has(wallet) ? { listed: true } : {}), signals: x.signals, up: x.up, down: x.down, right: x.right, wrong: x.wrong, waiting: x.waiting, noResult: x.noResult, hitPct: pct(x.right, x.wrong),
+  days: x.days.size, byRoundLength: Object.fromEntries(TF_ORDER.filter((k) => x.tf[k]).map((k) => [k, { signals: x.tf[k].signals, right: x.tf[k].right, wrong: x.tf[k].wrong }])), first: iso(x.first), last: iso(x.last) }))
+  .sort((a, b) => b.right - a.right || b.signals - a.signals || (a.wallet < b.wallet ? -1 : 1));
+const out = {
+  name: 'Forecast League signals by wallet',
+  updated: new Date().toISOString().replace(/\.\d+Z$/, 'Z'), from: FROM, ledgerScannedToBlock: scannedTo, ledgerUpdated,
+  method: 'A signal is a ticket minted with up() or down(): the wallet chose the side itself. mint() takes the side the contract assigns and is counted as the control, not as a signal. Every signal from the round that opened at or after the start (Monday 23 November 2026, 00:00 UTC) to now is counted; results are the ticket status read from each market, settled from Chainlink. right and wrong are decided signals; noResult is a push or a void round; waiting is not finished or not settled yet. The builder wallet is left out. listed: true marks a wallet on the coordinated list (api/coordinated-wallets.json).',
+  totals: { wallets: board.length, ...fin(all), hit95: wilson(all.right, all.right + all.wrong),
+    unlisted: { wallets: board.filter((r) => !r.listed).length, ...fin(unlisted), hit95: wilson(unlisted.right, unlisted.right + unlisted.wrong) },
+    listed: { wallets: board.filter((r) => r.listed).length, ...fin(listed), hit95: wilson(listed.right, listed.right + listed.wrong) } },
+  control: { what: 'tickets minted with mint() in the same window: the side was assigned by the contract', tickets: ctl.length, right: cr, wrong: cw, hitPct: pct(cr, cw), hit95: wilson(cr, cr + cw) },
+  byRoundLength: Object.fromEntries(TF_ORDER.filter((k) => tf[k]).map((k) => [k, fin(tf[k])])),
+  byMarket: Object.fromEntries(Object.keys(M).filter((k) => perMarket[k]).map((k) => [k, fin(perMarket[k])])),
+  board,
+  reading: 'A hit rate with few decided signals says little: 30 decided signals give an interval of about plus or minus 18 points. This is a record, not advice.',
+  ledger: 'https://mycyi1994-hash.github.io/forecast-league/api/picks/ledger.json',
+  disclosure: 'One builder\'s Binance Agent ID Hackathon entry. No token, no prize, no reward. Contracts are new and unaudited.',
+};
+writeFileSync('docs/api/signals.json', JSON.stringify(out, null, 1) + '\n');
+console.log('signals', all.signals, 'wallets', board.length, 'right', all.right, 'wrong', all.wrong, 'hit', out.totals.hitPct, '| unlisted', unlisted.signals, out.totals.unlisted.hitPct, '| control', ctl.length, out.control.hitPct);
