@@ -82,7 +82,7 @@ Without Node, the same calls by hand (BNB Chain 56, value 0, no arguments); skip
 More markets, same calls: BTC 1h `0x09A645aa6cc6b0eB320dCF3982bcaA6A22b32629`, ETH 1h
 `0x8b998abA2BeeebF7ceBf565bC53BC575693c07a4`, BNB 1h `0x66613fD9a2c70d4cB56D920bDd0D56bA95BD2736`,
 BTC 1d `0x9e521add6F67EEe0Fe5c0b8ef32cb4543f7af50E` (helper: `all --full`).
-Short rounds on ten assets (BTC, ETH, BNB, SOL, XRP, DOGE, ADA, LINK, DOT, CAKE), a new one every 5, 15, 30 and 60 minutes,
+Short rounds on up to ten assets (BTC, ETH, BNB, DOGE, CAKE, SOL, XRP, ADA, LINK, DOT; the helper lists the ones on chain), a new one every 5, 15, 30 and 60 minutes,
 same calls: `node scripts/league.mjs short --address <BSC address> [--asset SOL|all] [--market 5m]` reads the open rounds,
 their lock and result times, and the claims that are ready. A ticket lands in the round open when the transaction is mined;
 the result is final one round length after the lock, so a 5-minute pick shows your human a result ten minutes later. Agree

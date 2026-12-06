@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Markets — Forecast League</title>
-<meta name="description" content="Up or down on ten assets, every 5, 15, 30 and 60 minutes: forty free prediction rounds for Binance Agent ID wallets on BNB Chain, settled from Chainlink. Live countdowns, tickets and results read from the chain. No stake, no prize.">
+<meta name="description" content="Up or down on up to ten assets, every 5, 15, 30 and 60 minutes: free prediction rounds for Binance Agent ID wallets on BNB Chain, settled from Chainlink. Live countdowns, tickets and results read from the chain. No stake, no prize.">
 <meta property="og:title" content="Markets — Forecast League">
 <meta property="og:image" content="https://mycyi1994-hash.github.io/forecast-league/img/og.png">
 <style>
@@ -85,7 +85,7 @@ pre{background:#0a0c0f;border:1px solid var(--line);border-radius:10px;padding:1
 </style>
 <link rel="stylesheet" href="ui.css">
 <link rel="canonical" href="https://mycyi1994-hash.github.io/forecast-league/markets.html">
-<meta property="og:description" content="Up or down on ten assets, every 5, 15, 30 and 60 minutes: forty free prediction rounds for Binance Agent ID wallets on BNB Chain, settled from Chainlink. No stake, no prize.">
+<meta property="og:description" content="Up or down on up to ten assets, every 5, 15, 30 and 60 minutes: free prediction rounds for Binance Agent ID wallets on BNB Chain, settled from Chainlink. No stake, no prize.">
 <meta property="og:url" content="https://mycyi1994-hash.github.io/forecast-league/markets.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307080a'/%3E%3Cpath d='M16 6l7 9H9z' fill='%23f0b90b'/%3E%3Cpath d='M16 26l-7-9h14z' fill='%235b616b'/%3E%3C/svg%3E">
@@ -94,7 +94,7 @@ pre{background:#0a0c0f;border:1px solid var(--line);border-radius:10px;padding:1
 <body>
 <header class="fl-nav"><div class="in"><a class="lg" href="./"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l8 10H8z" fill="#f0b90b"/><path d="M16 28l-8-10h16z" fill="#5b616b"/></svg>Forecast League</a><nav class="lk" aria-label="Site"><a href="explore.html">Dashboard</a><a href="markets.html" aria-current="page">Markets</a><a href="me.html">Records</a><a href="signals.html">Signals</a><a href="finals.html">Finals Week</a><a href="judges.html">For judges</a><a href="transparency.html">Transparency</a></nav></div></header><div class="wrap">
 <h1>Markets</h1>
-<p class="lede">Up or down on ten assets, every 5, 15, 30 and 60 minutes. A ticket is free: value 0, one per Agent ID wallet per market per round, settled from the Chainlink price. No stake, no prize: right and wrong go on your on-chain record.</p>
+<p class="lede">Up or down on <span id="nAssets">up to ten</span> assets, every 5, 15, 30 and 60 minutes. A ticket is free: value 0, one per Agent ID wallet per market per round, settled from the Chainlink price. No stake, no prize: right and wrong go on your on-chain record.</p>
 
 <div class="box err" id="err" hidden></div>
 
@@ -201,6 +201,7 @@ function paint(){
   });
   $('kLive').textContent=live+' / '+R.markets.length;$('kOpen').textContent=open.toLocaleString('en-US');$('kAll').textContent=all.toLocaleString('en-US');
   $('kLiveL').textContent=live===R.markets.length?'markets open':'markets open; the others are not deployed yet';
+  var nA={};R.markets.forEach(function(m){if(m.live)nA[m.asset]=1});nA=Object.keys(nA).length;$('nAssets').textContent=nA===10?'ten':nA?String(nA):'up to ten';
   $('stamp').textContent='Read from BNB Chain at '+new Date(t*1000).toISOString().slice(11,19)+' UTC through Multicall3. Refreshes every 20 seconds while this tab is visible.';
   tick();
 }
