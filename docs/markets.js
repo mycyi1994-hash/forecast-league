@@ -13,6 +13,13 @@
 //                            or before it; the round is void when that feed round is older than the market's limit
 //                            or its answer is not positive; up when the price at the result time is above the price at
 //                            the lock time, down when below, push when equal. Marked "feed".
+//   chance of the locked round
+//                            an estimate computed here, not a price: nobody trades on these markets. It takes where the
+//                            feed price stands against the price at the lock, the time left, and how much the feed has
+//                            moved over its last rounds, and assumes a random walk without a trend. On the feeds that
+//                            update about once a minute it is a closed formula; on the slower feeds (an update when the
+//                            price has moved 0.2% and at least every 10 minutes) the feed's own update rule is simulated,
+//                            which also gives the chance of a push. keeper/chancecheck.mjs compares it with what happened.
 (function (root) {
   'use strict';
   const MC = '0xcA11bde05977b3631167028862bE2a173976CA11';
@@ -70,6 +77,47 @@
   const SEL = { now: '0x0f28c97d', latest: '0xfeaf968c', roundData: '0x9a6fc8f5', supply: '0x18160ddd', minted: '0xc31ef0f6', ticket: '0xc129ff32', resultOf: '0xcdd20022', settle: '0x61a6287f', todo: '0x624f6da5', pickOf: '0xc53b35c8', balanceOf: '0x70a08231', up: '0xd5a49e01', down: '0xd8337928', claim: '0x4e71d92d' };
   const OUTCOME = ['', 'up', 'down', 'push', 'void'];
   const U64 = 0xffffffffffffffffn;
+  // Feeds that update when the price has moved 0.2% and at least every 10 minutes (the others: about once a minute).
+  const SLOW = ['SOL', 'XRP', 'ADA', 'LINK', 'DOT'];
+  // Chance of the locked round. TAIL: feed rounds used for how much the feed moves. KAPPA: the share of that movement
+  // expected for the time left; the movement of the last rounds overstates a typical stretch, because movement comes in
+  // bursts. 0.7 fits the feeds' history of 30 Nov to 6 Dec 2026 (keeper/chancecheck.mjs prints the comparison).
+  const TAIL = { fast: 120, slow: 40 }, KAPPA = 0.7, DEVIATION = Math.log(1.002), HEARTBEAT = 603;
+  // Standard normal distribution function (Abramowitz and Stegun 7.1.26, error below 2e-7).
+  const PHI = (z) => { const t = 1 / (1 + 0.3275911 * Math.abs(z) / Math.SQRT2), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-z * z / 2); return z >= 0 ? 0.5 + y / 2 : 0.5 - y / 2; };
+  // 16384 standard normal numbers from a fixed seed, so the same inputs always give the same chance.
+  const POOL = (() => { const out = new Float64Array(16384); let s = 20261206; const u = () => ((s = (Math.imul(s, 1103515245) + 12345) & 0x7fffffff) + 0.5) / 0x80000000; for (let i = 0; i < out.length; i += 2) { const r = Math.sqrt(-2 * Math.log(u())), a = 2 * Math.PI * u(); out[i] = r * Math.cos(a); out[i + 1] = r * Math.sin(a); } return out; })();
+  // A feed that updates about once a minute. x: log of the feed price now over the price at the lock; since: seconds
+  // since the feed's last update; tau: seconds to the result time; v: variance of the log price per second; gap: the
+  // feed's usual seconds between updates. The price that counts is the last update before the result time, so the time
+  // that still matters runs from the feed's last update to about half a gap before the result time.
+  function chanceFast({ x, since, tau, v, gap }) {
+    const eff = Math.max(0, since + tau - gap / 2), up = v > 0 && eff > 0 ? PHI(x / Math.sqrt(KAPPA * v * eff)) : x > 0 ? 1 : x < 0 ? 0 : 0.5;
+    return { up, down: 1 - up, push: 0 };
+  }
+  // A feed that updates only when the price has moved by DEVIATION or HEARTBEAT seconds have passed: n paths of a random
+  // walk, each run through that rule to the result time. A path that never gets an update after the lock is a push.
+  // x is 0 when the feed has not printed a new price since the lock.
+  function chanceSlow({ x, since, tau, v, n, steps }) {
+    n = n || 600; steps = steps || 120;
+    if (!(v > 0) || !(tau > 0)) return x > 0 ? { up: 1, down: 0, push: 0 } : x < 0 ? { up: 0, down: 1, push: 0 } : { up: 0, down: 0, push: 1 };
+    const d = DEVIATION, H = HEARTBEAT, vv = KAPPA * v; let zi = 0; const z = () => POOL[(zi = (zi + 1) & 16383)];
+    // Where the price is inside the feed's band, given that the feed has stayed silent for `since` seconds.
+    const e = Math.max(0, Math.min(since, H - 1)), y = new Float64Array(n);
+    if (e > 0) {
+      const k = Math.max(1, Math.min(40, Math.round(e / 15))), sd = Math.sqrt(vv * e / k), ok = new Uint8Array(n).fill(1); let alive = n;
+      for (let j = 0; j < k; j++) for (let i = 0; i < n; i++) if (ok[i]) { y[i] += sd * z(); if (Math.abs(y[i]) >= d) { ok[i] = 0; alive--; } }
+      if (alive < n / 20) for (let i = 0; i < n; i++) y[i] = (2 * d / Math.PI) * Math.asin(2 * ((i + 0.5) / n) - 1) * 0.999; // the long-run shape inside the band
+      else if (alive < n) { const keep = []; for (let i = 0; i < n; i++) if (ok[i]) keep.push(y[i]); for (let i = 0; i < n; i++) y[i] = keep[i % keep.length]; }
+    }
+    const k = Math.max(1, Math.min(steps, Math.ceil(tau / 10))), dt = tau / k, sd = Math.sqrt(vv * dt); let up = 0, down = 0, push = 0;
+    for (let i = 0; i < n; i++) {
+      let off = y[i], ans = x, quiet = e; // off: the price over the feed's answer; ans: the feed's answer over the lock price
+      for (let j = 0; j < k; j++) { off += sd * z(); quiet += dt; if (Math.abs(off) >= d || quiet >= H) { ans += off; off = 0; quiet = 0; } }
+      if (ans > 0) up++; else if (ans < 0) down++; else push++;
+    }
+    return { up: up / n, down: down / n, push: push / n };
+  }
 
   const w = (n) => BigInt(n).toString(16).padStart(64, '0');
   const num = (h, i) => Number(BigInt('0x' + h.slice(2 + i * 64, 66 + i * 64)));
@@ -109,7 +157,7 @@
 
     const feeds = {};
     const markets = TABLE.map(([asset, frame, seconds, maxLag, contract, feed]) => {
-      if (!feeds[feed]) feeds[feed] = { address: feed, asset, phase: null, latest: 0, latestAt: 0, answer: null, rounds: new Map(), sorted: [], found: new Map(), bad: new Set() };
+      if (!feeds[feed]) feeds[feed] = { address: feed, asset, slow: SLOW.includes(asset), phase: null, latest: 0, latestAt: 0, answer: null, rounds: new Map(), sorted: [], found: new Map(), bad: new Set() };
       return { key: asset + ' ' + frame, asset, frame, seconds, maxLag, contract, feed, hourly: frame === '1h' && seconds === 3600 && maxLag === 1800 && ['BTC', 'ETH', 'BNB'].includes(asset), opened: OPENED[asset + ' ' + frame] || 0, live: null, supply: 0, round: 0, minted: {}, tickets: new Map(), results: new Map() };
     });
     const byKey = Object.fromEntries(markets.map((m) => [m.key, m]));
@@ -216,6 +264,53 @@
       return { p0: Number(p.v) / 1e8, now: Number(f.answer) / 1e8, pct: (Number(f.answer - p.v) / Number(p.v)) * 100 };
     }
 
+    // ---- 1b. the feeds' latest rounds: how much each feed moves, and the line of the chart
+    const readRounds = async (list) => {
+      if (!list.length) return;
+      const r = await multi(list.map(([f, k]) => [f.address, SEL.roundData + w((f.phase << 64n) | BigInt(k))]), 400);
+      list.forEach(([f, k], i) => { const x = r[i]; if (x && x.length >= 322 && num(x, 3) > 0) put(f, k, num(x, 3), int(x, 1)); else f.bad.add(k); });
+    };
+    async function readTails() {
+      const want = [];
+      for (const f of feedList) { if (!f.latest || f.phase == null) continue; const K = f.slow ? TAIL.slow : TAIL.fast; for (let k = f.latest - 1; k >= f.latest - K && k >= 1; k--) if (!f.rounds.has(k) && !f.bad.has(k)) want.push([f, k]); }
+      await readRounds(want);
+    }
+    // Reads a feed's rounds back to the time `from` (for one market's chart), at most 480 more rounds.
+    async function readBack(f, from) {
+      for (let pass = 0; pass < 4 && f.latest && f.phase != null; pass++) {
+        let k = f.latest; const want = [];
+        for (; k >= 1 && want.length < 120; k--) { const x = f.rounds.get(k); if (x) { if (x[0] <= from) break; } else if (!f.bad.has(k)) want.push([f, k]); }
+        if (!want.length) return;
+        await readRounds(want);
+      }
+    }
+    // Variance of the feed's log price per second over its last rounds up to the time t, and its usual seconds between updates.
+    function movement(f, t) {
+      const K = f.slow ? TAIL.slow : TAIL.fast, s = f.sorted; let i = s.length - 1, j = i;
+      while (j > 0 && s[j - 1] >= f.latest - K) j--;
+      if (i - j < 8) return null;
+      let sq = 0;
+      for (let k = j + 1; k <= i; k++) { const a = f.rounds.get(s[k - 1])[1], b = f.rounds.get(s[k])[1]; if (a <= 0n || b <= 0n) return null; const c = Math.log(Number(b) / Number(a)); sq += c * c; }
+      const first = f.rounds.get(s[j])[0], last = f.rounds.get(s[i])[0];
+      return t > first && last > first ? { v: sq / (t - first), gap: (last - first) / (i - j) } : null;
+    }
+    // The locked round's chance at the time t (default: the chain's time when it was last read). null while something
+    // is not read yet; { void: true } when the price at the lock was too old; else { up, down, push } adding up to 1.
+    function chance(m, t) {
+      const f = feeds[m.feed], lock = m.round * m.seconds; t = Math.max(t || state.time, state.time);
+      if (!m.live || m.opened >= lock || f.answer == null || f.answer <= 0n) return null;
+      const p = priceAt(f, lock, m.maxLag); if (!p) return null; if (!p.ok) return { void: true };
+      const mv = movement(f, t); if (!mv) return null;
+      const x = f.answer === p.v ? 0 : Math.log(Number(f.answer) / Number(p.v)), a = { x, since: Math.max(0, t - f.latestAt), tau: Math.max(0, lock + m.seconds - t), v: mv.v, gap: mv.gap };
+      return f.slow ? chanceSlow(a) : chanceFast(a);
+    }
+    // The feed's price from the time `from` on, as steps: [[time, price], ...], starting with the price that held at `from`.
+    function series(m, from) {
+      const f = feeds[m.feed], out = []; let before = null;
+      for (const k of f.sorted) { const [at, a] = f.rounds.get(k); if (a <= 0n) continue; if (at <= from) before = [from, Number(a) / 1e8]; else out.push([at, Number(a) / 1e8]); }
+      return before ? [before, ...out] : out;
+    }
+
     // ---- 2. results of the last n finished rounds of every live market (or of one market)
     async function readResults(n, only) {
       const t = state.time; if (!t) return;
@@ -262,9 +357,9 @@
       return out;
     }
     const now = () => clock() + state.offset;
-    return { state, markets, byKey, feeds, readNow, readResults, readPastTickets, wallet, side, sinceLock, mirror, priceAt, findTimes, now };
+    return { state, markets, byKey, feeds, readNow, readTails, readBack, readResults, readPastTickets, wallet, side, sinceLock, chance, movement, series, mirror, priceAt, findTimes, now };
   }
 
-  const api = { TABLE, OPENED, ASSETS, FRAMES, SEL, OUTCOME, MC, REGISTRY, encode, decode, create };
+  const api = { TABLE, OPENED, ASSETS, FRAMES, SLOW, SEL, OUTCOME, MC, REGISTRY, KAPPA, TAIL, DEVIATION, HEARTBEAT, encode, decode, create, chanceFast, chanceSlow };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Markets = api;
 })(typeof window !== 'undefined' ? window : globalThis);

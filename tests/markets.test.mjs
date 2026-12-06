@@ -83,4 +83,51 @@ assert.ok(ethCalls - before <= 30, `the feed search stays small: ${ethCalls - be
 { const m = rd.byKey['ETH 5m'], f = rd.feeds[m.feed], T = feedOf[m.feed.toLowerCase()][0][0] - 50; await rd.findTimes([[f, T]]); assert.equal(f.found.get(T), -1); assert.deepEqual(rd.priceAt(f, T, m.maxLag), { ok: false }); }
 // rounds before a market opened are not read
 { const m = rd.byKey['SOL 5m']; const last = Math.floor((NOW - 5) / m.seconds) - 2; m.opened = (last - 3) * m.seconds; m.results.clear(); await rd.readResults(8, m); assert.equal(m.results.size, 4, 'a market that opened at the start of a round shows that round and the later ones'); m.opened += 1; m.results.clear(); await rd.readResults(8, m); assert.equal(m.results.size, 4, 'a round the market opened in the middle of counts'); m.opened = (last - 2) * m.seconds; m.results.clear(); await rd.readResults(8, m); assert.equal(m.results.size, 3, 'a round that locked before the market opened does not'); }
+
+// 4. The chance of a locked round.
+assert.deepEqual(M.SLOW, SHORT_ASSETS.filter((a) => SHORT.find((x) => x.asset === a).pace === 'tenMinutes'), 'SLOW names the feeds the keeper lists as slow');
+{ // the closed formula: even at the lock price, mirrored for the other side, surer with a bigger lead and with less time, settled when no update is left
+  const a = { x: 0.001, since: 20, tau: 200, v: 2e-8, gap: 55 }, c = M.chanceFast(a), d = M.chanceFast({ ...a, x: -0.001 });
+  assert.ok(Math.abs(c.up + c.down - 1) < 1e-12 && c.push === 0); assert.ok(Math.abs(c.up - d.down) < 1e-9, 'mirrored');
+  assert.ok(Math.abs(M.chanceFast({ ...a, x: 0 }).up - 0.5) < 1e-8); assert.ok(c.up > 0.5 && M.chanceFast({ ...a, x: 0.002 }).up > c.up && M.chanceFast({ ...a, tau: 60 }).up > c.up);
+  assert.equal(M.chanceFast({ ...a, since: 5, tau: 10 }).up, 1, 'no update left before the result time: the side that leads'); assert.equal(M.chanceFast({ ...a, x: -0.001, since: 5, tau: 10 }).up, 0);
+  assert.equal(M.chanceFast({ ...a, v: 0 }).up, 1); assert.equal(M.chanceFast({ ...a, x: 0, v: 0 }).up, 0.5);
+}
+{ // the simulated feed rule: the three chances add up, the same inputs give the same answer, and the feed's rule shows
+  const a = { x: 0, since: 100, tau: 200, v: 2e-8 }, c = M.chanceSlow(a);
+  assert.ok(Math.abs(c.up + c.down + c.push - 1) < 1e-9); assert.deepEqual(M.chanceSlow(a), c, 'deterministic');
+  assert.ok(c.push > 0.2 && c.push < 0.9, 'a silent feed with little time left often ends as a push: ' + c.push); assert.ok(Math.abs(c.up - c.down) < 0.08, 'no side is favoured at the lock price');
+  assert.equal(M.chanceSlow({ ...a, tau: 700 }).push, 0, 'a heartbeat falls before the result time: no push');
+  assert.deepEqual(M.chanceSlow({ ...a, v: 0 }), { up: 0, down: 0, push: 1 }); assert.deepEqual(M.chanceSlow({ ...a, x: 0.002, tau: 0 }), { up: 1, down: 0, push: 0 });
+  const lead = M.chanceSlow({ x: 0.0021, since: 5, tau: 240, v: 2e-8 }), plain = M.chanceFast({ x: 0.0021, since: 5, tau: 240, v: 2e-8, gap: 0 });
+  assert.ok(lead.up > 0.75 && lead.push === 0, 'a feed that has moved up by its threshold'); assert.ok(lead.up > plain.up - 0.05, 'the feed rule makes a lead at least as safe as a free price would be');
+  assert.ok(M.chanceSlow({ x: -0.0021, since: 5, tau: 240, v: 2e-8 }).down > 0.75);
+}
+{ // the reader: the feeds' last rounds, their movement and each market's chance against brute force on the made-up feeds
+  const c0 = ethCalls; await rd.readTails(); assert.ok(ethCalls - c0 <= 4, `the feeds' last rounds take few calls: ${ethCalls - c0}`);
+  const c1 = ethCalls; await rd.readTails(); assert.equal(ethCalls, c1, 'nothing is read twice');
+  let seen = 0, voidSeen = 0;
+  for (const m of rd.markets) {
+    const f = rd.feeds[m.feed], rows = feedOf[m.feed.toLowerCase()], K = f.slow ? M.TAIL.slow : M.TAIL.fast, n = rows.length;
+    let sq = 0; for (let i = n - K; i < n; i++) sq += Math.log(Number(rows[i][1]) / Number(rows[i - 1][1])) ** 2;
+    const mv = rd.movement(f, NOW); assert.ok(mv, m.key + ' movement'); assert.ok(Math.abs(mv.v - sq / (NOW - rows[n - K - 1][0])) <= 1e-12 * Math.max(1, mv.v), m.key + ' variance'); assert.ok(Math.abs(mv.gap - (rows[n - 1][0] - rows[n - K - 1][0]) / K) < 1e-9);
+    const lock = m.round * m.seconds, k = brute(m.feed, lock), c = rd.chance(m);
+    if (!k || lock - rows[k - 1][0] > m.maxLag) { assert.deepEqual(c, { void: true }, m.key + ' void at the lock'); voidSeen++; continue; }
+    const p0 = rows[k - 1][1], last = rows[n - 1], a = { x: last[1] === p0 ? 0 : Math.log(Number(last[1]) / Number(p0)), since: NOW - last[0], tau: lock + m.seconds - NOW, v: mv.v, gap: mv.gap };
+    assert.deepEqual(c, f.slow ? M.chanceSlow(a) : M.chanceFast(a), m.key + ' chance'); assert.ok(Math.abs(c.up + c.down + c.push - 1) < 1e-9); seen++;
+    // later in the round, with the same feed state: the same call with less time left
+    const later = rd.chance(m, NOW + 30); assert.deepEqual(later, f.slow ? M.chanceSlow({ ...a, since: a.since + 30, tau: Math.max(0, a.tau - 30), v: rd.movement(f, NOW + 30).v }) : M.chanceFast({ ...a, since: a.since + 30, tau: Math.max(0, a.tau - 30), v: rd.movement(f, NOW + 30).v }), m.key + ' chance later');
+  }
+  assert.ok(seen >= 30, `most markets have a chance: ${seen}, void at the lock ${voidSeen}`);
+  // a market that opened during the round that is open now has no locked round
+  { const m = rd.byKey['BTC 15m'], keep = m.opened; m.opened = m.round * m.seconds + 5; assert.equal(rd.chance(m), null); m.opened = keep; }
+  // the chart's steps: every feed round after the start, behind the price that held at the start
+  for (const key of ['BTC 5m', 'XRP 1h', 'DOT 30m']) {
+    const m = rd.byKey[key], f = rd.feeds[m.feed], rows = feedOf[m.feed.toLowerCase()], from = m.round * m.seconds - m.seconds / 2;
+    await rd.readBack(f, from);
+    const want = []; const k0 = brute(m.feed, from); if (k0) want.push([from, Number(rows[k0 - 1][1]) / 1e8]); for (let i = k0; i < rows.length; i++) want.push([rows[i][0], Number(rows[i][1]) / 1e8]);
+    assert.deepEqual(rd.series(m, from), want, key + ' chart steps');
+  }
+  console.log(`chance: ok (${seen} markets equal to the formulas on brute-force inputs, ${voidSeen} void at the lock)`);
+}
 console.log(`markets page reader: ok (table of 40, ${checked} rounds equal to brute force: ${ups} up, ${downs} down, ${pushes} push, ${voids} void; ${ethCalls} calls, ${subCalls} reads)`);

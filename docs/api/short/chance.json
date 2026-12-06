@@ -1,0 +1,337 @@
+{
+ "name": "The chance shown on locked rounds, compared with what happened",
+ "what": "markets.html shows a chance of up for every round that is locked and waiting for its result. It is an estimate, not a price: nobody trades on these markets. This file replays past rounds from the Chainlink feeds and compares what the estimate said with how the rounds ended.",
+ "method": "For every past round of every market: at 13 points between the lock and the result time, the chance is computed by the functions the page uses (docs/markets.js chanceFast and chanceSlow) from what was known at that second: the feed price against the price at the lock, the time left, and the feed's movement over its last 120 rounds (40 on the slower feeds), of which 0.7 is expected for the time left. No trend is assumed. Rounds that would be void are left out. Reproduce: node keeper/chancecheck.mjs",
+ "fitted": "The factor 0.7 was chosen on the feeds' history of 30 Nov to 6 Dec 2026. A window that overlaps those days is in-sample for that one number.",
+ "window": {
+  "from": "2026-11-23T20:14Z",
+  "to": "2026-12-06T05:29Z"
+ },
+ "feeds": {
+  "BTC": {
+   "feed": "0x264990fbd0A4796A3E3d8E37C4d5F87a3aCa5Ebf",
+   "updates": 12000,
+   "from": "2026-11-30T01:03Z",
+   "to": "2026-12-06T05:27Z",
+   "movePct": -26.8
+  },
+  "ETH": {
+   "feed": "0x9ef1B8c0E4F7dc8bF5719Ea496883DC6401d5b2e",
+   "updates": 10000,
+   "from": "2026-11-30T23:47Z",
+   "to": "2026-12-06T05:28Z",
+   "movePct": -16.6
+  },
+  "BNB": {
+   "feed": "0x0567F2323251f0Aab15c8dFb1967E4e8A7D42aeE",
+   "updates": 16000,
+   "from": "2026-11-30T17:09Z",
+   "to": "2026-12-06T05:28Z",
+   "movePct": -20.6
+  },
+  "DOGE": {
+   "feed": "0x3AB0A0d137D4F946fBB19eecc6e92E64660231C8",
+   "updates": 10000,
+   "from": "2026-11-30T07:55Z",
+   "to": "2026-12-06T05:29Z",
+   "movePct": -21.4
+  },
+  "CAKE": {
+   "feed": "0xB6064eD41d4f67e353768aA239cA86f4F73665a1",
+   "updates": 8000,
+   "from": "2026-11-30T12:59Z",
+   "to": "2026-12-06T05:29Z",
+   "movePct": -16.2
+  },
+  "SOL": {
+   "feed": "0x0E8a53DD9c13589df6382F13dA6B3Ec8F919B323",
+   "updates": 4000,
+   "from": "2026-11-23T17:08Z",
+   "to": "2026-12-06T05:21Z",
+   "movePct": -20.6
+  },
+  "XRP": {
+   "feed": "0x93A67D414896A280bF8FFB3b389fE3686E014fda",
+   "updates": 4000,
+   "from": "2026-11-25T12:50Z",
+   "to": "2026-12-06T05:26Z",
+   "movePct": -18.1
+  },
+  "ADA": {
+   "feed": "0xa767f745331D267c7751297D982b050c93985627",
+   "updates": 4000,
+   "from": "2026-11-25T19:22Z",
+   "to": "2026-12-06T05:25Z",
+   "movePct": -16.9
+  },
+  "LINK": {
+   "feed": "0xca236E327F629f9Fc2c30A4E95775EbF0B89fac8",
+   "updates": 4000,
+   "from": "2026-11-25T13:29Z",
+   "to": "2026-12-06T05:21Z",
+   "movePct": -14.7
+  },
+  "DOT": {
+   "feed": "0xC333eb0086309a16aa7c8308DfD32c8BBA0a2592",
+   "updates": 4000,
+   "from": "2026-11-27T08:57Z",
+   "to": "2026-12-06T05:22Z",
+   "movePct": -26.2
+  }
+ },
+ "minuteFeeds": {
+  "assets": [
+   "BTC",
+   "ETH",
+   "BNB",
+   "DOGE",
+   "CAKE"
+  ],
+  "readings": 166153,
+  "decided": 166153,
+  "upSharePct": 46.1,
+  "pushSharePct": 0,
+  "brier": 0.1483,
+  "brierOfAlways50": 0.25,
+  "upAmongDecided": [
+   {
+    "said": "0-10%",
+    "readings": 30044,
+    "meanSaidPct": 2,
+    "happenedPct": 2.5
+   },
+   {
+    "said": "10-20%",
+    "readings": 9696,
+    "meanSaidPct": 15,
+    "happenedPct": 13
+   },
+   {
+    "said": "20-30%",
+    "readings": 10586,
+    "meanSaidPct": 25.2,
+    "happenedPct": 22.1
+   },
+   {
+    "said": "30-40%",
+    "readings": 12739,
+    "meanSaidPct": 35.1,
+    "happenedPct": 30.6
+   },
+   {
+    "said": "40-50%",
+    "readings": 15687,
+    "meanSaidPct": 45.3,
+    "happenedPct": 39.5
+   },
+   {
+    "said": "50-60%",
+    "readings": 32072,
+    "meanSaidPct": 52,
+    "happenedPct": 49.6
+   },
+   {
+    "said": "60-70%",
+    "readings": 11356,
+    "meanSaidPct": 64.8,
+    "happenedPct": 62
+   },
+   {
+    "said": "70-80%",
+    "readings": 9360,
+    "meanSaidPct": 74.8,
+    "happenedPct": 72.7
+   },
+   {
+    "said": "80-90%",
+    "readings": 8310,
+    "meanSaidPct": 85,
+    "happenedPct": 82.8
+   },
+   {
+    "said": "90-100%",
+    "readings": 26303,
+    "meanSaidPct": 98,
+    "happenedPct": 96.8
+   }
+  ],
+  "byRoundLength": {
+   "5m": {
+    "readings": 105170,
+    "brier": 0.1487
+   },
+   "15m": {
+    "readings": 34944,
+    "brier": 0.1496
+   },
+   "30m": {
+    "readings": 17394,
+    "brier": 0.1457
+   },
+   "1h": {
+    "readings": 8645,
+    "brier": 0.1446
+   }
+  }
+ },
+ "slowFeeds": {
+  "assets": [
+   "SOL",
+   "XRP",
+   "ADA",
+   "LINK",
+   "DOT"
+  ],
+  "sampled": "every sixth reading",
+  "readings": 51760,
+  "decided": 42234,
+  "upSharePct": 47.4,
+  "pushSharePct": 18.4,
+  "brier": 0.1382,
+  "brierOfAlways50": 0.25,
+  "upAmongDecided": [
+   {
+    "said": "0-10%",
+    "readings": 9419,
+    "meanSaidPct": 2.2,
+    "happenedPct": 3
+   },
+   {
+    "said": "10-20%",
+    "readings": 2287,
+    "meanSaidPct": 14.4,
+    "happenedPct": 14
+   },
+   {
+    "said": "20-30%",
+    "readings": 1598,
+    "meanSaidPct": 24.9,
+    "happenedPct": 24.6
+   },
+   {
+    "said": "30-40%",
+    "readings": 1371,
+    "meanSaidPct": 34.4,
+    "happenedPct": 33.7
+   },
+   {
+    "said": "40-50%",
+    "readings": 9614,
+    "meanSaidPct": 47.7,
+    "happenedPct": 47.3
+   },
+   {
+    "said": "50-60%",
+    "readings": 5054,
+    "meanSaidPct": 52,
+    "happenedPct": 49.1
+   },
+   {
+    "said": "60-70%",
+    "readings": 1203,
+    "meanSaidPct": 65.2,
+    "happenedPct": 63.2
+   },
+   {
+    "said": "70-80%",
+    "readings": 1403,
+    "meanSaidPct": 75,
+    "happenedPct": 73.1
+   },
+   {
+    "said": "80-90%",
+    "readings": 1883,
+    "meanSaidPct": 85.3,
+    "happenedPct": 85
+   },
+   {
+    "said": "90-100%",
+    "readings": 8402,
+    "meanSaidPct": 97.8,
+    "happenedPct": 96.9
+   }
+  ],
+  "byRoundLength": {
+   "5m": {
+    "readings": 23199,
+    "brier": 0.1332
+   },
+   "15m": {
+    "readings": 10892,
+    "brier": 0.1432
+   },
+   "30m": {
+    "readings": 5436,
+    "brier": 0.1459
+   },
+   "1h": {
+    "readings": 2707,
+    "brier": 0.1454
+   }
+  },
+  "push": [
+   {
+    "said": "0-10%",
+    "readings": 38300,
+    "meanSaidPct": 0.1,
+    "happenedPct": 0.4
+   },
+   {
+    "said": "10-20%",
+    "readings": 751,
+    "meanSaidPct": 14.9,
+    "happenedPct": 19
+   },
+   {
+    "said": "20-30%",
+    "readings": 672,
+    "meanSaidPct": 24.8,
+    "happenedPct": 30.2
+   },
+   {
+    "said": "30-40%",
+    "readings": 785,
+    "meanSaidPct": 35.1,
+    "happenedPct": 40
+   },
+   {
+    "said": "40-50%",
+    "readings": 923,
+    "meanSaidPct": 45.1,
+    "happenedPct": 52
+   },
+   {
+    "said": "50-60%",
+    "readings": 1221,
+    "meanSaidPct": 55,
+    "happenedPct": 57.7
+   },
+   {
+    "said": "60-70%",
+    "readings": 1441,
+    "meanSaidPct": 65.1,
+    "happenedPct": 66.3
+   },
+   {
+    "said": "70-80%",
+    "readings": 1962,
+    "meanSaidPct": 75.2,
+    "happenedPct": 74.3
+   },
+   {
+    "said": "80-90%",
+    "readings": 2458,
+    "meanSaidPct": 85,
+    "happenedPct": 81.8
+   },
+   {
+    "said": "90-100%",
+    "readings": 3247,
+    "meanSaidPct": 95.5,
+    "happenedPct": 95.2
+   }
+  ]
+ },
+ "reading": "In a band, \"meanSaidPct\" is the average chance of up the estimate gave and \"happenedPct\" is how often up happened. A falling window pulls every band below what was said, a rising one above: the estimate assumes no trend.",
+ "note": "Hackathon entry. The chance is a description of a locked round, where no ticket can be taken any more. It is not advice and not an offer."
+}

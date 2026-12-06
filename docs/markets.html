@@ -43,7 +43,15 @@ code{background:#0b0c14;padding:1px 5px;border-radius:5px;word-break:break-all;f
 .tk{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .me{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:0 6px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);margin-right:6px}
 .pb{height:3px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden;display:block}.pb i{display:block;height:100%;background:var(--accent);width:0}
-.lk{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.lk{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;display:flex;justify-content:space-between;gap:8px;min-width:0}
+.lk span:first-child{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ch{font-weight:700;flex:none}.ch.up{color:var(--up)}.ch.down{color:var(--down)}.ch.push,.ch.even{color:var(--muted)}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:rgba(255,255,255,.08);margin:8px 0 2px}
+.bar i{display:block;height:100%}.bar .u{background:var(--up)}.bar .d{background:var(--down)}.bar .p{background:#6b7280}
+.split{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.chart{margin-top:12px;background:#0a0c0f;border:1px solid var(--line);border-radius:12px;padding:10px 12px 8px;min-width:0}
+.chart svg{display:block;width:100%;height:auto}.chart .cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:4px}
+.chart text{font:11px -apple-system,Segoe UI,Roboto,sans-serif;fill:#9aa0b4}
 .strip{display:flex;gap:4px;align-items:center;height:15px}
 .strip i{width:9px;height:9px;border-radius:2px;display:block;background:rgba(255,255,255,.1);flex:none}
 .strip i.u{background:var(--up);transform:translateY(-2px)}.strip i.d{background:var(--down);transform:translateY(2px)}
@@ -108,7 +116,7 @@ pre{background:#0a0c0f;border:1px solid var(--line);border-radius:10px;padding:1
 <div class="box">
 <div class="top"><h2>All markets</h2>
 <span class="seg" id="fFrame" role="group" aria-label="Round length"><button data-v="5m" aria-pressed="true">5 min</button><button data-v="15m" aria-pressed="false">15 min</button><button data-v="30m" aria-pressed="false">30 min</button><button data-v="1h" aria-pressed="false">60 min</button></span></div>
-<p class="muted">The clock in each market is the time left to take a side in its open round. At zero that round locks, and the round locked before it gets its result. Select a market for its rounds, tickets and calls.</p>
+<p class="muted">The clock in each market is the time left to take a side in its open round. At zero that round locks, and the round locked before it gets its result. Under the clock: the locked round's move since its lock and its chance, an estimate from the price so far. Select a market for its chart, rounds, tickets and calls.</p>
 <div class="mgrid" id="grid" data-frame="5m"></div>
 <div class="legend"><span><span class="strip"><i class="u"></i></span>up</span><span><span class="strip"><i class="d"></i></span>down</span><span><span class="strip"><i class="p"></i></span>push (same price)</span><span><span class="strip"><i class="v"></i></span>void (no fresh price)</span><span><span class="strip"><i class="u t"></i></span>outlined: the round had tickets</span><span>Newest result on the right.</span></div>
 <div class="wal"><input id="wal" inputmode="text" autocomplete="off" spellcheck="false" placeholder="Your Agent ID wallet (0x…), optional: shows your sides and results to claim" aria-label="Wallet address"><button class="btn" id="walGo">Check</button></div>
@@ -149,6 +157,7 @@ baw contract-call execute --requestId &lt;id from the preview&gt; --json</pre>
 <ul class="limits">
 <li>One builder's Binance Agent ID Hackathon entry. No token, no prize, no reward. The contracts are new and unaudited; they have no owner, no admin function and nothing payable.</li>
 <li>A side taken late in a round knows more than an early one. Compare hit rates only inside one market.</li>
+<li>The chance on a locked round is an estimate, not a price: nobody trades here, and a locked round takes no more tickets. It comes from where the feed price stands against the price to beat, the time left, and how much the feed moved over its last rounds, with no trend assumed. <a href="api/short/chance.json">How it compared with what happened</a> on past rounds.</li>
 <li>The SOL, XRP, ADA, LINK and DOT feeds update when the price moves 0.2% and at least every 10 minutes. In their 5-minute rounds about one round in ten ends as a push.</li>
 <li>The contract stores a result only for rounds that have tickets, and writes it when anyone settles or claims. Until then this page shows what the market's own <code>settle()</code> returns in a read-only call. For a round without tickets the result is computed in your browser from the same Chainlink rounds with the contract's rule.</li>
 <li>One Agent ID per person. This is a record, not advice.</li>
@@ -172,6 +181,14 @@ function utc(t){return new Date(t*1000).toISOString().slice(11,16)+' UTC'}
 function move(p){var a=Math.abs(p),d=a<0.1?3:2;return p>0?'<span class="up">▲ +'+a.toFixed(d)+'%</span>':p<0?'<span class="down">▼ −'+a.toFixed(d)+'%</span>':'<span class="dim">= 0.00%</span>'}
 function sides(o){return o.up+o.down===o.n?'<span class="up">▲ '+o.up+'</span> <span class="down">▼ '+o.down+'</span>':o.n+' tickets'}
 function short(a){return a.slice(0,6)+'…'+a.slice(-4)}
+// The locked round's chance, computed once per read of the chain.
+var chMemo={};
+function chanceOf(m){var f=R.feeds[m.feed],k=R.state.time+':'+f.latest+':'+m.round,x=chMemo[m.key];if(x&&x.k===k)return x.c;var c=null;try{c=R.chance(m)}catch(e){}if(c)chMemo[m.key]={k:k,c:c};return c}
+function pc(x){var v=Math.round(100*x);return (x>0&&v<1?'<1':x<1&&v>99?'>99':v)+'%'}
+// A chance is never shown as 0% or 100%: the round is not over.
+function pch(x){var v=Math.round(100*x);return (v<1?'<1':v>99?'>99':v)+'%'}
+function lead(c){return c.push>=c.up&&c.push>=c.down?['push',c.push]:Math.abs(c.up-c.down)<0.005?['even',c.up]:c.up>c.down?['up',c.up]:['down',c.down]}
+function bar(u,p,d){var t=u+p+d;if(!(t>0))return '';return '<div class="bar" role="img" aria-label="up '+pc(u/t)+', down '+pc(d/t)+'"><i class="u" style="width:'+(100*u/t).toFixed(1)+'%"></i><i class="p" style="width:'+(100*p/t).toFixed(1)+'%"></i><i class="d" style="width:'+(100*d/t).toFixed(1)+'%"></i></div>'}
 
 function build(){
   var h='<div class="hd">Asset</div>'+Markets.FRAMES.map(function(f){return '<div class="hd">'+FL[f]+'</div>'}).join('');
@@ -194,7 +211,9 @@ function paint(){
     live++;all+=m.supply;c.el.disabled=false;c.cd.classList.remove('off');
     var o=R.side(m,m.round),l=R.side(m,m.round-1),me=mine&&mine.markets[m.key];open+=o.n+l.n;
     c.tk.innerHTML=(me&&me.open?'<span class="me">you '+(me.open===1?'▲':'▼')+'</span>':'')+(o.n?sides(o):'<span class="dim">no tickets yet</span>');
-    var s=R.sinceLock(m),first=m.opened>=m.round*m.seconds;c.lk.innerHTML=first?'<span class="dim">First round of this market</span>':'Locked: '+(s?(s.void?'no fresh price':move(s.pct)):'…')+(l.n?' · '+l.n+(l.n===1?' ticket':' tickets'):'');
+    var s=R.sinceLock(m),first=m.opened>=m.round*m.seconds,ch=first?null:chanceOf(m),ld=ch&&!ch.void?lead(ch):null;
+    c.lk.innerHTML=first?'<span class="dim">First round of this market</span>':'<span>Locked '+(s?(s.void?'no fresh price':move(s.pct)):'…')+'</span>'+(ld?'<span class="ch '+ld[0]+'">'+(ld[0]==='even'?'even':pch(ld[1])+' '+ld[0])+'</span>':'');
+    c.el.title=first?'':'Locked round: '+(l.n?l.n+(l.n===1?' ticket':' tickets'):'no tickets')+(ch&&!ch.void?'. Chance (estimate): up '+pch(ch.up)+', down '+pch(ch.down)+(ch.push>=0.005?', push '+pch(ch.push):''):'');
     var last=Math.floor((t-5)/m.seconds)-2,h='';
     for(var r=last-N+1;r<=last;r++){var x=m.results.get(r),was=(r+1)*m.seconds>m.opened;h+='<i class="'+(x&&was?OC[x.outcome]:'')+(was&&m.minted[r]>0?' t':'')+'" title="'+utc((r+2)*m.seconds)+': '+(!was?'before this market opened':x?Markets.OUTCOME[x.outcome]:'not read yet')+'"></i>'}
     c.strip.innerHTML=h;
@@ -210,7 +229,7 @@ function tick(){
   $('kNext').textContent=clockS(300-t%300);
   R.markets.forEach(function(m){if(!m.live)return;var c=cells[m.key],left=m.seconds-t%m.seconds;c.cd.textContent=clockS(left);c.cd.classList.toggle('soon',left<=Math.min(30,m.seconds/10));c.pb.style.width=(100*(1-left/m.seconds)).toFixed(1)+'%';if(Math.floor(t/m.seconds)!==m.round)turn=true});
   var d=$('dCd');if(d&&sel){var m=R.byKey[sel];d.textContent=clockS(m.seconds-t%m.seconds)}
-  if(turn&&!due){due=1;setTimeout(function(){due=0;refresh()},2500)}
+  if(turn&&!due){due=1;setTimeout(function(){due=0;refresh()},4000)}
 }
 
 function select(k,scroll){
@@ -220,16 +239,36 @@ function select(k,scroll){
   if(scroll){var b=$('detail').getBoundingClientRect();if(b.top>window.innerHeight*0.55||b.top<60)$('detail').scrollIntoView({behavior:'smooth',block:'start'})}
   loadDetail();
 }
-function loadDetail(){var m=sel&&R.byKey[sel];if(!m||!m.live||!R.state.time)return Promise.resolve();return R.readResults(12,m).then(function(){return R.readPastTickets(m,12,200)}).then(paintDetail).catch(function(){})}
+function loadDetail(){var m=sel&&R.byKey[sel];if(!m||!m.live||!R.state.time)return Promise.resolve();return R.readBack(R.feeds[m.feed],m.round*m.seconds-m.seconds/2).then(paintDetail).then(function(){return R.readResults(12,m)}).then(function(){return R.readPastTickets(m,12,200)}).then(paintDetail).catch(function(){})}
 function who(o){if(!o.list.length)return '';return '<ul class="who">'+o.list.map(function(x){return '<li><a href="me.html?w='+x.holder+'">'+short(x.holder)+'</a><span class="'+(x.up?'up">▲ up':'down">▼ down')+'</span></li>'}).join('')+'</ul>'}
+// The feed price around the locked round: half a round before its lock up to its result time, with the price to beat.
+function chart(m,s){
+  var L=m.seconds,lock=m.round*L,t0=lock-L/2,t1=lock+L,now=Math.min(R.now(),t1),pts=R.series(m,t0).filter(function(q){return q[0]<=now});
+  if(pts.length<2&&!(pts.length===1&&now>pts[0][0]))return '';
+  var W=Math.max(280,Math.min(1060,($('detail').clientWidth||600)-58)),H=150,pl=4,pr=64,pt=8,pb=20,lo=Infinity,hi=-Infinity,p0=s&&!s.void?s.p0:null;
+  pts.forEach(function(q){lo=Math.min(lo,q[1]);hi=Math.max(hi,q[1])});if(p0!=null){lo=Math.min(lo,p0);hi=Math.max(hi,p0)}
+  var pad=(hi-lo)*0.15||hi*0.0005;lo-=pad;hi+=pad;
+  var X=function(t){return pl+(W-pl-pr)*(t-t0)/(t1-t0)},Y=function(v){return pt+(H-pt-pb)*(hi-v)/(hi-lo)},f1=function(n){return n.toFixed(1)};
+  var d='M'+f1(X(pts[0][0]))+' '+f1(Y(pts[0][1]));for(var i=1;i<pts.length;i++)d+='H'+f1(X(pts[i][0]))+'V'+f1(Y(pts[i][1]));d+='H'+f1(X(now));
+  var lastP=pts[pts.length-1][1],col=p0==null||lastP===p0?'#9aa0b4':lastP>p0?'#2ebd85':'#f6465d',xl=X(lock),xn=X(now),yn=Y(lastP);
+  var g='<rect x="'+f1(xl)+'" y="'+pt+'" width="'+f1(W-pr-xl)+'" height="'+(H-pt-pb)+'" fill="rgba(255,255,255,.035)"/>';
+  g+='<line x1="'+f1(xl)+'" y1="'+pt+'" x2="'+f1(xl)+'" y2="'+(H-pb)+'" stroke="#3a3d52" stroke-width="1"/><line x1="'+f1(W-pr)+'" y1="'+pt+'" x2="'+f1(W-pr)+'" y2="'+(H-pb)+'" stroke="#3a3d52" stroke-width="1"/>';
+  if(p0!=null){var y0=Y(p0);g+='<line x1="'+f1(xl)+'" y1="'+f1(y0)+'" x2="'+f1(W-pr)+'" y2="'+f1(y0)+'" stroke="#ffd95a" stroke-width="1" stroke-dasharray="4 4"/><text x="'+f1(W-pr+5)+'" y="'+f1(Math.abs(y0-yn)<13?(y0<=yn?y0-5:y0+13):y0+4)+'" style="fill:#ffd95a">'+price(p0)+'</text>'}
+  g+='<path d="'+d+'" fill="none" stroke="#eef0f6" stroke-width="1.6" stroke-linejoin="round"/><circle cx="'+f1(xn)+'" cy="'+f1(yn)+'" r="3.5" fill="'+col+'"/>';
+  g+='<text x="'+f1(W-pr+5)+'" y="'+f1(p0!=null&&Math.abs(Y(p0)-yn)<13?(Y(p0)<=yn?yn+13:yn-5):yn+4)+'" style="fill:'+col+'">'+price(lastP)+'</text>';
+  g+='<text x="'+f1(xl)+'" y="'+(H-6)+'" text-anchor="middle">lock '+utc(lock).slice(0,5)+'</text><text x="'+f1(W-pr)+'" y="'+(H-6)+'" text-anchor="end">result '+utc(t1).slice(0,5)+'</text><text x="'+pl+'" y="'+(H-6)+'">'+utc(t0).slice(0,5)+'</text>';
+  return '<div class="chart"><div class="cap"><span>'+m.asset+'/USD on the Chainlink feed, locked round '+(m.round-1)+'</span><span><span style="color:#ffd95a">– –</span> price to beat'+(p0!=null?' $'+price(p0):'')+'</span></div><svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="'+m.asset+' price since half a round before the lock'+(p0!=null?', price to beat '+price(p0)+', now '+price(lastP):'')+'">'+g+'</svg></div>';
+}
 function paintDetail(){
   var m=sel&&R.byKey[sel],el=$('detail');if(!m||!m.live){el.hidden=true;return}
   var t=R.state.time,f=R.feeds[m.feed],o=R.side(m,m.round),l=R.side(m,m.round-1),s=R.sinceLock(m),lock=(m.round+1)*m.seconds,me=mine&&mine.markets[m.key];
   var h='<div class="top"><h2>'+m.asset+' · '+FL[m.frame]+'<span class="pill">'+(m.hourly?'hourly contract':'short rounds')+'</span></h2><span class="muted">Contract <a href="https://bscscan.com/address/'+m.contract+'#code"><code>'+short(m.contract)+'</code></a> · feed <a href="https://bscscan.com/address/'+m.feed+'"><code>'+short(m.feed)+'</code></a></span></div>';
-  h+='<div class="d3"><div class="sub"><div class="lab">Open round '+m.round+'</div><div class="big" id="dCd">'+clockS(m.seconds-R.now()%m.seconds)+'</div><div class="muted">Locks '+utc(lock)+', result '+utc(lock+m.seconds)+'</div><div style="margin-top:6px">'+(o.n?sides(o):'<span class="dim">No tickets yet</span>')+(me&&me.open?' <span class="me">you '+(me.open===1?'▲':'▼')+'</span>':'')+'</div>'+who(o)+'</div>';
+  h+='<div class="d3"><div class="sub"><div class="lab">Open round '+m.round+'</div><div class="big" id="dCd">'+clockS(m.seconds-R.now()%m.seconds)+'</div><div class="muted">Locks '+utc(lock)+', result '+utc(lock+m.seconds)+'</div><div style="margin-top:6px">'+(o.n?sides(o):'<span class="dim">No tickets yet</span>')+(me&&me.open?' <span class="me">you '+(me.open===1?'▲':'▼')+'</span>':'')+'</div>'+(o.n&&o.up+o.down===o.n?bar(o.up,0,o.down)+'<div class="split"><span>'+pc(o.up/o.n)+' of tickets on up</span><span>'+pc(o.down/o.n)+' on down</span></div>':'')+who(o)+'</div>';
   if(m.opened>=m.round*m.seconds)h+='<div class="sub"><div class="lab">Locked round</div><div class="big"><span class="dim">none yet</span></div><div class="muted">This market opened during the round that is open now. Its first result comes at '+utc(lock+m.seconds)+'.</div></div>';
-  else h+='<div class="sub"><div class="lab">Locked round '+(m.round-1)+'</div><div class="big">'+(s?(s.void?'<span class="dim">no price</span>':move(s.pct)):'…')+'</div><div class="muted">'+(s&&!s.void?'$'+price(s.p0)+' at the lock, $'+price(s.now)+' now. ':'')+'Result '+utc(lock)+'</div><div style="margin-top:6px">'+(l.n?sides(l):'<span class="dim">No tickets</span>')+(me&&me.locked?' <span class="me">you '+(me.locked===1?'▲':'▼')+'</span>':'')+'</div>'+who(l)+'</div>';
+  else{var ch=chanceOf(m),ld=ch&&!ch.void?lead(ch):null;
+    h+='<div class="sub"><div class="lab">Locked round '+(m.round-1)+'</div><div class="big">'+(ld?'<span class="'+(ld[0]==='push'||ld[0]==='even'?'dim':ld[0])+'">'+(ld[0]==='even'?'even':pch(ld[1])+' '+ld[0])+'</span>':s?(s.void?'<span class="dim">no price</span>':move(s.pct)):'…')+'</div>'+(ld?bar(ch.up,ch.push,ch.down)+'<div class="split"><span>up '+pch(ch.up)+'</span>'+(ch.push>=0.005?'<span>push '+pch(ch.push)+'</span>':'')+'<span>down '+pch(ch.down)+'</span></div>':'')+'<div class="muted" style="margin-top:6px">'+(s&&!s.void?'Price to beat $'+price(s.p0)+' · now $'+price(s.now)+' '+move(s.pct)+'. ':'')+'Result '+utc(lock)+(ld?'. The chance is an estimate from the price so far, not a market price.':'')+'</div><div style="margin-top:6px">'+(l.n?sides(l):'<span class="dim">No tickets</span>')+(me&&me.locked?' <span class="me">you '+(me.locked===1?'▲':'▼')+'</span>':'')+'</div>'+who(l)+'</div>';}
   h+='<div class="sub"><div class="lab">Take a side</div><div class="muted" style="margin-top:4px">To <code>'+m.contract+'</code>, value 0, from a wallet that holds a Binance Agent ID.</div><div style="margin-top:6px;font-size:14px">up <code>0xd5a49e01</code> · down <code>0xd8337928</code><br>after the result: claim <code>0x4e71d92d</code></div><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-copy="cmd">Copy wallet commands</button><button class="btn" data-copy="prompt">Copy a prompt for your agent</button></div><div class="muted" id="copied" style="margin-top:6px" aria-live="polite"></div></div></div>';
+  h+=chart(m,s);
   var last=Math.floor((t-5)/m.seconds)-2,rows='';
   for(var r=last;r>last-12&&r>=0&&(r+1)*m.seconds>m.opened;r--){var x=m.results.get(r),sd=R.side(m,r),n=m.minted[r];
     rows+='<tr><td>'+r+'</td><td>'+utc((r+1)*m.seconds)+'</td><td>'+(x&&x.outcome!==4?'$'+price(Number(x.p0)/1e8):'–')+'</td><td>'+(x&&x.outcome!==4?'$'+price(Number(x.p1)/1e8):'–')+'</td><td>'+(x?(x.outcome===1?'<span class="up">▲ up</span>':x.outcome===2?'<span class="down">▼ down</span>':Markets.OUTCOME[x.outcome]):'…')+'</td><td>'+(n?(sd.up+sd.down===n?sides(sd):n):'<span class="dim">none</span>')+'</td><td class="dim">'+(x?(x.src==='chain'?'on chain':x.src==='expected'?'settle() read-only':'from the feed'):'')+'</td></tr>'}
@@ -264,7 +303,7 @@ function checkWallet(){
 
 function refresh(){
   if(busy||document.hidden)return;busy=true;
-  R.readNow().then(function(){paint();if(sel)paintDetail();return R.readResults(N)}).then(function(){paint();return loadDetail()}).then(function(){$('err').hidden=true;if(myAddr)return R.wallet(myAddr).then(function(w){mine=w;paintMine();paint();if(sel)paintDetail()})})
+  R.readNow().then(function(){paint();if(sel)paintDetail();return R.readTails()}).then(function(){paint();if(sel)paintDetail();return R.readResults(N)}).then(function(){paint();return loadDetail()}).then(function(){$('err').hidden=true;if(myAddr)return R.wallet(myAddr).then(function(w){mine=w;paintMine();paint();if(sel)paintDetail()})})
     .catch(function(){$('err').hidden=false;$('err').textContent='BNB Chain did not answer just now. The page keeps trying; the numbers below may be a little old.'})
     .then(function(){busy=false;if(!sel){var k=decodeURIComponent(location.hash.slice(1)).replace('-',' ');if(R.byKey[k]&&R.byKey[k].live)select(k,false)}});
 }

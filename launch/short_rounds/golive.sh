@@ -62,6 +62,7 @@ keepers() {
   timeout 900 node keeper/picks.mjs >/dev/null || echo "picks skipped"
   timeout 600 node keeper/shortpicks.mjs
   timeout 300 node keeper/signals.mjs
+  timeout 600 node keeper/chancecheck.mjs >/dev/null || echo "chance check skipped (the file from the last run stays)"
   node keeper/transparency.mjs >/dev/null || echo "transparency skipped"
 }
 checks() {
