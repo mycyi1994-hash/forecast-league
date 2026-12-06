@@ -57,17 +57,19 @@ The figures below cover the contest period and leave out the builder's wallet. A
 them from the chain ([api/quality.json](https://mycyi1994-hash.github.io/forecast-league/api/quality.json)).
 Live numbers are on [judges.html](https://mycyi1994-hash.github.io/forecast-league/judges.html#quality).
 
-| As of 5 Dec 2026 | All wallets | Coordinated wallets left out |
+| As of 6 Dec 2026 | All wallets | Coordinated wallets left out |
 |---|---|---|
-| Agent ID wallets | 1,176 | **1,116** |
-| Transactions | 23,136 | **11,879** |
-| Wallets back on 2+ days | 680 | **620** |
-| Wallets back on 3+ days | 398 | **347** |
+| Agent ID wallets | 1,224 | **1,084** |
+| Transactions | 24,477 | **12,187** |
+| Wallets back on 2+ days | 702 | **600** |
+| Wallets back on 3+ days | 422 | **350** |
 
-- **Coordinated wallets.** A strict test (lockstep timing, identical call mix, same-block groups)
-  flags 60 third-party wallets as coordinated. They made 48.7% of the transactions, and the builder
-  funded none of them. A recheck against the ticket ledger on 5 Dec added five that the first
-  list had missed. The full list and method are in
+- **Coordinated wallets.** 140 third-party wallets are listed as coordinated and left out of
+  the right-hand column. 60 come from a strict test on busy wallets (lockstep timing, identical call
+  mix, same-block groups), five of them added by a recheck against the ticket ledger on 5 Dec. 80
+  more were added on 6 Dec by a test for small groups of new wallets that start the same first
+  session within seconds of each other (`keeper/firstgroups.mjs`). Together they made 50.2% of
+  the transactions, and the builder funded none of them. The list, the rules and their limits are in
   [api/coordinated-wallets.json](https://mycyi1994-hash.github.io/forecast-league/api/coordinated-wallets.json).
 - **Agents' own picks.** 1,383 of 2,950 right (47%, 95% interval 45–49%). The assigned-side control
   scored 50%, so the picks show no edge. 34 of the 68 picking wallets are on the coordinated list and

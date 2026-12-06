@@ -11,17 +11,17 @@
   "wallets3PlusDays": 422
  },
  "coordinated": {
-  "wallets": 60,
-  "transactions": 11934,
-  "share": "48.8%",
+  "wallets": 140,
+  "transactions": 12290,
+  "share": "50.2%",
   "list": "https://mycyi1994-hash.github.io/forecast-league/api/coordinated-wallets.json",
-  "note": "Third-party wallets that look coordinated under a strict test (lockstep, identical call mix, same-block groups); none funded by the builder. Left out of the conservative numbers below."
+  "note": "Third-party wallets that look coordinated: a strict test on busy wallets (lockstep, identical call mix, same-block groups) and, since 6 Dec 2026, small groups of new wallets that start the same first session within seconds of each other (keeper/firstgroups.mjs). None funded by the builder. Left out of the conservative numbers below."
  },
  "conservative": {
-  "wallets": 1164,
-  "transactions": 12543,
-  "wallets2PlusDays": 642,
-  "wallets3PlusDays": 371,
+  "wallets": 1084,
+  "transactions": 12187,
+  "wallets2PlusDays": 600,
+  "wallets3PlusDays": 350,
   "note": "Builder wallet and every wallet in coordinated-wallets.json left out."
  },
  "lockstepGroups": {
@@ -78,7 +78,7 @@
   "claimed": 199,
   "onlyOneFunction": 903
  },
- "reading": "1224 Agent ID wallets made 24477 transactions; 702 came back on 2+ days and 422 on 3+ days. 11 wallets in 5 lockstep groups made 18.1% of the transactions; counting each group as one user leaves 1218 users and 20041 transactions. Most calls are mint() (the assigned side); 66 wallets ever picked a side themselves and 199 ever claimed. A stricter test (lockstep, identical call mix or same-block groups) flags 60 third-party wallets with 48.8% of the transactions, none funded by the builder; without them: 1164 wallets, 12543 transactions, 642 back on 2+ days.",
+ "reading": "1224 Agent ID wallets made 24477 transactions; 702 came back on 2+ days and 422 on 3+ days. 11 wallets in 5 lockstep groups made 18.1% of the transactions; counting each group as one user leaves 1218 users and 20041 transactions. Most calls are mint() (the assigned side); 66 wallets ever picked a side themselves and 199 ever claimed. The coordinated list (busy wallets in lockstep, with an identical call mix or in same-block groups, and small groups of new wallets that start the same first session within seconds of each other) holds 140 third-party wallets with 50.2% of the transactions, none funded by the builder; without them: 1084 wallets, 12187 transactions, 600 back on 2+ days.",
  "byDay": [
   {
    "date": "2026-11-19",
