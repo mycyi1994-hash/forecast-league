@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Signals by wallet: every side a wallet chose itself (up() or down()) since a fixed start, with what became of it.
-// Read-only (eth_call). Input: the ticket ledgers that keeper/picks.mjs keeps. Output: docs/api/signals.json.
+// Read-only (eth_call). Input: the ticket ledgers that keeper/picks.mjs and keeper/shortpicks.mjs keep.
+// Output: docs/api/signals.json.
 //
 // A signal is a ticket minted with up() or down(): the caller chose the side. mint() takes the side the contract
 // assigns and is the control group, not a signal. The builder's wallet is left out. Wallets on the coordinated list
@@ -18,10 +19,13 @@ const FROM = '2026-11-23T00:00:00Z';
 // Market label -> [contract, round length in seconds]. The short markets are added from their own list once they exist.
 const M = { 'BTC 6h': ['0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C', 21600], 'ETH 6h': ['0x621B9fEd6FF2f0FC73e26264A401F7d12644A0A1', 21600], 'BNB 6h': ['0xA782Ac207fE33f6120d9c2EF9553A55C47CFbbE9', 21600],
   'BTC 1h': ['0x09A645aa6cc6b0eB320dCF3982bcaA6A22b32629', 3600], 'ETH 1h': ['0x8b998abA2BeeebF7ceBf565bC53BC575693c07a4', 3600], 'BNB 1h': ['0x66613fD9a2c70d4cB56D920bDd0D56bA95BD2736', 3600], 'BTC 1d': ['0x9e521add6F67EEe0Fe5c0b8ef32cb4543f7af50E', 86400] };
+const OLD = new Set(Object.keys(M));
 const LEDGERS = ['docs/api/picks/ledger.json'];
+// The short rounds have their own ledger, which also holds the result of every finished round (keeper/shortpicks.mjs):
+// their tickets take the result from there, the others from ticket(id) on the market.
+let SHORT_RESULTS = null;
 if (existsSync('docs/api/short/ledger.json')) {
-  LEDGERS.push('docs/api/short/ledger.json');
-  try { const { SHORT } = await import('./shortmarkets.mjs'); for (const m of SHORT) M[m.market] = [m.contract, m.seconds]; } catch {}
+  try { const { SHORT } = await import('./shortmarkets.mjs'); for (const m of SHORT) M[m.market] = [m.contract, m.seconds]; LEDGERS.push('docs/api/short/ledger.json'); SHORT_RESULTS = {}; } catch {}
 }
 const STATUS = ['live', 'finished', 'won', 'lost', 'push', 'void'];
 const TF_ORDER = ['5m', '15m', '30m', '1h', '6h', '1d'];
@@ -46,43 +50,51 @@ const wilson = (k, n) => { if (!n) return null; const z = 1.96, p = k / n, d = 1
 
 const t0 = Date.parse(FROM) / 1000;
 let scannedTo = 0, ledgerUpdated = null; const tickets = [];
-for (const f of LEDGERS) { const led = JSON.parse(readFileSync(f, 'utf8')); tickets.push(...led.tickets); scannedTo = Math.max(scannedTo, led.scannedTo || 0); if (!ledgerUpdated || led.updated > ledgerUpdated) ledgerUpdated = led.updated; }
+for (const f of LEDGERS) { const led = JSON.parse(readFileSync(f, 'utf8')); tickets.push(...led.tickets); if (f.includes('/short/')) SHORT_RESULTS = led.results || {}; scannedTo = Math.max(scannedTo, led.scannedTo || 0); if (!ledgerUpdated || led.updated > ledgerUpdated) ledgerUpdated = led.updated; }
 let COORD = new Set(); try { COORD = new Set(JSON.parse(readFileSync('docs/api/coordinated-wallets.json', 'utf8')).wallets.map((a) => a.toLowerCase())); } catch {}
 const inWindow = (t) => t.holder && t.holder !== BUILDER && M[t.m] && t.round != null && t.round * M[t.m][1] >= t0;
 const isSignal = (h) => h === 'up' || h === 'down' || h === 'picked-indirect';
 const sig = tickets.filter((t) => inWindow(t) && isSignal(t.how));
 const ctl = tickets.filter((t) => inWindow(t) && t.how === 'mint');
-const st = await multi([...sig, ...ctl].map((t) => ({ to: M[t.m][0], data: '0xc129ff32' + w(t.id) })));
-const statusOf = (i) => (st[i] ? STATUS[parseInt(st[i].slice(258, 322), 16)] || 'live' : 'live');
+const isShort = (t) => !!SHORT_RESULTS && !OLD.has(t.m);
+const both = [...sig, ...ctl]; const onChain = both.filter((t) => !isShort(t));
+const st = await multi(onChain.map((t) => ({ to: M[t.m][0], data: '0xc129ff32' + w(t.id) })));
+const stOf = new Map(onChain.map((t, i) => [t, st[i] ? STATUS[parseInt(st[i].slice(258, 322), 16)] || 'live' : 'live']));
+const shortStatus = (t) => { const x = SHORT_RESULTS[t.m]?.[t.round]; return !x ? 'live' : x[2] === 3 ? 'push' : x[2] === 4 ? 'void' : (x[2] === 1) === t.up ? 'won' : 'lost'; };
+const statusOf = (i) => (isShort(both[i]) ? shortStatus(both[i]) : stOf.get(both[i]));
 
 const blank = () => ({ signals: 0, up: 0, down: 0, right: 0, wrong: 0, waiting: 0, noResult: 0 });
 const add = (x, t, s) => { x.signals++; t.up ? x.up++ : x.down++; if (s === 'won') x.right++; else if (s === 'lost') x.wrong++; else if (s === 'push' || s === 'void') x.noResult++; else x.waiting++; };
 const fin = (x) => ({ ...x, hitPct: pct(x.right, x.wrong) });
-const W = new Map(); const tf = {}, perMarket = {}, all = blank(), listed = blank(), unlisted = blank();
+const W = new Map(); const tf = {}, perMarket = {}, perAsset = {}, all = blank(), listed = blank(), unlisted = blank();
 sig.forEach((t, i) => {
-  const s = statusOf(i); const frame = t.m.split(' ')[1]; const open = t.round * M[t.m][1];
-  let x = W.get(t.holder); if (!x) W.set(t.holder, (x = { ...blank(), tf: {}, days: new Set(), first: open, last: open }));
-  add(x, t, s); add((x.tf[frame] ||= blank()), t, s); add((tf[frame] ||= blank()), t, s); add((perMarket[t.m] ||= blank()), t, s); add(all, t, s); add(COORD.has(t.holder) ? listed : unlisted, t, s);
+  const s = statusOf(i); const [asset, frame] = t.m.split(' '); const open = t.round * M[t.m][1];
+  let x = W.get(t.holder); if (!x) W.set(t.holder, (x = { ...blank(), tf: {}, assets: {}, days: new Set(), first: open, last: open }));
+  add(x, t, s); add((x.tf[frame] ||= blank()), t, s); add((x.assets[asset] ||= blank()), t, s); add((tf[frame] ||= blank()), t, s); add((perMarket[t.m] ||= blank()), t, s); add((perAsset[asset] ||= blank()), t, s); add(all, t, s); add(COORD.has(t.holder) ? listed : unlisted, t, s);
   x.days.add(new Date(open * 1000).toISOString().slice(0, 10)); x.first = Math.min(x.first, open); x.last = Math.max(x.last, open);
 });
 let cr = 0, cw = 0; ctl.forEach((t, i) => { const s = statusOf(sig.length + i); if (s === 'won') cr++; else if (s === 'lost') cw++; });
 const iso = (s) => new Date(s * 1000).toISOString().slice(0, 16) + 'Z';
 const board = [...W.entries()].map(([wallet, x]) => ({ wallet, ...(COORD.has(wallet) ? { listed: true } : {}), signals: x.signals, up: x.up, down: x.down, right: x.right, wrong: x.wrong, waiting: x.waiting, noResult: x.noResult, hitPct: pct(x.right, x.wrong),
-  days: x.days.size, byRoundLength: Object.fromEntries(TF_ORDER.filter((k) => x.tf[k]).map((k) => [k, { signals: x.tf[k].signals, right: x.tf[k].right, wrong: x.tf[k].wrong }])), first: iso(x.first), last: iso(x.last) }))
+  days: x.days.size, byRoundLength: Object.fromEntries(TF_ORDER.filter((k) => x.tf[k]).map((k) => [k, { signals: x.tf[k].signals, right: x.tf[k].right, wrong: x.tf[k].wrong }])),
+  byAsset: Object.fromEntries(Object.keys(x.assets).sort().map((k) => [k, { signals: x.assets[k].signals, right: x.assets[k].right, wrong: x.assets[k].wrong }])), first: iso(x.first), last: iso(x.last) }))
   .sort((a, b) => b.right - a.right || b.signals - a.signals || (a.wallet < b.wallet ? -1 : 1));
 const out = {
   name: 'Forecast League signals by wallet',
   updated: new Date().toISOString().replace(/\.\d+Z$/, 'Z'), from: FROM, ledgerScannedToBlock: scannedTo, ledgerUpdated,
-  method: 'A signal is a ticket minted with up() or down(): the wallet chose the side itself. mint() takes the side the contract assigns and is counted as the control, not as a signal. Every signal from the round that opened at or after the start (Monday 23 November 2026, 00:00 UTC) to now is counted; results are the ticket status read from each market, settled from Chainlink. right and wrong are decided signals; noResult is a push or a void round; waiting is not finished or not settled yet. The builder wallet is left out. listed: true marks a wallet on the coordinated list (api/coordinated-wallets.json).',
+  method: 'A signal is a ticket minted with up() or down(): the wallet chose the side itself. mint() takes the side the contract assigns and is counted as the control, not as a signal. Every signal from the round that opened at or after the start (Monday 23 November 2026, 00:00 UTC) to now is counted; results are the ticket status read from each market, settled from Chainlink. right and wrong are decided signals; noResult is a push or a void round; waiting is not finished or not settled yet. The builder wallet is left out. listed: true marks a wallet on the coordinated list (api/coordinated-wallets.json).'
+    + (SHORT_RESULTS ? ' In the short rounds (5m, 15m, 30m, and 1h on assets other than BTC, ETH and BNB) a finished round that nobody has claimed or settled yet takes the result computed by running the market\'s own settle(round) in a read-only call (api/short.json); the chain writes the same result when anyone claims.' : ''),
   totals: { wallets: board.length, ...fin(all), hit95: wilson(all.right, all.right + all.wrong),
     unlisted: { wallets: board.filter((r) => !r.listed).length, ...fin(unlisted), hit95: wilson(unlisted.right, unlisted.right + unlisted.wrong) },
     listed: { wallets: board.filter((r) => r.listed).length, ...fin(listed), hit95: wilson(listed.right, listed.right + listed.wrong) } },
   control: { what: 'tickets minted with mint() in the same window: the side was assigned by the contract', tickets: ctl.length, right: cr, wrong: cw, hitPct: pct(cr, cw), hit95: wilson(cr, cr + cw) },
   byRoundLength: Object.fromEntries(TF_ORDER.filter((k) => tf[k]).map((k) => [k, fin(tf[k])])),
+  byAsset: Object.fromEntries(Object.keys(perAsset).sort((a, b) => perAsset[b].signals - perAsset[a].signals || (a < b ? -1 : 1)).map((k) => [k, fin(perAsset[k])])),
   byMarket: Object.fromEntries(Object.keys(M).filter((k) => perMarket[k]).map((k) => [k, fin(perMarket[k])])),
   board,
   reading: 'A hit rate with few decided signals says little: 30 decided signals give an interval of about plus or minus 18 points. This is a record, not advice.',
   ledger: 'https://mycyi1994-hash.github.io/forecast-league/api/picks/ledger.json',
+  ...(SHORT_RESULTS ? { shortLedger: 'https://mycyi1994-hash.github.io/forecast-league/api/short/ledger.json' } : {}),
   disclosure: 'One builder\'s Binance Agent ID Hackathon entry. No token, no prize, no reward. Contracts are new and unaudited.',
 };
 writeFileSync('docs/api/signals.json', JSON.stringify(out, null, 1) + '\n');

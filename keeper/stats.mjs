@@ -3,6 +3,7 @@
 // Read-only. Run it, commit docs/stats.json, and the site serves it at /stats.json for anyone to cite.
 import { writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { liveShort } from './shortmarkets.mjs';
 const RPCS = [...new Set([process.env.LEAGUE_RPC || 'https://bsc-rpc.publicnode.com', 'https://bsc-rpc.publicnode.com', 'https://bsc-dataseed.bnbchain.org', 'https://bsc-dataseed1.defibit.io'])]; // tried in order, like keeper/spread.mjs
 const word = (n) => BigInt(n).toString(16).padStart(64, '0');
 const slot = (hex, i) => BigInt('0x' + (hex.slice(2 + i * 64, 2 + (i + 1) * 64) || '0'));
@@ -41,6 +42,10 @@ for (const [id, addr, len] of ROUNDS) {
   }
   out.markets.push({ id, contract: addr, roundSeconds: len, ticketsAllTime: Number(slot(sup, 0)), rounds });
 }
+// The short rounds (keeper/shortmarkets.mjs): listed once they answer on chain, with their ticket counts. Rounds and
+// results are in docs/api/short.json.
+try { const short = await liveShort(call); if (short.length) out.shortRounds = { markets: short.length, ticketsAllTime: short.reduce((t, m) => t + m.tickets, 0), detail: 'api/short.json',
+  perMarket: short.map((m) => ({ id: 'short-' + m.market.toLowerCase().replace(' ', '-'), contract: m.contract, roundSeconds: m.seconds, ticketsAllTime: m.tickets })) }; } catch {}
 for (const [id, addr, sel] of OTHERS) { const v = await call(addr, sel); out.contracts.push({ id, contract: addr, minted: v ? Number(slot(v, 0)) : null }); }
 try {
   const league = createRequire(import.meta.url)('../docs/league.js'); const d = await league.load();

@@ -154,7 +154,25 @@
   "/api/signals.json": {
    "get": {
     "summary": "Signals by wallet",
-    "description": "Every side a wallet chose itself (up or down) since Monday 23 November 2026, with right, wrong and hit rate per wallet, per round length and per market, next to the assigned-side control.",
+    "description": "Every side a wallet chose itself (up or down) since Monday 23 November 2026, with right, wrong and hit rate per wallet, per round length (5m to 1d), per asset and per market, next to the assigned-side control.",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/short.json": {
+   "get": {
+    "summary": "Short rounds",
+    "description": "The up/down rounds of 5, 15, 30 and 60 minutes on ten assets: tickets, chosen and assigned sides, and the result of every finished round, by market, asset and round length. Present once the short markets are on chain.",
     "responses": {
      "200": {
       "description": "JSON",

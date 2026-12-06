@@ -33,6 +33,7 @@ jobs:
           node keeper/finalspass.mjs || echo "finals pass skipped"
           node keeper/transparency.mjs || echo "transparency skipped"
           timeout 900 node keeper/picks.mjs || echo "picks skipped"
+          timeout 600 node keeper/shortpicks.mjs || echo "short rounds skipped"
           timeout 300 node keeper/signals.mjs || echo "signals skipped"
           timeout 300 node keeper/vsmarket.mjs || echo "vs market skipped"
           timeout 300 node keeper/spread.mjs || echo "sentiment skipped"

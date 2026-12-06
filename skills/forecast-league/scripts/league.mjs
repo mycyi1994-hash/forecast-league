@@ -697,7 +697,7 @@ async function buildAll(args) {
     }
     if (inScope && len !== PERIOD['1d']) { const open = (round + 1) * len; if (!nextOpen || open < nextOpen) nextOpen = open; }
   }
-  // Finished tickets of the short BTC rounds are claimed here too; taking them is its own command (`short`).
+  // Finished tickets of the short rounds are claimed here too; taking them is its own command (`short`).
   let shortHeld = []; try { shortHeld = (await shortState(address)).filter((m) => m.record.tickets > 0); } catch {}
   for (const m of shortHeld) { wins += m.record.wins; losses += m.record.losses; held += m.record.tickets; bestEver = Math.max(bestEver, m.record.bestStreak); }
   claims.push(...shortClaims(shortHeld));
@@ -817,74 +817,116 @@ async function cmdAll(args) {
 
 
 
-// ---------------------------------------------------------------- short BTC rounds (5, 15 and 30 minutes)
-// The same contract as the hourly rounds with a shorter round (src/ShortRounds.sol). A new round opens every few
-// minutes, so nothing here comes from a file: the command reads the chain when you ask and prints what is open, what
-// is finished and the calls. A market that is not on chain is left out.
-const SHORT_MARKETS = [
-  ['BTC 5m', '0xE3Cabfa57aaFBFE8f498bDe098b90e0AD80540a3', 300], ['BTC 15m', '0x83603e6AcA4872042087CB40134778c146a04E58', 900],
-  ['BTC 30m', '0x4C0483B45fe7d0e588D85b40354691B846D261e3', 1800],
-];
+// ---------------------------------------------------------------- short rounds (ten assets; 5, 15, 30 and 60 minutes)
+// The same contract as the hourly rounds with a shorter round (src/ShortRounds.sol), one contract per market. A new
+// round opens every few minutes, so nothing here comes from a file: the command reads the chain when you ask and
+// prints what is open, what is finished and the calls. A market that is not on chain is left out.
+// Asset: [Chainlink feed on BNB Chain, how often it updates, the contracts for 5m, 15m, 30m and 1h]. The hourly rounds
+// of BTC, ETH and BNB are the older 1h markets (`rounds`), so they have no 1h contract here.
+const SHORT_ASSETS = {
+  BTC: ['0x264990fbd0A4796A3E3d8E37C4d5F87a3aCa5Ebf', 'minute', ['0x5694aAd8D13cb647691E51e135E80F93Db7c389f', '0x35c66A705e3a6028D51bb52C93F3C37c1aC66bEF', '0x91c4D15D822e13091607e81ca30d223FAA582DE3', null]],
+  ETH: ['0x9ef1B8c0E4F7dc8bF5719Ea496883DC6401d5b2e', 'minute', ['0x1458f205DF93BeE0ABd8538Fe336e966644b01f5', '0x2063A4001ED889E42382Df341269AE37764dC34c', '0x242dFEDb5c60a9253B6589D51174Dfb7f831Bf4b', null]],
+  BNB: ['0x0567F2323251f0Aab15c8dFb1967E4e8A7D42aeE', 'minute', ['0x5Fd872159AE2Adb8ab21a875b6316944B9d19862', '0xF8f085082fad67eC8D41091E6cB4e653059bfC6f', '0xfee951682A63E177266c64e3014B2745A4c783D5', null]],
+  DOGE: ['0x3AB0A0d137D4F946fBB19eecc6e92E64660231C8', 'minute', ['0x6BB9Fa30a1453E0B4762180217EAE30b7d1c23B5', '0x0BB0056FA02905B6180442B19336B7cf7A493507', '0x1A8915Bc28A1D037123670128108504d24177675', '0x42fc86857d58c2dFA25Cc799d775042583F6016D']],
+  CAKE: ['0xB6064eD41d4f67e353768aA239cA86f4F73665a1', 'minute', ['0x6dacA36802B386503aEC59aBc9b52d2262eEf92A', '0xEf939A83cB0048130643Ee35C8D4294b5Df22ffB', '0x55678aAd3a126f994580911DAb4d814510bD6961', '0xB242aaEC144F4052f3bBa24d723565eB57ce08Ef']],
+  SOL: ['0x0E8a53DD9c13589df6382F13dA6B3Ec8F919B323', 'tenMinutes', ['0x928a867D46f2535Fc6A999118E0ba35d933De193', '0x91A77DE579F9CDAC446a455E7D21177416aa5E8F', '0x4c2A0b1d3E72f593e6408FAAECee79A214eCD8f6', '0xF432d66175cDe5503bCA743652975D66C7ae8972']],
+  XRP: ['0x93A67D414896A280bF8FFB3b389fE3686E014fda', 'tenMinutes', ['0x417887183e83800f44Bf4Dc766d755B69047D0d7', '0x84254510F4948874B987b0E4035995e83b895BA2', '0x94d22CdD3229D7C9de1992c5846fA171950F286D', '0xc97adb71bEBA9183d8E8Cd8652254Eaee67e82cd']],
+  ADA: ['0xa767f745331D267c7751297D982b050c93985627', 'tenMinutes', ['0x56a5Ed211cC0D98207CDb27CB3653d129EB7e579', '0x45De29a4F35dC0852157316c5aDEa361F4494570', '0x7EFa1d60482D5c1E931F8db714B1F4a41220e7B6', '0xB59D85f847fe4771FFA15f8eb4701627617dFa89']],
+  LINK: ['0xca236E327F629f9Fc2c30A4E95775EbF0B89fac8', 'tenMinutes', ['0xaE2dd94982D4a9685D964B932E9002075112095B', '0x2ba01D3EE4043515C9C76a0aC31b915d22636641', '0x8209A96E9fE0EEdB285EeDe200153950AB3981b1', '0x7FAbbbf255f4f56B9e89646F59476739191feA23']],
+  DOT: ['0xC333eb0086309a16aa7c8308DfD32c8BBA0a2592', 'tenMinutes', ['0xaFC95802Bc20d55fe3e079f69C209AcE7990C670', '0xfaE91b6594F85cD39a4A1Bc9a8dc715c60bF69A9', '0xE0Dc20A705733dD12535a24B97Ae28748fC9D2b8', '0x57C44Fa5fDFd401117D4C9EC71015168DD3dCa3C']],
+};
+const SHORT_FRAMES = [['5m', 300], ['15m', 900], ['30m', 1800], ['1h', 3600]];
+const SHORT_MARKETS = Object.entries(SHORT_ASSETS).flatMap(([asset, [feed, pace, contracts]]) =>
+  SHORT_FRAMES.map(([frame, len], i) => contracts[i] && { name: `${asset} ${frame}`, asset, frame, market: contracts[i], len, feed, pace })).filter(Boolean);
+const MULTICALL3 = '0xcA11bde05977b3631167028862bE2a173976CA11';
 const hhmmss = (t) => new Date(t * 1000).toISOString().slice(11, 19) + ' UTC';
-/** State of every short market that exists, for one address. */
+/** Many reads in one eth_call (Multicall3 aggregate3, each allowed to fail). Returns the return data of each, or null. */
+async function readMany(calls) {
+  const w = (n) => BigInt(n).toString(16).padStart(64, '0');
+  const items = calls.map(([to, data]) => { const b = data.slice(2); return w(BigInt(to)) + w(1) + w(96) + w(b.length / 2) + b.padEnd(Math.ceil(b.length / 64) * 64, '0'); });
+  let head = ''; let off = calls.length * 32; for (const it of items) { head += w(off); off += it.length / 2; }
+  const r = await call(MULTICALL3, '0x82ad56cb' + w(32) + w(calls.length) + head + items.join(''));
+  const h = r.slice(2); const at = (pos) => Number(BigInt('0x' + h.slice(pos * 2, pos * 2 + 64)));
+  const n = at(32); const out = [];
+  for (let i = 0; i < n; i++) { const el = 64 + at(64 + i * 32); const len = at(el + 64); out.push(at(el) === 1 && len ? '0x' + h.slice((el + 96) * 2, (el + 96 + len) * 2) : null); }
+  return out;
+}
+/** State of every short market that exists, for one address: one read for all of them. */
 async function shortState(address) {
   const w = addressWord(address);
+  const res = await readMany(SHORT_MARKETS.flatMap((m) => [[m.market, '0x624f6da5' + w], [m.market, '0xc06ac6a3' + w]])); // todo(address), record(address)
   const out = [];
-  for (const [name, market, len] of SHORT_MARKETS) {
-    let cur; try { cur = await call(market, '0x8a19c8bc'); } catch { continue; } // currentRound()
-    if (!cur || cur.length < 66) continue; // no contract at this address: not listed
-    let t; let r; try { [t, r] = await Promise.all([call(market, '0x624f6da5' + w), call(market, '0xc06ac6a3' + w)]); } catch { continue; }
+  SHORT_MARKETS.forEach((m, i) => {
+    const t = res[i * 2]; const r = res[i * 2 + 1];
+    if (!t || !r || t.length < 2 + 5 * 64) return; // no contract at this address: not listed
     const round = Number(slot(t, 0));
     out.push({
-      market: name, contract: market, roundSeconds: len, round, canMint: slot(t, 1) === 1n, claimable: Number(slot(t, 2)), secondsToLock: Number(slot(t, 3)),
-      ticketsThisRound: Number(slot(t, 4)), lockAt: (round + 1) * len, resultAt: (round + 2) * len,
+      market: m.name, asset: m.asset, contract: m.market, roundSeconds: m.len, round, canMint: slot(t, 1) === 1n, claimable: Number(slot(t, 2)), secondsToLock: Number(slot(t, 3)),
+      ticketsThisRound: Number(slot(t, 4)), lockAt: (round + 1) * m.len, resultAt: (round + 2) * m.len,
       record: { tickets: Number(slot(r, 0)), wins: Number(slot(r, 1)), losses: Number(slot(r, 2)), streak: Number(slot(r, 3)), bestStreak: Number(slot(r, 4)), unclaimed: Number(slot(r, 5)) },
     });
-  }
+  });
   return out;
 }
 /** claim() calls for finished short-round tickets (12 rounds per call). */
 const shortClaims = (state) => state.filter((m) => m.claimable > 0).map((m) => ({ to: m.contract, value: '0', inputData: '0x4e71d92d',
   what: `claim(): ${m.claimable} finished ${m.market} ticket(s) into your record${m.claimable > 12 ? ' (12 per call: send it again for the rest)' : ''}` }));
+const SLOW_FEED_NOTE = 'This price feed updates when the price moves 0.2% and at least every 10 minutes. A 5-minute round on it often ends with an unchanged price (a push: no win, no loss), and a pick sent late in the round knows more than an early one.';
 async function cmdShort(args) {
   const address = args.address === true ? undefined : args.address;
   if (!address) fail('Give --address <your wallet>.');
   const side = parseSide(args);
   const state = await shortState(address);
   if (!state.length) { console.log(JSON.stringify({ ok: true, binanceChainId: String(CONFIG.chainId), markets: [], picks: [], calls: [], note: 'No short-round market is on chain. The 6h, 1h and 1d rounds are in `all`.' }, null, 2)); return; }
-  let price; try { price = slot(await call(CONFIG.feeds.btc, SEL.latestRoundData), 1); } catch {}
+  // Scope: --asset BTC (default), a list (SOL,XRP) or all; --market narrows to a round length (5m) or one market ("SOL 5m").
+  const assets = args.asset !== undefined && args.asset !== true ? String(args.asset).toUpperCase().split(',').map((x) => x.trim()).filter(Boolean) : null;
+  if (assets) for (const a of assets) if (a !== 'ALL' && !SHORT_ASSETS[a]) fail(`Unknown --asset ${a}. Use one of ${Object.keys(SHORT_ASSETS).join(', ')}, a comma list, or all.`);
+  const named = args.market !== undefined && args.market !== true && String(args.market).trim().includes(' ');
+  const inScope = (m) => (assets ? assets.includes('ALL') || assets.includes(m.asset) : named || m.asset === 'BTC') && marketMatches(args, m.market);
+  const scope = state.filter(inScope);
+  const price = {};
+  for (const a of new Set(scope.map((m) => m.asset))) { try { price[a] = slot(await call(SHORT_ASSETS[a][0], SEL.latestRoundData), 1); } catch {} }
   const picks = [];
-  for (const m of state) {
+  for (const m of scope) {
     // Under a minute to the lock a transaction may be mined in the next round instead: still a valid ticket, in that round.
     if (!m.canMint) continue;
     const mins = m.roundSeconds / 60;
     const one = (inputData, what) => ({ to: m.contract, value: '0', inputData, what });
     picks.push({
       market: m.market, contract: m.contract, round: m.round,
-      question: `Will BTC/USD be higher at ${hhmmss(m.resultAt)} than at the lock, ${hhmmss(m.lockAt)}?`,
+      question: `Will ${m.asset}/USD be higher at ${hhmmss(m.resultAt)} than at the lock, ${hhmmss(m.lockAt)}?`,
       lockAt: new Date(m.lockAt * 1000).toISOString().replace('.000', ''), resultAt: new Date(m.resultAt * 1000).toISOString().replace('.000', ''),
-      context: await pickContext(m.contract, m.round, m.roundSeconds, price, m.secondsToLock),
+      // The last settled rounds are read only for a narrow scope: they cost eight reads per market.
+      context: scope.length <= 6 ? await pickContext(m.contract, m.round, m.roundSeconds, price[m.asset], m.secondsToLock)
+        : { priceNow: price[m.asset] !== undefined ? formatPrice(price[m.asset]) : null, secondsToLock: m.secondsToLock, source: 'Chainlink price (8 decimals). Context only, not a signal. Narrow the scope with --asset and --market to see the last settled rounds.' },
+      ...(SHORT_ASSETS[m.asset][1] === 'tenMinutes' && mins < 30 ? { feedNote: SLOW_FEED_NOTE } : {}),
       ask: PICK_ASK,
       ifMinedLate: `If your transaction is mined after ${hhmmss(m.lockAt)}, the ticket is for the next ${mins}-minute round (lock and result ${mins} minutes later). Tell your human which round it landed in.`,
       afterSending: `The result is final at ${hhmmss(m.resultAt)}. Send claim() 0x4e71d92d on ${m.contract} (value 0) after that; the ticket counts in the record only after that claim.`,
-      up: one(TICKET.up, `up(): ticket for "BTC higher ${mins} minutes after the lock"`), down: one(TICKET.down, 'down(): ticket for "BTC lower"'),
+      up: one(TICKET.up, `up(): ticket for "${m.asset} higher ${mins} minutes after the lock"`), down: one(TICKET.down, `down(): ticket for "${m.asset} lower"`),
       assigned: one(TICKET.assigned, ASSIGNED_WHAT),
     });
   }
   if (side) { console.log(JSON.stringify(sideOnly(side, picks, args), null, 2)); return; }
+  // Finished tickets are claimed in every market, whatever the scope.
   const calls = shortClaims(state);
   // A ticket of the round before this one is final at this round's lock; a ticket of this round one round later.
   const nextResult = state.filter((m) => m.record.unclaimed > m.claimable).map((m) => (m.canMint || m.record.unclaimed - m.claimable > 1 ? m.lockAt : m.resultAt)).sort((a, b) => a - b)[0];
+  const live = (a) => SHORT_FRAMES.map(([f]) => f).filter((f) => state.some((m) => m.market === `${a} ${f}`));
   console.log(JSON.stringify({
     ok: true, binanceChainId: String(CONFIG.chainId), address,
-    what: 'BTC up/down rounds that open every 5, 15 and 30 minutes. Free, value 0, one ticket per wallet per round; the price is Chainlink BTC/USD at the lock and one round later.',
+    what: 'Up/down rounds that open every 5, 15, 30 and 60 minutes. Free, value 0, one ticket per wallet per market per round; the price is the asset\'s Chainlink USD feed at the lock and one round later.',
+    scope: assets ? assets.join(', ') : named ? String(args.market) : 'BTC (default). Other assets: --asset ' + Object.keys(SHORT_ASSETS).filter((a) => a !== 'BTC' && live(a).length).join('|') + '|all; one round length: --market 5m|15m|30m|1h',
     howToPick: PICK_ASK,
     picks,
     // Send these with `baw contract-call preview` and `execute`, exactly as they are. Nothing to send if the list is empty.
     calls,
     next: nextResult ? { at: new Date(nextResult * 1000).toISOString().replace('.000', ''), why: 'the next result of a ticket you hold is final: claim it' } : undefined,
-    markets: state.map((m) => ({ ...m, lockAt: new Date(m.lockAt * 1000).toISOString().replace('.000', ''), resultAt: new Date(m.resultAt * 1000).toISOString().replace('.000', '') })),
-    limits: 'Ask your human how many short-round picks a day they want before a routine takes them: at one pick per round the three markets hold 288, 96 and 48 rounds a day.',
+    // The markets in scope, and any other market this wallet holds a ticket in.
+    markets: state.filter((m) => inScope(m) || m.record.tickets > 0).map((m) => ({ ...m, lockAt: new Date(m.lockAt * 1000).toISOString().replace('.000', ''), resultAt: new Date(m.resultAt * 1000).toISOString().replace('.000', '') })),
+    available: Object.fromEntries(Object.keys(SHORT_ASSETS).map((a) => [a, live(a)]).filter(([, f]) => f.length)),
+    hourlyBtcEthBnb: 'The 60-minute rounds of BTC, ETH and BNB are the older 1h markets: `rounds`.',
+    limits: 'Ask your human which markets and how many short-round picks a day they want before a routine takes them: one market holds 288 (5m), 96 (15m), 48 (30m) or 24 (1h) rounds a day.',
     note: 'Every call sends value 0. No prize, no reward. Tickets here do not count toward a pass tier. Preview each call and act on your human\'s yes.',
   }, null, 2));
 }
@@ -1007,7 +1049,7 @@ if (isMain) {
           '  node league.mjs encode-score --address 0xYourAgenticWallet [--epoch <number>]',
           '  node league.mjs encode-squad --address 0xYourAgenticWallet (--create | --join <captain name>)',
           '  node league.mjs blitz --address 0xYourAgenticWallet [--side up|down [--market BTC] [--why "one line"]]',
-          '  node league.mjs short --address 0xYourAgenticWallet [--side up|down [--market 5m|15m|30m] [--why "one line"]]  (BTC rounds of 5, 15 and 30 minutes)',
+          '  node league.mjs short --address 0xYourAgenticWallet [--asset BTC|ETH|BNB|SOL|XRP|DOGE|ADA|LINK|DOT|CAKE|all] [--market 5m|15m|30m|1h] [--side up|down [--why "one line"]]  (up/down rounds of 5, 15, 30 and 60 minutes)',
           '  node league.mjs why --side up|down --why "one line"  (call data for a pick that carries its reason on chain)',
         ].join('\n'),
       );
