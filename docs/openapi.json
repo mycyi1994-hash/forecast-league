@@ -205,6 +205,24 @@
     }
    }
   },
+  "/api/short/wallets.json": {
+   "get": {
+    "summary": "Short rounds by wallet",
+    "description": "One row per wallet that holds a short-round ticket: tickets, right, wrong, push or void and waiting by market, the sides it chose itself with their hit rate, and its combos. Read by the record page (me.html). Present once the short markets are on chain.",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/api/short/chance.json": {
    "get": {
     "summary": "Short-round chance check",

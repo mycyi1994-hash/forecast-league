@@ -16,12 +16,14 @@
 // expected (0) until the chain has it (1).
 //
 // Output: docs/api/short/ledger.json (tickets and results), docs/api/short.json (totals by market, asset and round length),
-// docs/api/short/combos.json (several markets of one round taken together by one wallet: keeper/combos.mjs).
+// docs/api/short/combos.json (several markets of one round taken together by one wallet: keeper/combos.mjs),
+// docs/api/short/wallets.json (one row per wallet: keeper/shortwallets.mjs; read by the record page).
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { SHORT, SHORT_FROM, liveShort } from './shortmarkets.mjs';
 import { readReason } from './reason.mjs';
 import { buildCombos } from './combos.mjs';
+import { buildShortWallets } from './shortwallets.mjs';
 const L = createRequire(import.meta.url)('../docs/league.js');
 const LOGS = 'https://bsc-rpc.publicnode.com';
 const RPCS = ['https://bsc-rpc.publicnode.com', 'https://bsc-dataseed.bnbchain.org', 'https://bsc-dataseed.binance.org'];
@@ -152,4 +154,5 @@ const out = {
 writeFileSync('docs/api/short.json', JSON.stringify(out, null, 1) + '\n');
 const combos = buildCombos(led, { lenOf, exclude: new Set([BUILDER]), listed: COORD, updated: led.updated });
 writeFileSync('docs/api/short/combos.json', JSON.stringify(combos, null, 1) + '\n');
+writeFileSync('docs/api/short/wallets.json', JSON.stringify(buildShortWallets(led, { lenOf, exclude: new Set([BUILDER]), listed: COORD, updated: led.updated })) + '\n');
 console.log(JSON.stringify({ ok: true, markets: live.length, newTickets: read.length, tickets: ext.length, wallets: out.totals.wallets, roundsDecided: out.totals.rounds.up + out.totals.rounds.down, expected: out.totals.rounds.notOnChainYet, combos: combos.totals.combos }));

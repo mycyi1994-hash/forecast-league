@@ -7,8 +7,8 @@ const chosen = (how) => how === 'up' || how === 'down' || how === 'picked-indire
 const pct = (a, b) => (a + b ? Math.round((1000 * a) / (a + b)) / 10 : null);
 const iso = (s) => new Date(s * 1000).toISOString().slice(0, 16) + 'Z';
 
-/** led: the ledger ({ tickets, results }); lenOf: market -> round seconds; exclude: wallets left out; listed: wallets on the coordinated list. */
-export function buildCombos(led, { lenOf, exclude = new Set(), listed = new Set(), updated = null } = {}) {
+/** led: the ledger ({ tickets, results }); lenOf: market -> round seconds; exclude: wallets left out; listed: wallets on the coordinated list; boardLimit: rows in board. */
+export function buildCombos(led, { lenOf, exclude = new Set(), listed = new Set(), updated = null, boardLimit = 50 } = {}) {
   const groups = new Map();
   for (const t of led.tickets) {
     if (!t.holder || exclude.has(t.holder) || !chosen(t.how)) continue;
@@ -45,7 +45,7 @@ export function buildCombos(led, { lenOf, exclude = new Set(), listed = new Set(
     what: 'A combo is two or more markets of one round length taken together: one wallet chooses a side on several assets in the same round. It is right only when every leg is right. There is no combo contract, nothing is staked and nothing is paid: a combo is read from the tickets.',
     method: 'From the short-round ticket ledger: tickets one wallet minted with up() or down() in the same round of one round length, two or more of them. Tickets with an assigned side (mint()) are not legs. A leg that ends as a push or void drops out, and a combo needs two decided legs to count as hit or missed. The builder wallet is left out; wallets on the coordinated list are marked listed and counted apart in totals.unlisted.',
     totals: { ...tally(combos), unlisted: tally(combos.filter((c) => !c.listed)) },
-    board: board.slice(0, 50),
+    board: board.slice(0, boardLimit),
     latest: combos.slice(0, 40).map(strip),
     howTo: 'node league.mjs short --address <wallet> --combo "BTC:up,ETH:down,SOL:up" --market 15m  (one value-0 call per leg, each previewed; all before the lock)',
     reading: 'ifCoinFlipsPct is how often a combo with that many legs would be right if every leg were an independent coin flip. Assets often move together, so a combo with every leg on one side is right far more often than that: compare combos with the same number of legs, and look at everyLegOnOneSide. A record, not advice.',

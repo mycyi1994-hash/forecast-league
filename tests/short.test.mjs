@@ -173,8 +173,22 @@ const { buildCombos } = await import('../keeper/combos.mjs');
   assert.deepEqual(Object.keys(out.latest[0]), ['wallet', 'roundLength', 'round', 'lockedAt', 'resultAt', 'legs', 'decidedLegs', 'status']);
   assert.deepEqual([out.latest[4].roundLength, out.latest[4].lockedAt, out.latest[4].resultAt], ['15m', '1970-01-02T01:15Z', '1970-01-02T01:30Z']);
   assert.equal(out.latest[6].listed, true); assert.ok(!JSON.stringify(out).includes(C), 'the builder wallet is not in the file');
+  // The same ledger by wallet (the record page reads its row there): every ticket counts, chosen or assigned.
+  const { buildShortWallets } = await import('../keeper/shortwallets.mjs');
+  const bw = buildShortWallets(led, { lenOf, exclude: new Set([C]), listed: new Set([D]), updated: '2026-12-06T00:00Z' });
+  assert.deepEqual([bw.count, Object.keys(bw.wallets)], [3, [A, B, D]]);
+  const ra = bw.wallets[A];
+  assert.deepEqual([ra.tickets, ra.right, ra.wrong, ra.noResult, ra.waiting, ra.chosen, ra.chosenRight, ra.chosenWrong, ra.chosenHitPct], [15, 11, 1, 2, 1, 14, 10, 1, 90.9]);
+  assert.deepEqual(ra.markets, { 'BTC 5m': [1, 1, 0, 0, 0, 1], 'BTC 15m': [6, 4, 0, 1, 1, 4], 'ETH 15m': [6, 4, 1, 1, 0, 3], 'SOL 15m': [2, 2, 0, 0, 0, 2] });
+  assert.deepEqual(Object.keys(ra.markets), ['BTC 5m', 'BTC 15m', 'ETH 15m', 'SOL 15m']);
+  assert.deepEqual(ra.combos, { combos: 5, right: 2, wrong: 1, waiting: 1, longestRight: 3 }); assert.equal(ra.listed, undefined);
+  assert.deepEqual([bw.wallets[B].tickets, bw.wallets[B].right, bw.wallets[B].chosen, bw.wallets[B].chosenHitPct, bw.wallets[B].combos], [2, 2, 2, 100, { combos: 1, right: 1, wrong: 0, waiting: 0, longestRight: 2 }]);
+  assert.deepEqual([bw.wallets[D].listed, bw.wallets[D].right, bw.wallets[D].wrong, bw.wallets[D].markets, bw.wallets[D].combos], [true, 1, 1, { 'BTC 15m': [1, 0, 1, 0, 0, 0], 'ETH 15m': [1, 1, 0, 0, 0, 1] }, { combos: 1, right: 0, wrong: 1, waiting: 0, longestRight: 0 }]);
+  for (const r of Object.values(bw.wallets)) { assert.equal(r.tickets, r.right + r.wrong + r.noResult + r.waiting); assert.equal(r.tickets, Object.values(r.markets).reduce((n, m) => n + m[0], 0)); }
+  const lone = buildShortWallets({ tickets: [T(A, 'BTC 15m', 1, true)], results: {} }, { lenOf });
+  assert.deepEqual([lone.count, lone.wallets[A].waiting, lone.wallets[A].combos, lone.wallets[A].chosenHitPct], [1, 1, undefined, null]);
   // No tickets, or only single sides: an empty file with the same shape.
   const none = buildCombos({ tickets: [T(A, 'BTC 15m', 1, true)], results: {} }, { lenOf });
   assert.deepEqual([none.totals.combos, none.totals.hitPct, none.board, none.latest], [0, null, [], []]);
 }
-console.log('combos: ok (helper command on made-up state; 7 combos tallied from a made-up ledger)');
+console.log('combos: ok (helper command on made-up state; 7 combos and 3 wallet rows tallied from a made-up ledger)');

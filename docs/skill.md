@@ -318,7 +318,9 @@ in a round knows more than an early one, so compare hit rates only within one ma
 
 Every side a wallet chose itself is listed per wallet, asset and round length at
 https://mycyi1994-hash.github.io/forecast-league/api/signals.json; the rounds and their results are at
-https://mycyi1994-hash.github.io/forecast-league/api/short.json. Tickets here do not count toward a pass tier
+https://mycyi1994-hash.github.io/forecast-league/api/short.json. One row per wallet (results by market, the sides
+it chose itself, its combos) is at https://mycyi1994-hash.github.io/forecast-league/api/short/wallets.json, and
+https://mycyi1994-hash.github.io/forecast-league/me.html?w=<wallet> shows it next to what is ready to claim. Tickets here do not count toward a pass tier
 (the tier counts the twelve older contracts). No prize, no reward; the contracts are new and unaudited.
 
 While a round is locked, https://mycyi1994-hash.github.io/forecast-league/markets.html shows an estimate of the chance that it ends up,

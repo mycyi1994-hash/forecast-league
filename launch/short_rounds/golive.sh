@@ -68,7 +68,7 @@ keepers() {
 checks() {
   node -e "
 const fs = require('fs'); const J = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
-const s = J('docs/api/state'), sh = J('docs/api/short.json'), dep = J('docs/deployment.json'), st = J('docs/stats.json'); J('docs/api/signals.json'); J('docs/trust.json'); J('docs/agents.json'); J('docs/api/short/ledger.json'); J('docs/api/short/combos.json'); J('docs/api/short/chance.json');
+const s = J('docs/api/state'), sh = J('docs/api/short.json'), dep = J('docs/deployment.json'), st = J('docs/stats.json'); J('docs/api/signals.json'); J('docs/trust.json'); J('docs/agents.json'); J('docs/api/short/ledger.json'); J('docs/api/short/combos.json'); J('docs/api/short/wallets.json'); J('docs/api/short/chance.json');
 const live = s.shortRounds && s.shortRounds.markets ? s.shortRounds.markets.length : 0;
 if (!live) throw new Error('api/state has no shortRounds section');
 if (sh.totals.markets !== live) throw new Error('api/short.json lists ' + sh.totals.markets + ' markets, api/state ' + live);
