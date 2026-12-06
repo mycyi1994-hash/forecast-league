@@ -52,6 +52,20 @@ code{background:#0b0c14;padding:1px 5px;border-radius:5px;word-break:break-all;f
 .chart{margin-top:12px;background:#0a0c0f;border:1px solid var(--line);border-radius:12px;padding:10px 12px 8px;min-width:0}
 .chart svg{display:block;width:100%;height:auto}.chart .cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:4px}
 .chart text{font:11px -apple-system,Segoe UI,Roboto,sans-serif;fill:#9aa0b4}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
+.leg{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#0a0c0f;border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-width:0}
+.leg b{font-size:15px}.leg small{display:block;color:var(--muted);font-size:11px;line-height:1.2}
+.leg .tg{display:inline-flex;gap:4px;flex:none}
+.leg button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:8px;min-width:34px;height:32px;font-size:14px;cursor:pointer}
+.leg button[aria-pressed="true"].u{background:rgba(46,189,133,.18);border-color:var(--up);color:var(--up)}
+.leg button[aria-pressed="true"].d{background:rgba(246,70,93,.18);border-color:var(--down);color:var(--down)}
+.leg button[disabled]{opacity:.4;cursor:default}
+.chips{display:inline-flex;gap:4px;flex-wrap:wrap}
+.chip{display:inline-block;font-size:12px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.chip.r{border-color:rgba(46,189,133,.6);color:var(--up)}.chip.w{border-color:rgba(246,70,93,.6);color:var(--down)}.chip.n{color:var(--muted)}
+.crow{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;padding:9px 0;border-top:1px solid var(--line)}
+.crow .cw{flex:none;white-space:nowrap}.crow .chips{flex:1 1 180px}.crow .st{margin-left:auto;flex:none}
+.st{font-weight:700}.st.hit{color:var(--up)}.st.missed{color:var(--down)}.st.open,.st.noResult{color:var(--muted);font-weight:400}
 .strip{display:flex;gap:4px;align-items:center;height:15px}
 .strip i{width:9px;height:9px;border-radius:2px;display:block;background:rgba(255,255,255,.1);flex:none}
 .strip i.u{background:var(--up);transform:translateY(-2px)}.strip i.d{background:var(--down);transform:translateY(2px)}
@@ -126,6 +140,17 @@ pre{background:#0a0c0f;border:1px solid var(--line);border-radius:10px;padding:1
 
 <div class="box" id="detail" hidden></div>
 
+<div class="box" id="combo">
+<div class="top"><h2>Combos</h2>
+<span class="seg" id="cFrame" role="group" aria-label="Combo round length"><button data-v="5m" aria-pressed="false">5 min</button><button data-v="15m" aria-pressed="true">15 min</button><button data-v="30m" aria-pressed="false">30 min</button><button data-v="1h" aria-pressed="false">60 min</button></span></div>
+<p class="muted">Take a side on several assets in the same round. A combo is right only when every leg is right. There is no combo contract and nothing is staked: each leg is its own free ticket, and the combo is read from the tickets afterwards.</p>
+<div class="cgrid" id="cLegs"></div>
+<p id="cSum" style="margin:12px 0 0"></p>
+<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="cCmd">Copy wallet commands</button><button class="btn" id="cPrompt">Copy a prompt for your agent</button><button class="btn" id="cClear">Clear</button></div>
+<div class="muted" id="cCopied" style="margin-top:6px" aria-live="polite"></div>
+<div id="cFeed"></div>
+</div>
+
 <div class="box">
 <h2>How a round works</h2>
 <p class="muted">Every market runs rounds back to back. The example is a 5-minute market; the others are the same with 15, 30 or 60 minutes.</p>
@@ -147,6 +172,7 @@ pre{background:#0a0c0f;border:1px solid var(--line);border-radius:10px;padding:1
 <tr><td><code>down()</code></td><td><code>0xd8337928</code></td><td style="text-align:left;white-space:normal">Ticket for down in the open round</td></tr>
 <tr><td><code>claim()</code></td><td><code>0x4e71d92d</code></td><td style="text-align:left;white-space:normal">Writes your finished tickets to your record, up to 12 rounds per call</td></tr>
 </table></div>
+<p class="muted" style="margin-top:10px">A combo with the helper: <code>node league.mjs short --address &lt;wallet&gt; --combo "BTC:up,ETH:down,SOL:up" --market 15m</code> prints one call per leg. Results by wallet: <a href="api/short/combos.json">api/short/combos.json</a>.</p>
 <p class="muted" style="margin-top:10px">With the Binance Agentic Wallet: preview first, and send only when the simulation shows no value, no token movement, no approval and no risk flag. A ticket costs gas only.</p>
 <pre id="cmd">baw contract-call preview --binanceChainId 56 --from &lt;your wallet&gt; --to &lt;market contract&gt; --value 0 --inputData 0xd5a49e01 --json
 baw contract-call execute --requestId &lt;id from the preview&gt; --json</pre>
@@ -221,6 +247,7 @@ function paint(){
   $('kLive').textContent=live+' / '+R.markets.length;$('kOpen').textContent=open.toLocaleString('en-US');$('kAll').textContent=all.toLocaleString('en-US');
   $('kLiveL').textContent=live===R.markets.length?'markets open':'markets open; the others are not deployed yet';
   var nA={};R.markets.forEach(function(m){if(m.live)nA[m.asset]=1});nA=Object.keys(nA).length;$('nAssets').textContent=nA===10?'ten':nA?String(nA):'up to ten';
+  paintCombo();
   $('stamp').textContent='Read from BNB Chain at '+new Date(t*1000).toISOString().slice(11,19)+' UTC through Multicall3. Refreshes every 20 seconds while this tab is visible.';
   tick();
 }
@@ -229,6 +256,7 @@ function tick(){
   $('kNext').textContent=clockS(300-t%300);
   R.markets.forEach(function(m){if(!m.live)return;var c=cells[m.key],left=m.seconds-t%m.seconds;c.cd.textContent=clockS(left);c.cd.classList.toggle('soon',left<=Math.min(30,m.seconds/10));c.pb.style.width=(100*(1-left/m.seconds)).toFixed(1)+'%';if(Math.floor(t/m.seconds)!==m.round)turn=true});
   var d=$('dCd');if(d&&sel){var m=R.byKey[sel];d.textContent=clockS(m.seconds-t%m.seconds)}
+  var cl=$('cLeft');if(cl){var cs={'5m':300,'15m':900,'30m':1800,'1h':3600}[cFrame];cl.textContent=clockS(cs-t%cs);if(cs-t%cs>=cs-1)paintComboSum()}
   if(turn&&!due){due=1;setTimeout(function(){due=0;refresh()},4000)}
 }
 
@@ -286,6 +314,45 @@ function copy(kind,m){
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,function(){prompt('Copy:',text)});else prompt('Copy:',text);
 }
 
+// ---- combos: several assets in the same round of one round length
+var cFrame='15m',cLegs={},cData=null;
+function cMarket(a){var m=R.byKey[a+' '+cFrame];return m&&m.live&&!m.hourly?m:null}
+function cList(){return Markets.ASSETS.filter(function(a){return cLegs[a]&&cMarket(a)}).map(function(a){return{asset:a,side:cLegs[a],m:cMarket(a)}})}
+function paintCombo(){
+  var h='',any=false;
+  Markets.ASSETS.forEach(function(a){
+    var m=cMarket(a),hm=R.byKey[a+' '+cFrame],me=m&&mine&&mine.markets[m.key],has=me&&me.open;
+    if(!m){if(hm&&hm.live&&hm.hourly){h+='<div class="leg"><span><b>'+a+'</b><small>hourly market: not in combos</small></span></div>'}else if(R.state.time){h+='<div class="leg" style="opacity:.5"><span><b>'+a+'</b><small>not open yet</small></span></div>'}return}
+    any=true;if(has)delete cLegs[a];
+    h+='<div class="leg"><span><b>'+a+'</b><small>'+(has?'you '+(me.open===1?'▲':'▼')+' this round':'$'+price(Number(R.feeds[m.feed].answer)/1e8))+'</small></span><span class="tg"><button class="u" data-a="'+a+'" data-s="up" aria-pressed="'+(cLegs[a]==='up')+'" aria-label="'+a+' up"'+(has?' disabled':'')+'>▲</button><button class="d" data-a="'+a+'" data-s="down" aria-pressed="'+(cLegs[a]==='down')+'" aria-label="'+a+' down"'+(has?' disabled':'')+'>▼</button></span></div>';
+  });
+  $('cLegs').innerHTML=h||'<p class="muted" style="margin:0">Reading the chain…</p>';
+  $('cLegs').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){var a=b.dataset.a;if(cLegs[a]===b.dataset.s)delete cLegs[a];else cLegs[a]=b.dataset.s;$('cCopied').textContent='';paintCombo()})});
+  paintComboSum();
+}
+function paintComboSum(){
+  var L=cList(),el=$('cSum');if(!R.state.time){el.textContent='';return}
+  if(L.length<2){el.innerHTML='<span class="dim">Choose a side on at least two assets.</span>';return}
+  var m=L[0].m,left=m.seconds-R.now()%m.seconds,need=30+12*L.length,lock=(Math.floor(R.now()/m.seconds)+1)*m.seconds;
+  el.innerHTML='<b>'+L.length+' legs</b>: '+L.map(function(l){return l.asset+' <span class="'+l.side+'">'+(l.side==='up'?'▲':'▼')+'</span>'}).join(' · ')+'. Locks in <span id="cLeft">'+clockS(left)+'</span>, result '+utc(lock+m.seconds)+'. If the legs were independent coin flips: 1 in '+Math.pow(2,L.length)+'.'+(left<need?' <span style="color:var(--gold)">Too close to the lock for '+L.length+' legs: take the next round.</span>':'');
+}
+function comboText(kind){
+  var L=cList();if(L.length<2)return '';
+  var from=myAddr||'<your wallet>',legs=L.map(function(l){return l.asset+':'+l.side}).join(','),say=L.map(function(l){return l.asset+' '+l.side}).join(', ');
+  if(kind==='cmd')return L.map(function(l){return '# '+l.asset+' '+FL[cFrame]+' '+l.side+'\nbaw contract-call preview --binanceChainId 56 --from '+from+' --to '+l.m.contract+' --value 0 --inputData '+(l.side==='up'?'0xd5a49e01':'0xd8337928')+' --json'}).join('\n')+'\n# After each preview: baw contract-call execute --requestId <id from the preview> --json\n# All '+L.length+' legs must be mined before the lock. Send each only when its preview shows no value, no token movement, no approval and no risk flag.';
+  return 'Take this Forecast League combo for me on BNB Chain, in the open '+FL[cFrame]+' round and all legs before its lock: '+say+'. First read https://mycyi1994-hash.github.io/forecast-league/agent.md and follow its safety rules. With the helper: node league.mjs short --address '+from+' --combo "'+legs+'" --market '+cFrame+' (it prints one value-0 call per leg and says when it is too close to the lock). Or send to each market yourself, value 0, from my Binance Agent ID wallet: '+L.map(function(l){return l.asset+' '+l.m.contract+' '+(l.side==='up'?'up() 0xd5a49e01':'down() 0xd8337928')}).join('; ')+'. Preview every call and send it only if the simulation shows no value, no token movement, no approval and no risk flag. If a leg cannot be mined before the lock, stop and tell me which legs landed. After the results, call claim() (0x4e71d92d) on each market. A combo is right only when every leg is right. There is no prize: this is a free on-chain forecasting record, a hackathon entry.';
+}
+function comboCopy(kind){var t=comboText(kind),c=$('cCopied');if(!t){c.textContent='Choose a side on at least two assets first.';return}var done=function(){c.textContent='Copied: '+cList().length+' legs.'};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,function(){prompt('Copy:',t)});else prompt('Copy:',t)}
+function legChips(c){return '<span class="chips">'+c.legs.map(function(l){return '<span class="chip '+(l.result==='right'?'r':l.result==='wrong'?'w':'n')+'" title="'+esc(l.market)+': '+esc(l.result)+'">'+esc(l.market.split(' ')[0])+' '+(l.side==='up'?'▲':'▼')+'</span>'}).join('')+'</span>'}
+function paintComboFeed(){
+  var el=$('cFeed'),d=cData;if(!d||!d.totals||!d.totals.combos){el.innerHTML=d?'<p class="muted" style="margin:12px 0 0">No combo yet. The first wallet to take two markets in one round starts the list.</p>':'';return}
+  var t=d.totals,ST={hit:'right',missed:'wrong',open:'waiting',noResult:'no result'};
+  var h='<h3 style="margin-top:18px">Combos so far</h3><p class="muted" style="margin:0">'+t.combos.toLocaleString('en-US')+' combos by '+t.wallets+(t.wallets===1?' wallet':' wallets')+'. Right: '+t.hit+' of '+(t.hit+t.missed)+' decided'+(t.hitPct!=null?' ('+t.hitPct+'%)':'')+'. '+Object.keys(t.byDecidedLegs).slice(0,4).map(function(k){var b=t.byDecidedLegs[k];return k+' legs: '+b.hit+' of '+b.combos+' (coin flips '+b.ifCoinFlipsPct+'%)'}).join(' · ')+'. Every leg on one side in '+t.everyLegOnOneSide+': assets move together, so those are right more often than coin flips.</p>';
+  h+='<div style="margin-top:10px">'+d.latest.slice(0,8).map(function(c){return '<div class="crow"><span class="cw"><a href="me.html?w='+esc(c.wallet)+'"><code>'+esc(short(c.wallet))+'</code></a> <span class="dim">'+esc(FL[c.roundLength]||c.roundLength)+' · result '+esc(String(c.resultAt).slice(5,16).replace('T',' '))+' UTC</span></span>'+legChips(c)+'<span class="st '+esc(c.status)+'">'+(ST[c.status]||esc(c.status))+'</span></div>'}).join('')+'</div>';
+  h+='<p class="muted" style="margin:10px 0 0">Updated '+esc(String(d.updated||'').replace('T',' ').replace('Z',' UTC'))+', about once an hour. All combos and the board by wallet: <a href="api/short/combos.json">api/short/combos.json</a>.</p>';
+  el.innerHTML=h;
+}
+function loadCombos(){fetch('api/short/combos.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){cData=j||{};paintComboFeed()}).catch(function(){})}
 function paintMine(){
   var out=$('walOut');if(!mine){out.textContent='';return}
   var open=0,claim=0,where=[];
@@ -309,6 +376,9 @@ function refresh(){
 }
 build();
 try{var f0=localStorage.getItem('fl-frame');if(f0&&FL[f0])setFrame(f0);var w0=qs.get('wallet')||localStorage.getItem('fl-wallet');if(w0&&/^0x[0-9a-fA-F]{40}$/.test(w0)){$('wal').value=w0;myAddr=w0}}catch(e){}
+$('cFrame').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){cFrame=b.dataset.v;cLegs={};$('cFrame').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});$('cCopied').textContent='';paintCombo()})});
+$('cCmd').addEventListener('click',function(){comboCopy('cmd')});$('cPrompt').addEventListener('click',function(){comboCopy('prompt')});$('cClear').addEventListener('click',function(){cLegs={};$('cCopied').textContent='';paintCombo()});
+loadCombos();setInterval(loadCombos,600000);
 $('walGo').addEventListener('click',checkWallet);$('wal').addEventListener('keydown',function(e){if(e.key==='Enter')checkWallet()});
 refresh();setInterval(refresh,20000);setInterval(tick,1000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh()});

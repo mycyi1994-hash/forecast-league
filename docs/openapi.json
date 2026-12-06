@@ -187,6 +187,42 @@
     }
    }
   },
+  "/api/short/combos.json": {
+   "get": {
+    "summary": "Short-round combos",
+    "description": "Combos read from the short-round tickets: two or more sides one wallet chose in the same round of one round length. Totals, hit share by number of legs next to independent coin flips, a board by wallet and the latest combos with every leg. No combo contract, nothing staked. Present once the short markets are on chain.",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/short/chance.json": {
+   "get": {
+    "summary": "Short-round chance check",
+    "description": "How the markets page estimates the chance that a locked round ends up, and how those estimates did against what happened on the feeds' recent history: readings by band (said versus happened), Brier score, by round length. An estimate, not a price.",
+    "responses": {
+     "200": {
+      "description": "JSON",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
   "/stats.json": {
    "get": {
     "summary": "Rounds and leaders",

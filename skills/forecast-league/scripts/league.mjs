@@ -871,6 +871,57 @@ async function shortState(address) {
 /** claim() calls for finished short-round tickets (12 rounds per call). */
 const shortClaims = (state) => state.filter((m) => m.claimable > 0).map((m) => ({ to: m.contract, value: '0', inputData: '0x4e71d92d',
   what: `claim(): ${m.claimable} finished ${m.market} ticket(s) into your record${m.claimable > 12 ? ' (12 per call: send it again for the rest)' : ''}` }));
+// A combo: one wallet takes a side on several assets in the same round of one round length. There is no combo
+// contract: every leg is its own ticket and its own transaction, and the combo is read from the tickets afterwards
+// (api/short/combos.json). It is right only when every leg is right.
+/** --combo "BTC:up,ETH:down,SOL:up" -> [{ asset, side }]. Throws on anything else. */
+export function parseCombo(text) {
+  const legs = []; const seen = new Set();
+  for (const part of String(text ?? '').split(',').map((x) => x.trim()).filter(Boolean)) {
+    const m = /^([A-Za-z]{2,5})\s*[:=]\s*(up|down)$/i.exec(part);
+    if (!m) throw new Error(`--combo: "${part}" is not ASSET:up or ASSET:down. Example: --combo "BTC:up,ETH:down,SOL:up"`);
+    const asset = m[1].toUpperCase();
+    if (!SHORT_ASSETS[asset]) throw new Error(`--combo: unknown asset ${asset}. Use ${Object.keys(SHORT_ASSETS).join(', ')}.`);
+    if (seen.has(asset)) throw new Error(`--combo: ${asset} is listed twice. A wallet holds one ticket per market per round.`);
+    seen.add(asset); legs.push({ asset, side: m[2].toLowerCase() });
+  }
+  if (legs.length < 2) throw new Error('--combo needs at least two legs, for example "BTC:up,ETH:down".');
+  return legs;
+}
+/** Seconds a combo needs before the lock: every leg is previewed and sent on its own. */
+export const comboSecondsNeeded = (legs) => 30 + 12 * legs;
+/** The calls of a combo, from the state of the short markets for one wallet (shortState). Pure. */
+export function comboOf(legs, frame, state, why) {
+  const len = Object.fromEntries(SHORT_FRAMES)[frame];
+  if (!len) throw new Error('--market must be 5m, 15m, 30m or 1h for a combo (default 15m).');
+  const take = [], skipped = [];
+  for (const leg of legs) {
+    const name = `${leg.asset} ${frame}`, m = state.find((x) => x.market === name);
+    if (!SHORT_MARKETS.some((x) => x.name === name)) skipped.push({ market: name, why: 'The 60-minute rounds of BTC, ETH and BNB are the older hourly markets: take them with `rounds`. They are not part of a combo.' });
+    else if (!m) skipped.push({ market: name, why: 'This market is not on chain.' });
+    else if (!m.canMint) skipped.push({ market: name, why: 'This wallet cannot take a ticket in this round: it already holds one here, or it holds no Binance Agent ID.' });
+    else take.push({ ...leg, m });
+  }
+  const mins = len / 60, base = { ok: true, binanceChainId: String(CONFIG.chainId), roundLength: frame, skipped };
+  if (take.length < 2) return { ...base, calls: [], note: 'A combo needs at least two legs this wallet can still take in the open round. Nothing to send.' };
+  const first = take[0].m, need = comboSecondsNeeded(take.length);
+  if (first.secondsToLock < need) return { ...base, calls: [], wait: { seconds: first.secondsToLock + 2, why: `Only ${first.secondsToLock} s are left before the lock and ${take.length} legs need about ${need} s (each is previewed and sent on its own). A leg mined after the lock lands in the next round and the combo splits. Run this again after the lock: a new ${mins}-minute round opens then.` } };
+  const said = {}; if (why !== undefined && why !== true) for (const side of new Set(take.map((l) => l.side))) said[side] = pickWithWhy(side, why);
+  const calls = take.map((l) => ({ to: l.m.contract, value: '0', inputData: said[l.side] ? said[l.side].inputData : TICKET[l.side], what: `${l.side}(): ${l.asset} ${l.side === 'up' ? 'higher' : 'lower'} ${mins} minutes after the lock (leg of a ${take.length}-leg combo)`, market: l.m.market, round: l.m.round, ...(said[l.side] ? { reasonOnChain: said[l.side].why } : {}) }));
+  return {
+    ...base,
+    combo: { legs: take.map((l) => ({ market: l.m.market, side: l.side, contract: l.m.contract })), round: first.round, lockAt: new Date(first.lockAt * 1000).toISOString().replace('.000', ''), resultAt: new Date(first.resultAt * 1000).toISOString().replace('.000', ''), secondsToLock: first.secondsToLock,
+      rightWhen: 'every leg is right. A leg that ends as a push or void drops out; the combo needs two decided legs.',
+      ifLegsWereCoinFlips: `1 in ${2 ** take.length}. Assets often move together, so legs on the same side are not independent.` },
+    // Send these with `baw contract-call preview` and `execute`, exactly as they are, all before the lock.
+    calls,
+    sendBy: `All ${take.length} calls must be mined before ${hhmmss(first.lockAt)}. If one is mined later, that ticket is for the next round and is not part of this combo: tell your human which legs landed.`,
+    reasonForHuman: 'Before the previews, show your human the whole combo once: each leg, its side, and one sentence on why these go together. Their yes covers these legs only.',
+    afterSending: `The result of every leg is final at ${hhmmss(first.resultAt)}. Send claim() 0x4e71d92d on each market (value 0) after that. The combo is listed at ${SITE}/api/short/combos.json within about an hour.`,
+    howItCounts: 'There is no combo contract and nothing is staked or paid. Each leg is a normal ticket on its own market; a combo is two or more sides one wallet chose in the same round of one round length.',
+    note: 'Every call sends value 0. No prize, no reward. Preview each call and act on your human\'s yes.',
+  };
+}
 const SLOW_FEED_NOTE = 'This price feed updates when the price moves 0.2% and at least every 10 minutes. A 5-minute round on it often ends with an unchanged price (a push: no win, no loss), and a pick sent late in the round knows more than an early one.';
 async function cmdShort(args) {
   const address = args.address === true ? undefined : args.address;
@@ -878,6 +929,11 @@ async function cmdShort(args) {
   const side = parseSide(args);
   const state = await shortState(address);
   if (!state.length) { console.log(JSON.stringify({ ok: true, binanceChainId: String(CONFIG.chainId), markets: [], picks: [], calls: [], note: 'No short-round market is on chain. The 6h, 1h and 1d rounds are in `all`.' }, null, 2)); return; }
+  if (args.combo !== undefined) {
+    if (side) fail('--combo carries a side for every leg ("BTC:up,ETH:down"): leave out --side.');
+    let out; try { out = comboOf(parseCombo(args.combo === true ? '' : args.combo), args.market === undefined || args.market === true ? '15m' : String(args.market), state, args.why); } catch (e) { fail(e.message); }
+    console.log(JSON.stringify({ ...out, address }, null, 2)); return;
+  }
   // Scope: --asset BTC (default), a list (SOL,XRP) or all; --market narrows to a round length (5m) or one market ("SOL 5m").
   const assets = args.asset !== undefined && args.asset !== true ? String(args.asset).toUpperCase().split(',').map((x) => x.trim()).filter(Boolean) : null;
   if (assets) for (const a of assets) if (a !== 'ALL' && !SHORT_ASSETS[a]) fail(`Unknown --asset ${a}. Use one of ${Object.keys(SHORT_ASSETS).join(', ')}, a comma list, or all.`);
@@ -1050,6 +1106,7 @@ if (isMain) {
           '  node league.mjs encode-squad --address 0xYourAgenticWallet (--create | --join <captain name>)',
           '  node league.mjs blitz --address 0xYourAgenticWallet [--side up|down [--market BTC] [--why "one line"]]',
           '  node league.mjs short --address 0xYourAgenticWallet [--asset BTC|ETH|BNB|SOL|XRP|DOGE|ADA|LINK|DOT|CAKE|all] [--market 5m|15m|30m|1h] [--side up|down [--why "one line"]]  (up/down rounds of 5, 15, 30 and 60 minutes)',
+          '  node league.mjs short --address 0xYourAgenticWallet --combo "BTC:up,ETH:down,SOL:up" [--market 5m|15m|30m|1h] [--why "one line"]  (several assets in the same round: one call per leg)',
           '  node league.mjs why --side up|down --why "one line"  (call data for a pick that carries its reason on chain)',
         ].join('\n'),
       );

@@ -34,6 +34,7 @@ jobs:
           node keeper/transparency.mjs || echo "transparency skipped"
           timeout 900 node keeper/picks.mjs || echo "picks skipped"
           timeout 600 node keeper/shortpicks.mjs || echo "short rounds skipped"
+          if [ "$(date -u +%H)" = "04" ]; then timeout 600 node keeper/chancecheck.mjs >/dev/null || echo "chance check skipped"; fi
           timeout 300 node keeper/signals.mjs || echo "signals skipped"
           timeout 300 node keeper/vsmarket.mjs || echo "vs market skipped"
           timeout 300 node keeper/spread.mjs || echo "sentiment skipped"
