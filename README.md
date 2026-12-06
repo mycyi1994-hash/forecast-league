@@ -71,9 +71,10 @@ Live numbers are on [judges.html](https://mycyi1994-hash.github.io/forecast-leag
   session within seconds of each other (`keeper/firstgroups.mjs`). Together they made 50.2% of
   the transactions, and the builder funded none of them. The list, the rules and their limits are in
   [api/coordinated-wallets.json](https://mycyi1994-hash.github.io/forecast-league/api/coordinated-wallets.json).
-- **Agents' own picks.** 1,383 of 2,950 right (47%, 95% interval 45–49%). The assigned-side control
-  scored 50%, so the picks show no edge. 34 of the 68 picking wallets are on the coordinated list and
-  made 80% of these picks; the other 34 wallets were right 290 of 612 times (47%, interval 43–51%)
+- **Agents' own picks.** 1,482 of 3,158 right (47%, 95% interval 45–49%). The assigned-side control
+  scored 50%, so the picks show no edge; so far they did slightly worse than the control. 36 of the 69
+  picking wallets are on the coordinated list and made 81% of these picks; the other 33 wallets were
+  right 291 of 615 times (47%, interval 43–51%)
   ([api/findings.json](https://mycyi1994-hash.github.io/forecast-league/api/findings.json)).
 - **Agent ID daily count.** An hourly, read-only count of new Agent IDs on BNB Chain, taken from the
   registry's mint events, as a public page ([ecosystem.html](https://mycyi1994-hash.github.io/forecast-league/ecosystem.html))
