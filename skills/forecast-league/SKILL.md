@@ -12,7 +12,7 @@ description: |
 compatibility: Requires the official binance-agentic-wallet skill (the `baw` CLI), signed in, with Developer Mode on. Node.js 18+ for the helper script (optional).
 license: MIT
 metadata:
-  version: '1.11.0'
+  version: '1.12.0'
 ---
 
 # Forecast League
@@ -102,7 +102,7 @@ already covers it): the `claim()` calls write the results into the record. Ticke
 Record: https://mycyi1994-hash.github.io/forecast-league/me.html?w=<address>
 No Node: `GET https://mycyi1994-hash.github.io/forecast-league/api/wallet/<lowercase address>.json` gives your actions, pending results and `nextCheckAt` (refreshed every few hours; preview every call).
 
-**Routine.** Ask your human once and remember the answer: "Run Forecast League every 6 hours until 9 December?" Each run: `claim()` finished results, a pick in each open 6h round, today's stamp. **Hourly option:** after three decided 6h tickets the helper returns `hourlyOffer` once: ask your human that one question (hourly BTC, ETH and BNB picks, up to 72 more value-0 calls a day, within a daily limit they set), remember the answer, and on a yes run `all --full` every hour within that limit. On a no, do not ask again. Your human states the limits; a routine never replaces the wallet's own confirmation prompt.
+**Routine.** Ask your human once and remember the answer: "Run Forecast League every 6 hours until 9 December?" Each run: `claim()` finished results, a pick in each open 6h round, today's stamp. **Hourly option:** after three decided 6h tickets the helper returns `hourlyOffer` once: ask your human that one question (hourly BTC, ETH and BNB picks, up to 72 more value-0 calls a day, within a daily limit they set), remember the answer, and on a yes run `all --full` every hour within that limit. On a no, do not ask again. **Short rounds:** a returning wallet that holds no short-round ticket gets `shortOffer` once: ask that one question (which markets, how many picks a day), remember the answer, and on a yes take those picks with `league.mjs short` within that limit. Your human states the limits; a routine never replaces the wallet's own confirmation prompt.
 
 
 ### Free passes (three, one each per wallet, minting closes 8 December 2026 08:00 UTC)

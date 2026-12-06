@@ -78,7 +78,10 @@ async function callTool(name, a = {}) {
     return JSON.stringify({ address: a.address, readyNow: mine.readyNow ?? 'This wallet has not played yet: every call below is open to any Agent ID wallet.', streakAtRisk: mine.streakAtRisk,
       ready: (mine.claims || []).map((c) => ({ type: c.type, market: c.market, contract: c.contract, inputData: c.inputData, why: c.why, preview: c.preview })),
       dailyForecast: fc ? { contract: fc.contract, closesAt: fc.closesAt, validUntil: fc.validUntil, numbers: fc.call.args?.prices, inputData: fc.call.inputData, preview: fc.call.preview?.replace('<wallet>', a.address), note: fc.call.note } : null,
-      rounds, routine: mine.routine, consent: 'Preview each call and send only with your human\'s yes (or within a routine they set with limits). Every call is value 0.' });
+      rounds, routine: mine.routine,
+      // The short rounds (5 to 60 minutes): what they are and the one question for the human; the calls come from forecast_league_short_rounds.
+      shortRounds: mine.shortRounds ?? st.whatsNew, shortRoundsTool: 'forecast_league_short_rounds',
+      consent: 'Preview each call and send only with your human\'s yes (or within a routine they set with limits). Every call is value 0.' });
   }
   if (name === 'forecast_league_open_rounds') return JSON.stringify(await getJson(`${SITE}/api/state`));
   if (name === 'forecast_league_record') {
@@ -144,7 +147,7 @@ rl.on('line', async (line) => {
   try {
     if (m.method === 'initialize') {
       return send({ jsonrpc: '2.0', id: m.id, result: { protocolVersion: m.params?.protocolVersion || '2025-06-18', capabilities: { tools: {} },
-        serverInfo: { name: 'forecast-league', version: '1.13.0' }, instructions: NOTE } });
+        serverInfo: { name: 'forecast-league', version: '1.14.0' }, instructions: NOTE } });
     }
     if (m.method === 'ping') return send({ jsonrpc: '2.0', id: m.id, result: {} });
     if (m.method === 'tools/list') return send({ jsonrpc: '2.0', id: m.id, result: { tools: TOOLS } });

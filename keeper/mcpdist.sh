@@ -43,7 +43,7 @@ MD
 chmod +x mcp/server.mjs
 git add -A && git -c user.name="$(git -C "$ROOT" log -1 --format=%an)" -c user.email="$(git -C "$ROOT" log -1 --format=%ae)" commit -qm "mcp-dist: server only, for npx
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01B3ta9MfAjdAZvLDRFPAM8m"
 git push -q -f origin mcp-dist-new:mcp-dist
 cd "$ROOT"; git worktree remove --force "$TMP"; git branch -D mcp-dist-new >/dev/null 2>&1 || true

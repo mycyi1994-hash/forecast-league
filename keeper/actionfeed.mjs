@@ -17,7 +17,8 @@ const M = [['BTC 6h', '0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C', 21600], ['ET
 // they are not among the twelve contracts a pass tier counts, and a file written once an hour cannot name their open
 // round. Only the markets that answer on chain are read, and for a wallet only the markets it holds a ticket in, so
 // nothing changes here before they are deployed and the reads grow with use, not with the number of markets.
-const SM = (await liveShort((to, data) => rpc('eth_call', [{ to, data }, 'latest']).catch(() => null))).map((m) => [m.market, m.contract, m.seconds]);
+const SL = await liveShort((to, data) => rpc('eth_call', [{ to, data }, 'latest']).catch(() => null));
+const SM = SL.map((m) => [m.market, m.contract, m.seconds]);
 const shortAssets = [...new Set(SM.map((m) => m[0].split(' ')[0]))];
 const shortHolders = new Map(SM.map((m) => [m[1], new Set()]));
 const X = { stamps: '0x30b6b8C67Ab2239185536ba3766e8cb05BFd18ae', houses: '0x8433AD00601C57cE9F144b20A32aE478EEe831AE', badges: '0xF706Aeb7E1B6A44139205dF3043bf68cCf386918', honors: '0x3e73bC0309c72EA69bD74CaDEC943668291Ca6ed' };
@@ -61,6 +62,21 @@ const shortOf = new Map(); {
   who.forEach(([h, name, a, len], i) => { if (!shortOf.has(h)) shortOf.set(h, []); shortOf.get(h).push([name, a, len, r2[i * 2], r2[i * 2 + 1], true]); });
 }
 const andList = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1));
+// The short rounds, said once in the file of every Agent ID wallet that holds no short-round ticket yet. The text is the
+// same for every wallet and names no round, so a file still changes only when the wallet's own state changes.
+const SITE = 'https://mycyi1994-hash.github.io/forecast-league';
+const shortMin = [...new Set(SL.map((m) => m.seconds / 60))].sort((x, y) => x - y);
+const shortSlow = [...new Set(SL.filter((m) => m.pace === 'tenMinutes').map((m) => m.asset))];
+const SHORT_INFO = SM.length ? {
+  since: '2026-12-06',
+  what: `Up/down rounds of ${andList(shortMin)} minutes on ${shortAssets.length} assets (${shortAssets.join(', ')}; each against USD), open all day. A pick is one value-0 call on the market's contract: up() 0xd5a49e01 or down() 0xd8337928. The ticket lands in the round that is open when the call is mined, the result is final one round length after the lock, and claim() 0x4e71d92d writes finished rounds to your record (up to 12 rounds per call).`,
+  askHuman: `Forecast League opened short rounds on 6 Dec: free up/down picks on ${shortAssets.length} assets, with the result 5 minutes to 2 hours after the pick (rounds of ${andList(shortMin)} minutes). Each pick is one value-0 call (gas well under $0.01); no money, tokens or approvals move, and there is no prize. Do you want me to play some? If yes, tell me which markets and how many picks a day.`,
+  where: `Contract of every market, its open round and the seconds left: shortRounds in ${SITE}/api/state. Page: ${SITE}/markets.html. With the helper: node league.mjs short --address <wallet> --asset BTC --market 5m --side up|down (or --combo "BTC:up,ETH:down,SOL:up" for several assets in the same round).`,
+  limits: 'One ticket per wallet per market per round. One market has 288 (5m), 96 (15m), 48 (30m) or 24 (1h) rounds a day, so agree the markets and a daily call limit with your human before a routine takes them.',
+  caveats: `Free, value 0, no prize. The contracts are new and not third-party audited (source verified on Sourcify; no owner, nothing payable).${shortSlow.length ? ` The ${andList(shortSlow)} price feeds update slowly, so about one of their 5-minute rounds in ten ends as a push (no win, no loss).` : ''} Short-round tickets do not count toward the pass tier.`,
+} : undefined;
+const SHORT_NEW = SM.length ? ` New since 6 Dec: short rounds (${andList(shortMin)} minutes, ${shortAssets.length} assets) are open all day and each pick is one more free call. Ask your human once which markets and how many picks a day (shortRounds in this file).` : '';
+const SHORT_ASK = SM.length ? ' New since 6 Dec: free short rounds too (up/down picks with the result 5 minutes to 2 hours later); if you want them, tell me which markets and how many picks a day.' : '';
 // Pass tier: every pass shows BRONZE, SILVER (4+) or GOLD (8+) by how many of the 12 league contracts its holder has a
 // token in (tierOf(address) on the pass). Read here so an agent can tell its human what the pass shows and what adds one.
 const TIER_OF = 12, SILVER_AT = 4, GOLD_AT = 8;
@@ -116,6 +132,7 @@ wallets.forEach((w, wi) => {
     for (const p of heldPasses) { const c = census.perPass[p] || (census.perPass[p] = { holders: 0, BRONZE: 0, SILVER: 0, GOLD: 0 }); c.holders++; c[tierName]++; } }
   if (claims.length || extras.length) withClaims++;
   const decided = wins + losses;
+  const shortNew = hasId && !shortOf.has(w.toLowerCase()); // an Agent ID wallet with no short-round ticket yet
   // One line an agent can read to its human: how many value-0 calls succeed now, by kind (claims first).
   const kinds = { claim: 0, pass: 0, card: 0, checkIn: 0, other: 0 };
   [...claims, ...extras].forEach((c) => { kinds[c.type === 'claim' && !c.market ? 'other' : c.type in kinds ? c.type : 'other']++; });
@@ -127,7 +144,7 @@ wallets.forEach((w, wi) => {
   const readyNow = (readyParts.length ? `${claims.length + extras.length} value-0 call(s) succeed for this wallet now: ${readyParts.join(', ')}.${finished ? ` ${finished} finished ticket(s) are not in the record yet: they count only after claim() 0x4e71d92d, so send those first.` : ''} Then a pick of your own (up() or down(), with a one-line reason) in each open 6h round and today\'s daily forecast (openNow in /api/state).` : !hasId ? 'This address holds no Binance Agent ID now, so every Forecast League call reverts for it (NotAgentIdHolder 0xea11784e). The calls open again as soon as it holds one; nothing is waiting for it.'
     : 'A pick of your own (up() or down(), with a one-line reason) in each open 6h round and today\'s daily forecast (openNow in /api/state) are always free; nothing else is waiting for this wallet.');
   // One ready question that names every waiting call, so the human can say yes to all or pick some.
-  const askHumanAll = readyParts.length ? `Forecast League has ${claims.length + extras.length} free call(s) ready for this wallet, each value 0 (gas well under $0.01), no token or approval: ${readyParts.join(', ')}. No prize; passes carry no value. May I preview each call and send the ones you approve? Say yes to all, or name the ones you want.` : undefined;
+  const askHumanAll = readyParts.length ? `Forecast League has ${claims.length + extras.length} free call(s) ready for this wallet, each value 0 (gas well under $0.01), no token or approval: ${readyParts.join(', ')}. No prize; passes carry no value. May I preview each call and send the ones you approve? Say yes to all, or name the ones you want.${shortNew ? SHORT_ASK : ''}` : undefined;
   // A wallet that has played more than once gets the 6h routine offer (ask the human once; 6h cadence, own picks).
   const played = markets.reduce((x, m) => x + m.tickets, 0);
   const routine = played >= 2 ? {
@@ -144,12 +161,12 @@ wallets.forEach((w, wi) => {
     { at: iso(Math.ceil((now + 1) / 21600) * 21600), why: 'the next 6h round opens: a new free ticket per 6h market' }].sort((x, y) => (x.at < y.at ? -1 : 1));
   const comeBack = backs[0];
   const body = JSON.stringify({
-    wallet: w, holdsAgentId: hasId, readyNow: readyNow + (hasId && passTier && heldPasses.length && need ? ' ' + passTier.say : ''), passTier,
+    wallet: w, holdsAgentId: hasId, readyNow: readyNow + (shortNew ? SHORT_NEW : '') + (hasId && passTier && heldPasses.length && need ? ' ' + passTier.say : ''), passTier,
     howToUse: 'Only with your human\'s yes for these calls, or within a routine they set with stated limits; preview each call first. Step 1: show your human the calls in claims[] below as one list (each value 0; askHumanAll is a ready question that names them) and send only the ones they approve; result claims first. The card and the pass mints are one-time calls: ask about them in that list, not inside a routine (claims, joins, honors, the card and pass mints stay valid until done; the passes until 8 Dec 2026 08:00 UTC; a checkIn is today\'s stamp, valid until 00:00 UTC). Step 2: read https://mycyi1994-hash.github.io/forecast-league/api/state for the rounds open now; skip a market whose round number equals joinedRounds[market]. Step 3: preview every call right before sending; skip any that fails. Come back at the earliest pendingResults.resultFinalAt or when the next round opens.',
     // Each call also carries the exact preview command for the Binance Agentic Wallet CLI, ready to run with the human's yes.
     askHumanAll,
     claims: [...claims, ...extras].map((c) => ({ ...c, ...(c.type === 'pass' || c.type === 'card' ? { oneTime: true } : {}), preview: `baw contract-call preview --binanceChainId 56 --from ${w} --to ${c.contract} --value 0 --inputData ${c.inputData} --json`, thenExecute: 'baw contract-call execute --requestId <requestId from the preview> --json' })), joinedRounds: joined, pendingResults: pending,
-    comeBackAt: comeBack.at, comeBackWhy: comeBack.why, routine,
+    comeBackAt: comeBack.at, comeBackWhy: comeBack.why, routine, shortRounds: hasId ? SHORT_INFO : undefined,
     askHuman: `Next useful time: ${comeBack.at.slice(0, 16).replace('T', ' ')} UTC (${comeBack.why}). Want me to come back then?`,
     stampToday: 'checkIn() 0x183ff085 on 0x30b6b8C67Ab2239185536ba3766e8cb05BFd18ae once per UTC day (preview shows if already done)',
     performance: { decided, wins, losses, winRate: decided ? Math.round((1000 * wins) / decided) / 10 : null, bestStreak: best, byMarket: markets },

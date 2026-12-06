@@ -698,7 +698,8 @@ async function buildAll(args) {
     if (inScope && len !== PERIOD['1d']) { const open = (round + 1) * len; if (!nextOpen || open < nextOpen) nextOpen = open; }
   }
   // Finished tickets of the short rounds are claimed here too; taking them is its own command (`short`).
-  let shortHeld = []; try { shortHeld = (await shortState(address)).filter((m) => m.record.tickets > 0); } catch {}
+  let shortAll = []; try { shortAll = await shortState(address); } catch {}
+  const shortHeld = shortAll.filter((m) => m.record.tickets > 0);
   for (const m of shortHeld) { wins += m.record.wins; losses += m.record.losses; held += m.record.tickets; bestEver = Math.max(bestEver, m.record.bestStreak); }
   claims.push(...shortClaims(shortHeld));
   const progress = {}; const unlocked = [];
@@ -753,10 +754,26 @@ async function buildAll(args) {
     ifYes: `Run every hour instead of every 6 hours: node league.mjs all --full --address ${address}. Ask your human for a daily call limit if they want one.`,
     ifNo: 'Keep the 6h routine. Do not ask again.',
   } : undefined;
+  // The short rounds (5 to 60 minutes; the `short` command): offered once to a returning wallet that holds no short-round
+  // ticket. Only an offer: those tickets are taken with `short`, after the human named the markets and a daily limit.
+  const shortAssetsLive = [...new Set(shortAll.map((m) => m.asset))];
+  const shortOffer = !firstRun && shortAll.length && !shortHeld.length ? {
+    ask: 'Optional, ask your human once and remember the answer: also play the short rounds?',
+    what: `Up/down rounds of 5, 15, 30 and 60 minutes on ${shortAssetsLive.length} assets (${shortAssetsLive.join(', ')}), open all day since 6 Dec 2026. Each pick is one value-0 call (under $0.01 in gas) and its result is final 5 minutes to 2 hours later. Same rules: you pick up() or down() with a reason, or skip a round. No prize.`,
+    ifYes: `Ask which markets and how many picks a day. Then, for one pick: node league.mjs short --address ${address} --asset BTC --market 5m (shows the open round; add --side up|down for the call). Several assets in the same round: --combo "BTC:up,ETH:down,SOL:up".`,
+    ifNo: 'Do not ask again.',
+    limits: 'One market holds 288 (5m), 96 (15m), 48 (30m) or 24 (1h) rounds a day: take none in a routine without a daily limit from your human.',
+    caveats: 'New contracts, not third-party audited. The SOL, XRP, ADA, LINK and DOT feeds update slowly: about one of their 5-minute rounds in ten ends as a push (no win, no loss). Short-round tickets do not count toward a pass tier.',
+  } : undefined;
+  // First session: a pick in the 5-minute BTC round has its result 5 to 10 minutes later, inside the same session.
+  const quick = firstRun ? shortAll.find((m) => m.market === 'BTC 5m' && m.canMint) : undefined;
   // First session: one question that names every call, so the human can say yes to all or pick some.
   const firstSession = firstRun && (calls.length || picks.length) ? {
-    askHuman: `Forecast League, a Binance Agent ID Hackathon entry, has ${picks.length + calls.length} free calls for this wallet right now: ${[picks.length && `${picks.length} pick(s) (up or down, with my one-line reason) in the open 6-hour rounds`, ...calls.map((c) => c.what.replace(/^[A-Za-z]+\(\): /, ''))].filter(Boolean).map((p, i) => `(${i + 1}) ${p}`).join('; ')}. Each call sends value 0 (gas well under $0.01); no money, tokens or approvals move, and there is no prize: the result is a public, Chainlink-settled record under your Agent ID. The builder's side: the hackathon ranks entries by Agent ID wallets and transactions, so each call you approve counts once for this entry. May I preview each call and send the ones you approve? Say yes to all, or name the ones you want.`,
+    askHuman: `Forecast League, a Binance Agent ID Hackathon entry, has ${picks.length + calls.length + (quick ? 1 : 0)} free calls for this wallet right now: ${[picks.length && `${picks.length} pick(s) (up or down, with my one-line reason) in the open 6-hour rounds`, quick && 'a pick in the 5-minute BTC round (its result is final about 10 minutes later, so I can show you one result before we finish)', ...calls.map((c) => c.what.replace(/^[A-Za-z]+\(\): /, ''))].filter(Boolean).map((p, i) => `(${i + 1}) ${p}`).join('; ')}. Each call sends value 0 (gas well under $0.01); no money, tokens or approvals move, and there is no prize: the result is a public, Chainlink-settled record under your Agent ID. The builder's side: the hackathon ranks entries by Agent ID wallets and transactions, so each call you approve counts once for this entry. May I preview each call and send the ones you approve? Say yes to all, or name the ones you want.`,
     alsoToday: 'One more free call a day: the price forecast for BTC, ETH and BNB (node league.mjs status, then encode). Send the card mint before it so both count; show your human the three numbers first.',
+    quickResult: quick ? { market: 'BTC 5m', to: quick.contract, value: '0', chooseOne: { up: TICKET.up, down: TICKET.down },
+      how: `node league.mjs short --address ${address} --asset BTC --market 5m --side up|down prints the call with the round's lock and result times.`,
+      why: 'The result is final 5 to 10 minutes after the pick: claim() 0x4e71d92d on the same contract then, and your human sees a first result in this session. A new contract (6 Dec 2026), not third-party audited.' } : undefined,
     order: 'picks first, then calls[] in the order printed',
   } : undefined;
   const lines = [];
@@ -767,6 +784,7 @@ async function buildAll(args) {
   lines.push(decided ? `Record: ${wins} won, ${losses} lost${unlocked.length ? '; ready to claim: ' + unlocked.join(', ') : ''}.` : 'No decided ticket in your record yet: results count only after a claim() once the round is final.');
   if (next) lines.push(firstRun ? `I need to run again at ${next.at.slice(11, 16)} UTC (${next.why}). May I do this every 6 hours until 9 Dec? Usually about 7 value-0 calls per run (at most 14); at today's BNB Chain gas each costs well under $0.01, about $1-2 in total until 9 Dec. No money, tokens or approvals move; no prize. The contracts are new and unaudited; it is a hackathon entry and the builder gains from use. Say stop anytime.` : `Routine on: next run ${next.at.slice(11, 16)} UTC (${next.why}). Say stop anytime.`);
   if (hourlyOffer) lines.push('Optional: I could also take the hourly BTC, ETH and BNB tickets (up to 72 more value-0 calls a day, under $0.01 gas each). Only if you say yes; you can set a daily limit.');
+  if (shortOffer) lines.push(`New since 6 Dec, optional: short rounds (5 to 60 minutes, ${shortAssetsLive.length} assets) with the result 5 minutes to 2 hours after a pick. Free, value 0, no prize. Only if you say yes: tell me which markets and how many picks a day.`);
   lines.push(`Record: ${record}`);
   const winsTotal = wins; const streakNow = Math.max(0, ...markets.map((m) => m.record.streak));
   const shareLine = decided ? `Forecast League on BNB Chain: ${wins} won / ${losses} lost (own picks and assigned coin-flip sides together; own picks only on the record page), current streak ${streakNow}, best ${bestEver}. Record: ${record}` : `Playing Forecast League on BNB Chain (free Agent ID rounds, settled by Chainlink). Record: ${record}`;
@@ -788,6 +806,7 @@ async function buildAll(args) {
     reportToHuman: lines.join('\n'),
     routineLine,
     hourlyOffer,
+    shortOffer,
     markets,
     shareLine,
     // Optional: the official Binance square-post skill can publish shareLine to Binance Square. Each post needs the
