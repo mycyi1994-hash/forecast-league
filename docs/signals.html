@@ -81,6 +81,7 @@ tr:last-child td{border-bottom:0}
 <li><b>Control</b>: tickets minted with <code>mint()</code> in the same window. The contract assigns their side from the wallet and the round, so their hit rate is what no information looks like.</li>
 <li><b>Coordinated list</b>: wallets the builder found acting in lockstep (<a href="api/coordinated-wallets.json">api/coordinated-wallets.json</a>, with the rules). They are marked here and summed apart. The builder's own wallet is left out.</li>
 <li><b>Lean alone</b>: the hit rate a wallet would expect with the same number of up and down picks placed blind on the rounds it played. A wallet that always says down in a falling fortnight has a high hit rate and the same lean-alone rate, so the difference between the two columns is the part that is not the lean.</li>
+<li><b>Rounds as the unit</b>: signals in one round are not independent choices. Wallets on the coordinated list act together, and the markets of one round mostly move the same way, so one round that goes against a crowded side moves the total by more than a point. The ranges at the top draw whole rounds again, not single signals (<code>hit95Rounds</code> and <code>vsControl</code> in the JSON, 2,000 draws with a fixed seed). An interval that treats every signal as its own draw is about a third as wide and is kept in the JSON as <code>hit95</code>.</li>
 <li>A hit rate with few decided signals says little: 30 decided signals give an interval of about plus or minus 18 points. Use the filters before comparing wallets.</li>
 <li>Every row can be recounted: the ticket ledger is <a href="api/picks/ledger.json">api/picks/ledger.json</a>, the result of a ticket is <code>ticket(id)</code> on its market, and the script is <a href="https://github.com/mycyi1994-hash/forecast-league/blob/main/keeper/signals.mjs">keeper/signals.mjs</a>. JSON of this page: <a href="api/signals.json">api/signals.json</a>, rewritten every hour.</li>
 </ul>
@@ -101,16 +102,18 @@ const [s,nm]=await Promise.all([get('api/signals.json'),get('api/names.json')]);
 if(!s){$('kpis').innerHTML='<div class="kpi"><div class="l">api/signals.json is not available right now.</div></div>';return}
 const names=(nm&&nm.names)||{};const t=s.totals,c=s.control||{};
 const gap=t.hitPct!=null&&c.hitPct!=null?Math.round(10*(t.hitPct-c.hitPct))/10:null;
-$('headline').textContent=`${num(t.signals)} signals from ${num(t.wallets)} wallets: ${pct(t.hitPct)} right, against ${pct(c.hitPct)} for sides the contract assigned.`+(gap!=null?(gap<0?` Wallets that pick are ${Math.abs(gap).toFixed(1)} points below the control so far.`:gap>0?` Wallets that pick are ${gap.toFixed(1)} points above the control so far.`:''):'');
+const sg=(x)=>(x>0?'+':x<0?'−':'')+Math.abs(x).toFixed(1);
+const vr=t.vsControl&&t.vsControl.range95Rounds;
+$('headline').textContent=`${num(t.signals)} signals from ${num(t.wallets)} wallets: ${pct(t.hitPct)} right, against ${pct(c.hitPct)} for sides the contract assigned.`+(gap!=null?(gap<0?` Wallets that pick are ${Math.abs(gap).toFixed(1)} points below the control so far.`:gap>0?` Wallets that pick are ${gap.toFixed(1)} points above the control so far.`:''):'')+(vr&&gap?` Counting a round and not a signal as one draw, that gap has a 95% range of ${sg(vr[0])} to ${sg(vr[1])} points, ${vr[0]<=0&&vr[1]>=0?'so the picks are not distinguishable from assigned sides':'which leaves zero outside'}.`:'');
 $('stamp').textContent=`From ${s.from.slice(0,10)} 00:00 UTC to ${s.updated.replace('T',' ').replace('Z',' UTC')}. Ledger read to block ${num(s.ledgerScannedToBlock)}. A record, not advice.`;
 if(t.leanPct!=null)$('headline').insertAdjacentHTML('afterend',`<p style="font-weight:400;margin-top:8px">Lean alone: each wallet's own up and down counts, placed blind on the rounds it played, would give <b>${pct(t.leanPct)}</b>.`+(t.upShareBeforeUp!=null&&t.upShareBeforeDown!=null?` Signals said up ${pct(t.upShareBeforeUp)} of the time before a round that went up and ${pct(t.upShareBeforeDown)} before a round that went down.`:'')+'</p>');
 $('headbox').hidden=false;
-const iv=(a)=>a?`95% interval ${a[0]} to ${a[1]}%`:'';
+const iv=(x)=>x.hit95Rounds?`95% range ${x.hit95Rounds[0]} to ${x.hit95Rounds[1]}%, rounds as the unit`:x.hit95?`95% interval ${x.hit95[0]} to ${x.hit95[1]}%`:'';
 $('kpis').innerHTML=[
  [num(t.signals),`signals: ${num(t.up)} up, ${num(t.down)} down; ${num(t.right+t.wrong)} decided, ${num(t.waiting)} waiting`],
- [pct(t.hitPct),`right, all picking wallets (${num(t.wallets)}). ${iv(t.hit95)}`],
- [pct(t.unlisted.hitPct),`right, the ${num(t.unlisted.wallets)} wallets not on the coordinated list (${num(t.unlisted.signals)} signals). ${iv(t.unlisted.hit95)}`],
- [pct(c.hitPct),`control: ${num(c.tickets)} tickets with an assigned side. ${iv(c.hit95)}`],
+ [pct(t.hitPct),`right, all picking wallets (${num(t.wallets)}). ${iv(t)}`],
+ [pct(t.unlisted.hitPct),`right, the ${num(t.unlisted.wallets)} wallets not on the coordinated list (${num(t.unlisted.signals)} signals). ${iv(t.unlisted)}`],
+ [pct(c.hitPct),`control: ${num(c.tickets)} tickets with an assigned side. ${iv(c)}`],
 ].map(([n,l])=>`<div class="kpi"><div class="n">${n}</div><div class="l">${esc(l)}</div></div>`).join('');
 $('tf').innerHTML=HEAD+Object.entries(s.byRoundLength||{}).map(([k,x])=>row(k,x)).join('');
 const A=s.byAsset||{};$('as').innerHTML=Object.keys(A).length?HEAD+Object.entries(A).map(([k,x])=>row(k,x)).join(''):'<tr><td class="dim">Not in this file yet.</td></tr>';
