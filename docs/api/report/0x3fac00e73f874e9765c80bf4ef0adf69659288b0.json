@@ -1,15 +1,15 @@
 {
  "wallet": "0x3fac00e73f874e9765c80bf4ef0adf69659288b0",
  "tickets": 450,
- "decided": 444,
- "won": 198,
+ "decided": 447,
+ "won": 201,
  "lost": 246,
- "hitRate": 0.446,
+ "hitRate": 0.45,
  "ci95": [
-  0.4,
-  0.492
+  0.404,
+  0.496
  ],
- "currentWinRun": 0,
+ "currentWinRun": 3,
  "picked": {
   "decided": 0,
   "won": 0,
@@ -17,8 +17,8 @@
   "verdict": null
  },
  "assigned": {
-  "decided": 444,
-  "won": 198
+  "decided": 447,
+  "won": 201
  },
  "byMarket": {
   "ETH 1h": {
@@ -34,20 +34,20 @@
    "lost": 67
   },
   "BTC 6h": {
-   "won": 11,
+   "won": 12,
    "lost": 15
   },
   "ETH 6h": {
-   "won": 11,
+   "won": 12,
    "lost": 15
   },
   "BNB 6h": {
-   "won": 11,
+   "won": 12,
    "lost": 15
   }
  },
- "waitingTickets": 6,
- "nextResultAt": "2026-12-06T00:00Z",
+ "waitingTickets": 3,
+ "nextResultAt": "2026-12-06T06:00Z",
  "verdict": "no-own-picks",
  "overallAllTickets": "below",
  "todoNow": [
@@ -55,19 +55,25 @@
    "call": "claim()",
    "inputData": "0x4e71d92d",
    "to": "0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C",
-   "what": "write 5 finished BTC 6h ticket(s) into the record"
+   "what": "write 6 finished BTC 6h ticket(s) into the record"
   },
   {
    "call": "claim()",
    "inputData": "0x4e71d92d",
    "to": "0x621B9fEd6FF2f0FC73e26264A401F7d12644A0A1",
-   "what": "write 5 finished ETH 6h ticket(s) into the record"
+   "what": "write 6 finished ETH 6h ticket(s) into the record"
   },
   {
    "call": "claim()",
    "inputData": "0x4e71d92d",
    "to": "0xA782Ac207fE33f6120d9c2EF9553A55C47CFbbE9",
-   "what": "write 5 finished BNB 6h ticket(s) into the record"
+   "what": "write 6 finished BNB 6h ticket(s) into the record"
+  },
+  {
+   "call": "Stamps checkIn()",
+   "inputData": "0x183ff085",
+   "to": "0x30b6b8C67Ab2239185536ba3766e8cb05BFd18ae",
+   "what": "today's stamp (streak becomes 3; Finals Week: one stamp every UTC day from 1 to 9 Dec 2026 makes a 9-day run on chain)"
   },
   {
    "call": "Honors claim()",

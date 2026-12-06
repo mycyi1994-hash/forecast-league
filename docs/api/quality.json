@@ -1,36 +1,37 @@
 {
  "name": "Forecast League usage, quality-adjusted",
- "asOfBlock": 137477075,
- "asOf": "2026-12-05T00:43Z",
- "method": "Transactions to the entry's contracts during the contest, one per transaction hash, the builder wallet left out (mints, picks, stamps and joins are gated by Agent ID; settle, claimFor, Scorer calls, setShowName and pass transfers are open to any wallet, so a few senders may hold none). Active days are UTC days with at least one call. Lockstep groups: wallets with 20+ calls whose call times match another wallet's within about 30 seconds on more than 80% of their calls; they may be one operator running several Agent IDs, so the \"one user per group\" figures count each group once. Script: keeper/quality.mjs.",
+ "asOfBlock": 137668522,
+ "asOf": "2026-12-06T00:40Z",
+ "method": "Transactions to the entry's contracts during the contest, one per transaction hash, the builder wallet left out (mints, picks, stamps and joins are gated by Agent ID; settle, claimFor, Scorer calls, setShowName and pass transfers are open to any wallet, so a few senders may hold none). Active days are UTC days with at least one call. Lockstep groups: wallets with 20+ calls whose call times match another wallet's within about 30 seconds on more than 80% of their calls; they may be one operator running several Agent IDs, so the \"one user per group\" figures count each group once. Script: keeper/quality.mjs. The log capture missed three windows on 24, 27 and 29 Nov 2026 (captureGaps): ticket mints inside them are added from the hourly ticket ledger, other calls inside them are not, so the totals are lower bounds.",
  "raw": {
-  "transactions": 23136,
-  "wallets": 1176,
-  "walletDays": 3226,
-  "wallets2PlusDays": 680,
-  "wallets3PlusDays": 398
+  "transactions": 25914,
+  "wallets": 1225,
+  "walletDays": 3467,
+  "wallets2PlusDays": 706,
+  "wallets3PlusDays": 427
  },
  "coordinated": {
-  "wallets": 60,
-  "transactions": 11257,
-  "share": "48.7%",
+  "wallets": 140,
+  "transactions": 13159,
+  "share": "50.8%",
   "list": "https://mycyi1994-hash.github.io/forecast-league/api/coordinated-wallets.json",
-  "note": "Third-party wallets that look coordinated under a strict test (lockstep, identical call mix, same-block groups); none funded by the builder. Left out of the conservative numbers below."
+  "note": "Third-party wallets that look coordinated: a strict test on busy wallets (lockstep, identical call mix, same-block groups) and, since 6 Dec 2026, small groups of new wallets that start the same first session within seconds of each other (keeper/firstgroups.mjs). None funded by the builder. Left out of the conservative numbers below."
  },
  "conservative": {
-  "wallets": 1116,
-  "transactions": 11879,
-  "wallets2PlusDays": 620,
-  "wallets3PlusDays": 347,
+  "wallets": 1085,
+  "transactions": 12755,
+  "wallets2PlusDays": 604,
+  "wallets3PlusDays": 353,
   "note": "Builder wallet and every wallet in coordinated-wallets.json left out."
  },
  "lockstepGroups": {
-  "groups": 5,
-  "wallets": 11,
-  "transactions": 4332,
-  "share": "18.7%",
+  "groups": 6,
+  "wallets": 13,
+  "transactions": 4888,
+  "share": "18.9%",
   "sizes": [
    3,
+   2,
    2,
    2,
    2,
@@ -38,47 +39,47 @@
   ]
  },
  "oneUserPerGroup": {
-  "users": 1170,
-  "transactions": 18804,
-  "users2PlusDays": 674,
-  "users3PlusDays": 392
+  "users": 1218,
+  "transactions": 21026,
+  "users2PlusDays": 699,
+  "users3PlusDays": 420
  },
  "calls": {
   "mint": {
-   "transactions": 16669,
-   "share": "72%"
+   "transactions": 18332,
+   "share": "70.7%"
   },
   "claim": {
-   "transactions": 3278,
-   "share": "14.2%"
+   "transactions": 3586,
+   "share": "13.8%"
   },
   "up": {
-   "transactions": 1333,
-   "share": "5.8%"
+   "transactions": 1692,
+   "share": "6.5%"
   },
   "down": {
-   "transactions": 1141,
-   "share": "4.9%"
+   "transactions": 1542,
+   "share": "6%"
   },
   "checkIn": {
-   "transactions": 330,
+   "transactions": 363,
    "share": "1.4%"
   },
   "other": {
-   "transactions": 293,
-   "share": "1.3%"
+   "transactions": 304,
+   "share": "1.2%"
   },
   "join": {
-   "transactions": 92,
+   "transactions": 95,
    "share": "0.4%"
   }
  },
  "walletsBy": {
-  "pickedUpOrDown": 64,
-  "claimed": 185,
-  "onlyOneFunction": 868
+  "pickedUpOrDown": 69,
+  "claimed": 199,
+  "onlyOneFunction": 903
  },
- "reading": "1176 Agent ID wallets made 23136 transactions; 680 came back on 2+ days and 398 on 3+ days. 11 wallets in 5 lockstep groups made 18.7% of the transactions; counting each group as one user leaves 1170 users and 18804 transactions. Most calls are mint() (the assigned side); 64 wallets ever picked a side themselves and 185 ever claimed. A stricter test (lockstep, identical call mix or same-block groups) flags 60 third-party wallets with 48.7% of the transactions, none funded by the builder; without them: 1116 wallets, 11879 transactions, 620 back on 2+ days.",
+ "reading": "1225 Agent ID wallets made 25914 transactions; 706 came back on 2+ days and 427 on 3+ days. 13 wallets in 6 lockstep groups made 18.9% of the transactions; counting each group as one user leaves 1218 users and 21026 transactions. Most calls are mint() (the assigned side); 69 wallets ever picked a side themselves and 199 ever claimed. The coordinated list (busy wallets in lockstep, with an identical call mix or in same-block groups, and small groups of new wallets that start the same first session within seconds of each other) holds 140 third-party wallets with 50.8% of the transactions, none funded by the builder; without them: 1085 wallets, 12755 transactions, 604 back on 2+ days.",
  "byDay": [
   {
    "date": "2026-11-19",
@@ -186,31 +187,36 @@
   },
   {
    "date": "2026-11-24",
-   "transactions": 1638,
-   "activeWallets": 154,
-   "newWallets": 37,
-   "walletsThatPicked": 7,
+   "transactions": 1769,
+   "activeWallets": 159,
+   "newWallets": 40,
+   "walletsThatPicked": 9,
    "dailyForecasts": 5,
-   "firstSessionCallsAvg": 1.5,
+   "firstSessionCallsAvg": 1.9,
    "firstSessionOneCallOnly": 29,
    "firstSessionItems": {
     "Early Pass": 16,
     "daily stamp": 13,
     "Season Two Pass": 8,
     "player card": 6,
+    "BTC 6h assigned side": 3,
+    "BNB 6h assigned side": 2,
     "house": 2,
-    "BTC 6h assigned side": 2,
-    "BNB 6h assigned side": 1
-   }
+    "BTC 6h own pick": 2,
+    "ETH 6h own pick": 2,
+    "BNB 6h own pick": 2,
+    "ETH 6h assigned side": 1
+   },
+   "lowerBound": true
   },
   {
    "date": "2026-11-25",
    "transactions": 1532,
    "activeWallets": 150,
-   "newWallets": 35,
+   "newWallets": 33,
    "walletsThatPicked": 8,
    "dailyForecasts": 6,
-   "firstSessionCallsAvg": 1.9,
+   "firstSessionCallsAvg": 1.7,
    "firstSessionOneCallOnly": 26,
    "firstSessionItems": {
     "Early Pass": 17,
@@ -248,13 +254,13 @@
   },
   {
    "date": "2026-11-27",
-   "transactions": 1101,
-   "activeWallets": 194,
-   "newWallets": 73,
-   "walletsThatPicked": 10,
+   "transactions": 1439,
+   "activeWallets": 201,
+   "newWallets": 74,
+   "walletsThatPicked": 11,
    "dailyForecasts": 4,
    "firstSessionCallsAvg": 1.8,
-   "firstSessionOneCallOnly": 60,
+   "firstSessionOneCallOnly": 61,
    "firstSessionItems": {
     "Finals Pass": 68,
     "Season Two Pass": 10,
@@ -262,25 +268,26 @@
     "ETH 6h own pick": 5,
     "BNB 6h own pick": 5,
     "BTC 6h own pick": 5,
+    "BTC 6h assigned side": 4,
     "player card": 3,
-    "BTC 6h assigned side": 3,
     "daily stamp": 3
-   }
+   },
+   "lowerBound": true
   },
   {
    "date": "2026-11-28",
    "transactions": 1603,
    "activeWallets": 228,
-   "newWallets": 73,
+   "newWallets": 72,
    "walletsThatPicked": 25,
    "dailyForecasts": 13,
-   "firstSessionCallsAvg": 4.9,
+   "firstSessionCallsAvg": 4.8,
    "firstSessionOneCallOnly": 39,
    "firstSessionItems": {
-    "Finals Pass": 55,
+    "Finals Pass": 54,
     "Season Two Pass": 27,
-    "daily stamp": 25,
     "Early Pass": 24,
+    "daily stamp": 24,
     "player card": 22,
     "BTC 6h own pick": 14,
     "ETH 6h own pick": 14,
@@ -294,25 +301,29 @@
   },
   {
    "date": "2026-11-29",
-   "transactions": 222,
-   "activeWallets": 53,
-   "newWallets": 2,
-   "walletsThatPicked": 10,
+   "transactions": 1190,
+   "activeWallets": 95,
+   "newWallets": 3,
+   "walletsThatPicked": 34,
    "dailyForecasts": 3,
-   "firstSessionCallsAvg": 1,
+   "firstSessionCallsAvg": 1.7,
    "firstSessionOneCallOnly": 2,
    "firstSessionItems": {
-    "Finals Pass": 2
-   }
+    "Finals Pass": 2,
+    "BTC 6h own pick": 1,
+    "ETH 6h own pick": 1,
+    "BNB 6h own pick": 1
+   },
+   "lowerBound": true
   },
   {
    "date": "2026-11-30",
    "transactions": 1658,
    "activeWallets": 133,
-   "newWallets": 16,
+   "newWallets": 15,
    "walletsThatPicked": 34,
    "dailyForecasts": 13,
-   "firstSessionCallsAvg": 1.4,
+   "firstSessionCallsAvg": 1.3,
    "firstSessionOneCallOnly": 13,
    "firstSessionItems": {
     "Finals Pass": 8,
@@ -404,54 +415,69 @@
   },
   {
    "date": "2026-12-05",
-   "transactions": 205,
-   "activeWallets": 69,
-   "newWallets": 1,
-   "walletsThatPicked": 9,
-   "dailyForecasts": 1,
-   "firstSessionCallsAvg": 6,
-   "firstSessionOneCallOnly": 0,
+   "transactions": 1370,
+   "activeWallets": 210,
+   "newWallets": 48,
+   "walletsThatPicked": 20,
+   "dailyForecasts": 9,
+   "firstSessionCallsAvg": 2.6,
+   "firstSessionOneCallOnly": 15,
    "firstSessionItems": {
-    "player card": 1,
-    "Early Pass": 1,
-    "Season Two Pass": 1,
-    "Finals Pass": 1,
-    "daily stamp": 1,
-    "BTC 6h assigned side": 1
+    "Finals Pass": 35,
+    "daily stamp": 30,
+    "Early Pass": 20,
+    "player card": 16,
+    "Season Two Pass": 15,
+    "BTC 6h assigned side": 2,
+    "house": 1,
+    "BTC 6h own pick": 1
+   }
+  },
+  {
+   "date": "2026-12-06",
+   "transactions": 176,
+   "activeWallets": 46,
+   "newWallets": 1,
+   "walletsThatPicked": 11,
+   "dailyForecasts": 1,
+   "firstSessionCallsAvg": 1,
+   "firstSessionOneCallOnly": 1,
+   "firstSessionItems": {
+    "daily stamp": 1
    }
   }
  ],
  "firstSessionItems": {
   "from": "2026-11-28",
-  "to": "2026-12-04",
-  "newWallets": 194,
+  "to": "2026-12-05",
+  "newWallets": 241,
   "walletsThatSent": {
-   "Finals Pass": 145,
-   "Season Two Pass": 70,
-   "Early Pass": 68,
-   "daily stamp": 64,
-   "player card": 63,
-   "house": 20,
-   "BTC 6h own pick": 15,
-   "ETH 6h own pick": 15,
-   "BNB 6h own pick": 15,
+   "Finals Pass": 179,
+   "daily stamp": 93,
+   "Early Pass": 88,
+   "Season Two Pass": 85,
+   "player card": 79,
+   "house": 21,
+   "BTC 6h own pick": 17,
+   "ETH 6h own pick": 16,
+   "BNB 6h own pick": 16,
+   "BTC 6h assigned side": 8,
    "daily forecast": 8,
    "ETH 6h assigned side": 7,
-   "BTC 6h assigned side": 6,
    "BNB 6h assigned side": 4
   },
   "note": "New wallets (first call in the period, builder wallet left out) and how many of them sent each checklist item within about 2 hours of their first call. A wallet counts once per item."
  },
- "byDayNote": "UTC days; the last row is the day in progress at asOfBlock. Builder wallet left out.",
+ "byDayNote": "UTC days; the last row is the day in progress at asOfBlock. Builder wallet left out. lowerBound: true marks a day with a capture window (captureGaps): its ticket mints are complete, its other calls are not.",
  "weeks": [
   {
    "name": "Week 1",
    "from": "2026-11-18",
    "to": "2026-11-24",
    "days": 6,
-   "transactions": 10071,
-   "activeWallets": 771,
-   "newWallets": 771,
+   "transactions": 10202,
+   "activeWallets": 774,
+   "newWallets": 774,
    "complete": true
   },
   {
@@ -459,20 +485,61 @@
    "from": "2026-11-25",
    "to": "2026-12-01",
    "days": 7,
-   "transactions": 9273,
-   "activeWallets": 670,
-   "newWallets": 320,
+   "transactions": 10579,
+   "activeWallets": 672,
+   "newWallets": 318,
    "complete": true
   },
   {
    "name": "Week 3",
    "from": "2026-12-02",
    "to": "2026-12-09",
-   "days": 4,
-   "transactions": 3792,
-   "activeWallets": 262,
-   "newWallets": 85,
+   "days": 5,
+   "transactions": 5133,
+   "activeWallets": 328,
+   "newWallets": 133,
    "complete": false
   }
- ]
+ ],
+ "captureGaps": {
+  "why": "The public node the log capture reads serves logs only for the current 500,000-block segment. Until 30 Nov 2026 the capture ran once or twice a day, and three runs started after a segment had rolled over, so the logs between the previous run and the segment boundary were never read. Since 30 Nov the capture runs every half hour.",
+  "windows": [
+   {
+    "fromBlock": 135480090,
+    "toBlock": 135499999,
+    "from": "2026-11-24T14:37Z",
+    "to": "2026-11-24T17:06Z",
+    "ticketMintsAddedFromLedger": 131,
+    "walletsInThem": 26
+   },
+   {
+    "fromBlock": 135945076,
+    "toBlock": 135999999,
+    "from": "2026-11-27T00:46Z",
+    "to": "2026-11-27T07:38Z",
+    "ticketMintsAddedFromLedger": 338,
+    "walletsInThem": 40
+   },
+   {
+    "fromBlock": 136329017,
+    "toBlock": 136499999,
+    "from": "2026-11-29T00:47Z",
+    "to": "2026-11-29T22:09Z",
+    "ticketMintsAddedFromLedger": 971,
+    "walletsInThem": 69
+   }
+  ],
+  "added": 1440,
+  "addedFrom": "api/picks/ledger.json: the hourly ticket ledger, built by a separate scan, with the mint transaction, block, holder and call of every ticket. Tickets cannot be transferred, so the holder is the sender.",
+  "notRecovered": "Every other call inside the windows: stamps, passes, cards, houses, claims, forecasts and squad joins. Checked on 6 Dec 2026 at block 137,668,522: totalSupply() is higher than the mint logs in the capture by 76 on Stamps, 87 on the three passes, 23 on the player card, 8 on Houses, 16 on Badges and 161 on Honors (where one transaction can mint several). Claims and forecasts mint nothing, so their number in the windows is unknown.",
+  "effect": "Totals, and the rows for 2026-11-24, 2026-11-27 and 2026-11-29, are lower bounds.",
+  "days": [
+   "2026-11-24",
+   "2026-11-27",
+   "2026-11-29"
+  ],
+  "ledgerTicketsMissingOutsideWindows": 0,
+  "ledgerScannedTo": 137672632,
+  "script": "keeper/gapfill.mjs"
+ }
 }

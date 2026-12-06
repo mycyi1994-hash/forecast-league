@@ -1,6 +1,6 @@
 {
  "name": "Binance Agent ID on BNB Chain, today",
- "updated": "2026-12-05T23:10:31Z",
+ "updated": "2026-12-06T01:32:38Z",
  "chainId": 56,
  "registry": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
  "registryName": "SPACE ID Agent ID",
@@ -15,30 +15,30 @@
   "value": null,
   "note": "totalSupply() (0x18160ddd) reverts on the registry; no on-chain total is available."
  },
- "countedSinceTracking": 3601,
+ "countedSinceTracking": 3615,
  "tracking": {
   "since": "2026-12-02T12:55:08Z",
   "unknownBefore": "2026-12-02",
-  "lastBlock": 137656563,
-  "lastBlockTime": "2026-12-05T23:10:28Z",
+  "lastBlock": 137675508,
+  "lastBlockTime": "2026-12-06T01:32:35Z",
   "gaps": 0
  },
- "headline": "481 new Agent IDs on BNB Chain so far today (2026-12-05 UTC, 23.2 h read): 481 in the first 23 complete hours against 1,929 in the same hours yesterday (0.2x); last complete hour 22:00 UTC: 8.",
+ "headline": "11 new Agent IDs on BNB Chain so far today (2026-12-06 UTC, 1.5 h read); last complete hour 00:00 UTC: 6.",
  "today": {
-  "day": "2026-12-05",
-  "newAgentIds": 481,
+  "day": "2026-12-06",
+  "newAgentIds": 11,
   "status": "so far",
-  "coveredHours": 23.2
+  "coveredHours": 1.5
  },
  "pace": {
-  "day": "2026-12-05",
-  "completeHoursToday": 23,
-  "newAgentIdsInThoseHours": 481,
-  "sameHoursYesterday": 1929,
-  "ratio": 0.2,
+  "day": "2026-12-06",
+  "completeHoursToday": 1,
+  "newAgentIdsInThoseHours": 6,
+  "sameHoursYesterday": 19,
+  "ratio": 0.3,
   "lastCompleteHour": {
-   "hour": "2026-12-05T22:00Z",
-   "newAgentIds": 8
+   "hour": "2026-12-06T00:00Z",
+   "newAgentIds": 6
   },
   "peakHour48h": {
    "hour": "2026-12-04T07:00Z",
@@ -46,14 +46,20 @@
   },
   "note": "Only hours whose every block was read are compared. A mint is a new Agent ID token, not necessarily a new person."
  },
- "completeDays": 2,
- "averagePerCompleteDay": 1241,
+ "completeDays": 3,
+ "averagePerCompleteDay": 988,
  "days": [
   {
-   "day": "2026-12-05",
-   "newAgentIds": 481,
+   "day": "2026-12-06",
+   "newAgentIds": 11,
    "status": "so far",
-   "coveredHours": 23.2
+   "coveredHours": 1.5
+  },
+  {
+   "day": "2026-12-05",
+   "newAgentIds": 484,
+   "status": "complete",
+   "coveredHours": 24
   },
   {
    "day": "2026-12-04",
@@ -75,16 +81,6 @@
   }
  ],
  "hours": [
-  {
-   "hour": "2026-12-04T00:00Z",
-   "newAgentIds": 7,
-   "status": "complete"
-  },
-  {
-   "hour": "2026-12-04T01:00Z",
-   "newAgentIds": 10,
-   "status": "complete"
-  },
   {
    "hour": "2026-12-04T02:00Z",
    "newAgentIds": 8,
@@ -312,28 +308,38 @@
   },
   {
    "hour": "2026-12-05T23:00Z",
-   "newAgentIds": 0,
+   "newAgentIds": 3,
+   "status": "complete"
+  },
+  {
+   "hour": "2026-12-06T00:00Z",
+   "newAgentIds": 6,
+   "status": "complete"
+  },
+  {
+   "hour": "2026-12-06T01:00Z",
+   "newAgentIds": 5,
    "status": "so far"
   }
  ],
  "entries": {
   "source": "api/ranking.json",
   "name": "Agent ID Hackathon entries ranked by on-chain use (fixed method)",
-  "cutoffTime": "2026-12-05T00:46Z",
-  "cutoffBlock": 137477500,
+  "cutoffTime": "2026-12-06T00:40Z",
+  "cutoffBlock": 137668523,
   "entries": 192,
-  "method": "Public GitHub hackathon entries that name BNB Chain mainnet contracts (list built 21-22 Nov 2026 from GitHub search; 312 contracts). Every log those contracts emitted from the contest start to the cut-off block, read with eth_getLogs. Transactions = distinct transaction hashes with at least one such log. Minting wallets = distinct recipients of a Transfer from the zero address. The ERC-8004 and Agent ID registries and other shared infrastructure are left out. Re-run daily; anyone can repeat it.",
-  "limits": "Entries without a public GitHub repository, or whose contracts are not named in it, are not in this list. A transaction that emits no log is not counted, for any entry.",
+  "method": "Public GitHub hackathon entries that name BNB Chain mainnet contracts (list built 21-22 Nov 2026 from GitHub search; 312 contracts). Every log those contracts emitted from the contest start to the cut-off block that the capture read with eth_getLogs (three windows were missed, for every entry alike: see limits). Transactions = distinct transaction hashes with at least one such log. Minting wallets = distinct recipients of a Transfer from the zero address. The ERC-8004 and Agent ID registries and other shared infrastructure are left out. Re-run daily; anyone can repeat it.",
+  "limits": "Entries without a public GitHub repository, or whose contracts are not named in it, are not in this list. A transaction that emits no log is not counted, for any entry. The capture missed three windows, for every entry alike: 24 Nov 14:37 to 17:06, 27 Nov 00:46 to 07:38 and 29 Nov 00:47 to 22:09 UTC (the public node serves logs only for the current 500,000-block segment, and until 30 Nov the capture ran once or twice a day). Counts are therefore lower bounds, and an entry that was busier than the others inside those windows is undercounted more. Our own usage file (api/quality.json) adds back the ticket mints of those windows from a separate hourly ledger; this ranking does not, so that every entry is counted the same way.",
   "topByTransactions": [
    {
     "rank": 1,
     "entry": "HeidSXY/allincrypto",
-    "tx": 30351
+    "tx": 30423
    },
    {
     "rank": 2,
     "entry": "mycyi1994-hash/forecast-league",
-    "tx": 22816
+    "tx": 24081
    },
    {
     "rank": 3,
@@ -343,37 +349,37 @@
    {
     "rank": 4,
     "entry": "d333ko23/lordhold",
-    "tx": 1326
+    "tx": 1335
    },
    {
     "rank": 5,
     "entry": "imadegoodstuff/agent-chain",
-    "tx": 1236
+    "tx": 1290
    },
    {
     "rank": 6,
     "entry": "adhais23/agentmint",
-    "tx": 986
+    "tx": 995
    },
    {
     "rank": 7,
     "entry": "bonusan12/relay",
-    "tx": 727
+    "tx": 734
    },
    {
     "rank": 8,
     "entry": "zainumq/agentquest",
-    "tx": 692
+    "tx": 718
    },
    {
     "rank": 9,
     "entry": "Sobarkemat/agentquest",
-    "tx": 669
+    "tx": 683
    },
    {
     "rank": 10,
     "entry": "zynthlabsio/agentbadge",
-    "tx": 620
+    "tx": 630
    }
   ],
   "topByMintingWallets": [
@@ -385,17 +391,17 @@
    {
     "rank": 2,
     "entry": "mycyi1994-hash/forecast-league",
-    "minters": 1175
+    "minters": 1223
    },
    {
     "rank": 3,
     "entry": "adhais23/agentmint",
-    "minters": 977
+    "minters": 986
    },
    {
     "rank": 4,
     "entry": "bonusan12/relay",
-    "minters": 723
+    "minters": 730
    },
    {
     "rank": 5,
@@ -404,23 +410,23 @@
    },
    {
     "rank": 6,
-    "entry": "kharlla273/agentdrop",
-    "minters": 619
+    "entry": "zainumq/agentquest",
+    "minters": 634
    },
    {
     "rank": 7,
     "entry": "zynthlabsio/agentbadge",
-    "minters": 614
+    "minters": 624
    },
    {
     "rank": 8,
-    "entry": "zainumq/agentquest",
-    "minters": 610
+    "entry": "kharlla273/agentdrop",
+    "minters": 621
    },
    {
     "rank": 9,
     "entry": "Sobarkemat/agentquest",
-    "minters": 607
+    "minters": 615
    },
    {
     "rank": 10,
@@ -444,11 +450,10 @@
    "2026-12-02": 639,
    "2026-12-03": 525,
    "2026-12-04": 1956,
-   "2026-12-05": 481
+   "2026-12-05": 484,
+   "2026-12-06": 11
   },
   "hourCounts": {
-   "2026-12-02T23": 9,
-   "2026-12-03T00": 13,
    "2026-12-03T01": 10,
    "2026-12-03T02": 23,
    "2026-12-03T03": 26,
@@ -518,14 +523,17 @@
    "2026-12-05T19": 15,
    "2026-12-05T20": 9,
    "2026-12-05T21": 10,
-   "2026-12-05T22": 8
+   "2026-12-05T22": 8,
+   "2026-12-05T23": 3,
+   "2026-12-06T00": 6,
+   "2026-12-06T01": 5
   },
   "segments": [
    {
     "fromBlock": 137001627,
     "fromTime": "2026-12-02T12:55:08Z",
-    "toBlock": 137656563,
-    "toTime": "2026-12-05T23:10:28Z"
+    "toBlock": 137675508,
+    "toTime": "2026-12-06T01:32:35Z"
    }
   ],
   "gaps": []

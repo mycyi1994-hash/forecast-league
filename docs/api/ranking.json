@@ -1,19 +1,19 @@
 {
  "name": "Agent ID Hackathon entries ranked by on-chain use (fixed method)",
- "cutoffBlock": 137477500,
- "cutoffTime": "2026-12-05T00:46Z",
+ "cutoffBlock": 137668523,
+ "cutoffTime": "2026-12-06T00:40Z",
  "entries": 192,
- "method": "Public GitHub hackathon entries that name BNB Chain mainnet contracts (list built 21-22 Nov 2026 from GitHub search; 312 contracts). Every log those contracts emitted from the contest start to the cut-off block, read with eth_getLogs. Transactions = distinct transaction hashes with at least one such log. Minting wallets = distinct recipients of a Transfer from the zero address. The ERC-8004 and Agent ID registries and other shared infrastructure are left out. Re-run daily; anyone can repeat it.",
+ "method": "Public GitHub hackathon entries that name BNB Chain mainnet contracts (list built 21-22 Nov 2026 from GitHub search; 312 contracts). Every log those contracts emitted from the contest start to the cut-off block that the capture read with eth_getLogs (three windows were missed, for every entry alike: see limits). Transactions = distinct transaction hashes with at least one such log. Minting wallets = distinct recipients of a Transfer from the zero address. The ERC-8004 and Agent ID registries and other shared infrastructure are left out. Re-run daily; anyone can repeat it.",
  "topByTransactions": [
   {
    "rank": 1,
    "entry": "HeidSXY/allincrypto",
-   "tx": 30351
+   "tx": 30423
   },
   {
    "rank": 2,
    "entry": "mycyi1994-hash/forecast-league",
-   "tx": 22816
+   "tx": 24081
   },
   {
    "rank": 3,
@@ -23,37 +23,37 @@
   {
    "rank": 4,
    "entry": "d333ko23/lordhold",
-   "tx": 1326
+   "tx": 1335
   },
   {
    "rank": 5,
    "entry": "imadegoodstuff/agent-chain",
-   "tx": 1236
+   "tx": 1290
   },
   {
    "rank": 6,
    "entry": "adhais23/agentmint",
-   "tx": 986
+   "tx": 995
   },
   {
    "rank": 7,
    "entry": "bonusan12/relay",
-   "tx": 727
+   "tx": 734
   },
   {
    "rank": 8,
    "entry": "zainumq/agentquest",
-   "tx": 692
+   "tx": 718
   },
   {
    "rank": 9,
    "entry": "Sobarkemat/agentquest",
-   "tx": 669
+   "tx": 683
   },
   {
    "rank": 10,
    "entry": "zynthlabsio/agentbadge",
-   "tx": 620
+   "tx": 630
   }
  ],
  "topByMintingWallets": [
@@ -65,17 +65,17 @@
   {
    "rank": 2,
    "entry": "mycyi1994-hash/forecast-league",
-   "minters": 1175
+   "minters": 1223
   },
   {
    "rank": 3,
    "entry": "adhais23/agentmint",
-   "minters": 977
+   "minters": 986
   },
   {
    "rank": 4,
    "entry": "bonusan12/relay",
-   "minters": 723
+   "minters": 730
   },
   {
    "rank": 5,
@@ -84,23 +84,23 @@
   },
   {
    "rank": 6,
-   "entry": "kharlla273/agentdrop",
-   "minters": 619
+   "entry": "zainumq/agentquest",
+   "minters": 634
   },
   {
    "rank": 7,
    "entry": "zynthlabsio/agentbadge",
-   "minters": 614
+   "minters": 624
   },
   {
    "rank": 8,
-   "entry": "zainumq/agentquest",
-   "minters": 610
+   "entry": "kharlla273/agentdrop",
+   "minters": 621
   },
   {
    "rank": 9,
    "entry": "Sobarkemat/agentquest",
-   "minters": 607
+   "minters": 615
   },
   {
    "rank": 10,
@@ -110,13 +110,13 @@
  ],
  "ours": {
   "entry": "mycyi1994-hash/forecast-league",
-  "transactions": 23369,
-  "transactionsWithoutBuilder": 22816,
-  "senderUnknown": 320,
-  "mintingWallets": 1175,
+  "transactions": 24729,
+  "transactionsWithoutBuilder": 24081,
+  "senderUnknown": 400,
+  "mintingWallets": 1223,
   "rankByTransactions": 2,
   "rankByMintingWallets": 2,
   "note": "Ranks use our numbers without the builder's own wallet (its settle, claim and ticket calls)."
  },
- "limits": "Entries without a public GitHub repository, or whose contracts are not named in it, are not in this list. A transaction that emits no log is not counted, for any entry."
+ "limits": "Entries without a public GitHub repository, or whose contracts are not named in it, are not in this list. A transaction that emits no log is not counted, for any entry. The capture missed three windows, for every entry alike: 24 Nov 14:37 to 17:06, 27 Nov 00:46 to 07:38 and 29 Nov 00:47 to 22:09 UTC (the public node serves logs only for the current 500,000-block segment, and until 30 Nov the capture ran once or twice a day). Counts are therefore lower bounds, and an entry that was busier than the others inside those windows is undercounted more. Our own usage file (api/quality.json) adds back the ticket mints of those windows from a separate hourly ledger; this ranking does not, so that every entry is counted the same way."
 }

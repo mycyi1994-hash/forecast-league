@@ -5,10 +5,12 @@
 // Counts only senders other than the builder; groups wallets whose call times match within ~30 s on 80%+ of their calls
 // ("lockstep groups"), and reports the numbers with and without them.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { loadExtract } from './gapfill.mjs';
 const DIR = process.argv[2];
 if (!DIR) { console.error('usage: node keeper/quality.mjs <data dir>'); process.exit(1); }
 const J = (f) => JSON.parse(readFileSync(`${DIR}/${f}`, 'utf8'));
-const L = J('fl.json'), X = J('fl_tx.json'), ts = J('ts.json');
+// The extract, with the ticket mints of three capture windows added from the hourly ticket ledger (keeper/gapfill.mjs).
+const { L, X, ts, gapfill } = loadExtract(DIR);
 const BUILDER = '0x2a2f48145780639dbd91e748df157f35283165da';
 const tOf = (b) => { for (let i = 1; i < ts.length; i++) if (b <= ts[i][0]) { const [b0, t0] = ts[i - 1], [b1, t1] = ts[i]; return t0 + ((b - b0) * (t1 - t0)) / (b1 - b0); } return ts.at(-1)[1] + (b - ts.at(-1)[0]) * 0.75; };
 const day = (b) => new Date(tOf(b) * 1000).toISOString().slice(0, 10);
@@ -41,7 +43,7 @@ const out = {
   asOfBlock: maxB, asOf: new Date(tOf(maxB) * 1000).toISOString().slice(0, 16) + 'Z',
   method: 'Transactions to the entry\'s contracts during the contest, one per transaction hash, the builder wallet left out (mints, picks, stamps and joins are gated by Agent ID; settle, claimFor, Scorer calls, setShowName and pass transfers are open to any wallet, so a few senders may hold none). Active days are UTC days with at least one call. Lockstep groups: wallets with 20+ calls whose call times match another wallet\'s within about 30 seconds on more than 80% of their calls; they may be one operator running several Agent IDs, so the "one user per group" figures count each group once. Script: keeper/quality.mjs.',
   raw: { transactions: txTotal, wallets: W.size, walletDays: all.reduce((s, w) => s + days(w), 0), wallets2PlusDays: all.filter((w) => days(w) >= 2).length, wallets3PlusDays: all.filter((w) => days(w) >= 3).length },
-  coordinated: { wallets: coW.length, transactions: coTx, share: r1(coTx / txTotal) + '%', list: 'https://mycyi1994-hash.github.io/forecast-league/api/coordinated-wallets.json', note: 'Third-party wallets that look coordinated under a strict test (lockstep, identical call mix, same-block groups); none funded by the builder. Left out of the conservative numbers below.' },
+  coordinated: { wallets: coW.length, transactions: coTx, share: r1(coTx / txTotal) + '%', list: 'https://mycyi1994-hash.github.io/forecast-league/api/coordinated-wallets.json', note: 'Third-party wallets that look coordinated: a strict test on busy wallets (lockstep, identical call mix, same-block groups) and, since 6 Dec 2026, small groups of new wallets that start the same first session within seconds of each other (keeper/firstgroups.mjs). None funded by the builder. Left out of the conservative numbers below.' },
   conservative: { wallets: indep.length, transactions: indep.reduce((s, w) => s + w.blocks.length, 0), wallets2PlusDays: indep.filter((w) => days(w) >= 2).length, wallets3PlusDays: indep.filter((w) => days(w) >= 3).length, note: 'Builder wallet and every wallet in coordinated-wallets.json left out.' },
   lockstepGroups: { groups: groups.length, wallets: inG.size, transactions: gTx, share: r1(gTx / txTotal) + '%', sizes: groups.map((g) => g.length) },
   oneUserPerGroup: { users: ent.length, transactions: txTotal - gTx, users2PlusDays: ent.filter((w) => days(w) >= 2).length, users3PlusDays: ent.filter((w) => days(w) >= 3).length },
@@ -76,14 +78,15 @@ const out = {
   for (const r of out.byDay) { const v = itemsByDay.get(r.date); r.firstSessionItems = v ? Object.fromEntries(Object.entries(v.c).sort((a, b) => b[1] - a[1])) : {}; }
   { const from = '2026-11-28', c = {}; let n = 0; for (const [d, v] of itemsByDay) { if (d < from || d >= out.asOf.slice(0, 10)) continue; n += v.n; for (const [k, q] of Object.entries(v.c)) c[k] = (c[k] || 0) + q; }
     out.firstSessionItems = { from, to: lastFull.length ? lastFull.at(-1).date : null, newWallets: n, walletsThatSent: Object.fromEntries(Object.entries(c).sort((a, b) => b[1] - a[1])), note: 'New wallets (first call in the period, builder wallet left out) and how many of them sent each checklist item within about 2 hours of their first call. A wallet counts once per item.' }; }
-  out.byDayNote = 'UTC days; the last row is the day in progress at asOfBlock. Builder wallet left out.';
+  for (const r of out.byDay) if (gapfill.days.includes(r.date)) r.lowerBound = true;
+  out.byDayNote = 'UTC days; the last row is the day in progress at asOfBlock. Builder wallet left out. lowerBound: true marks a day with a capture window (captureGaps): its ticket mints are complete, its other calls are not.';
   out.weeks = [['Week 1', '2026-11-18', '2026-11-24'], ['Week 2', '2026-11-25', '2026-12-01'], ['Week 3', '2026-12-02', '2026-12-09']].map(([name, from, to]) => {
     const ds = out.byDay.filter((d) => d.date >= from && d.date <= to); if (!ds.length) return null;
     const ws = new Set(rows.filter(([, b]) => day(b) >= from && day(b) <= to).map(([x]) => x.f));
     return { name, from, to, days: ds.length, transactions: ds.reduce((s, d) => s + d.transactions, 0), activeWallets: ws.size, newWallets: ds.reduce((s, d) => s + d.newWallets, 0), complete: lastFull.some((d) => d.date === to) };
   }).filter(Boolean); }
 out.reading = `${out.raw.wallets} Agent ID wallets made ${out.raw.transactions} transactions; ${out.raw.wallets2PlusDays} came back on 2+ days and ${out.raw.wallets3PlusDays} on 3+ days. ${out.lockstepGroups.wallets} wallets in ${out.lockstepGroups.groups} lockstep groups made ${out.lockstepGroups.share} of the transactions; counting each group as one user leaves ${out.oneUserPerGroup.users} users and ${out.oneUserPerGroup.transactions} transactions. Most calls are mint() (the assigned side); ${out.walletsBy.pickedUpOrDown} wallets ever picked a side themselves and ${out.walletsBy.claimed} ever claimed.`;
-if (out.coordinated && out.coordinated.wallets) out.reading += ` A stricter test (lockstep, identical call mix or same-block groups) flags ${out.coordinated.wallets} third-party wallets with ${out.coordinated.share} of the transactions, none funded by the builder; without them: ${out.conservative.wallets} wallets, ${out.conservative.transactions} transactions, ${out.conservative.wallets2PlusDays} back on 2+ days.`;
+if (out.coordinated && out.coordinated.wallets) out.reading += ` The coordinated list (busy wallets in lockstep, with an identical call mix or in same-block groups, and small groups of new wallets that start the same first session within seconds of each other) holds ${out.coordinated.wallets} third-party wallets with ${out.coordinated.share} of the transactions, none funded by the builder; without them: ${out.conservative.wallets} wallets, ${out.conservative.transactions} transactions, ${out.conservative.wallets2PlusDays} back on 2+ days.`;
 // The same lens on the entry with the most raw transactions, if its logs are in the data dir (aic.json, aic_tx.json, aid.json):
 // only senders holding an Agent ID, only transactions that emitted a log on the entry's own submitted contracts.
 try {
@@ -93,5 +96,7 @@ try {
   for (const [h, b] of ab) { const x = AX[h]; if (!x) continue; rawTx++; rawW.add(x.f); if (!(AID[x.f] > 0)) continue; (AW.get(x.f) || AW.set(x.f, []).get(x.f)).push(b); }
   const aw = [...AW.values()]; const dd = (v) => new Set(v.map(day)).size;
 } catch {}
+out.captureGaps = gapfill;
+out.method += ' The log capture missed three windows on 24, 27 and 29 Nov 2026 (captureGaps): ticket mints inside them are added from the hourly ticket ledger, other calls inside them are not, so the totals are lower bounds.';
 writeFileSync('docs/api/quality.json', JSON.stringify(out, null, 1) + '\n');
 console.log(out.reading);
