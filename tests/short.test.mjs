@@ -69,6 +69,8 @@ assert.equal(codes.size, 1, 'every market is created from the same code; only th
 // The gate in front of every deployment call: a wallet preview is sent only when all of this holds.
 const clean = () => ({ success: true, data: { requestId: 'abc', parsedTx: { transactionType: 'ContractInteraction', contractAddress: FACTORY }, simulationResult: { gasTokenFromData: 0, balanceChanges: [], simulationErrorDetail: null, simulationCode: '000000000', preCheckCode: '', authorityChanges: [], allowanceChanges: [] }, risks: { addresses: [], riskDetails: [], riskBehaviors: [] }, tokenInfos: [], requireConfirmation: false, expiresAt: 1, gasLimit: null } });
 assert.deepEqual(checkPreview(clean()), []);
+// The wallet's own shape for "nothing flagged, no token": empty objects, as in its previews on BNB Chain.
+{ const j = clean(); j.data.risks.addresses = {}; j.data.tokenInfos = {}; j.data.expiresAt = 1796544787142; j.data.gasLimit = null; assert.deepEqual(checkPreview(j), []); }
 const broken = [
   ['not successful', (j) => { j.success = false; }],
   ['no request id', (j) => { j.data.requestId = ''; }],
@@ -84,10 +86,13 @@ const broken = [
   ['approval', (j) => { j.data.simulationResult.allowanceChanges = [{ spender: '0x1' }]; }],
   ['authority', (j) => { j.data.simulationResult.authorityChanges = [{ owner: '0x1' }]; }],
   ['risk address', (j) => { j.data.risks.addresses = ['0x1']; }],
+  ['risk address (object)', (j) => { j.data.risks.addresses = { '0x1': { level: 'high' } }; }],
   ['risk detail', (j) => { j.data.risks.riskDetails = [{ level: 'high' }]; }],
   ['risk behaviour', (j) => { j.data.risks.riskBehaviors = ['honeypot']; }],
   ['no risk report', (j) => { delete j.data.risks; }],
   ['token involved', (j) => { j.data.tokenInfos = [{ symbol: 'X' }]; }],
+  ['token involved (object)', (j) => { j.data.tokenInfos = { '0x1': { symbol: 'X' } }; }],
+  ['balance change (object)', (j) => { j.data.simulationResult.balanceChanges = { '0x1': -1 }; }],
   ['extra confirmation', (j) => { j.data.requireConfirmation = true; }],
   ['confirmation field missing', (j) => { delete j.data.requireConfirmation; }],
 ];

@@ -62,7 +62,8 @@ export function callData(row, dir = DIR) {
  * no extra confirmation asked.
  */
 export function checkPreview(j, to = FACTORY) {
-  const bad = []; const empty = (x) => x === null || (Array.isArray(x) && x.length === 0);
+  // The wallet reports "nothing" as null, as an empty list or as an empty object ({}), depending on the field.
+  const bad = []; const empty = (x) => x === null || (Array.isArray(x) && x.length === 0) || (typeof x === 'object' && !Array.isArray(x) && Object.keys(x).length === 0);
   if (!j || j.success !== true) return ['the preview did not succeed'];
   const d = j.data;
   if (!d || typeof d.requestId !== 'string' || !d.requestId) return ['the preview has no requestId'];
