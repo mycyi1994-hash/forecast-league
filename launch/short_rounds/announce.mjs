@@ -73,7 +73,9 @@ const day = (iso) => `${Number(iso.slice(8, 10))} ${['Jan', 'Feb', 'Mar', 'Apr',
 let chanceLine = null;
 try {
   const c = JSON.parse(readFileSync(DIR + '../../docs/api/short/chance.json', 'utf8')), band = (k) => c.minuteFeeds.upAmongDecided.find((b) => b.said === k), hi = band('70-80%'), lo = band('20-30%');
-  if (hi && lo && hi.readings > 500 && lo.readings > 500) chanceLine = `Replayed on the feeds' history from ${day(c.window.from)} to ${day(c.window.to)}: when it said 70 to 80% up on the feeds that update every minute, the round ended up ${hi.happenedPct}% of the time (${num(hi.readings)} readings); when it said 20 to 30%, ${lo.happenedPct}%.`;
+  // The period the minute feeds' history covers (the slower feeds reach further back), and the days the estimate's one factor was chosen on.
+  const spans = c.minuteFeeds.assets.map((a) => c.feeds[a]).filter(Boolean), from = spans.map((x) => x.from).sort()[0], to = spans.map((x) => x.to).sort().pop();
+  if (hi && lo && from && to && hi.readings > 500 && lo.readings > 500) chanceLine = `Replayed on the history of the feeds that update every minute, ${day(from)} to ${day(to)}: when it said 70 to 80% up, the round ended up ${hi.happenedPct}% of the time (${num(hi.readings)} readings); when it said 20 to 30%, ${lo.happenedPct}%. One number in the estimate was chosen on the days 30 Nov to 6 Dec, so a replay that overlaps them is not an out-of-sample test; the file is recomputed every day on the newest history.`;
 } catch {}
 
 // 1. Boltbook: the calls and what was checked.
