@@ -90,6 +90,19 @@ PATH=$PWD/node_modules/@foundry-rs/forge-linux-amd64/bin:$PATH forge build
    node launch/short_rounds/announce.mjs <directory>
    ```
 
+## What the feeds step writes for the short rounds
+
+| File | What it holds | Written by |
+|---|---|---|
+| `docs/api/short.json` | Tickets and results by market, asset and round length | `keeper/shortpicks.mjs`, hourly |
+| `docs/api/short/ledger.json` | Every ticket and every result | the same |
+| `docs/api/short/combos.json` | Combos: several assets one wallet took in the same round, right only when every leg is right | the same (`keeper/combos.mjs`) |
+| `docs/api/short/wallets.json` | One row per wallet; the record page reads it | the same (`keeper/shortwallets.mjs`) |
+| `docs/api/short/chance.json` | How the page's chance estimate for locked rounds did against what happened | `keeper/chancecheck.mjs`, at go-live and once a day (04 UTC run) |
+
+The chance estimate and the combos need no contract: the estimate is computed in the page from the feed, and a combo
+is read from the tickets.
+
 ## What a partial deployment looks like
 
 When the balance covers only some assets, the others stay off chain. The lists, the feeds, the homepage card and
@@ -110,4 +123,5 @@ When the balance covers only some assets, the others stay off chain. The lists, 
 `GOLIVE_REHEARSAL=1 bash launch/short_rounds/golive.sh [--publish]` runs the script in a scratch clone whose `origin`
 is a local repository, against a local test chain: it reads `log/deployed.local.jsonl` instead of asking Sourcify,
 and it refuses to run when `origin` is GitHub. Rehearsed on 6 December 2026 with all 37 markets and with 21 of 37,
-including a main branch that moved between the build and the publish.
+including a main branch that moved between the build and the publish, and once more with the combos, the per-wallet
+feed and the chance check.
