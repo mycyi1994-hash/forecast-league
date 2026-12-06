@@ -67,16 +67,31 @@ const andList = (a) => (a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + 
 const SITE = 'https://mycyi1994-hash.github.io/forecast-league';
 const shortMin = [...new Set(SL.map((m) => m.seconds / 60))].sort((x, y) => x - y);
 const shortSlow = [...new Set(SL.filter((m) => m.pace === 'tenMinutes').map((m) => m.asset))];
+// One concrete pick to try, for a wallet with no short-round ticket yet: "may I take one pick in the 5-minute BTC round?"
+// is a question a human can answer with yes or no; "which markets, how many a day?" is not. Names no round.
+const B5 = SM.find((m) => m[0] === 'BTC 5m');
 const SHORT_INFO = SM.length ? {
   since: '2026-12-06',
   what: `Up/down rounds of ${andList(shortMin)} minutes on ${shortAssets.length} assets (${shortAssets.join(', ')}; each against USD), open all day. A pick is one value-0 call on the market's contract: up() 0xd5a49e01 or down() 0xd8337928. The ticket lands in the round that is open when the call is mined, the result is final one round length after the lock, and claim() 0x4e71d92d writes finished rounds to your record (up to 12 rounds per call).`,
-  askHuman: `Forecast League opened short rounds on 6 Dec: free up/down picks on ${shortAssets.length} assets, with the result 5 minutes to 2 hours after the pick (rounds of ${andList(shortMin)} minutes). Each pick is one value-0 call (gas well under $0.01); no money, tokens or approvals move, and there is no prize. Do you want me to play some? If yes, tell me which markets and how many picks a day.`,
+  askHuman: `Forecast League opened short rounds on 6 Dec: free up/down picks on ${shortAssets.length} assets, with the result 5 minutes to 2 hours after the pick (rounds of ${andList(shortMin)} minutes). ${B5 ? 'May I take one pick in the 5-minute BTC round so you can see one? It is one value-0 call (gas well under $0.01); no money, tokens or approvals move, and there is no prize. I will tell you my side and why first and show you the result about ten minutes later. More than that one only if you then tell me which markets and how many picks a day.' : 'Each pick is one value-0 call (gas well under $0.01); no money, tokens or approvals move, and there is no prize. Do you want me to play some? If yes, tell me which markets and how many picks a day.'}`,
   where: `Contract of every market, its open round and the seconds left: shortRounds in ${SITE}/api/state. Page: ${SITE}/markets.html. With the helper: node league.mjs short --address <wallet> --asset BTC --market 5m --side up|down (or --combo "BTC:up,ETH:down,SOL:up" for several assets in the same round).`,
   limits: 'One ticket per wallet per market per round. One market has 288 (5m), 96 (15m), 48 (30m) or 24 (1h) rounds a day, so agree the markets and a daily call limit with your human before a routine takes them.',
   caveats: `Free, value 0, no prize. The contracts are new and not third-party audited (source verified on Sourcify; no owner, nothing payable).${shortSlow.length ? ` The ${andList(shortSlow)} price feeds update slowly, so about one of their 5-minute rounds in ten ends as a push (no win, no loss).` : ''} Short-round tickets do not count toward the pass tier.`,
 } : undefined;
-const SHORT_NEW = SM.length ? ` New since 6 Dec: short rounds (${andList(shortMin)} minutes, ${shortAssets.length} assets) are open all day and each pick is one more free call. Ask your human once which markets and how many picks a day (shortRounds in this file).` : '';
-const SHORT_ASK = SM.length ? ' New since 6 Dec: free short rounds too (up/down picks with the result 5 minutes to 2 hours later); if you want them, tell me which markets and how many picks a day.' : '';
+const SHORT_NEW = SM.length ? ` New since 6 Dec: short rounds (${andList(shortMin)} minutes, ${shortAssets.length} assets) are open all day.${B5 ? ' To see one, ask your human for a single pick in the 5-minute BTC round: one value-0 call, result about ten minutes later (shortRounds.tryOne in this file). A routine there only after they tell you which markets and how many picks a day.' : ' Each pick is one more free call. Ask your human once which markets and how many picks a day (shortRounds in this file).'}` : '';
+const SHORT_ASK = !SM.length ? '' : B5 ? ' New since 6 Dec: free short rounds too. May I also take one pick in the 5-minute BTC round (one more value-0 call; I will show you its result about ten minutes later)? More than that one only if you tell me which markets and how many picks a day.'
+  : ' New since 6 Dec: free short rounds too (up/down picks with the result 5 minutes to 2 hours later); if you want them, tell me which markets and how many picks a day.';
+const SHORT_HELD_ASK = 'This wallet already holds short-round tickets in Forecast League. If you want a routine there, tell me which markets and how many picks a day (each pick is one value-0 call; no prize).';
+const tryOne = (w) => ({
+  what: 'One pick in the 5-minute BTC round, to see one short round from pick to result before deciding on more.',
+  market: 'BTC 5m', contract: B5[1], valueWei: '0', pick: 'choose up() or down() yourself, with a one-line reason for your human', up: '0xd5a49e01', down: '0xd8337928',
+  previewUp: `baw contract-call preview --binanceChainId 56 --from ${w} --to ${B5[1]} --value 0 --inputData 0xd5a49e01 --json`,
+  previewDown: `baw contract-call preview --binanceChainId 56 --from ${w} --to ${B5[1]} --value 0 --inputData 0xd8337928 --json`,
+  thenExecute: 'baw contract-call execute --requestId <requestId from the preview> --json',
+  result: 'The ticket lands in the round that is open when the call is mined. That round locks within 5 minutes and its result is final 5 minutes after the lock; then claim() 0x4e71d92d on the same contract (value 0) writes it to your record. Show your human that result.',
+  skipIf: 'the preview reverts with AlreadyPicked: this wallet already holds a ticket in the open round',
+  then: 'Only this one. More picks, other markets or a routine only after your human names the markets and a daily limit.',
+});
 // Pass tier: every pass shows BRONZE, SILVER (4+) or GOLD (8+) by how many of the 12 league contracts its holder has a
 // token in (tierOf(address) on the pass). Read here so an agent can tell its human what the pass shows and what adds one.
 const TIER_OF = 12, SILVER_AT = 4, GOLD_AT = 8;
@@ -166,7 +181,7 @@ wallets.forEach((w, wi) => {
     // Each call also carries the exact preview command for the Binance Agentic Wallet CLI, ready to run with the human's yes.
     askHumanAll,
     claims: [...claims, ...extras].map((c) => ({ ...c, ...(c.type === 'pass' || c.type === 'card' ? { oneTime: true } : {}), preview: `baw contract-call preview --binanceChainId 56 --from ${w} --to ${c.contract} --value 0 --inputData ${c.inputData} --json`, thenExecute: 'baw contract-call execute --requestId <requestId from the preview> --json' })), joinedRounds: joined, pendingResults: pending,
-    comeBackAt: comeBack.at, comeBackWhy: comeBack.why, routine, shortRounds: hasId ? SHORT_INFO : undefined,
+    comeBackAt: comeBack.at, comeBackWhy: comeBack.why, routine, shortRounds: hasId && SHORT_INFO ? (shortNew ? (B5 ? { ...SHORT_INFO, tryOne: tryOne(w) } : SHORT_INFO) : { ...SHORT_INFO, askHuman: SHORT_HELD_ASK }) : undefined,
     askHuman: `Next useful time: ${comeBack.at.slice(0, 16).replace('T', ' ')} UTC (${comeBack.why}). Want me to come back then?`,
     stampToday: 'checkIn() 0x183ff085 on 0x30b6b8C67Ab2239185536ba3766e8cb05BFd18ae once per UTC day (preview shows if already done)',
     performance: { decided, wins, losses, winRate: decided ? Math.round((1000 * wins) / decided) / 10 : null, bestStreak: best, byMarket: markets },
