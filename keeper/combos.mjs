@@ -46,7 +46,7 @@ export function buildCombos(led, { lenOf, exclude = new Set(), listed = new Set(
     method: 'From the short-round ticket ledger: tickets one wallet minted with up() or down() in the same round of one round length, two or more of them. Tickets with an assigned side (mint()) are not legs. A leg that ends as a push or void drops out, and a combo needs two decided legs to count as hit or missed. The builder wallet is left out; wallets on the coordinated list are marked listed and counted apart in totals.unlisted.',
     totals: { ...tally(combos), unlisted: tally(combos.filter((c) => !c.listed)) },
     board: board.slice(0, boardLimit),
-    latest: combos.slice(0, 40).map(strip),
+    latest: combos.slice(0, 60).map(strip),
     howTo: 'node league.mjs short --address <wallet> --combo "BTC:up,ETH:down,SOL:up" --market 15m  (one value-0 call per leg, each previewed; all before the lock)',
     reading: 'ifCoinFlipsPct is how often a combo with that many legs would be right if every leg were an independent coin flip. Assets often move together, so a combo with every leg on one side is right far more often than that: compare combos with the same number of legs, and look at everyLegOnOneSide. A record, not advice.',
     ledger: 'https://mycyi1994-hash.github.io/forecast-league/api/short/ledger.json',
