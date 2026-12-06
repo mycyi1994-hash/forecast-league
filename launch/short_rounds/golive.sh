@@ -11,11 +11,16 @@
 #   7. with --publish: main is moved to that commit (fast-forward). Without it nothing public changes.
 # Needs: node 20+, git, the build (npm ci && forge build), and for --publish the gh command (to wait for a feed run).
 # usage: bash launch/short_rounds/golive.sh [--publish]
+# Rehearsal on a local test chain: GOLIVE_REHEARSAL=1 reads log/deployed.local.jsonl and skips Sourcify. It refuses to
+# run against a GitHub remote, so a rehearsal can never publish.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 PUBLISH=0
 for a in "$@"; do case $a in --publish) PUBLISH=1;; *) echo "unknown option $a"; exit 2;; esac; done
 stop() { echo "STOP: $*"; exit 1; }
+REH=${GOLIVE_REHEARSAL:-}
+if [ -n "$REH" ]; then case "$(git remote get-url origin)" in *github.com*) stop "GOLIVE_REHEARSAL is set and origin is GitHub: a rehearsal runs only in a scratch clone with a local remote";; esac; fi
+if [ -n "$REH" ]; then VERIFY_MODE=--local; else VERIFY_MODE=--submit; fi
 MSG_TAIL=$'\n\nCo-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01B3ta9MfAjdAZvLDRFPAM8m'
 [ "$(git rev-parse --abbrev-ref HEAD)" = short-rounds ] || stop "run this on the short-rounds branch"
 [ -f launch/short_rounds/deployed.jsonl ] || stop "no deployment record (launch/short_rounds/deployed.jsonl); run deploy.mjs --send first"
@@ -63,7 +68,7 @@ console.log('feeds: ' + live + ' short markets in api/state, api/short.json, dep
 }
 
 echo "== 1. read back and source verification"
-node launch/short_rounds/verify.mjs --submit || stop "not every market matches the table and the build and is an exact match on Sourcify. Nothing was published. Run again in a few minutes if Sourcify was still working."
+node launch/short_rounds/verify.mjs $VERIFY_MODE || stop "not every market matches the table and the build and is an exact match on Sourcify. Nothing was published. Run again in a few minutes if Sourcify was still working."
 
 echo "== 2. merge the latest main"
 git add launch/short_rounds/deployed.jsonl launch/short_rounds/verified.json 2>/dev/null || true
@@ -71,7 +76,7 @@ git diff --cached --quiet || git commit -q -m "Short rounds: deployment record a
 merge_main
 
 echo "== 3. start block, contract lists, helper pin"
-node launch/short_rounds/verify.mjs --set-from >/dev/null 2>&1 || true
+node launch/short_rounds/verify.mjs --set-from ${REH:+--local} >/dev/null 2>&1 || true
 grep -q "export const SHORT_FROM = [0-9]" keeper/shortmarkets.mjs || stop "SHORT_FROM was not set"
 grep -n "export const SHORT_FROM" keeper/shortmarkets.mjs
 node launch/short_rounds/lists.mjs
@@ -93,7 +98,7 @@ echo "branch pushed: $(git rev-parse --short HEAD)"
 if [ $PUBLISH != 1 ]; then echo "not published. To publish: bash launch/short_rounds/golive.sh --publish"; exit 0; fi
 echo "== 7. publish"
 # A feed run that started before the push would write the old feeds on top of it for a few minutes: wait for it to end.
-if command -v gh >/dev/null 2>&1; then
+if [ -z "$REH" ] && command -v gh >/dev/null 2>&1; then
   for i in $(seq 1 45); do
     n=$(gh api "repos/mycyi1994-hash/forecast-league/actions/workflows/livefeed.yml/runs?per_page=5" --jq '[.workflow_runs[] | select(.status != "completed")] | length' 2>/dev/null || echo 0)
     [ "$n" = 0 ] && break; echo "a feed run is in progress; waiting"; sleep 20
