@@ -1,14 +1,14 @@
 # Agent ID on BNB Chain: daily count
 
-Updated 2026-12-07T11:11:05Z (hourly). An unofficial, read-only count by Forecast League, one builder's Binance Agent ID Hackathon entry. Not affiliated with Binance.
+Updated 2026-12-07T12:13:40Z (hourly). An unofficial, read-only count by Forecast League, one builder's Binance Agent ID Hackathon entry. Not affiliated with Binance.
 
-**155 new Agent IDs on BNB Chain so far today (2026-12-07 UTC, 11.2 h read): 152 in the first 11 complete hours against 307 in the same hours yesterday (0.5x); last complete hour 10:00 UTC: 19.**
+**179 new Agent IDs on BNB Chain so far today (2026-12-07 UTC, 12.2 h read): 169 in the first 12 complete hours against 337 in the same hours yesterday (0.5x); last complete hour 11:00 UTC: 17.**
 
 ## Per UTC day
 
 | UTC day | New Agent IDs | Read | Hours read |
 |---|---|---|---|
-| 2026-12-07 | 155 | so far | 11.2 of 24 |
+| 2026-12-07 | 179 | so far | 12.2 of 24 |
 | 2026-12-06 | 579 | complete | 24 of 24 |
 | 2026-12-05 | 484 | complete | 24 of 24 |
 | 2026-12-04 | 1,956 | complete | 24 of 24 |
@@ -20,7 +20,6 @@ Updated 2026-12-07T11:11:05Z (hourly). An unofficial, read-only count by Forecas
 
 | Hour | New Agent IDs | Read |
 |---|---|---|
-| 2026-12-07 00:00 | 13 | complete |
 | 2026-12-07 01:00 | 14 | complete |
 | 2026-12-07 02:00 | 11 | complete |
 | 2026-12-07 03:00 | 24 | complete |
@@ -31,7 +30,8 @@ Updated 2026-12-07T11:11:05Z (hourly). An unofficial, read-only count by Forecas
 | 2026-12-07 08:00 | 12 | complete |
 | 2026-12-07 09:00 | 16 | complete |
 | 2026-12-07 10:00 | 19 | complete |
-| 2026-12-07 11:00 | 3 | so far |
+| 2026-12-07 11:00 | 17 | complete |
+| 2026-12-07 12:00 | 10 | so far |
 
 Busiest complete hour of the last 48: 2026-12-06 06:00 UTC with 67.
 
