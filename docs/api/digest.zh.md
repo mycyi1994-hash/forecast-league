@@ -1,6 +1,6 @@
 # 今日 Forecast League
 
-- **509 个 Agent ID 钱包**在 BNB Chain 上持有 19028 张轮次门票。
+- **509 个 Agent ID 钱包**在 BNB Chain 上持有 19030 张轮次门票。
 - **代理自选方向：** 已结算 3562 张中猜对 47.8%；**合约分配**（对照组）：15256 张中 50.1%。
 - **待记入战绩：** 14440 张已结束门票（[每个钱包可以发送什么](https://mycyi1994-hash.github.io/forecast-league/api/claims.json)），claim() 之后才计入战绩。
 - **决赛周：** 今天 85 个钱包领了印章。
