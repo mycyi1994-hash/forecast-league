@@ -1,6 +1,6 @@
 {
  "name": "Binance Agent ID on BNB Chain, today",
- "updated": "2026-12-07T00:11:51Z",
+ "updated": "2026-12-07T01:12:32Z",
  "chainId": 56,
  "registry": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
  "registryName": "SPACE ID Agent ID",
@@ -15,29 +15,29 @@
   "value": null,
   "note": "totalSupply() (0x18160ddd) reverts on the registry; no on-chain total is available."
  },
- "countedSinceTracking": 4186,
+ "countedSinceTracking": 4200,
  "tracking": {
   "since": "2026-12-02T12:55:08Z",
   "unknownBefore": "2026-12-02",
-  "lastBlock": 137856668,
-  "lastBlockTime": "2026-12-07T00:11:46Z",
+  "lastBlock": 137864757,
+  "lastBlockTime": "2026-12-07T01:12:27Z",
   "gaps": 0
  },
- "headline": "3 new Agent IDs on BNB Chain so far today (2026-12-07 UTC, 0.2 h read); last complete hour 23:00 UTC: 13.",
+ "headline": "17 new Agent IDs on BNB Chain so far today (2026-12-07 UTC, 1.2 h read); last complete hour 00:00 UTC: 13.",
  "today": {
   "day": "2026-12-07",
-  "newAgentIds": 3,
+  "newAgentIds": 17,
   "status": "so far",
-  "coveredHours": 0.2
+  "coveredHours": 1.2
  },
  "pace": {
   "day": "2026-12-07",
-  "completeHoursToday": 0,
-  "newAgentIdsInThoseHours": 0,
-  "sameHoursYesterday": null,
-  "ratio": null,
+  "completeHoursToday": 1,
+  "newAgentIdsInThoseHours": 13,
+  "sameHoursYesterday": 6,
+  "ratio": 2.2,
   "lastCompleteHour": {
-   "hour": "2026-12-06T23:00Z",
+   "hour": "2026-12-07T00:00Z",
    "newAgentIds": 13
   },
   "peakHour48h": {
@@ -51,9 +51,9 @@
  "days": [
   {
    "day": "2026-12-07",
-   "newAgentIds": 3,
+   "newAgentIds": 17,
    "status": "so far",
-   "coveredHours": 0.2
+   "coveredHours": 1.2
   },
   {
    "day": "2026-12-06",
@@ -87,11 +87,6 @@
   }
  ],
  "hours": [
-  {
-   "hour": "2026-12-05T01:00Z",
-   "newAgentIds": 20,
-   "status": "complete"
-  },
   {
    "hour": "2026-12-05T02:00Z",
    "newAgentIds": 31,
@@ -324,43 +319,48 @@
   },
   {
    "hour": "2026-12-07T00:00Z",
-   "newAgentIds": 3,
+   "newAgentIds": 13,
+   "status": "complete"
+  },
+  {
+   "hour": "2026-12-07T01:00Z",
+   "newAgentIds": 4,
    "status": "so far"
   }
  ],
  "entries": {
   "source": "api/ranking.json",
   "name": "Agent ID Hackathon entries ranked by on-chain use (fixed method)",
-  "cutoffTime": "2026-12-06T00:40Z",
-  "cutoffBlock": 137668523,
+  "cutoffTime": "2026-12-07T00:46Z",
+  "cutoffBlock": 137861300,
   "entries": 192,
-  "method": "Public GitHub hackathon entries that name BNB Chain mainnet contracts (list built 21-22 Nov 2026 from GitHub search; 312 contracts). Every log those contracts emitted from the contest start to the cut-off block that the capture read with eth_getLogs (three windows were missed, for every entry alike: see limits). Transactions = distinct transaction hashes with at least one such log. Minting wallets = distinct recipients of a Transfer from the zero address. The ERC-8004 and Agent ID registries and other shared infrastructure are left out. Re-run daily; anyone can repeat it.",
-  "limits": "Entries without a public GitHub repository, or whose contracts are not named in it, are not in this list. A transaction that emits no log is not counted, for any entry. The capture missed three windows, for every entry alike: 24 Nov 14:37 to 17:06, 27 Nov 00:46 to 07:38 and 29 Nov 00:47 to 22:09 UTC (the public node serves logs only for the current 500,000-block segment, and until 30 Nov the capture ran once or twice a day). Counts are therefore lower bounds, and an entry that was busier than the others inside those windows is undercounted more. Our own usage file (api/quality.json) adds back the ticket mints of those windows from a separate hourly ledger; this ranking does not, so that every entry is counted the same way.",
+  "method": "Public GitHub hackathon entries that name BNB Chain mainnet contracts (349 contracts: the list built 21-22 Nov 2026 from GitHub search; our own entry's contracts are kept current, 58 of them now, including the 37 short-round markets deployed on 6 Dec; other entries' later contracts are not added, see limits). Every log those contracts emitted from the contest start to the cut-off block that the capture read with eth_getLogs (three windows were missed, for every entry alike: see limits). Transactions = distinct transaction hashes with at least one such log. Minting wallets = distinct recipients of a Transfer from the zero address. The ERC-8004 and Agent ID registries and other shared infrastructure are left out. Re-run daily; anyone can repeat it.",
+  "limits": "Entries without a public GitHub repository, or whose contracts are not named in it, are not in this list. Contracts another entry deployed or named after 22 Nov are not in it either, while our own later contracts are: on that point this ranking favours our own entry. A transaction that emits no log is not counted, for any entry. The capture missed three windows, for every entry alike: 24 Nov 14:37 to 17:06, 27 Nov 00:46 to 07:38 and 29 Nov 00:47 to 22:09 UTC (the public node serves logs only for the current 500,000-block segment, and until 30 Nov the capture ran once or twice a day). Counts are therefore lower bounds, and an entry that was busier than the others inside those windows is undercounted more. Our own usage file (api/quality.json) adds back the ticket mints of those windows from a separate hourly ledger; this ranking does not, so that every entry is counted the same way.",
   "topByTransactions": [
    {
     "rank": 1,
     "entry": "HeidSXY/allincrypto",
-    "tx": 30423
+    "tx": 30493
    },
    {
     "rank": 2,
     "entry": "mycyi1994-hash/forecast-league",
-    "tx": 24081
+    "tx": 25506
    },
    {
     "rank": 3,
     "entry": "axiesc/augent",
-    "tx": 2692
+    "tx": 2697
    },
    {
     "rank": 4,
-    "entry": "d333ko23/lordhold",
-    "tx": 1335
+    "entry": "imadegoodstuff/agent-chain",
+    "tx": 1527
    },
    {
     "rank": 5,
-    "entry": "imadegoodstuff/agent-chain",
-    "tx": 1290
+    "entry": "d333ko23/lordhold",
+    "tx": 1344
    },
    {
     "rank": 6,
@@ -369,23 +369,23 @@
    },
    {
     "rank": 7,
-    "entry": "bonusan12/relay",
-    "tx": 734
+    "entry": "zainumq/agentquest",
+    "tx": 756
    },
    {
     "rank": 8,
-    "entry": "zainumq/agentquest",
-    "tx": 718
+    "entry": "bonusan12/relay",
+    "tx": 756
    },
    {
     "rank": 9,
     "entry": "Sobarkemat/agentquest",
-    "tx": 683
+    "tx": 694
    },
    {
     "rank": 10,
     "entry": "zynthlabsio/agentbadge",
-    "tx": 630
+    "tx": 634
    }
   ],
   "topByMintingWallets": [
@@ -397,7 +397,7 @@
    {
     "rank": 2,
     "entry": "mycyi1994-hash/forecast-league",
-    "minters": 1223
+    "minters": 1235
    },
    {
     "rank": 3,
@@ -407,37 +407,37 @@
    {
     "rank": 4,
     "entry": "bonusan12/relay",
-    "minters": 730
+    "minters": 752
    },
    {
     "rank": 5,
+    "entry": "imadegoodstuff/agent-chain",
+    "minters": 680
+   },
+   {
+    "rank": 6,
     "entry": "d333ko23/lordhold",
     "minters": 671
    },
    {
-    "rank": 6,
-    "entry": "zainumq/agentquest",
-    "minters": 634
-   },
-   {
     "rank": 7,
-    "entry": "zynthlabsio/agentbadge",
-    "minters": 624
+    "entry": "zainumq/agentquest",
+    "minters": 667
    },
    {
     "rank": 8,
+    "entry": "zynthlabsio/agentbadge",
+    "minters": 628
+   },
+   {
+    "rank": 9,
     "entry": "kharlla273/agentdrop",
     "minters": 621
    },
    {
-    "rank": 9,
-    "entry": "Sobarkemat/agentquest",
-    "minters": 615
-   },
-   {
     "rank": 10,
-    "entry": "abangdwie/agent-passport",
-    "minters": 578
+    "entry": "Sobarkemat/agentquest",
+    "minters": 620
    }
   ],
   "thisSite": "mycyi1994-hash/forecast-league",
@@ -458,10 +458,9 @@
    "2026-12-04": 1956,
    "2026-12-05": 484,
    "2026-12-06": 579,
-   "2026-12-07": 3
+   "2026-12-07": 17
   },
   "hourCounts": {
-   "2026-12-04T00": 7,
    "2026-12-04T01": 10,
    "2026-12-04T02": 8,
    "2026-12-04T03": 14,
@@ -533,14 +532,15 @@
    "2026-12-06T21": 16,
    "2026-12-06T22": 20,
    "2026-12-06T23": 13,
-   "2026-12-07T00": 3
+   "2026-12-07T00": 13,
+   "2026-12-07T01": 4
   },
   "segments": [
    {
     "fromBlock": 137001627,
     "fromTime": "2026-12-02T12:55:08Z",
-    "toBlock": 137856668,
-    "toTime": "2026-12-07T00:11:46Z"
+    "toBlock": 137864757,
+    "toTime": "2026-12-07T01:12:27Z"
    }
   ],
   "gaps": []
