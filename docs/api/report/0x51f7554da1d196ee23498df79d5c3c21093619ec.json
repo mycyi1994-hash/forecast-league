@@ -1,12 +1,15 @@
 {
  "wallet": "0x51f7554da1d196ee23498df79d5c3c21093619ec",
  "tickets": 7,
- "decided": 0,
- "won": 0,
- "lost": 0,
- "hitRate": null,
- "ci95": null,
- "currentWinRun": 0,
+ "decided": 3,
+ "won": 2,
+ "lost": 1,
+ "hitRate": 0.667,
+ "ci95": [
+  0.208,
+  0.939
+ ],
+ "currentWinRun": 1,
  "picked": {
   "decided": 0,
   "won": 0,
@@ -14,15 +17,46 @@
   "verdict": null
  },
  "assigned": {
-  "decided": 0,
-  "won": 0
+  "decided": 3,
+  "won": 2
  },
- "byMarket": {},
- "waitingTickets": 7,
- "nextResultAt": "2026-12-07T08:00Z",
+ "byMarket": {
+  "BTC 1h": {
+   "won": 1,
+   "lost": 0
+  },
+  "ETH 1h": {
+   "won": 0,
+   "lost": 1
+  },
+  "BNB 1h": {
+   "won": 1,
+   "lost": 0
+  }
+ },
+ "waitingTickets": 4,
+ "nextResultAt": "2026-12-07T18:00Z",
  "verdict": "no-own-picks",
  "overallAllTickets": "early",
  "todoNow": [
+  {
+   "call": "claim()",
+   "inputData": "0x4e71d92d",
+   "to": "0x09A645aa6cc6b0eB320dCF3982bcaA6A22b32629",
+   "what": "write 1 finished BTC 1h ticket(s) into the record"
+  },
+  {
+   "call": "claim()",
+   "inputData": "0x4e71d92d",
+   "to": "0x8b998abA2BeeebF7ceBf565bC53BC575693c07a4",
+   "what": "write 1 finished ETH 1h ticket(s) into the record"
+  },
+  {
+   "call": "claim()",
+   "inputData": "0x4e71d92d",
+   "to": "0x66613fD9a2c70d4cB56D920bDd0D56bA95BD2736",
+   "what": "write 1 finished BNB 1h ticket(s) into the record"
+  },
   {
    "call": "Houses join()",
    "inputData": "0xb688a363",
