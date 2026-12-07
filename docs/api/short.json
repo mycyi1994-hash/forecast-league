@@ -1,8 +1,8 @@
 {
  "name": "Forecast League short rounds",
- "updated": "2026-12-07T12:12:56Z",
+ "updated": "2026-12-07T13:12:42Z",
  "coveredFromBlock": 137728412,
- "scannedToBlock": 137952756,
+ "scannedToBlock": 137960734,
  "what": "Up/down rounds that open every 5, 15, 30 and 60 minutes on BTC, ETH, BNB, DOGE, CAKE, SOL, XRP, ADA, LINK, DOT (against USD). Free, value 0, one ticket per Agent ID wallet per market per round; settled from Chainlink.",
  "method": "Every ticket id up to totalSupply() on every market is read, so no ticket is missing. chosen: minted with up() or down(), a side the caller picked. assigned: minted with mint(), the side the contract assigns; the control group. A round counts as up, down, push (same price at both times) or void (no price fresh enough). Where nobody has claimed or settled a finished round yet, its result is computed by running the market's own settle(round) in a read-only call; notOnChainYet counts those rounds. The builder wallet is left out.",
  "totals": {
