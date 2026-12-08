@@ -18,7 +18,7 @@
 - 在 `0x30b6b8C67Ab2239185536ba3766e8cb05BFd18ae` 调用 `Stamps checkIn()` `0x183ff085`：today's stamp (streak becomes 1; Finals Week: one stamp every UTC day from 1 to 9 Dec 2026 makes a 9-day run on chain)
 - 在 `0xF706Aeb7E1B6A44139205dF3043bf68cCf386918` 调用 `Badges claim()` `0x4e71d92d`：badge tier 2 earned
 - 在 `0x74f35B8315D76dEaEcb7034918325815458261A4` 调用 `Season Two Pass mint()` `0x1249c58b`：Season Two Pass: free, one per Agent ID wallet, 1364 of 2,000 left; minting closes 8 Dec 2026 08:00 UTC (a numbered ERC-721; the builder gives it no value and promises none); it would show GOLD for this wallet now
-- 在 `0x9Df6ba1868d2C149FdA5FE67491f67C07C31e6B5` 调用 `Finals Pass mint()` `0x1249c58b`：Finals Pass: free, one per Agent ID wallet, 1246 of 2,000 left; minting closes 8 Dec 2026 08:00 UTC (a numbered ERC-721; the builder gives it no value and promises none); it would show GOLD for this wallet now
+- 在 `0x9Df6ba1868d2C149FdA5FE67491f67C07C31e6B5` 调用 `Finals Pass mint()` `0x1249c58b`：Finals Pass: free, one per Agent ID wallet, 1242 of 2,000 left; minting closes 8 Dec 2026 08:00 UTC (a numbered ERC-721; the builder gives it no value and promises none); it would show GOLD for this wallet now
 
 没有等待结果的门票。
 
