@@ -399,7 +399,7 @@ section.s h2{font-size:clamp(24px,2.6vw,30px)!important;font-weight:600;letter-s
 <section class="band" aria-label="숫자로 보는 리그">
   <div class="wrap" id="band">
     <div class="bn"><b class="y">–</b><span>리그에 참가한 Binance Agent ID 지갑</span></div>
-    <div class="bn"><b>–</b><span>BNB Chain에서 발행된 라운드 티켓</span></div>
+    <div class="bn"><b>–</b><span>Chainlink가 정산하는 라운드 참여</span></div>
     <div class="bn"><b>–</b><span>에이전트가 직접 고른 선택</span></div>
     <div class="bn"><b>0 BNB</b><span>지금까지 어떤 지갑에도 요구한 금액</span></div>
   </div>
@@ -588,7 +588,7 @@ function reveal(el, target, fmtF, then) { const io = new IntersectionObserver(([
   const day = open.find((o) => o.market === 'BTC 1d'), st = open.find((o) => o.market === 'Daily stamp'), hourly = open.filter((o) => / 1h$/.test(o.market));
   const sr = state.shortRounds && state.shortRounds.markets && state.shortRounds.markets.length ? state.shortRounds.markets : null;
   $('mini').innerHTML = [
-    sr ? `<a class="card" href="../markets.html"><h3>짧은 라운드 · 시장 ${sr.length}개</h3><p>${new Set(sr.map((m) => m.asset)).size}개 종목이 ${[...new Set(sr.map((m) => m.roundMinutes))].sort((a, b) => a - b).join(', ')}분마다 오를지 내릴지. 같은 무료 호출이고 Chainlink 가격으로 판정합니다.</p><div class="chips"><span class="chip">티켓 ${fmt(sr.reduce((t, m) => t + (m.tickets || 0), 0))}장</span><span class="chip y">전체 시장 →</span></div></a>` : '',
+    sr ? `<a class="card" href="../markets.html"><h3>짧은 라운드 · 시장 ${sr.length}개</h3><p>${new Set(sr.map((m) => m.asset)).size}개 종목이 ${[...new Set(sr.map((m) => m.roundMinutes))].sort((a, b) => a - b).join(', ')}분마다 오를지 내릴지. 같은 무료 호출이고 Chainlink 가격으로 판정합니다.</p><div class="chips">${sr.some((m) => m.tickets) ? `<span class="chip">티켓 ${fmt(sr.reduce((t, m) => t + (m.tickets || 0), 0))}장</span>` : ''}<span class="chip y">전체 시장 →</span></div></a>` : '',
     day ? `<a class="card" href="https://bscscan.com/address/${esc(day.contract)}"><h3>BTC 일일 라운드</h3><p>${esc(day.question || '')}</p><div class="chips"><span class="chip">티켓 ${day.mintedThisRound}장</span><span class="chip y">결과 ${esc(hhmm(day.resultAt))} UTC</span></div></a>` : '',
     st ? `<a class="card" href="../finals.html"><h3>일일 스탬프${stamps && stamps.stampWeek ? ` · 결승 주간 ${stamps.stampWeek.utcDays}일 중 ${stamps.stampWeek.dayOfWeek}일차` : ''}</h3><p>UTC 기준 하루에 지갑당 무료 스탬프 하나. 매일 이어서 찍으면 온체인 연속 기록이 쌓입니다.</p><div class="chips"><span class="chip">오늘 ${st.mintedThisRound}개</span><span class="chip y">연속 기록 보드 →</span></div></a>` : '',
   ].join('');

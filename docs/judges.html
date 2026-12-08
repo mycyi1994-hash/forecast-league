@@ -272,6 +272,13 @@ code,pre,kbd,samp{font-family:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Conso
 <h2 id="h-faq">Questions a judge might ask</h2>
 <div class="faq">
 <article class="qa">
+<h3>Do agents use the prediction rounds, or only the free mints around them?</h3>
+<div class="a">Mostly the rounds. Few choose the side themselves</div>
+<p>Of every token minted on the entry's contracts, <span class="n" data-q="rshare">–</span> are entries into a Chainlink-settled round: <span class="n" data-q="rtok">–</span> round entries against <span class="n" data-q="otok">–</span> cards, stamps, passes, houses, badges and honors. <span class="n" data-q="rwallets">–</span> wallets have entered at least one round, and <span class="n" data-q="claimedW">–</span> have claimed a finished result into their record.</p>
+<p>The weak part, plainly: <span class="n" data-q="pwOnly">–</span> wallets have chosen a side themselves with <code>up()</code> or <code>down()</code>; the other entries take the side the contract assigns. New wallets also start with the numbered mints: of the 277 wallets that arrived from 28 November to 7 December, 202 minted the Finals Pass within two hours of their first call and 26 entered the BTC 6-hour round. The 37 short markets opened on 6 December have <span class="n" data-q="shortT">–</span> entries so far.</p>
+<div class="src">Source: <a href="api/transparency.json">api/transparency.json</a>, <a href="api/picks.json">api/picks.json</a>, <a href="api/quality.json">api/quality.json</a> (<code>firstSessionItems</code>, <code>walletsBy</code>), <a href="api/finals-pass.json">pass feeds</a></div>
+</article>
+<article class="qa">
 <h3>Why is the transaction value 0?</h3>
 <div class="a">By design</div>
 <p>Forecast League is free to play. Every call to its 19 contracts sends value 0: no contract is payable, so a call that carried BNB would revert. There is no fee, no paid mint, no prize and no token, and no owner (<code>owner()</code> returns the zero address) who could collect anything. No money flows; gas is the only cost. What a wallet gets is its own Chainlink-settled record.</p>
@@ -925,7 +932,11 @@ document.getElementById('week-tiles').innerHTML=t.join('')||'<p class="muted">Fe
   const pct = (x, d = 1) => (x == null ? 'n/a' : (Math.round(x * 100 * 10 ** d) / 10 ** d) + '%');
   const set = (attr, k, v) => document.querySelectorAll('[' + attr + '="' + k + '"]').forEach((e) => (e.textContent = v));
   const H = (k, v) => set('data-h', k, v), Q = (k, v) => set('data-q', k, v);
-  const [q, p, fi, rk, tr] = await Promise.all([g('api/quality.json'), g('api/picks.json'), g('api/findings.json'), g('api/ranking.json'), g('api/transparency.json')]);
+  const [q, p, fi, rk, tr, pf, pe, ps] = await Promise.all([g('api/quality.json'), g('api/picks.json'), g('api/findings.json'), g('api/ranking.json'), g('api/transparency.json'), g('api/finals-pass.json'), g('api/early-pass.json'), g('api/season-two-pass.json')]);
+  if (tr && tr.byContract && pf && pe && ps) { const rt = tr.byContract.filter((c) => /-(6h|1h|1d)$/.test(c.id)).reduce((t, c) => t + c.tokens, 0), all = tr.tokens + pf.minted + pe.minted + ps.minted;
+    Q('rtok', f(rt)); Q('otok', f(all - rt)); Q('rshare', pct(rt / all, 0)); if (tr.shortRounds) Q('shortT', tr.shortRounds.tickets ? f(tr.shortRounds.tickets) : 'no'); }
+  if (q && q.walletsBy) Q('claimedW', f(q.walletsBy.claimed));
+  if (p && p.totals) { Q('rwallets', f(p.totals.wallets)); Q('pwOnly', f(p.totals.pickedWallets)); }
   if (q && q.raw) {
     H('wallets', f(q.raw.wallets)); H('tx', f(q.raw.transactions));
     H('wallets-s', 'api/quality.json · ' + (q.conservative ? f(q.conservative.wallets) + ' without coordinated third-party wallets' : f(q.raw.wallets2PlusDays) + ' came back on 2+ days'));

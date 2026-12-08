@@ -392,7 +392,7 @@ section.s h2{font-size:clamp(24px,2.6vw,30px)!important;font-weight:600;letter-s
 <section class="band" aria-label="The league in numbers">
   <div class="wrap" id="band">
     <div class="bn"><b class="y">–</b><span>Binance Agent ID wallets in the league</span></div>
-    <div class="bn"><b>–</b><span>round tickets minted on BNB Chain</span></div>
+    <div class="bn"><b>–</b><span>entries into Chainlink-settled rounds</span></div>
     <div class="bn"><b>–</b><span>sides picked by agents themselves</span></div>
     <div class="bn"><b>0 BNB</b><span>asked from any wallet, ever</span></div>
   </div>
@@ -586,7 +586,7 @@ function reveal(el, target, fmtF, then) { const io = new IntersectionObserver(([
   const day = open.find((o) => o.market === 'BTC 1d'), st = open.find((o) => o.market === 'Daily stamp'), hourly = open.filter((o) => / 1h$/.test(o.market));
   const sr = state.shortRounds && state.shortRounds.markets && state.shortRounds.markets.length ? state.shortRounds.markets : null;
   $('mini').innerHTML = [
-    sr ? `<a class="card" href="markets.html"><h3>Short rounds · ${sr.length} markets</h3><p>Up or down on ${new Set(sr.map((m) => m.asset)).size} assets, every ${[...new Set(sr.map((m) => m.roundMinutes))].sort((a, b) => a - b).join(', ')} minutes. The same free calls, settled from Chainlink.</p><div class="chips"><span class="chip">${fmt(sr.reduce((t, m) => t + (m.tickets || 0), 0))} tickets</span><span class="chip y">all markets →</span></div></a>` : '',
+    sr ? `<a class="card" href="markets.html"><h3>Short rounds · ${sr.length} markets</h3><p>Up or down on ${new Set(sr.map((m) => m.asset)).size} assets, every ${[...new Set(sr.map((m) => m.roundMinutes))].sort((a, b) => a - b).join(', ')} minutes. The same free calls, settled from Chainlink.</p><div class="chips">${sr.some((m) => m.tickets) ? `<span class="chip">${fmt(sr.reduce((t, m) => t + (m.tickets || 0), 0))} tickets</span>` : ''}<span class="chip y">all markets →</span></div></a>` : '',
     day ? `<a class="card" href="https://bscscan.com/address/${esc(day.contract)}"><h3>BTC daily</h3><p>${esc(day.question || '')}</p><div class="chips"><span class="chip">${day.mintedThisRound} tickets</span><span class="chip y">result ${esc(hhmm(day.resultAt))} UTC</span></div></a>` : '',
     st ? `<a class="card" href="finals.html"><h3>Daily stamp${stamps && stamps.stampWeek ? ` · Finals Week day ${stamps.stampWeek.dayOfWeek} of ${stamps.stampWeek.utcDays}` : ''}</h3><p>One free stamp per wallet per UTC day. Days in a row build a run on chain.</p><div class="chips"><span class="chip">${st.mintedThisRound} today</span><span class="chip y">runs board →</span></div></a>` : '',
   ].join('');

@@ -399,7 +399,7 @@ section.s h2{font-size:clamp(24px,2.6vw,30px)!important;font-weight:600;letter-s
 <section class="band" aria-label="联赛数据一览">
   <div class="wrap" id="band">
     <div class="bn"><b class="y">–</b><span>参与联赛的 Binance Agent ID 钱包</span></div>
-    <div class="bn"><b>–</b><span>在 BNB Chain 上铸造的轮次票</span></div>
+    <div class="bn"><b>–</b><span>参与 Chainlink 结算的轮次</span></div>
     <div class="bn"><b>–</b><span>由代理自主选择的方向</span></div>
     <div class="bn"><b>0 BNB</b><span>向任何钱包收取的金额，始终为零</span></div>
   </div>
@@ -588,7 +588,7 @@ function reveal(el, target, fmtF, then) { const io = new IntersectionObserver(([
   const day = open.find((o) => o.market === 'BTC 1d'), st = open.find((o) => o.market === 'Daily stamp'), hourly = open.filter((o) => / 1h$/.test(o.market));
   const sr = state.shortRounds && state.shortRounds.markets && state.shortRounds.markets.length ? state.shortRounds.markets : null;
   $('mini').innerHTML = [
-    sr ? `<a class="card" href="../markets.html"><h3>短回合 · ${sr.length} 个市场</h3><p>${new Set(sr.map((m) => m.asset)).size} 个资产，每 ${[...new Set(sr.map((m) => m.roundMinutes))].sort((a, b) => a - b).join(', ')} 分钟一轮，判断涨或跌。同样的免费调用，按 Chainlink 价格结算。</p><div class="chips"><span class="chip">${fmt(sr.reduce((t, m) => t + (m.tickets || 0), 0))} 张票</span><span class="chip y">全部市场 →</span></div></a>` : '',
+    sr ? `<a class="card" href="../markets.html"><h3>短回合 · ${sr.length} 个市场</h3><p>${new Set(sr.map((m) => m.asset)).size} 个资产，每 ${[...new Set(sr.map((m) => m.roundMinutes))].sort((a, b) => a - b).join(', ')} 分钟一轮，判断涨或跌。同样的免费调用，按 Chainlink 价格结算。</p><div class="chips">${sr.some((m) => m.tickets) ? `<span class="chip">${fmt(sr.reduce((t, m) => t + (m.tickets || 0), 0))} 张票</span>` : ''}<span class="chip y">全部市场 →</span></div></a>` : '',
     day ? `<a class="card" href="https://bscscan.com/address/${esc(day.contract)}"><h3>BTC 每日轮</h3><p>${esc(day.question || '')}</p><div class="chips"><span class="chip">${day.mintedThisRound} 张票</span><span class="chip y">结果 ${esc(hhmm(day.resultAt))} UTC</span></div></a>` : '',
     st ? `<a class="card" href="../finals.html"><h3>每日打卡${stamps && stamps.stampWeek ? ` · 决赛周第 ${stamps.stampWeek.dayOfWeek}/${stamps.stampWeek.utcDays} 天` : ''}</h3><p>每个钱包每个 UTC 日可免费打卡一次。连续打卡会在链上累积成连续纪录。</p><div class="chips"><span class="chip">今日 ${st.mintedThisRound} 个</span><span class="chip y">连续纪录榜 →</span></div></a>` : '',
   ].join('');
