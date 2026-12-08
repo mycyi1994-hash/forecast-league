@@ -1,6 +1,6 @@
 {
  "name": "Forecast League builder agent: review of its real picks (BTC 6h)",
- "updated": "2026-12-08T18:12:29Z",
+ "updated": "2026-12-08T19:12:13Z",
  "before": {
   "picks": 8,
   "decided": 8,
@@ -15,38 +15,38 @@
   "how": "picked by a written reason each time, no fixed rule, no logged probability"
  },
  "after": {
-  "picks": 47,
-  "decided": 45,
+  "picks": 48,
+  "decided": 46,
   "right": 25,
-  "hitRate": 0.5556,
+  "hitRate": 0.5435,
   "ci95": [
-   0.4118,
-   0.6906
+   0.4018,
+   0.6785
   ],
-  "brier": 0.2482,
+  "brier": 0.2487,
   "brierCoinFlip": 0.25,
   "how": "the rule in agent/pick.py (follow the last 6h window), probability and model version logged"
  },
  "shadowAllMarkets": {
   "rule": {
-   "decided": 1233,
-   "right": 603,
-   "hitRate": 0.4891,
+   "decided": 1245,
+   "right": 608,
+   "hitRate": 0.4884,
    "ci95": [
-    0.4612,
-    0.5169
+    0.4607,
+    0.5161
    ],
-   "brier": 0.2508
+   "brier": 0.2509
   },
   "model": {
-   "decided": 1113,
-   "right": 555,
-   "hitRate": 0.4987,
+   "decided": 1123,
+   "right": 562,
+   "hitRate": 0.5004,
    "ci95": [
-    0.4693,
-    0.528
+    0.4712,
+    0.5296
    ],
-   "brier": 0.2518
+   "brier": 0.2516
   },
   "crowd": {
    "decided": 3,
@@ -597,7 +597,7 @@
    "prob": 0.52,
    "rule": "follow the last 6h window",
    "model": "fl-logit-1",
-   "result": null,
+   "result": "down",
    "reason": "Rule follow the last 6h window: BTC moved +0.27% over the last full 6h window, so up; backtests found no reliable edge at 6h, so this is a transparent default, not a prediction I trust."
   },
   {
@@ -609,6 +609,16 @@
    "model": "fl-logit-1",
    "result": null,
    "reason": "Rule follow the last 6h window: BTC moved +0.67% over the last full 6h window, so up; backtests found no reliable edge at 6h, so this is a transparent default, not a prediction I trust. Crowd of picked tickets: 9 up, 0 down."
+  },
+  {
+   "round": 83183,
+   "utc": "2026-12-08T18:47:14Z",
+   "side": "down",
+   "prob": 0.48,
+   "rule": "follow the last 6h window",
+   "model": "fl-logit-1",
+   "result": null,
+   "reason": "Rule follow the last 6h window: BTC moved -1.99% over the last full 6h window, so down; backtests found no reliable edge at 6h, so this is a transparent default, not a prediction I trust."
   }
  ]
 }
