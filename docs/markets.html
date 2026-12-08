@@ -28,6 +28,7 @@ code{padding:1px 5px;border-radius:5px;word-break:break-all;font-size:12.5px}
 .tabs button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:12px 0;font:500 15px var(--sans);color:var(--muted);cursor:pointer;white-space:nowrap}
 .tabs button:hover{color:var(--text)}.tabs button[aria-pressed="true"]{color:var(--text);border-bottom-color:var(--text)}
 .tools{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:20px}
+.tools .seg{flex:none}
 .pills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;min-width:0}.pills::-webkit-scrollbar{display:none}
 .pills button{display:inline-flex;align-items:center;gap:6px;background:#f4f4f6;border:0;border-radius:999px;padding:6px 13px 6px 7px;font:500 13.5px var(--sans);color:var(--text);cursor:pointer;white-space:nowrap;flex:none}
 .pills button:first-child{padding-left:13px}
@@ -46,6 +47,8 @@ code{padding:1px 5px;border-radius:5px;word-break:break-all;font-size:12.5px}
 .ttl{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
 .ttl b{font-size:16px;font-weight:600}.ttl .fr{font-size:13px;color:var(--muted)}
 .px{font-size:14px;color:var(--muted);white-space:nowrap}
+.q{padding:2px 18px 12px;font-size:15px;font-weight:500;cursor:pointer}
+.card .yn{padding:0 18px}.card .yn button{flex:1;height:40px;display:flex;justify-content:space-between;align-items:center;font-size:14.5px}.card .yn b{font-weight:600;font-variant-numeric:tabular-nums}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;height:44px;font-size:14.5px}
 .row.r1{cursor:pointer}
 .pct{display:flex;align-items:baseline;gap:8px;white-space:nowrap}.pct b{font-size:17px;font-weight:600}.pct small{font-size:13.5px;font-weight:500}
@@ -53,11 +56,29 @@ code{padding:1px 5px;border-radius:5px;word-break:break-all;font-size:12.5px}
 .yn button{border:0;border-radius:8px;height:32px;min-width:66px;padding:0 14px;font:600 13.5px var(--sans);cursor:pointer;white-space:nowrap;transition:background-color .12s,color .12s}
 .yn .y{background:#e5f6ed;color:#0a7f51}.yn .y:hover,.yn .y[aria-pressed="true"]{background:#0a9d63;color:#fff}
 .yn .n{background:#fdebee;color:#c92a3f}.yn .n:hover,.yn .n[aria-pressed="true"]{background:#e0394d;color:#fff}
-.ft{display:flex;justify-content:space-between;gap:12px;padding:8px 18px 16px;font-size:13px;color:var(--muted)}
+.ft{display:flex;justify-content:space-between;gap:12px;padding:12px 18px 16px;font-size:13px;color:var(--muted)}
 .cd.soon{color:#b45309}
 .empty{grid-column:1/-1;color:var(--muted);padding:40px 0;text-align:center}
 .note{color:var(--muted);font-size:13px;margin:24px 0 0}
-#detail{scroll-margin-top:76px}
+#detail{scroll-margin-top:76px;margin-top:28px;padding:24px}
+.fhead{display:flex;align-items:center;gap:14px}
+.fhead .ico{width:44px;height:44px}
+.fttl{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.fttl b{font-size:14px;font-weight:500;color:var(--muted)}.fttl span{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;margin-top:20px;align-items:start}
+.fchart svg{display:block;width:100%;height:auto}.fchart text{font:12px var(--sans);fill:#8a8a93}
+.nochart{height:300px;display:grid;place-items:center;color:var(--muted);font-size:14px}
+.fnow{display:flex;align-items:baseline;gap:10px}.fnow b{font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1.1}.fnow span{font-size:17px;font-weight:600}
+.fnext{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.fnext .lab,.two .lab{font-size:13.5px;color:var(--muted);margin-bottom:10px}
+.fpanel .yn button{flex:1;height:46px;display:flex;justify-content:space-between;align-items:center;font-size:15px}.fpanel .yn b{font-weight:600}
+.fpanel .yn+.muted{margin-top:10px}
+.btn.pri{display:block;width:100%;margin-top:16px;background:#fcd535;border-color:#fcd535;font-weight:600;height:44px}.btn.pri:hover{background:#f0b90b;border-color:#f0b90b}
+details.more{margin-top:20px;border-top:1px solid var(--line)}
+details.more>summary{cursor:pointer;padding:16px 0 0;font-size:14px;font-weight:500;color:var(--muted);list-style:none}details.more>summary::-webkit-details-marker{display:none}
+details.more>summary:after{content:" +"}details.more[open]>summary:after{content:" \2013"}
+details.more>.in{padding-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:16px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .pill{font-size:13px;color:var(--muted);font-weight:400;margin-left:10px;letter-spacing:0}
 .xbtn{background:#fff;border:1px solid #d9d9df;color:var(--muted);border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:15px;line-height:1;margin-left:8px}.xbtn:hover{color:var(--text)}
@@ -65,8 +86,6 @@ code{padding:1px 5px;border-radius:5px;word-break:break-all;font-size:12.5px}
 .sub{padding:18px;min-width:0}.sub+.sub{border-left:1px solid var(--line)}
 .sub .lab{color:var(--muted);font-size:13px}
 .sub .big{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.25;margin:2px 0 4px}
-#detail .yn button{flex:1;display:flex;justify-content:space-between;align-items:center;height:40px}
-#detail .yn b{font:500 11px var(--mono);opacity:.75}
 .who{margin:10px 0 0;padding:0;list-style:none;font-size:13px;max-height:132px;overflow:auto}
 .who li{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
 .who a{font:12px var(--mono);text-decoration:none}.who a:hover{text-decoration:underline}
@@ -111,8 +130,9 @@ pre{background:#f6f6f8;border-radius:8px;padding:12px 14px;margin:10px 0 0;font-
 details.box{padding:0}details.box>summary{cursor:pointer;padding:18px 24px;font-size:16px;font-weight:600;list-style:none}details.box>summary::-webkit-details-marker{display:none}
 details.box>summary:after{content:"+";float:right;color:var(--muted);font-weight:400}details.box[open]>summary:after{content:"\2013"}
 details.box>.in{padding:0 24px 24px}
+@media (max-width:860px){.fgrid{grid-template-columns:minmax(0,1fr);gap:20px}.nochart{height:200px}}
 @media (max-width:760px){
-  .wrap{padding:28px 16px 64px}.cards{grid-template-columns:minmax(0,1fr)}
+  .wrap{padding:28px 16px 64px}.two{grid-template-columns:1fr;gap:16px}.cards{grid-template-columns:minmax(0,1fr)}
   .tools{flex-wrap:wrap}.d3{grid-template-columns:1fr}.sub+.sub{border-left:0;border-top:1px solid var(--line)}
   .tl{grid-template-columns:1fr}.tl div+div{border-left:0;border-top:1px solid var(--line)}
 }
@@ -137,7 +157,7 @@ details.box>.in{padding:0 24px 24px}
 
 <div class="tabs" id="fFrame" role="group" aria-label="Round length"><button data-v="all" aria-pressed="true">All</button><button data-v="5m" aria-pressed="false">5 min</button><button data-v="15m" aria-pressed="false">15 min</button><button data-v="30m" aria-pressed="false">30 min</button><button data-v="1h" aria-pressed="false">60 min</button></div>
 <div class="tools"><div class="pills" id="fAsset" role="group" aria-label="Asset"></div>
-<label class="sort">Sort <select id="fSort"><option value="hot">Most tickets</option><option value="soon">Closing soon</option><option value="move">Biggest move</option></select></label></div>
+<span class="seg" id="fSort" role="group" aria-label="Sort"><button data-v="hot" aria-pressed="true">Popular</button><button data-v="soon" aria-pressed="false">Closing soon</button><button data-v="move" aria-pressed="false">Movers</button></span></div>
 <div class="cards" id="grid"></div>
 <p class="note">Times are UTC. A percentage is an estimate from the price so far, not a market price. No stake, no prize.</p>
 <div class="box">
@@ -146,16 +166,16 @@ details.box>.in{padding:0 24px 24px}
 <p class="muted" id="stamp" style="margin:8px 0 0">Reading the chain…</p>
 </div>
 
-<div class="box" id="combo">
-<div class="top"><h2>Combos</h2>
+<details class="box" id="combo"><summary>Combos</summary><div class="in">
+<div class="top"><span class="muted">Several assets in one round. Right only when every leg is right.</span>
 <span class="seg" id="cFrame" role="group" aria-label="Combo round length"><button data-v="5m" aria-pressed="false">5 min</button><button data-v="15m" aria-pressed="true">15 min</button><button data-v="30m" aria-pressed="false">30 min</button><button data-v="1h" aria-pressed="false">60 min</button></span></div>
-<p class="muted" style="margin:8px 0 0">Several assets in one round. Right only when every leg is right.</p>
+
 <div class="cgrid" id="cLegs"></div>
 <p id="cSum" style="margin:12px 0 0"></p>
 <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="cCmd">Copy wallet commands</button><button class="btn" id="cPrompt">Copy a prompt for your agent</button><button class="btn" id="cClear">Clear</button></div>
 <div class="muted" id="cCopied" style="margin-top:6px" aria-live="polite"></div>
 <div id="cFeed"></div>
-</div>
+</div></details>
 
 <details class="box"><summary>How a round works</summary><div class="in">
 <p class="muted">Every market runs rounds back to back. The example is a 5-minute market; the others are the same with 15, 30 or 60 minutes.</p>
@@ -221,22 +241,25 @@ function bar(u,p,d){var t=u+p+d;if(!(t>0))return '';return '<div class="bar" rol
 
 var SLOW={SOL:1,XRP:1,ADA:1,LINK:1,DOT:1}; // feeds that update on a 0.2% move and at least every 10 minutes
 var NAME={BTC:'Bitcoin',ETH:'Ethereum',BNB:'BNB',SOL:'Solana',XRP:'XRP',DOGE:'Dogecoin',ADA:'Cardano',LINK:'Chainlink',DOT:'Polkadot',CAKE:'PancakeSwap'};
+var WORD={up:'Up',down:'Down',even:'50/50',push:'Flat'};
+function hm(t){return utc(t).slice(0,5)}
 function logo(a,cls){return '<img class="'+cls+(a==='CAKE'?' sq':'')+'" src="img/coins/'+a.toLowerCase()+'.svg" alt="" width="36" height="36" loading="lazy">'}
-var fFrame='all',fAsset='all',fSort='hot',pickSide=qs.get('side')==='down'?'down':'up';
+var fFrame='all',fAsset='all',fSort='hot',pickSide=qs.get('side')==='down'?'down':qs.get('side')==='up'?'up':null;
 function build(){
   var h='';
   Markets.ASSETS.forEach(function(a){Markets.FRAMES.forEach(function(f){
-    h+='<article class="card" data-k="'+a+' '+f+'" hidden><button class="chd" aria-label="'+a+' '+FL[f]+': open the market">'+logo(a,'ico')+'<span class="ttl"><b>'+(NAME[a]||a)+'</b><span class="fr">'+FL[f]+'</span></span><span class="px">–</span></button><div class="row r1"><span class="rl">&nbsp;</span><span class="pct"></span></div><div class="row r2"><span class="rl">&nbsp;</span><span class="yn"><button class="y" data-s="up" aria-label="'+a+' '+FL[f]+' up">Up</button><button class="n" data-s="down" aria-label="'+a+' '+FL[f]+' down">Down</button></span></div><div class="ft"><span class="tk"></span><span class="cd"></span></div></article>'});
+    h+='<article class="card" data-k="'+a+' '+f+'" hidden><button class="chd" aria-label="'+a+' '+FL[f]+': open the market">'+logo(a,'ico')+'<span class="ttl"><b>'+(NAME[a]||a)+'</b><span class="fr">'+FL[f]+'</span></span><span class="px">–</span></button><div class="q">&nbsp;</div><div class="yn"><button class="y" data-s="up" aria-label="'+a+' '+FL[f]+' up">Up<b></b></button><button class="n" data-s="down" aria-label="'+a+' '+FL[f]+' down">Down<b></b></button></div><div class="ft"><span class="now"></span><span class="cd"></span></div></article>'});
   });
   $('grid').innerHTML=h+'<div class="empty" id="none" hidden>No market matches these filters.</div>';
-  $('grid').querySelectorAll('.card').forEach(function(el){var k=el.dataset.k;cells[k]={el:el,px:el.querySelector('.px'),r1:el.querySelector('.r1'),l1:el.querySelector('.r1 .rl'),pct:el.querySelector('.pct'),l2:el.querySelector('.r2 .rl'),cd:el.querySelector('.cd'),tk:el.querySelector('.tk'),live:false,hot:0,mv:0};
-    el.querySelector('.chd').addEventListener('click',function(){select(k,true)});el.querySelector('.r1').addEventListener('click',function(){select(k,true)});
+  $('grid').querySelectorAll('.card').forEach(function(el){var k=el.dataset.k;cells[k]={el:el,px:el.querySelector('.px'),q:el.querySelector('.q'),y:el.querySelector('.yn .y b'),n:el.querySelector('.yn .n b'),now:el.querySelector('.now'),cd:el.querySelector('.cd'),live:false,hot:0,mv:0};
+    el.querySelector('.chd').addEventListener('click',function(){select(k,true)});el.querySelector('.q').addEventListener('click',function(){select(k,true)});
     el.querySelectorAll('.yn button').forEach(function(b){b.addEventListener('click',function(){pickSide=b.dataset.s;select(k,true)})})});
   $('fAsset').innerHTML='<button data-v="all" aria-pressed="true">All</button>'+Markets.ASSETS.map(function(a){return '<button data-v="'+a+'" aria-pressed="false">'+logo(a,'')+a+'</button>'}).join('');
   $('fFrame').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){setFrame(b.dataset.v)})});
   $('fAsset').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){fAsset=b.dataset.v;$('fAsset').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});arrange()})});
-  $('fSort').addEventListener('change',function(){fSort=$('fSort').value;try{localStorage.setItem('fl-sort',fSort)}catch(e){}arrange()});
+  $('fSort').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){setSort(b.dataset.v)})});
 }
+function setSort(v){fSort=v;$('fSort').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false')});try{localStorage.setItem('fl-sort',v)}catch(e){}arrange()}
 function setFrame(v){fFrame=v;$('fFrame').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false')});try{localStorage.setItem('fl-frame2',v)}catch(e){}arrange()}
 // Which cards show, and in which order.
 function arrange(){
@@ -255,17 +278,16 @@ function paint(){
     if(!m.live)return;
     live++;all+=m.supply;
     var f=R.feeds[m.feed],o=R.side(m,m.round),l=R.side(m,m.round-1),me=mine&&mine.markets[m.key];open+=o.n+l.n;c.hot=o.n+l.n;
-    var s=R.sinceLock(m),first=m.opened>=m.round*m.seconds,ch=first?null:chanceOf(m),ld=ch&&!ch.void?lead(ch):null,lock=(m.round+1)*m.seconds,at=utc(lock).slice(0,5);
+    var s=R.sinceLock(m),first=m.opened>=m.round*m.seconds,ch=first?null:chanceOf(m),ld=ch&&!ch.void?lead(ch):null,lock=(m.round+1)*m.seconds;
     c.mv=s&&!s.void?Math.abs(s.pct):0;
     if(f.answer!=null)c.px.textContent='$'+price(Number(f.answer)/1e8);
-    c.l1.textContent=first?'First round':'Ends '+at;
-    c.pct.innerHTML=ld?'<small class="'+(ld[0]==='up'||ld[0]==='down'?ld[0]:'dim')+'">'+({up:'Up',down:'Down',even:'Even',push:'Push'})[ld[0]]+'</small><b>'+(ld[0]==='even'?'50%':pch(ld[1]))+'</b>':'<small class="dim">'+(first?'':s&&s.void?'No price':'…')+'</small>';
-    c.r1.title=first?'':(s&&!s.void?'Price to beat $'+price(s.p0)+'. ':'')+(l.n?l.n+(l.n===1?' ticket':' tickets'):'No tickets')+' in this round.'+(ch&&!ch.void?' Estimate from the price so far, not a market price: up '+pch(ch.up)+', down '+pch(ch.down)+(ch.push>=0.005?', push '+pch(ch.push):'')+'.':'')+(SLOW[m.asset]?' This feed moves in 0.2% steps; the price at a lock can be up to 15 minutes old.':'');
-    c.l2.textContent='Starts '+at;
-    c.tk.textContent=(me&&me.open?'You: '+(me.open===1?'up':'down')+' · ':'')+(o.n?o.n+(o.n===1?' ticket':' tickets')+' this round':m.supply?m.supply.toLocaleString('en-US')+' tickets':'New');
+    c.q.textContent='Higher at '+hm(lock+m.seconds)+' than at '+hm(lock)+'?';
+    var sided=o.n&&o.up+o.down===o.n;c.y.textContent=sided?pc(o.up/o.n):'';c.n.textContent=sided?pc(o.down/o.n):'';
+    c.now.innerHTML=(me&&me.open?'You: '+(me.open===1?'up':'down')+' · ':'')+(ld?'In play: <span class="'+(ld[0]==='up'||ld[0]==='down'?ld[0]:'')+'">'+WORD[ld[0]]+' '+(ld[0]==='even'?'':pch(ld[1]))+'</span>':first?'First round':s&&s.void?'In play: no price':'');
+    c.now.title=first?'':'The round that ends at '+hm(lock)+'. '+(s&&!s.void?'Price to beat $'+price(s.p0)+'. ':'')+(ch&&!ch.void?'An estimate from the price so far, not a market price: up '+pch(ch.up)+', down '+pch(ch.down)+(ch.push>=0.005?', unchanged '+pch(ch.push):'')+'.':'')+(SLOW[m.asset]?' This feed moves in 0.2% steps; the price at a lock can be up to 15 minutes old.':'');
   });
-  $('kLive').textContent=live+' / '+R.markets.length;$('kOpen').textContent=open.toLocaleString('en-US');$('kAll').textContent=all.toLocaleString('en-US');
-  $('kLiveL').textContent=live===R.markets.length?'markets open':'markets open; the others are not deployed yet';
+  $('kLive').textContent=live;$('kOpen').textContent=open.toLocaleString('en-US');$('kAll').textContent=all.toLocaleString('en-US');
+  $('kLiveL').textContent='markets';
   arrange();
   paintCombo();
   $('stamp').textContent='Read from BNB Chain at '+new Date(t*1000).toISOString().slice(11,19)+' UTC.';
@@ -280,58 +302,63 @@ function tick(){
   if(turn&&!due){due=1;setTimeout(function(){due=0;refresh()},4000)}
 }
 
-function select(k,scroll){
-  sel=k;try{history.replaceState(null,'','#'+k.replace(' ','-'))}catch(e){}
-  for(var kk in cells)cells[kk].el.dataset.sel=kk===k?'1':'0';
+var closed=false;
+function select(k,scroll,auto){
+  sel=k;if(!auto){try{history.replaceState(null,'','#'+k.replace(' ','-'))}catch(e){}}
+  for(var kk in cells)cells[kk].el.dataset.sel=kk===k&&!auto?'1':'0';
   $('detail').hidden=false;paintDetail();
   if(scroll){var b=$('detail').getBoundingClientRect();if(b.top>window.innerHeight*0.4||b.top<60)$('detail').scrollIntoView({behavior:'smooth',block:'start'})}
   loadDetail();
 }
+function busiest(){var best=null,bh=-1;R.markets.forEach(function(m){if(!m.live)return;var c=cells[m.key],v=c.hot*1e6+m.supply;if(v>bh){bh=v;best=m}});return best}
 function loadDetail(){var m=sel&&R.byKey[sel];if(!m||!m.live||!R.state.time)return Promise.resolve();return R.readBack(R.feeds[m.feed],m.round*m.seconds-m.seconds/2).then(paintDetail).then(function(){return R.readResults(12,m)}).then(function(){return R.readPastTickets(m,12,200)}).then(paintDetail).catch(function(){})}
-function who(o){if(!o.list.length)return '';return '<ul class="who">'+o.list.map(function(x){return '<li><a href="me.html?w='+x.holder+'">'+short(x.holder)+'</a><span class="'+(x.up?'up">▲ up':'down">▼ down')+'</span></li>'}).join('')+'</ul>'}
+function who(o){if(!o.list.length)return '';return '<ul class="who">'+o.list.map(function(x){return '<li><a href="me.html?w='+x.holder+'">'+short(x.holder)+'</a><span class="'+(x.up?'up">Up':'down">Down')+'</span></li>'}).join('')+'</ul>'}
 // The feed price around the locked round: half a round before its lock up to its result time, with the price to beat.
 function chart(m,s){
   var L=m.seconds,lock=m.round*L,t0=lock-L/2,t1=lock+L,now=Math.min(R.now(),t1),pts=R.series(m,t0).filter(function(q){return q[0]<=now});
   if(pts.length<2&&!(pts.length===1&&now>pts[0][0]))return '';
-  var W=Math.max(280,Math.min(1060,($('detail').clientWidth||600)-58)),H=150,pl=4,pr=64,pt=8,pb=20,lo=Infinity,hi=-Infinity,p0=s&&!s.void?s.p0:null;
+  var dw=($('detail').clientWidth||900)-50,W=Math.max(280,Math.min(900,window.innerWidth>860?dw-340-32:dw)),H=window.innerWidth>860?300:200,pl=2,pr=62,pt=10,pb=24,lo=Infinity,hi=-Infinity,p0=s&&!s.void?s.p0:null;
   pts.forEach(function(q){lo=Math.min(lo,q[1]);hi=Math.max(hi,q[1])});if(p0!=null){lo=Math.min(lo,p0);hi=Math.max(hi,p0)}
-  var pad=(hi-lo)*0.15||hi*0.0005;lo-=pad;hi+=pad;
+  var pad=(hi-lo)*0.18||hi*0.0005;lo-=pad;hi+=pad;
   var X=function(t){return pl+(W-pl-pr)*(t-t0)/(t1-t0)},Y=function(v){return pt+(H-pt-pb)*(hi-v)/(hi-lo)},f1=function(n){return n.toFixed(1)};
   var d='M'+f1(X(pts[0][0]))+' '+f1(Y(pts[0][1]));for(var i=1;i<pts.length;i++)d+='H'+f1(X(pts[i][0]))+'V'+f1(Y(pts[i][1]));d+='H'+f1(X(now));
-  var lastP=pts[pts.length-1][1],col=p0==null||lastP===p0?'#71717a':lastP>p0?'#0a9d63':'#e0394d',xl=X(lock),xn=X(now),yn=Y(lastP);
-  var g='<rect x="'+f1(xl)+'" y="'+pt+'" width="'+f1(W-pr-xl)+'" height="'+(H-pt-pb)+'" fill="rgba(15,17,20,.035)"/>';
-  g+='<line x1="'+f1(xl)+'" y1="'+pt+'" x2="'+f1(xl)+'" y2="'+(H-pb)+'" stroke="#d9d9df" stroke-width="1"/><line x1="'+f1(W-pr)+'" y1="'+pt+'" x2="'+f1(W-pr)+'" y2="'+(H-pb)+'" stroke="#d9d9df" stroke-width="1"/>';
-  if(p0!=null){var y0=Y(p0);g+='<line x1="'+f1(xl)+'" y1="'+f1(y0)+'" x2="'+f1(W-pr)+'" y2="'+f1(y0)+'" stroke="#8a8a93" stroke-width="1" stroke-dasharray="4 4"/><text x="'+f1(W-pr+5)+'" y="'+f1(Math.abs(y0-yn)<13?(y0<=yn?y0-5:y0+13):y0+4)+'" style="fill:#8a8a93">'+price(p0)+'</text>'}
-  g+='<path d="'+d+'" fill="none" stroke="#0f1114" stroke-width="1.5" stroke-linejoin="round"/><circle cx="'+f1(xn)+'" cy="'+f1(yn)+'" r="3.5" fill="'+col+'"/>';
-  g+='<text x="'+f1(W-pr+5)+'" y="'+f1(p0!=null&&Math.abs(Y(p0)-yn)<13?(Y(p0)<=yn?yn+13:yn-5):yn+4)+'" style="fill:'+col+'">'+price(lastP)+'</text>';
-  g+='<text x="'+f1(xl)+'" y="'+(H-6)+'" text-anchor="middle">lock '+utc(lock).slice(0,5)+'</text><text x="'+f1(W-pr)+'" y="'+(H-6)+'" text-anchor="end">result '+utc(t1).slice(0,5)+'</text><text x="'+pl+'" y="'+(H-6)+'">'+utc(t0).slice(0,5)+'</text>';
-  return '<div class="chart"><div class="cap"><span>'+m.asset+'/USD on the Chainlink feed, locked round '+(m.round-1)+'</span><span><span style="color:#8a8a93">– –</span> price to beat'+(p0!=null?' $'+price(p0):'')+'</span></div><svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="'+m.asset+' price since half a round before the lock'+(p0!=null?', price to beat '+price(p0)+', now '+price(lastP):'')+'">'+g+'</svg></div>';
+  var lastP=pts[pts.length-1][1],col=p0==null||lastP===p0?'#71717a':lastP>p0?'#0a9d63':'#e0394d',xl=X(lock),xn=X(now),yn=Y(lastP),g='';
+  for(var k=0;k<4;k++){var gy=pt+(H-pt-pb)*k/3;g+='<line x1="'+pl+'" x2="'+f1(W-pr)+'" y1="'+f1(gy)+'" y2="'+f1(gy)+'" stroke="#f0f0f3" stroke-width="1"/>'}
+  g+='<line x1="'+f1(xl)+'" y1="'+pt+'" x2="'+f1(xl)+'" y2="'+(H-pb)+'" stroke="#d9d9df" stroke-width="1" stroke-dasharray="2 3"/>';
+  if(p0!=null){var y0=Y(p0);g+='<line x1="'+f1(xl)+'" y1="'+f1(y0)+'" x2="'+f1(W-pr)+'" y2="'+f1(y0)+'" stroke="#8a8a93" stroke-width="1" stroke-dasharray="4 4"/><text x="'+f1(W-pr+6)+'" y="'+f1(Math.abs(y0-yn)<13?(y0<=yn?y0-5:y0+13):y0+4)+'">'+price(p0)+'</text>'}
+  g+='<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="2" stroke-linejoin="round"/><circle cx="'+f1(xn)+'" cy="'+f1(yn)+'" r="4" fill="'+col+'"/>';
+  g+='<text x="'+f1(W-pr+6)+'" y="'+f1(p0!=null&&Math.abs(Y(p0)-yn)<13?(Y(p0)<=yn?yn+13:yn-5):yn+4)+'" style="fill:'+col+';font-weight:600">'+price(lastP)+'</text>';
+  g+='<text x="'+f1(xl)+'" y="'+(H-6)+'" text-anchor="middle">'+hm(lock)+'</text><text x="'+f1(W-pr)+'" y="'+(H-6)+'" text-anchor="end">'+hm(t1)+'</text><text x="'+pl+'" y="'+(H-6)+'">'+hm(t0)+'</text>';
+  return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" role="img" aria-label="'+m.asset+' price since half a round before the lock'+(p0!=null?', price to beat '+price(p0)+', now '+price(lastP):'')+'">'+g+'</svg>';
 }
 function paintDetail(){
   var m=sel&&R.byKey[sel],el=$('detail');if(!m||!m.live){el.hidden=true;return}
-  var t=R.state.time,f=R.feeds[m.feed],o=R.side(m,m.round),l=R.side(m,m.round-1),s=R.sinceLock(m),lock=(m.round+1)*m.seconds,me=mine&&mine.markets[m.key];
-  var h='<div class="top"><h2>'+m.asset+' · '+FL[m.frame]+'<span class="pill">'+(m.hourly?'hourly contract':'short rounds')+'</span></h2><span class="muted">Contract <a href="https://bscscan.com/address/'+m.contract+'#code"><code>'+short(m.contract)+'</code></a> · feed <a href="https://bscscan.com/address/'+m.feed+'"><code>'+short(m.feed)+'</code></a> <button class="xbtn" id="dX" aria-label="Close this market">×</button></span></div>';
-  h+='<div class="d3"><div class="sub"><div class="lab">Open round '+m.round+'</div><div class="big" id="dCd">'+clockS(m.seconds-R.now()%m.seconds)+'</div><div class="muted">Locks '+utc(lock)+', result '+utc(lock+m.seconds)+'</div><div style="margin-top:6px">'+(o.n?sides(o):'<span class="dim">No tickets yet</span>')+(me&&me.open?' <span class="me">you '+(me.open===1?'▲':'▼')+'</span>':'')+'</div>'+(o.n&&o.up+o.down===o.n?bar(o.up,0,o.down)+'<div class="split"><span>'+pc(o.up/o.n)+' of tickets on up</span><span>'+pc(o.down/o.n)+' on down</span></div>':'')+who(o)+'</div>';
-  if(m.opened>=m.round*m.seconds)h+='<div class="sub"><div class="lab">Locked round</div><div class="big"><span class="dim">none yet</span></div><div class="muted">This market opened during the round that is open now. Its first result comes at '+utc(lock+m.seconds)+'.</div></div>';
-  else{var ch=chanceOf(m),ld=ch&&!ch.void?lead(ch):null;
-    h+='<div class="sub"><div class="lab">Locked round '+(m.round-1)+'</div><div class="big">'+(ld?'<span class="'+(ld[0]==='push'||ld[0]==='even'?'dim':ld[0])+'">'+(ld[0]==='even'?'even':pch(ld[1])+' '+ld[0])+'</span>':s?(s.void?'<span class="dim">no price</span>':move(s.pct)):'…')+'</div>'+(ld?bar(ch.up,ch.push,ch.down)+'<div class="split"><span>up '+pch(ch.up)+'</span>'+(ch.push>=0.005?'<span>push '+pch(ch.push)+'</span>':'')+'<span>down '+pch(ch.down)+'</span></div>':'')+'<div class="muted" style="margin-top:6px">'+(s&&!s.void?'Price to beat $'+price(s.p0)+' · now $'+price(s.now)+' '+move(s.pct)+'. ':'')+'Result '+utc(lock)+(ld?'. The chance is an estimate from the price so far, not a market price.':'')+'</div><div style="margin-top:6px">'+(l.n?sides(l):'<span class="dim">No tickets</span>')+(me&&me.locked?' <span class="me">you '+(me.locked===1?'▲':'▼')+'</span>':'')+'</div>'+who(l)+'</div>';}
-  h+='<div class="sub"><div class="lab">Take a side</div><div class="muted" style="margin-top:4px">To <code>'+m.contract+'</code>, value 0, from a wallet that holds a Binance Agent ID.</div><div class="yn" style="margin-top:8px"><button class="y" data-side="up" aria-pressed="'+(pickSide==='up')+'">▲ Up<b>0xd5a49e01</b></button><button class="n" data-side="down" aria-pressed="'+(pickSide==='down')+'">▼ Down<b>0xd8337928</b></button></div><div class="muted" style="margin-top:6px">After the result: claim <code>0x4e71d92d</code></div><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-copy="cmd">Copy wallet commands</button><button class="btn" data-copy="prompt">Copy a prompt for your agent</button></div><div class="muted" id="copied" style="margin-top:6px" aria-live="polite"></div></div></div>';
-  h+=chart(m,s);
+  var t=R.state.time,f=R.feeds[m.feed],o=R.side(m,m.round),l=R.side(m,m.round-1),s=R.sinceLock(m),lock=(m.round+1)*m.seconds,me=mine&&mine.markets[m.key],first=m.opened>=m.round*m.seconds;
+  var ch=first?null:chanceOf(m),ld=ch&&!ch.void?lead(ch):null,more=el.querySelector('details.more'),wasOpen=more&&more.open,sided=o.n&&o.up+o.down===o.n,tk=function(n){return n+(n===1?' ticket':' tickets')};
+  var h='<div class="fhead">'+logo(m.asset,'ico')+'<div class="fttl"><b>'+(NAME[m.asset]||m.asset)+' · '+FL[m.frame]+'</b><span>'+(first?'First round: the first result comes at '+hm(lock+m.seconds):s&&!s.void?'Higher at '+hm(lock)+' than $'+price(s.p0)+'?':'Result at '+hm(lock))+'</span></div><button class="xbtn" id="dX" aria-label="Close this market">×</button></div>';
+  h+='<div class="fgrid"><div class="fchart">'+(chart(m,s)||'<div class="nochart">Reading the price…</div>')+'</div><div class="fpanel">';
+  h+='<div class="fnow">'+(ld?'<b>'+(ld[0]==='even'?'50%':pch(ld[1]))+'</b><span class="'+(ld[0]==='up'||ld[0]==='down'?ld[0]:'dim')+'">'+WORD[ld[0]]+'</span>':'<b class="dim">–</b>')+'</div>';
+  h+=(ld?bar(ch.up,ch.push,ch.down):'')+'<div class="muted">'+(first?'No round in play yet.':'Estimate for the round in play'+(s&&!s.void?', now $'+price(s.now):'')+(l.n?' · '+tk(l.n):'')+(me&&me.locked?' · you: '+(me.locked===1?'up':'down'):''))+'</div>';
+  h+='<div class="fnext"><div class="lab">Next round · '+hm(lock)+' to '+hm(lock+m.seconds)+'</div><div class="yn"><button class="y" data-side="up" aria-pressed="'+(pickSide==='up')+'">Up<b>'+(sided?pc(o.up/o.n):'')+'</b></button><button class="n" data-side="down" aria-pressed="'+(pickSide==='down')+'">Down<b>'+(sided?pc(o.down/o.n):'')+'</b></button></div>';
+  h+='<div class="muted"><span id="dCd">'+clockS(m.seconds-R.now()%m.seconds)+'</span> left'+(o.n?' · '+tk(o.n):'')+(me&&me.open?' · you: '+(me.open===1?'up':'down'):'')+'</div><button class="btn pri" data-copy="prompt">Copy a prompt for your agent</button><div class="muted" id="copied" aria-live="polite"></div></div></div></div>';
   var last=Math.floor((t-5)/m.seconds)-2,rows='';
   for(var r=last;r>last-12&&r>=0&&(r+1)*m.seconds>m.opened;r--){var x=m.results.get(r),sd=R.side(m,r),n=m.minted[r];
-    rows+='<tr><td>'+r+'</td><td>'+utc((r+1)*m.seconds)+'</td><td>'+(x&&x.outcome!==4?'$'+price(Number(x.p0)/1e8):'–')+'</td><td>'+(x&&x.outcome!==4?'$'+price(Number(x.p1)/1e8):'–')+'</td><td>'+(x?(x.outcome===1?'<span class="up">▲ up</span>':x.outcome===2?'<span class="down">▼ down</span>':Markets.OUTCOME[x.outcome]):'…')+'</td><td>'+(n?(sd.up+sd.down===n?sides(sd):n):'<span class="dim">none</span>')+'</td><td class="dim">'+(x?(x.src==='chain'?'on chain':x.src==='expected'?'settle() read-only':'from the feed'):'')+'</td></tr>'}
-  h+=rows?'<div class="scroll"><table><tr><th>Round</th><th>Locked</th><th>Price at lock</th><th>Price at result</th><th>Result</th><th>Tickets</th><th>Source</th></tr>'+rows+'</table></div>':'<p class="muted" style="margin:12px 0 0">No round of this market has a result yet: its first result comes two round lengths after it opened.</p>';
+    rows+='<tr><td>'+hm((r+1)*m.seconds)+'</td><td>'+(x&&x.outcome!==4?'$'+price(Number(x.p0)/1e8):'–')+'</td><td>'+(x&&x.outcome!==4?'$'+price(Number(x.p1)/1e8):'–')+'</td><td>'+(x?(x.outcome===1?'<span class="up">Up</span>':x.outcome===2?'<span class="down">Down</span>':Markets.OUTCOME[x.outcome]):'…')+'</td><td>'+(n?(sd.up+sd.down===n?'<span class="up">'+sd.up+' up</span> · <span class="down">'+sd.down+' down</span>':n):'<span class="dim">none</span>')+'</td></tr>'}
   var lagT=m.maxLag%60===0?(m.maxLag/60)+' minutes':m.maxLag+' seconds';
-  h+='<p class="muted" style="margin:10px 0 0">The price at the lock, and at the result time, is the latest feed update before that moment, so it can be up to '+lagT+' old'+(m.maxLag>m.seconds?': longer than the round itself, so it can date from before the round opened':'')+'. With no update inside those '+lagT+' the round is void. '+(SLOW[m.asset]?'This feed updates when the price moves 0.2% and at least every 10 minutes, so an unchanged price mostly means a move under 0.2%: a push, nobody right or wrong. ':'This feed updates about once a minute. ')+'Latest feed price $'+price(Number(f.answer)/1e8)+', updated '+ago(t-f.latestAt)+'. All-time tickets on this market: '+m.supply.toLocaleString('en-US')+'.</p>';
+  h+='<details class="more"'+(wasOpen?' open':'')+'><summary>Rounds, tickets and contract</summary><div class="in">';
+  h+=rows?'<div class="scroll"><table><tr><th>Locked</th><th>Price at lock</th><th>Price at result</th><th>Result</th><th>Tickets</th></tr>'+rows+'</table></div>':'<p class="muted" style="margin:0">No round of this market has a result yet.</p>';
+  h+='<div class="two"><div><div class="lab">Next round, '+tk(o.n)+'</div>'+(who(o)||'<p class="muted" style="margin:6px 0 0">None yet.</p>')+'</div><div><div class="lab">Round in play, '+tk(l.n)+'</div>'+(who(l)||'<p class="muted" style="margin:6px 0 0">None.</p>')+'</div></div>';
+  h+='<p class="muted" style="margin:16px 0 0">Contract <a href="https://bscscan.com/address/'+m.contract+'#code"><code>'+m.contract+'</code></a> ('+(m.hourly?'hourly contract':'short rounds')+'), feed <a href="https://bscscan.com/address/'+m.feed+'"><code>'+short(m.feed)+'</code></a>. Calls, value 0, from a wallet that holds a Binance Agent ID: up <code>0xd5a49e01</code>, down <code>0xd8337928</code>, claim <code>0x4e71d92d</code>. <button class="btn" data-copy="cmd" style="margin-left:6px">Copy wallet commands</button></p>';
+  h+='<p class="muted" style="margin:10px 0 0">The price at the lock, and at the result time, is the latest feed update before that moment, so it can be up to '+lagT+' old'+(m.maxLag>m.seconds?': longer than the round itself, so it can date from before the round opened':'')+'. With no update inside those '+lagT+' the round is void. '+(SLOW[m.asset]?'This feed updates when the price moves 0.2% and at least every 10 minutes, so an unchanged price mostly means a move under 0.2%: a push, nobody right or wrong. ':'This feed updates about once a minute. ')+'Latest feed price $'+price(Number(f.answer)/1e8)+', updated '+ago(t-f.latestAt)+'. All-time tickets on this market: '+m.supply.toLocaleString('en-US')+'. The percentage is an estimate from the price so far, not a market price.</p></div></details>';
   el.innerHTML=h;
   el.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){copy(b.dataset.copy,m)})});
   el.querySelectorAll('[data-side]').forEach(function(b){b.addEventListener('click',function(){pickSide=b.dataset.side;paintDetail()})});
-  var dx=$('dX');if(dx)dx.addEventListener('click',function(){sel=null;el.hidden=true;for(var kk in cells)cells[kk].el.dataset.sel='0';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
+  var dx=$('dX');if(dx)dx.addEventListener('click',function(){sel=null;closed=true;el.hidden=true;for(var kk in cells)cells[kk].el.dataset.sel='0';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
 }
 function copy(kind,m){
   var from=myAddr||'<your wallet>';
   var text=kind==='cmd'
-    ?'baw contract-call preview --binanceChainId 56 --from '+from+' --to '+m.contract+' --value 0 --inputData '+(pickSide==='down'?'0xd8337928':'0xd5a49e01')+' --json\nbaw contract-call execute --requestId <id from the preview> --json\n# This is '+pickSide+'. '+(pickSide==='down'?'Up is --inputData 0xd5a49e01':'Down is --inputData 0xd8337928')+', claim is --inputData 0x4e71d92d. Send only when the preview shows no value, no token movement, no approval and no risk flag.'
+    ?'baw contract-call preview --binanceChainId 56 --from '+from+' --to '+m.contract+' --value 0 --inputData '+(pickSide==='down'?'0xd8337928':'0xd5a49e01')+' --json\nbaw contract-call execute --requestId <id from the preview> --json\n# This is '+(pickSide||'up')+'. '+(pickSide==='down'?'Up is --inputData 0xd5a49e01':'Down is --inputData 0xd8337928')+', claim is --inputData 0x4e71d92d. Send only when the preview shows no value, no token movement, no approval and no risk flag.'
     :'Play the Forecast League '+m.asset+' '+FL[m.frame]+' market for me on BNB Chain. First read https://mycyi1994-hash.github.io/forecast-league/agent.md and follow its safety rules. The market contract is '+m.contract+'. When you have a view on '+m.asset+'/USD for the '+FL[m.frame]+' after the next lock, call up() (0xd5a49e01) or down() (0xd8337928) with value 0 from my Binance Agent ID wallet: one ticket per round. Preview every call and send it only if the simulation shows no value, no token movement, no approval and no risk flag. After results, call claim() (0x4e71d92d) to write them to my record. Each call costs gas only. There is no prize: this is a free on-chain forecasting record, a hackathon entry.';
   var done=function(){var c=$('copied');if(c)c.textContent='Copied.'};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,function(){prompt('Copy:',text)});else prompt('Copy:',text);
@@ -396,10 +423,10 @@ function refresh(){
   if(busy||document.hidden)return;busy=true;
   R.readNow().then(function(){paint();if(sel)paintDetail();return R.readTails()}).then(function(){paint();if(sel)paintDetail();return R.readResults(N)}).then(function(){paint();return loadDetail()}).then(function(){$('err').hidden=true;if(myAddr)return R.wallet(myAddr).then(function(w){mine=w;paintMine();paint();if(sel)paintDetail()})})
     .catch(function(e){if(window.console)console.warn(e);$('err').hidden=false;$('err').textContent='BNB Chain did not answer just now. The page keeps trying; the numbers below may be a little old.'})
-    .then(function(){busy=false;if(!sel){var k=decodeURIComponent(location.hash.slice(1)).replace('-',' ');if(R.byKey[k]&&R.byKey[k].live)select(k,false)}});
+    .then(function(){busy=false;if(!sel){var k=decodeURIComponent(location.hash.slice(1)).replace('-',' ');if(R.byKey[k]&&R.byKey[k].live)select(k,false);else if(!closed&&R.state.time){var bm=busiest();if(bm)select(bm.key,false,true)}}});
 }
 build();
-try{var f0=qs.get('frame')||localStorage.getItem('fl-frame2');if(f0&&(FL[f0]||f0==='all'))setFrame(f0);var s0=qs.get('sort')||localStorage.getItem('fl-sort');if(s0&&/^(hot|soon|move)$/.test(s0)){fSort=s0;$('fSort').value=s0}var w0=qs.get('wallet')||localStorage.getItem('fl-wallet');if(w0&&/^0x[0-9a-fA-F]{40}$/.test(w0)){$('wal').value=w0;myAddr=w0}}catch(e){}
+try{var f0=qs.get('frame')||localStorage.getItem('fl-frame2');if(f0&&(FL[f0]||f0==='all'))setFrame(f0);var s0=qs.get('sort')||localStorage.getItem('fl-sort');if(s0&&/^(hot|soon|move)$/.test(s0))setSort(s0);var w0=qs.get('wallet')||localStorage.getItem('fl-wallet');if(w0&&/^0x[0-9a-fA-F]{40}$/.test(w0)){$('wal').value=w0;myAddr=w0}}catch(e){}
 $('cFrame').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){cFrame=b.dataset.v;cLegs={};$('cFrame').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});$('cCopied').textContent='';paintCombo()})});
 $('cCmd').addEventListener('click',function(){comboCopy('cmd')});$('cPrompt').addEventListener('click',function(){comboCopy('prompt')});$('cClear').addEventListener('click',function(){cLegs={};$('cCopied').textContent='';paintCombo()});
 loadCombos();setInterval(loadCombos,600000);

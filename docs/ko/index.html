@@ -282,28 +282,47 @@ section.s h2{font-size:clamp(24px,2.6vw,30px)!important;font-weight:600;letter-s
 .hero .wrap:has(.hm)>div:first-child>.lede{grid-column:1;grid-row:2}
 .hero .wrap:has(.hm)>div:first-child>.cta{grid-column:1;grid-row:3;margin-top:24px}
 .hero .wrap:has(.hm)>div:first-child>.pbox{grid-column:2;grid-row:1/5;width:100%;margin-top:0}
-.hm{margin-top:56px}
-.hm .hh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.hm{margin-top:48px}
+.hf{border:1px solid var(--line);border-radius:12px;padding:24px;background:#fff;min-height:380px}
+.hf-head{display:flex;align-items:center;gap:14px}
+.hf-head img{width:44px;height:44px;border-radius:50%;display:block;flex:none}
+.hf-ttl{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+.hf-ttl small{font-size:14px;font-weight:500;color:var(--muted)}.hf-ttl b{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.hf-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;margin-top:20px;align-items:start}
+.hf-chart svg{display:block;width:100%;height:auto}.hf-chart text{font:12px var(--sans);fill:#8a8a93}
+.hf-now{display:flex;align-items:baseline;gap:10px}.hf-now b{font-size:44px;font-weight:600;letter-spacing:-.03em;line-height:1.1}.hf-now span{font-size:17px;font-weight:600}
+.hf .u{color:var(--up)}.hf .d{color:var(--down)}.hmc .u{color:var(--up)}.hmc .d{color:var(--down)}
+.hbar{display:flex;height:6px;border-radius:3px;overflow:hidden;background:#ececf0;margin:10px 0 8px}.hbar i{display:block;height:100%}.hbar .u{background:var(--up)}.hbar .d{background:var(--down)}.hbar .p{background:#c4c4cc}
+.hf .mut{font-size:14px;color:var(--muted)}
+.hf-next{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+.hf-next .lab{font-size:13.5px;color:var(--muted);margin-bottom:10px}
+.h-yn{display:flex;gap:8px}
+.h-yn a{flex:1;border-radius:8px;height:40px;padding:0 14px;font:600 14.5px/40px var(--sans);display:flex;justify-content:space-between;transition:background-color .12s,color .12s}
+.hf .h-yn a{height:46px;line-height:46px;font-size:15px}.hf .h-yn+.mut{margin-top:10px}
+.h-yn .yu{background:#e5f6ed;color:#0a7f51}.h-yn .yu:hover{background:#0a9d63;color:#fff}
+.h-yn .nd{background:#fdebee;color:#c92a3f}.h-yn .nd:hover{background:#e0394d;color:#fff}
+.hm .hh{display:flex;justify-content:space-between;align-items:baseline;margin:40px 0 16px}
 .hm .hh b{font-size:18px;font-weight:600;letter-spacing:-.01em}
 .hm .hh a{font-size:14px;color:var(--muted)}.hm .hh a:hover{color:var(--text)}
 #hmList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .hmc{border:1px solid var(--line);border-radius:12px;background:#fff;min-width:0;transition:box-shadow .15s}
 .hmc:hover{box-shadow:0 4px 18px rgba(15,17,20,.08)}
-.hmc.ph{height:196px;background:#fafafb}
+.hmc.ph{height:190px;background:#fafafb}
 .h-top{display:flex;align-items:center;gap:12px;padding:18px 18px 12px}
-.h-ico{width:36px;height:36px;border-radius:50%;flex:none;display:block}.h-ico.sq{background:#f3ede4;padding:6px}
+.h-ico{width:36px;height:36px;border-radius:50%;flex:none;display:block}.sq{background:#f3ede4;padding:6px}
 .h-ttl{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}.h-ttl b{font-size:16px;font-weight:600}.h-ttl span{font-size:13px;color:var(--muted)}
 .h-px{font-size:14px;color:var(--muted);white-space:nowrap}
-.h-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;height:44px;font-size:14.5px}
-.h-pct{display:flex;align-items:baseline;gap:8px;white-space:nowrap}.h-pct b{font-size:17px;font-weight:600}.h-pct small{font-size:13.5px;font-weight:500}
-.h-pct .u{color:var(--up)}.h-pct .d{color:var(--down)}.h-pct .n{color:var(--muted)}
-.h-yn{display:flex;gap:8px}
-.h-yn a{border-radius:8px;height:32px;min-width:66px;padding:0 14px;font:600 13.5px/32px var(--sans);text-align:center;transition:background-color .12s,color .12s}
-.h-yn .yu{background:#e5f6ed;color:#0a7f51}.h-yn .yu:hover{background:#0a9d63;color:#fff}
-.h-yn .nd{background:#fdebee;color:#c92a3f}.h-yn .nd:hover{background:#e0394d;color:#fff}
-.h-ft{display:flex;justify-content:space-between;gap:12px;padding:8px 18px 16px;font-size:13px;color:var(--muted)}
+.h-q{display:block;padding:2px 18px 12px;font-size:15px;font-weight:500}
+.hmc .h-yn{padding:0 18px}
+.h-ft{display:flex;justify-content:space-between;gap:12px;padding:12px 18px 16px;font-size:13px;color:var(--muted)}
 .hm .nt{font-size:13px;color:var(--muted);margin-top:16px}
-@media (max-width:980px){.hero .wrap:has(.hm)>div:first-child{display:block}.hero .wrap:has(.hm)>div:first-child>.pbox{margin-top:24px}#hmList{grid-template-columns:minmax(0,1fr)}.hero .wrap:has(.hm){padding-top:36px}}
+/* one primary colour */
+.btn.y{background:#fcd535;color:#0f1114}.btn.y:hover{background:#f0b90b}
+.nav #fwnav,.nav .btn.y{display:none}
+/* lower sections */
+.cw{grid-template-columns:1fr}.cwbars{display:none}#claims{padding:56px 0}
+.meter.c i{background:#b9bbc2}
+@media (max-width:980px){.hero .wrap:has(.hm)>div:first-child{display:block}.hero .wrap:has(.hm)>div:first-child>.pbox{margin-top:24px}#hmList{grid-template-columns:minmax(0,1fr)}.hero .wrap:has(.hm){padding-top:36px}.hf-grid{grid-template-columns:minmax(0,1fr);gap:20px}.hf{padding:18px}}
 </style>
 <link rel="canonical" href="https://mycyi1994-hash.github.io/forecast-league/ko/">
 <meta property="og:url" content="https://mycyi1994-hash.github.io/forecast-league/ko/">
@@ -503,8 +522,8 @@ function spark(svg, xs) {
   const W = 300, H = svg.viewBox.baseVal.height || 96, lo = Math.min(...xs), hi = Math.max(...xs), sp = hi - lo || 1, up = xs[xs.length - 1] >= xs[0];
   const pts = xs.map((v, i) => [(i / (xs.length - 1)) * W, H - 6 - ((v - lo) / sp) * (H - 14)]);
   const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
-  const col = up ? '#2ebd85' : '#f6465d', id = 'g' + Math.random().toString(36).slice(2, 7);
-  svg.innerHTML = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".28"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><path d="${d} L${W} ${H} L0 ${H} Z" fill="url(#${id})"/><path d="${d}" fill="none" stroke="${col}" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><circle cx="${pts[pts.length - 1][0]}" cy="${pts[pts.length - 1][1]}" r="3" fill="${col}"/>`;
+  const col = up ? '#0a9d63' : '#e0394d', id = 'g' + Math.random().toString(36).slice(2, 7);
+  svg.innerHTML = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".28"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs><path d="${d}" fill="none" stroke="${col}" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><circle cx="${pts[pts.length - 1][0]}" cy="${pts[pts.length - 1][1]}" r="3" fill="${col}"/>`;
 }
 const priceTxt = (v) => fmt(v > 100 ? v.toFixed(0) : v.toFixed(2));
 function countdown(el, iso) { if (!iso) { el.textContent = '진행 중'; return; } const t = Date.parse(iso);
