@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="lt">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,7 +14,7 @@ a{color:var(--accent)}.wrap{max-width:1040px;margin:0 auto;padding:24px 16px 48p
 h1{margin:18px 0 6px}h2{font-size:20px;margin:0 0 4px}
 .lede{color:var(--muted);max-width:720px;margin:0}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:18px;min-width:0}
-.muted{color:var(--muted);font-size:14px}code{background:#0b0c14;padding:1px 5px;border-radius:5px;word-break:break-all;font-size:13px}
+.muted{color:var(--muted);font-size:14px}code{background:#f6f6f8;padding:1px 5px;border-radius:5px;word-break:break-all;font-size:13px}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px}th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}th:first-child,td:first-child{text-align:left}th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
 tr:last-child td{border-bottom:0}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
@@ -22,19 +22,19 @@ tr:last-child td{border-bottom:0}
 .kpi .n{font-size:clamp(36px,5vw,48px);font-weight:800;line-height:1.05;letter-spacing:-.03em}.kpi .n.na{font-size:22px;line-height:1.3;color:var(--muted)}
 .kpi .l{color:var(--muted);font-size:13px;margin-top:6px}
 .pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);vertical-align:middle}
-.pill.complete{color:var(--text);border-color:rgba(255,255,255,.3)}
+.pill.complete{color:var(--text);border-color:rgba(15,17,20,.3)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid2>.box{margin-top:18px}
 @media (max-width:820px){.grid2{grid-template-columns:1fr}}
 .chart{position:relative;margin-top:12px}
 .chart svg{display:block;width:100%;height:220px;overflow:visible}
-.tip{position:absolute;pointer-events:none;background:#000;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:13px;white-space:nowrap;transform:translate(-50%,-110%);display:none;z-index:2}
+.tip{position:absolute;pointer-events:none;background:#fff;box-shadow:0 4px 16px rgba(15,17,20,.12);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:13px;white-space:nowrap;transform:translate(-50%,-110%);display:none;z-index:2}
 .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:13px;color:var(--muted)}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{display:inline-block;width:12px;height:12px;border-radius:3px}
 .entry{overflow-wrap:anywhere}
 .limits{margin:8px 0 0;padding-left:20px}.limits li{margin:4px 0;color:var(--muted);font-size:14px}
 .hide-s{}@media (max-width:560px){.hide-s{display:none}}
-.head{border-color:rgba(200,255,122,.35)}.head p{margin:0;font-size:18px;line-height:1.5;font-weight:600}.head .muted{font-weight:400;margin-top:8px}
+.head{border-color:#d9d9df}.head p{margin:0;font-size:18px;line-height:1.5;font-weight:600}.head .muted{font-weight:400;margin-top:8px}
 .new code.line{display:block;padding:10px 12px;margin:10px 0 8px;font-size:13px;line-height:1.5;word-break:break-word;white-space:normal}
-.cp{background:var(--accent);color:#07070d;border:0;border-radius:8px;padding:7px 14px;font-weight:700;cursor:pointer;font-size:13px}
+.cp{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:7px 14px;font-weight:700;cursor:pointer;font-size:13px}
 </style>
 <link rel="stylesheet" href="ui.css">
 <link rel="canonical" href="https://mycyi1994-hash.github.io/forecast-league/ecosystem.html">
@@ -42,7 +42,7 @@ tr:last-child td{border-bottom:0}
 <meta property="og:url" content="https://mycyi1994-hash.github.io/forecast-league/ecosystem.html">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307080a'/%3E%3Cpath d='M16 6l7 9H9z' fill='%23f0b90b'/%3E%3Cpath d='M16 26l-7-9h14z' fill='%235b616b'/%3E%3C/svg%3E">
-<meta name="theme-color" content="#07080a">
+<meta name="theme-color" content="#ffffff">
 </head>
 <body>
 <header class="fl-nav"><div class="in"><a class="lg" href="./"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l8 10H8z" fill="#f0b90b"/><path d="M16 28l-8-10h16z" fill="#5b616b"/></svg>Forecast League</a><nav class="lk" aria-label="Site"><a href="explore.html">Dashboard</a><a href="markets.html">Markets</a><a href="me.html">Records</a><a href="finals.html">Finals Week</a><a href="judges.html">For judges</a><a href="transparency.html">Transparency</a></nav></div></header><div class="wrap">
@@ -55,7 +55,7 @@ tr:last-child td{border-bottom:0}
 
 <div class="box"><h2>New Agent IDs per hour, last 48 hours (UTC)</h2><p class="muted" id="hnote"></p>
 <div class="chart" id="chart"><div class="tip" id="tip"></div></div>
-<div class="legend"><span><i style="background:var(--accent)"></i>every block of the hour read</span><span><i style="background:var(--accent);opacity:.45"></i>part of the hour read (a lower bound)</span><span><i style="background:repeating-linear-gradient(135deg,#3a3d4a 0 2px,transparent 2px 5px);border:1px solid #3a3d4a"></i>not read: unknown</span></div>
+<div class="legend"><span><i style="background:var(--accent)"></i>every block of the hour read</span><span><i style="background:var(--accent);opacity:.45"></i>part of the hour read (a lower bound)</span><span><i style="background:repeating-linear-gradient(135deg,#c4c4cc 0 2px,transparent 2px 5px);border:1px solid #c4c4cc"></i>not read: unknown</span></div>
 </div>
 
 <div class="box"><h2>Per UTC day</h2><p class="muted">Only days this keeper has read. Days before tracking began are unknown here, not zero.</p><div id="days"></div></div>
@@ -108,14 +108,14 @@ const H=e.hours||[];const tip=$('tip');const box=$('chart');const accent=getComp
 const draw=()=>{box.querySelector('svg')?.remove();const W=Math.max(300,box.clientWidth),HT=220,P={l:34,r:6,t:10,b:24};const max=Math.max(5,...H.map(h=>h.newAgentIds||0));
 const step=Math.pow(10,Math.floor(Math.log10(max)));const top=Math.ceil(max/step)*step;
 const bw=(W-P.l-P.r)/Math.max(1,H.length);const y=v=>P.t+(HT-P.t-P.b)*(1-v/top);
-let g=`<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="5" fill="#3a3d4a"/></pattern></defs>`;
-for(let i=0;i<=4;i++){const v=top*i/4;g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(255,255,255,.07)"/><text x="${P.l-6}" y="${y(v)+4}" fill="#8b9099" font-size="11" text-anchor="end">${v}</text>`}
+let g=`<defs><pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="5" fill="#c4c4cc"/></pattern></defs>`;
+for(let i=0;i<=4;i++){const v=top*i/4;g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(15,17,20,.07)"/><text x="${P.l-6}" y="${y(v)+4}" fill="#8b9099" font-size="11" text-anchor="end">${v}</text>`}
 let lastLab=-1e9;H.forEach((h,i)=>{const x=P.l+i*bw+1,w=Math.max(1,bw-2);const hr=h.hour.slice(11,13);
   if(h.status==='unknown'){g+=`<rect x="${x}" y="${HT-P.b-14}" width="${w}" height="14" fill="url(#hatch)" rx="2"/>`}
   else{const v=h.newAgentIds||0;const yy=y(v),hh=Math.max(v?2:0,HT-P.b-yy);g+=`<path d="M${x},${HT-P.b} V${HT-P.b-hh+Math.min(3,hh)} q0,-${Math.min(3,hh)} ${Math.min(3,w/2)},-${Math.min(3,hh)} H${x+w-Math.min(3,w/2)} q${Math.min(3,w/2)},0 ${Math.min(3,w/2)},${Math.min(3,hh)} V${HT-P.b}Z" fill="${accent}" opacity="${h.status==='partial'?.45:1}"/>`}
   const cx=x+w/2;if((W<600?(hr==='00'||hr==='12'):(hr==='00'||i%6===0))&&cx-lastLab>=(W<600?58:46)&&cx<W-20&&(lastLab=cx))g+=`<text x="${x+w/2}" y="${HT-6}" fill="#8b9099" font-size="11" text-anchor="middle">${hr==='00'?h.hour.slice(5,10):hr+':00'}</text>`;
   g+=`<rect class="hit" data-i="${i}" x="${P.l+i*bw}" y="${P.t}" width="${bw}" height="${HT-P.t}" fill="transparent"/>`});
-g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${HT-P.b}" y2="${HT-P.b}" stroke="rgba(255,255,255,.2)"/>`;
+g+=`<line x1="${P.l}" x2="${W-P.r}" y1="${HT-P.b}" y2="${HT-P.b}" stroke="rgba(15,17,20,.2)"/>`;
 box.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 ${W} ${HT}" width="${W}" height="${HT}" role="img" aria-label="New Agent IDs per hour, last 48 hours">${g}</svg>`)};
 draw();let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(draw,120)});
 const show=ev=>{const r=ev.target.closest('.hit');if(!r){tip.style.display='none';return}const h=H[+r.dataset.i];const b=box.getBoundingClientRect(),rb=r.getBoundingClientRect();
