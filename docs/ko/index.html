@@ -46,11 +46,11 @@ h1,h2,h3{text-wrap:balance;margin:0} p{text-wrap:pretty;margin:0}
 
 /* nav */
 .nav{position:sticky;top:0;z-index:40;backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);background:rgba(7,8,10,.72);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:28px;height:60px}
+.nav .wrap{display:flex;align-items:center;height:60px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.01em}
 .logo svg{display:block}
 .nav .links{display:flex;gap:22px;font-size:14px;color:var(--muted)}
-.nav .links a{transition:color .15s var(--ease)} .nav .links a:hover{color:var(--text)}
+.nav .links a{white-space:nowrap;transition:color .15s var(--ease)}.logo{white-space:nowrap;flex:none}.nav .wrap{gap:20px}.nav .links{gap:18px} .nav .links a:hover{color:var(--text)}
 .nav .sp{flex:1}
 .btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;font:600 14px var(--sans);border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .12s var(--ease),background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease)}
 .btn:active{transform:scale(.97)}

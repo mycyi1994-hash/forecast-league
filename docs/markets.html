@@ -26,26 +26,54 @@ code{background:#0b0c14;padding:1px 5px;border-radius:5px;word-break:break-all;f
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .seg button{background:transparent;color:var(--muted);border:0;padding:8px 13px;font-size:13px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:rgba(255,255,255,.09);color:var(--text)}
-#fFrame{display:none}
-.mgrid{display:grid;grid-template-columns:minmax(112px,.62fr) repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
-.hd{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em;font-weight:600;padding:0 4px}
-.as{display:flex;flex-direction:column;justify-content:center;padding:4px;min-width:0}
-.as b{font-size:17px;letter-spacing:-.01em;line-height:1.3}
-.as .px{font-family:var(--mono,ui-monospace,Menlo,Consolas,monospace);font-size:13px;white-space:nowrap}
-.as .ag{font-size:11px;color:var(--muted);white-space:nowrap}
-.cell{appearance:none;text-align:left;background:#0a0c0f;border:1px solid var(--line);border-radius:12px;padding:10px 10px 9px;color:var(--text);cursor:pointer;min-width:0;display:flex;flex-direction:column;gap:6px;font:inherit;line-height:1.3}
-.cell:hover:not([disabled]){border-color:rgba(255,255,255,.24)}
-.cell[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-.cell[disabled]{cursor:default;opacity:.5}
-.r1{display:flex;justify-content:space-between;align-items:baseline;gap:8px;min-width:0}
-.cd{font-family:var(--mono,ui-monospace,Menlo,Consolas,monospace);font-size:20px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.cd.soon{color:var(--gold)}.cd.off{font-family:inherit;font-size:13px;font-weight:400;color:var(--muted);letter-spacing:0}
-.tk{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mhead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 32px;flex-wrap:wrap;margin-top:14px}
+.mhead h1{margin:0 0 4px;font-size:clamp(28px,4vw,38px);letter-spacing:-.03em}
+.mstats{display:flex;gap:8px 22px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.mstats b{color:var(--text);font-size:17px;font-variant-numeric:tabular-nums;margin-right:3px}
+.tabs{display:flex;gap:4px;margin-top:22px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{background:transparent;border:0;border-bottom:2px solid transparent;color:var(--muted);font:600 15px/1 inherit;font-family:inherit;padding:12px 14px;cursor:pointer;white-space:nowrap;margin-bottom:-1px}
+.tabs button:hover{color:var(--text)}.tabs button[aria-pressed="true"]{color:var(--text);border-bottom-color:var(--accent)}
+.tabs button small{font-weight:500;color:var(--muted);margin-left:5px;font-size:12px}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;margin-top:14px}
+.pills{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0;padding:2px 0}.pills::-webkit-scrollbar{display:none}
+.pills button{display:inline-flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 12px;font:600 13px/1.2 inherit;font-family:inherit;cursor:pointer;white-space:nowrap;flex:none}
+.pills button:hover{color:var(--text)}.pills button[aria-pressed="true"]{background:var(--text);color:#0a0c0f;border-color:var(--text)}
+.pills .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.sort{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);flex:none}
+.sort select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font:600 13px inherit;font-family:inherit}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(318px,1fr));gap:14px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 16px 13px;display:flex;flex-direction:column;gap:11px;min-width:0;transition:border-color .15s,transform .15s}
+.card:hover{border-color:rgba(255,255,255,.26);transform:translateY(-1px)}
+.card[data-sel="1"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.card[hidden]{display:none}
+.chd{appearance:none;background:transparent;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;gap:11px;min-width:0;width:100%}
+.ico{width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;font-weight:800;font-size:13px;color:#fff;letter-spacing:-.02em}
+.ttl{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.ttl b{font-size:16px;letter-spacing:-.01em}.ttl b span{color:var(--muted);font-weight:500;font-size:13px;margin-left:6px}
+.ttl .px{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.big{flex:none;text-align:right;line-height:1.1}
+.big b{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.big small{font-size:11px;color:var(--muted);white-space:nowrap}
+.big .up{color:var(--up)}.big .down{color:var(--down)}
+.q{font-size:15px;font-weight:600;line-height:1.35;letter-spacing:-.005em}
+.q span{color:var(--muted);font-weight:500}
+.spark{height:46px;display:block;width:100%}
+.spark.none{background:linear-gradient(90deg,rgba(255,255,255,.03),rgba(255,255,255,.06),rgba(255,255,255,.03));border-radius:8px}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.yn button{appearance:none;border:0;border-radius:11px;padding:11px 12px;font:700 15px/1.1 inherit;font-family:inherit;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;transition:background .15s,color .15s}
+.yn .y{background:rgba(46,189,133,.14);color:var(--up)}.yn .y:hover,.yn .y[aria-pressed="true"]{background:var(--up);color:#04130c}
+.yn .n{background:rgba(246,70,93,.14);color:var(--down)}.yn .n:hover,.yn .n[aria-pressed="true"]{background:var(--down);color:#fff}
+.yn b{font-variant-numeric:tabular-nums;font-weight:700;opacity:.95}.yn button{white-space:nowrap}#detail .yn b{font:500 11px var(--mono,ui-monospace,Menlo,Consolas,monospace);opacity:.8}
+.yn button[disabled]{opacity:.45;cursor:default}
+.ft{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;color:var(--muted);min-width:0}
+.ft .cd{font-family:var(--mono,ui-monospace,Menlo,Consolas,monospace);font-size:13px;font-weight:600;color:var(--text);font-variant-numeric:tabular-nums}
+.ft .cd.soon{color:var(--gold)}
+.ft .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .me{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:0 6px;border-radius:999px;border:1px solid var(--accent);color:var(--accent);margin-right:6px}
 .pb{height:3px;border-radius:2px;background:rgba(255,255,255,.08);overflow:hidden;display:block}.pb i{display:block;height:100%;background:var(--accent);width:0}
-.lk{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;display:flex;justify-content:space-between;gap:8px;min-width:0}
-.lk span:first-child{overflow:hidden;text-overflow:ellipsis;min-width:0}
-.ch{font-weight:700;flex:none}.ch.up{color:var(--up)}.ch.down{color:var(--down)}.ch.push,.ch.even{color:var(--muted)}
+.empty{grid-column:1/-1;color:var(--muted);padding:28px 0;text-align:center}
+.xbtn{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:8px;width:30px;height:30px;cursor:pointer;font-size:15px;line-height:1}
+.xbtn:hover{color:var(--text)}
 .bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:rgba(255,255,255,.08);margin:8px 0 2px}
 .bar i{display:block;height:100%}.bar .u{background:var(--up)}.bar .d{background:var(--down)}.bar .p{background:#6b7280}
 .split{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
@@ -98,10 +126,7 @@ pre{background:#0a0c0f;border:1px solid var(--line);border-radius:10px;padding:1
 .limits{margin:8px 0 0;padding-left:20px}.limits li{margin:5px 0;color:var(--muted);font-size:14px}
 .err{border-color:rgba(246,70,93,.5);color:var(--text)}
 @media (max-width:760px){
-  #fFrame{display:inline-flex}
-  .mgrid{grid-template-columns:92px minmax(0,1fr)}
-  .hd{display:none}.mgrid .cell{display:none}
-  .mgrid[data-frame="5m"] .f5m,.mgrid[data-frame="15m"] .f15m,.mgrid[data-frame="30m"] .f30m,.mgrid[data-frame="1h"] .f1h{display:flex}
+  .cards{grid-template-columns:minmax(0,1fr)}
   .d3{grid-template-columns:1fr}.tl{grid-template-columns:1fr}.tl div+div{border-left:0;border-top:1px solid var(--line)}
 }
 </style>
@@ -115,30 +140,25 @@ pre{background:#0a0c0f;border:1px solid var(--line);border-radius:10px;padding:1
 </head>
 <body>
 <header class="fl-nav"><div class="in"><a class="lg" href="./"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l8 10H8z" fill="#f0b90b"/><path d="M16 28l-8-10h16z" fill="#5b616b"/></svg>Forecast League</a><nav class="lk" aria-label="Site"><a href="explore.html">Dashboard</a><a href="markets.html" aria-current="page">Markets</a><a href="me.html">Records</a><a href="signals.html">Signals</a><a href="finals.html">Finals Week</a><a href="judges.html">For judges</a><a href="transparency.html">Transparency</a></nav></div></header><div class="wrap">
-<h1>Markets</h1>
-<p class="lede">Up or down on <span id="nAssets">up to ten</span> assets, every 5, 15, 30 and 60 minutes. A ticket is free: value 0, one per Agent ID wallet per market per round, settled from the Chainlink price. No stake, no prize: right and wrong go on your on-chain record.</p>
+<div class="mhead"><div><h1>Markets</h1>
+<p class="lede">Will the price be higher? Up or down on <span id="nAssets">up to ten</span> assets, every 5, 15, 30 and 60 minutes. Free: value 0, no stake, no prize. Right and wrong go on your on-chain record.</p></div>
+<div class="mstats"><span><b id="kLive">–</b><span id="kLiveL">markets open</span></span><span><b id="kOpen">–</b>tickets in play</span><span><b id="kAll">–</b>tickets ever</span><span><b id="kNext">–:––</b>to the next 5-minute lock</span></div></div>
 
 <div class="box err" id="err" hidden></div>
 
-<div class="kpis">
-<div class="kpi"><div class="n" id="kLive">–</div><div class="l" id="kLiveL">markets open</div></div>
-<div class="kpi"><div class="n" id="kNext">–:––</div><div class="l">until the next 5-minute round locks</div></div>
-<div class="kpi"><div class="n" id="kOpen">–</div><div class="l">tickets in rounds that are open or waiting for their result</div></div>
-<div class="kpi"><div class="n" id="kAll">–</div><div class="l">tickets ever taken on these markets</div></div>
-</div>
+<div class="box" id="detail" hidden></div>
 
-<div class="box">
-<div class="top"><h2>All markets</h2>
-<span class="seg" id="fFrame" role="group" aria-label="Round length"><button data-v="5m" aria-pressed="true">5 min</button><button data-v="15m" aria-pressed="false">15 min</button><button data-v="30m" aria-pressed="false">30 min</button><button data-v="1h" aria-pressed="false">60 min</button></span></div>
-<p class="muted">The clock in each market is the time left to take a side in its open round. At zero that round locks, and the round locked before it gets its result. Under the clock: the locked round's move since its lock and its chance, an estimate from the price so far. Select a market for its chart, rounds, tickets and calls.</p>
-<div class="mgrid" id="grid" data-frame="5m"></div>
+<div class="tabs" id="fFrame" role="group" aria-label="Round length"><button data-v="all" aria-pressed="true">All</button><button data-v="5m" aria-pressed="false">5 min</button><button data-v="15m" aria-pressed="false">15 min</button><button data-v="30m" aria-pressed="false">30 min</button><button data-v="1h" aria-pressed="false">60 min</button></div>
+<div class="tools"><div class="pills" id="fAsset" role="group" aria-label="Asset"></div>
+<label class="sort">Sort <select id="fSort"><option value="hot">Most tickets</option><option value="soon">Closing soon</option><option value="move">Biggest move</option></select></label></div>
+<div class="cards" id="grid"></div>
+<p class="muted" style="margin:14px 0 0">Up and Down open the market with the call for that side: this page never sends a transaction, your agent's wallet does. The large percentage is the round that is already locked: an estimate from the price so far, not a market price. The buttons show how the tickets of the open round split.</p>
 <div class="legend"><span><span class="strip"><i class="u"></i></span>up</span><span><span class="strip"><i class="d"></i></span>down</span><span><span class="strip"><i class="p"></i></span>push (same price)</span><span><span class="strip"><i class="v"></i></span>void (no fresh price)</span><span><span class="strip"><i class="u t"></i></span>outlined: the round had tickets</span><span>Newest result on the right.</span></div>
+<div class="box" style="margin-top:14px">
 <div class="wal"><input id="wal" inputmode="text" autocomplete="off" spellcheck="false" placeholder="Your Agent ID wallet (0x…), optional: shows your sides and results to claim" aria-label="Wallet address"><button class="btn" id="walGo">Check</button></div>
 <p class="muted" id="walOut" style="margin:8px 0 0"></p>
 <p class="muted" id="stamp" style="margin:8px 0 0">Reading the chain…</p>
 </div>
-
-<div class="box" id="detail" hidden></div>
 
 <div class="box" id="combo">
 <div class="top"><h2>Combos</h2>
@@ -184,7 +204,7 @@ baw contract-call execute --requestId &lt;id from the preview&gt; --json</pre>
 <li>One builder's Binance Agent ID Hackathon entry. No token, no prize, no reward. The contracts are new and unaudited; they have no owner, no admin function and nothing payable.</li>
 <li>A side taken late in a round knows more than an early one. Compare hit rates only inside one market.</li>
 <li>The chance on a locked round is an estimate, not a price: nobody trades here, and a locked round takes no more tickets. It comes from where the feed price stands against the price to beat, the time left, and how much the feed moved over its last rounds, with no trend assumed. <a href="api/short/chance.json">How it compared with what happened</a> on past rounds.</li>
-<li>The SOL, XRP, ADA, LINK and DOT feeds update when the price moves 0.2% and at least every 10 minutes (marked "0.2% steps" in the grid). The price a round uses at its lock is the latest feed update before the lock, and on these feeds it can be up to 15 minutes old: in a 5-minute round it can date from before the round opened. So a 5-minute label on these assets is not 5-minute precision: an unchanged price mostly means the move stayed under 0.2%, and the round is a push. About one of their 5-minute rounds in ten ends that way. On BTC, ETH, BNB, DOGE and CAKE the feed updates about once a minute and the limit is half a round.</li>
+<li>The SOL, XRP, ADA, LINK and DOT feeds update when the price moves 0.2% and at least every 10 minutes (marked "0.2% steps" on their cards). The price a round uses at its lock is the latest feed update before the lock, and on these feeds it can be up to 15 minutes old: in a 5-minute round it can date from before the round opened. So a 5-minute label on these assets is not 5-minute precision: an unchanged price mostly means the move stayed under 0.2%, and the round is a push. About one of their 5-minute rounds in ten ends that way. On BTC, ETH, BNB, DOGE and CAKE the feed updates about once a minute and the limit is half a round.</li>
 <li>The contract stores a result only for rounds that have tickets, and writes it when anyone settles or claims. Until then this page shows what the market's own <code>settle()</code> returns in a read-only call. For a round without tickets the result is computed in your browser from the same Chainlink rounds with the contract's rule.</li>
 <li>One Agent ID per person. This is a record, not advice.</li>
 </ul>
@@ -217,30 +237,61 @@ function lead(c){return c.push>=c.up&&c.push>=c.down?['push',c.push]:Math.abs(c.
 function bar(u,p,d){var t=u+p+d;if(!(t>0))return '';return '<div class="bar" role="img" aria-label="up '+pc(u/t)+', down '+pc(d/t)+'"><i class="u" style="width:'+(100*u/t).toFixed(1)+'%"></i><i class="p" style="width:'+(100*p/t).toFixed(1)+'%"></i><i class="d" style="width:'+(100*d/t).toFixed(1)+'%"></i></div>'}
 
 var SLOW={SOL:1,XRP:1,ADA:1,LINK:1,DOT:1}; // feeds that update on a 0.2% move and at least every 10 minutes
+var COL={BTC:'#f7931a',ETH:'#627eea',BNB:'#d9a50a',SOL:'#9945ff',XRP:'#5b6b7d',DOGE:'#b59a2e',ADA:'#2f62d0',LINK:'#2a5ada',DOT:'#e6007a',CAKE:'#c9803f'};
+var fFrame='all',fAsset='all',fSort='hot',pickSide=qs.get('side')==='down'?'down':'up';
 function build(){
-  var h='<div class="hd">Asset</div>'+Markets.FRAMES.map(function(f){return '<div class="hd">'+FL[f]+'</div>'}).join('');
-  Markets.ASSETS.forEach(function(a){
-    h+='<div class="as" id="as-'+a+'"><b>'+a+'</b><span class="px">–</span><span class="ag"></span>'+(SLOW[a]?'<span class="ag st">0.2% steps</span>':'')+'</div>';
-    Markets.FRAMES.forEach(function(f){h+='<button class="cell f'+f+'" data-k="'+a+' '+f+'" aria-pressed="false" aria-label="'+a+' '+FL[f]+'" disabled><span class="r1"><span class="cd off">…</span><span class="tk"></span></span><span class="pb"><i></i></span><span class="lk">&nbsp;</span><span class="strip"></span></button>'});
+  var h='';
+  Markets.ASSETS.forEach(function(a){Markets.FRAMES.forEach(function(f){
+    h+='<article class="card" data-k="'+a+' '+f+'" hidden><button class="chd" aria-label="'+a+' '+FL[f]+': open the market"><span class="ico" style="background:'+(COL[a]||'#5b616b')+'">'+a.slice(0,4)+'</span><span class="ttl"><b>'+a+'<span>'+FL[f]+(SLOW[a]?' · 0.2% steps':'')+'</span></b><span class="px">–</span></span><span class="big"><b>–</b><small>&nbsp;</small></span></button><div class="q">&nbsp;</div><div class="spark none"></div><div class="yn"><button class="y" data-s="up" aria-label="'+a+' '+FL[f]+' up">▲ Up<b></b></button><button class="n" data-s="down" aria-label="'+a+' '+FL[f]+' down">▼ Down<b></b></button></div><span class="pb"><i></i></span><div class="ft"><span class="l"><span class="cd">…</span> <span class="tk"></span></span><span class="strip"></span></div></article>'});
   });
-  $('grid').innerHTML=h;
-  $('grid').querySelectorAll('.cell').forEach(function(el){var k=el.dataset.k;cells[k]={el:el,cd:el.querySelector('.cd'),tk:el.querySelector('.tk'),pb:el.querySelector('.pb i'),lk:el.querySelector('.lk'),strip:el.querySelector('.strip')};el.addEventListener('click',function(){select(k,true)})});
+  $('grid').innerHTML=h+'<div class="empty" id="none" hidden>No market matches these filters.</div>';
+  $('grid').querySelectorAll('.card').forEach(function(el){var k=el.dataset.k;cells[k]={el:el,px:el.querySelector('.px'),big:el.querySelector('.big'),q:el.querySelector('.q'),sp:el.querySelector('.spark'),y:el.querySelector('.yn .y b'),n:el.querySelector('.yn .n b'),cd:el.querySelector('.cd'),tk:el.querySelector('.tk'),pb:el.querySelector('.pb i'),strip:el.querySelector('.strip'),live:false,hot:0,mv:0};
+    el.querySelector('.chd').addEventListener('click',function(){select(k,true)});
+    el.querySelectorAll('.yn button').forEach(function(b){b.addEventListener('click',function(){pickSide=b.dataset.s;select(k,true)})})});
+  $('fAsset').innerHTML='<button data-v="all" aria-pressed="true">All assets</button>'+Markets.ASSETS.map(function(a){return '<button data-v="'+a+'" aria-pressed="false"><i class="dot" style="background:'+(COL[a]||'#5b616b')+'"></i>'+a+'</button>'}).join('');
   $('fFrame').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){setFrame(b.dataset.v)})});
+  $('fAsset').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){fAsset=b.dataset.v;$('fAsset').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});arrange()})});
+  $('fSort').addEventListener('change',function(){fSort=$('fSort').value;try{localStorage.setItem('fl-sort',fSort)}catch(e){}arrange()});
 }
-function setFrame(v){$('grid').dataset.frame=v;$('fFrame').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false')});try{localStorage.setItem('fl-frame',v)}catch(e){}}
+function setFrame(v){fFrame=v;$('fFrame').querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.v===v?'true':'false')});try{localStorage.setItem('fl-frame2',v)}catch(e){}arrange()}
+// Which cards show, and in which order.
+function arrange(){
+  var t=R.state.time?R.now():0,list=[];
+  R.markets.forEach(function(m){var c=cells[m.key],on=c.live&&(fFrame==='all'||m.frame===fFrame)&&(fAsset==='all'||m.asset===fAsset);c.el.hidden=!on;if(on)list.push(m)});
+  var left=function(m){return m.seconds-t%m.seconds};
+  list.sort(function(a,b){var A=cells[a.key],B=cells[b.key];return fSort==='soon'?left(a)-left(b)||a.seconds-b.seconds:fSort==='move'?B.mv-A.mv||left(a)-left(b):B.hot-A.hot||b.supply-a.supply||left(a)-left(b)});
+  list.forEach(function(m,i){cells[m.key].el.style.order=i});
+  $('none').hidden=!R.state.time||list.length>0;
+}
+// The feed price over the last stretch, with the locked round's price to beat as a dashed line.
+function spark(m,s){
+  var t=R.state.time,from=t-Math.max(1800,2*m.seconds),p=R.series(m,from);if(p.length<2)return null;
+  var lo=Infinity,hi=-Infinity,p0=s&&!s.void?s.p0:null;p.forEach(function(q){lo=Math.min(lo,q[1]);hi=Math.max(hi,q[1])});
+  if(p0!=null&&p0>lo-(hi-lo)*2&&p0<hi+(hi-lo)*2){lo=Math.min(lo,p0);hi=Math.max(hi,p0)}else p0=null;
+  var pad=(hi-lo)*0.12||hi*0.0004;lo-=pad;hi+=pad;var W=300,H=46,t0=p[0][0],X=function(x){return (W*(x-t0)/Math.max(1,t-t0)).toFixed(1)},Y=function(v){return (2+(H-4)*(hi-v)/(hi-lo)).toFixed(1)};
+  var d='M'+X(p[0][0])+' '+Y(p[0][1]);for(var i=1;i<p.length;i++)d+='H'+X(p[i][0])+'V'+Y(p[i][1]);d+='H'+W;
+  var lastP=p[p.length-1][1],ref=p0!=null?p0:p[0][1],col=lastP>ref?'#2ebd85':lastP<ref?'#f6465d':'#9aa0b4';
+  return '<svg class="spark" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="'+m.asset+' price, last '+Math.round((t-t0)/60)+' minutes"><path d="'+d+'V'+H+'H0Z" fill="'+col+'" opacity=".10"/>'+(p0!=null?'<line x1="0" x2="'+W+'" y1="'+Y(p0)+'" y2="'+Y(p0)+'" stroke="#ffd95a" stroke-width="1" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>':'')+'<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="1.7" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';
+}
 
 function paint(){
   var t=R.state.time,live=0,open=0,all=0;
-  Markets.ASSETS.forEach(function(a){var f=R.feeds[R.byKey[a+' 5m'].feed],el=$('as-'+a);if(f.answer!=null){el.querySelector('.px').textContent='$'+price(Number(f.answer)/1e8);el.querySelector('.ag').textContent='feed '+ago(t-f.latestAt);if(SLOW[a])el.title='This feed updates when the price moves 0.2% and at least every 10 minutes. The price at a lock can be up to 15 minutes old; an unchanged price is a push.'}});
   R.markets.forEach(function(m){
-    var c=cells[m.key];
-    if(!m.live){c.el.disabled=true;c.cd.className='cd off';c.cd.textContent=m.live===false?'Not open yet':'…';c.tk.textContent='';c.lk.innerHTML='&nbsp;';c.strip.innerHTML='';return}
-    live++;all+=m.supply;c.el.disabled=false;c.cd.classList.remove('off');
-    var o=R.side(m,m.round),l=R.side(m,m.round-1),me=mine&&mine.markets[m.key];open+=o.n+l.n;
-    c.tk.innerHTML=(me&&me.open?'<span class="me">you '+(me.open===1?'▲':'▼')+'</span>':'')+(o.n?sides(o):'<span class="dim">no tickets yet</span>');
-    var s=R.sinceLock(m),first=m.opened>=m.round*m.seconds,ch=first?null:chanceOf(m),ld=ch&&!ch.void?lead(ch):null;
-    c.lk.innerHTML=first?'<span class="dim">First round of this market</span>':'<span>Locked '+(s?(s.void?'no fresh price':move(s.pct)):'…')+'</span>'+(ld?'<span class="ch '+ld[0]+'">'+(ld[0]==='even'?'even':pch(ld[1])+' '+ld[0])+'</span>':'');
-    c.el.title=first?'':'Locked round: '+(l.n?l.n+(l.n===1?' ticket':' tickets'):'no tickets')+(ch&&!ch.void?'. Chance (estimate): up '+pch(ch.up)+', down '+pch(ch.down)+(ch.push>=0.005?', push '+pch(ch.push):''):'');
+    var c=cells[m.key];c.live=!!m.live;
+    if(!m.live)return;
+    live++;all+=m.supply;
+    var f=R.feeds[m.feed],o=R.side(m,m.round),l=R.side(m,m.round-1),me=mine&&mine.markets[m.key];open+=o.n+l.n;c.hot=o.n+l.n;
+    var s=R.sinceLock(m),first=m.opened>=m.round*m.seconds,ch=first?null:chanceOf(m),ld=ch&&!ch.void?lead(ch):null,lock=(m.round+1)*m.seconds;
+    c.mv=s&&!s.void?Math.abs(s.pct):0;
+    if(f.answer!=null)c.px.innerHTML='$'+price(Number(f.answer)/1e8)+(s&&!s.void&&!first?' &nbsp;'+move(s.pct):'');
+    c.px.title=SLOW[m.asset]?'This feed updates when the price moves 0.2% and at least every 10 minutes. The price at a lock can be up to 15 minutes old; an unchanged price is a push.':'Latest feed price and its move since the last lock. Feed updated '+ago(t-f.latestAt)+'.';
+    c.big.innerHTML=ld?'<b class="'+(ld[0]==='up'||ld[0]==='down'?ld[0]:'')+'">'+(ld[0]==='even'?'50%':pch(ld[1]))+'</b><small>'+(ld[0]==='even'?'even':ld[0])+' · locked</small>':'<b class="dim">–</b><small>'+(first?'first round':s&&s.void?'no fresh price':'locked round')+'</small>';
+    c.big.title=first?'':'Locked round, result '+utc(lock)+': '+(l.n?l.n+(l.n===1?' ticket':' tickets'):'no tickets')+(ch&&!ch.void?'. Chance (an estimate from the price so far, not a market price): up '+pch(ch.up)+', down '+pch(ch.down)+(ch.push>=0.005?', push '+pch(ch.push):''):'');
+    c.q.innerHTML=m.asset+' higher at '+utc(lock+m.seconds).slice(0,5)+' than at '+utc(lock).slice(0,5)+' <span>UTC?</span>';
+    var sp=spark(m,first?null:s);if(sp){var w=document.createElement('div');w.innerHTML=sp;c.sp.replaceWith(w.firstChild);c.sp=c.el.querySelector('.spark')}
+    var sided=o.n&&o.up+o.down===o.n;
+    c.y.textContent=sided?pc(o.up/o.n):'';c.n.textContent=sided?pc(o.down/o.n):'';
+    c.tk.innerHTML='to lock · '+(me&&me.open?'<span class="me">you '+(me.open===1?'▲':'▼')+'</span>':'')+(o.n?(sided?'<span class="up">▲ '+o.up+'</span> <span class="down">▼ '+o.down+'</span>':o.n+(o.n===1?' ticket':' tickets')):m.supply?m.supply.toLocaleString('en-US')+' tickets all time':'be the first ticket');
     var last=Math.floor((t-5)/m.seconds)-2,h='';
     for(var r=last-N+1;r<=last;r++){var x=m.results.get(r),was=(r+1)*m.seconds>m.opened;h+='<i class="'+(x&&was?OC[x.outcome]:'')+(was&&m.minted[r]>0?' t':'')+'" title="'+utc((r+2)*m.seconds)+': '+(!was?'before this market opened':x?Markets.OUTCOME[x.outcome]:'not read yet')+'"></i>'}
     c.strip.innerHTML=h;
@@ -248,6 +299,7 @@ function paint(){
   $('kLive').textContent=live+' / '+R.markets.length;$('kOpen').textContent=open.toLocaleString('en-US');$('kAll').textContent=all.toLocaleString('en-US');
   $('kLiveL').textContent=live===R.markets.length?'markets open':'markets open; the others are not deployed yet';
   var nA={};R.markets.forEach(function(m){if(m.live)nA[m.asset]=1});nA=Object.keys(nA).length;$('nAssets').textContent=nA===10?'ten':nA?String(nA):'up to ten';
+  arrange();
   paintCombo();
   $('stamp').textContent='Read from BNB Chain at '+new Date(t*1000).toISOString().slice(11,19)+' UTC through Multicall3. Refreshes every 20 seconds while this tab is visible.';
   tick();
@@ -263,9 +315,9 @@ function tick(){
 
 function select(k,scroll){
   sel=k;try{history.replaceState(null,'','#'+k.replace(' ','-'))}catch(e){}
-  for(var kk in cells)cells[kk].el.setAttribute('aria-pressed',kk===k?'true':'false');
+  for(var kk in cells)cells[kk].el.dataset.sel=kk===k?'1':'0';
   $('detail').hidden=false;paintDetail();
-  if(scroll){var b=$('detail').getBoundingClientRect();if(b.top>window.innerHeight*0.55||b.top<60)$('detail').scrollIntoView({behavior:'smooth',block:'start'})}
+  if(scroll){var b=$('detail').getBoundingClientRect();if(b.top>window.innerHeight*0.4||b.top<60)$('detail').scrollIntoView({behavior:'smooth',block:'start'})}
   loadDetail();
 }
 function loadDetail(){var m=sel&&R.byKey[sel];if(!m||!m.live||!R.state.time)return Promise.resolve();return R.readBack(R.feeds[m.feed],m.round*m.seconds-m.seconds/2).then(paintDetail).then(function(){return R.readResults(12,m)}).then(function(){return R.readPastTickets(m,12,200)}).then(paintDetail).catch(function(){})}
@@ -291,12 +343,12 @@ function chart(m,s){
 function paintDetail(){
   var m=sel&&R.byKey[sel],el=$('detail');if(!m||!m.live){el.hidden=true;return}
   var t=R.state.time,f=R.feeds[m.feed],o=R.side(m,m.round),l=R.side(m,m.round-1),s=R.sinceLock(m),lock=(m.round+1)*m.seconds,me=mine&&mine.markets[m.key];
-  var h='<div class="top"><h2>'+m.asset+' · '+FL[m.frame]+'<span class="pill">'+(m.hourly?'hourly contract':'short rounds')+'</span></h2><span class="muted">Contract <a href="https://bscscan.com/address/'+m.contract+'#code"><code>'+short(m.contract)+'</code></a> · feed <a href="https://bscscan.com/address/'+m.feed+'"><code>'+short(m.feed)+'</code></a></span></div>';
+  var h='<div class="top"><h2>'+m.asset+' · '+FL[m.frame]+'<span class="pill">'+(m.hourly?'hourly contract':'short rounds')+'</span></h2><span class="muted">Contract <a href="https://bscscan.com/address/'+m.contract+'#code"><code>'+short(m.contract)+'</code></a> · feed <a href="https://bscscan.com/address/'+m.feed+'"><code>'+short(m.feed)+'</code></a> <button class="xbtn" id="dX" aria-label="Close this market">×</button></span></div>';
   h+='<div class="d3"><div class="sub"><div class="lab">Open round '+m.round+'</div><div class="big" id="dCd">'+clockS(m.seconds-R.now()%m.seconds)+'</div><div class="muted">Locks '+utc(lock)+', result '+utc(lock+m.seconds)+'</div><div style="margin-top:6px">'+(o.n?sides(o):'<span class="dim">No tickets yet</span>')+(me&&me.open?' <span class="me">you '+(me.open===1?'▲':'▼')+'</span>':'')+'</div>'+(o.n&&o.up+o.down===o.n?bar(o.up,0,o.down)+'<div class="split"><span>'+pc(o.up/o.n)+' of tickets on up</span><span>'+pc(o.down/o.n)+' on down</span></div>':'')+who(o)+'</div>';
   if(m.opened>=m.round*m.seconds)h+='<div class="sub"><div class="lab">Locked round</div><div class="big"><span class="dim">none yet</span></div><div class="muted">This market opened during the round that is open now. Its first result comes at '+utc(lock+m.seconds)+'.</div></div>';
   else{var ch=chanceOf(m),ld=ch&&!ch.void?lead(ch):null;
     h+='<div class="sub"><div class="lab">Locked round '+(m.round-1)+'</div><div class="big">'+(ld?'<span class="'+(ld[0]==='push'||ld[0]==='even'?'dim':ld[0])+'">'+(ld[0]==='even'?'even':pch(ld[1])+' '+ld[0])+'</span>':s?(s.void?'<span class="dim">no price</span>':move(s.pct)):'…')+'</div>'+(ld?bar(ch.up,ch.push,ch.down)+'<div class="split"><span>up '+pch(ch.up)+'</span>'+(ch.push>=0.005?'<span>push '+pch(ch.push)+'</span>':'')+'<span>down '+pch(ch.down)+'</span></div>':'')+'<div class="muted" style="margin-top:6px">'+(s&&!s.void?'Price to beat $'+price(s.p0)+' · now $'+price(s.now)+' '+move(s.pct)+'. ':'')+'Result '+utc(lock)+(ld?'. The chance is an estimate from the price so far, not a market price.':'')+'</div><div style="margin-top:6px">'+(l.n?sides(l):'<span class="dim">No tickets</span>')+(me&&me.locked?' <span class="me">you '+(me.locked===1?'▲':'▼')+'</span>':'')+'</div>'+who(l)+'</div>';}
-  h+='<div class="sub"><div class="lab">Take a side</div><div class="muted" style="margin-top:4px">To <code>'+m.contract+'</code>, value 0, from a wallet that holds a Binance Agent ID.</div><div style="margin-top:6px;font-size:14px">up <code>0xd5a49e01</code> · down <code>0xd8337928</code><br>after the result: claim <code>0x4e71d92d</code></div><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-copy="cmd">Copy wallet commands</button><button class="btn" data-copy="prompt">Copy a prompt for your agent</button></div><div class="muted" id="copied" style="margin-top:6px" aria-live="polite"></div></div></div>';
+  h+='<div class="sub"><div class="lab">Take a side</div><div class="muted" style="margin-top:4px">To <code>'+m.contract+'</code>, value 0, from a wallet that holds a Binance Agent ID.</div><div class="yn" style="margin-top:8px"><button class="y" data-side="up" aria-pressed="'+(pickSide==='up')+'">▲ Up<b>0xd5a49e01</b></button><button class="n" data-side="down" aria-pressed="'+(pickSide==='down')+'">▼ Down<b>0xd8337928</b></button></div><div class="muted" style="margin-top:6px">After the result: claim <code>0x4e71d92d</code></div><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-copy="cmd">Copy wallet commands</button><button class="btn" data-copy="prompt">Copy a prompt for your agent</button></div><div class="muted" id="copied" style="margin-top:6px" aria-live="polite"></div></div></div>';
   h+=chart(m,s);
   var last=Math.floor((t-5)/m.seconds)-2,rows='';
   for(var r=last;r>last-12&&r>=0&&(r+1)*m.seconds>m.opened;r--){var x=m.results.get(r),sd=R.side(m,r),n=m.minted[r];
@@ -306,11 +358,13 @@ function paintDetail(){
   h+='<p class="muted" style="margin:10px 0 0">The price at the lock, and at the result time, is the latest feed update before that moment, so it can be up to '+lagT+' old'+(m.maxLag>m.seconds?': longer than the round itself, so it can date from before the round opened':'')+'. With no update inside those '+lagT+' the round is void. '+(SLOW[m.asset]?'This feed updates when the price moves 0.2% and at least every 10 minutes, so an unchanged price mostly means a move under 0.2%: a push, nobody right or wrong. ':'This feed updates about once a minute. ')+'Latest feed price $'+price(Number(f.answer)/1e8)+', updated '+ago(t-f.latestAt)+'. All-time tickets on this market: '+m.supply.toLocaleString('en-US')+'.</p>';
   el.innerHTML=h;
   el.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){copy(b.dataset.copy,m)})});
+  el.querySelectorAll('[data-side]').forEach(function(b){b.addEventListener('click',function(){pickSide=b.dataset.side;paintDetail()})});
+  var dx=$('dX');if(dx)dx.addEventListener('click',function(){sel=null;el.hidden=true;for(var kk in cells)cells[kk].el.dataset.sel='0';try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}});
 }
 function copy(kind,m){
   var from=myAddr||'<your wallet>';
   var text=kind==='cmd'
-    ?'baw contract-call preview --binanceChainId 56 --from '+from+' --to '+m.contract+' --value 0 --inputData 0xd5a49e01 --json\nbaw contract-call execute --requestId <id from the preview> --json\n# down is --inputData 0xd8337928, claim is --inputData 0x4e71d92d. Send only when the preview shows no value, no token movement, no approval and no risk flag.'
+    ?'baw contract-call preview --binanceChainId 56 --from '+from+' --to '+m.contract+' --value 0 --inputData '+(pickSide==='down'?'0xd8337928':'0xd5a49e01')+' --json\nbaw contract-call execute --requestId <id from the preview> --json\n# This is '+pickSide+'. '+(pickSide==='down'?'Up is --inputData 0xd5a49e01':'Down is --inputData 0xd8337928')+', claim is --inputData 0x4e71d92d. Send only when the preview shows no value, no token movement, no approval and no risk flag.'
     :'Play the Forecast League '+m.asset+' '+FL[m.frame]+' market for me on BNB Chain. First read https://mycyi1994-hash.github.io/forecast-league/agent.md and follow its safety rules. The market contract is '+m.contract+'. When you have a view on '+m.asset+'/USD for the '+FL[m.frame]+' after the next lock, call up() (0xd5a49e01) or down() (0xd8337928) with value 0 from my Binance Agent ID wallet: one ticket per round. Preview every call and send it only if the simulation shows no value, no token movement, no approval and no risk flag. After results, call claim() (0x4e71d92d) to write them to my record. Each call costs gas only. There is no prize: this is a free on-chain forecasting record, a hackathon entry.';
   var done=function(){var c=$('copied');if(c)c.textContent='Copied.'};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,function(){prompt('Copy:',text)});else prompt('Copy:',text);
@@ -378,7 +432,7 @@ function refresh(){
     .then(function(){busy=false;if(!sel){var k=decodeURIComponent(location.hash.slice(1)).replace('-',' ');if(R.byKey[k]&&R.byKey[k].live)select(k,false)}});
 }
 build();
-try{var f0=localStorage.getItem('fl-frame');if(f0&&FL[f0])setFrame(f0);var w0=qs.get('wallet')||localStorage.getItem('fl-wallet');if(w0&&/^0x[0-9a-fA-F]{40}$/.test(w0)){$('wal').value=w0;myAddr=w0}}catch(e){}
+try{var f0=qs.get('frame')||localStorage.getItem('fl-frame2');if(f0&&(FL[f0]||f0==='all'))setFrame(f0);var s0=qs.get('sort')||localStorage.getItem('fl-sort');if(s0&&/^(hot|soon|move)$/.test(s0)){fSort=s0;$('fSort').value=s0}var w0=qs.get('wallet')||localStorage.getItem('fl-wallet');if(w0&&/^0x[0-9a-fA-F]{40}$/.test(w0)){$('wal').value=w0;myAddr=w0}}catch(e){}
 $('cFrame').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){cFrame=b.dataset.v;cLegs={};$('cFrame').querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});$('cCopied').textContent='';paintCombo()})});
 $('cCmd').addEventListener('click',function(){comboCopy('cmd')});$('cPrompt').addEventListener('click',function(){comboCopy('prompt')});$('cClear').addEventListener('click',function(){cLegs={};$('cCopied').textContent='';paintCombo()});
 loadCombos();setInterval(loadCombos,600000);
