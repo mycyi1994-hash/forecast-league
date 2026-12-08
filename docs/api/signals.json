@@ -1,46 +1,46 @@
 {
  "name": "Forecast League signals by wallet",
- "updated": "2026-12-08T08:12:36Z",
+ "updated": "2026-12-08T09:11:31Z",
  "from": "2026-11-23T00:00:00Z",
- "ledgerScannedToBlock": 138112627,
- "ledgerUpdated": "2026-12-08T08:12:20Z",
+ "ledgerScannedToBlock": 138120484,
+ "ledgerUpdated": "2026-12-08T09:11:15Z",
  "method": "A signal is a ticket minted with up() or down(): the wallet chose the side itself. mint() takes the side the contract assigns and is counted as the control, not as a signal. Every signal from the round that opened at or after the start (Monday 23 November 2026, 00:00 UTC) to now is counted; results are the ticket status read from each market, settled from Chainlink. right and wrong are decided signals; noResult is a push or a void round; waiting is not finished or not settled yet. The builder wallet is left out. listed: true marks a wallet on the coordinated list (api/coordinated-wallets.json). leanPct is what a wallet's lean alone is worth: the hit rate it would expect with the same number of up and down picks placed blind on the rounds it played (in the totals, summed over wallets). hitPct minus leanPct is what its choice of round added or cost. upShareBeforeUp and upShareBeforeDown are the share of decided signals that said up in rounds that then went up, and in rounds that then went down. In the short rounds (5m, 15m, 30m, and 1h on assets other than BTC, ETH and BNB) a finished round that nobody has claimed or settled yet takes the result computed by running the market's own settle(round) in a read-only call (api/short.json); the chain writes the same result when anyone claims.",
  "totals": {
   "wallets": 60,
-  "signals": 4090,
-  "up": 2287,
-  "down": 1803,
-  "right": 1846,
-  "wrong": 2094,
-  "waiting": 150,
+  "signals": 4115,
+  "up": 2306,
+  "down": 1809,
+  "right": 1861,
+  "wrong": 2103,
+  "waiting": 151,
   "noResult": 0,
   "hitPct": 46.9,
   "hit95": [
-   45.3,
-   48.4
+   45.4,
+   48.5
   ],
   "hit95Rounds": [
-   42.4,
-   51.7
+   42.3,
+   51.5
   ],
   "vsControl": {
    "points": -3.2,
    "range95Rounds": [
-    -8,
-    1.8
+    -8.2,
+    1.7
    ]
   },
-  "leanPct": 48.6,
-  "upShareBeforeUp": 52.5,
+  "leanPct": 48.7,
+  "upShareBeforeUp": 52.7,
   "upShareBeforeDown": 57.6,
   "unlisted": {
    "wallets": 24,
-   "signals": 565,
-   "up": 307,
+   "signals": 566,
+   "up": 308,
    "down": 258,
    "right": 253,
    "wrong": 306,
-   "waiting": 6,
+   "waiting": 7,
    "noResult": 0,
    "hitPct": 45.3,
    "hit95": [
@@ -48,13 +48,13 @@
     49.4
    ],
    "hit95Rounds": [
-    38.2,
-    52.5
+    38.4,
+    52.4
    ],
    "vsControl": {
     "points": -4.8,
     "range95Rounds": [
-     -12.1,
+     -12,
      2.5
     ]
    },
@@ -64,57 +64,57 @@
   },
   "listed": {
    "wallets": 36,
-   "signals": 3525,
-   "up": 1980,
-   "down": 1545,
-   "right": 1593,
-   "wrong": 1788,
+   "signals": 3549,
+   "up": 1998,
+   "down": 1551,
+   "right": 1608,
+   "wrong": 1797,
    "waiting": 144,
    "noResult": 0,
-   "hitPct": 47.1,
+   "hitPct": 47.2,
    "hit95": [
-    45.4,
-    48.8
+    45.6,
+    48.9
    ],
    "hit95Rounds": [
-    42.2,
-    52.4
+    42.1,
+    52.3
    ],
-   "leanPct": 49,
-   "upShareBeforeUp": 52.9,
+   "leanPct": 49.1,
+   "upShareBeforeUp": 53,
    "upShareBeforeDown": 57.6
   }
  },
  "control": {
   "what": "tickets minted with mint() in the same window: the side was assigned by the contract",
-  "tickets": 11083,
-  "right": 5515,
-  "wrong": 5498,
+  "tickets": 11091,
+  "right": 5522,
+  "wrong": 5499,
   "hitPct": 50.1,
   "hit95": [
-   49.1,
+   49.2,
    51
   ],
   "hit95Rounds": [
-   48.6,
+   48.7,
    51.5
   ]
  },
  "roundsAsUnit": {
-  "rounds": 250,
+  "rounds": 251,
   "resamples": 2000,
   "what": "Signals in one round are not independent choices: wallets on the coordinated list act together, and the markets of one round mostly move the same way. hit95 is a Wilson interval that treats every signal as its own draw, so it is too narrow. hit95Rounds draws whole rounds again with replacement (one round of one round length, with every signal and control ticket in it, inside each round length, fixed seed) and gives the middle 95% of the hit rates. vsControl is the hit rate minus the control's, in points, with the same draws: when its range holds zero, the picks are not distinguishable from sides the contract assigned."
  },
  "byRoundLength": {
   "1h": {
-   "signals": 2605,
-   "up": 1425,
-   "down": 1180,
-   "right": 1229,
-   "wrong": 1328,
-   "waiting": 48,
+   "signals": 2630,
+   "up": 1444,
+   "down": 1186,
+   "right": 1244,
+   "wrong": 1337,
+   "waiting": 49,
    "noResult": 0,
-   "hitPct": 48.1
+   "hitPct": 48.2
   },
   "6h": {
    "signals": 1303,
@@ -139,31 +139,31 @@
  },
  "byAsset": {
   "BTC": {
-   "signals": 1542,
-   "up": 862,
-   "down": 680,
-   "right": 706,
-   "wrong": 766,
-   "waiting": 70,
+   "signals": 1551,
+   "up": 869,
+   "down": 682,
+   "right": 712,
+   "wrong": 768,
+   "waiting": 71,
    "noResult": 0,
-   "hitPct": 48
+   "hitPct": 48.1
   },
   "ETH": {
-   "signals": 1288,
-   "up": 734,
-   "down": 554,
-   "right": 588,
-   "wrong": 659,
+   "signals": 1296,
+   "up": 740,
+   "down": 556,
+   "right": 594,
+   "wrong": 661,
    "waiting": 41,
    "noResult": 0,
-   "hitPct": 47.2
+   "hitPct": 47.3
   },
   "BNB": {
-   "signals": 1260,
-   "up": 691,
-   "down": 569,
-   "right": 552,
-   "wrong": 669,
+   "signals": 1268,
+   "up": 697,
+   "down": 571,
+   "right": 555,
+   "wrong": 674,
    "waiting": 39,
    "noResult": 0,
    "hitPct": 45.2
@@ -201,34 +201,34 @@
    "hitPct": 42.1
   },
   "BTC 1h": {
-   "signals": 906,
-   "up": 495,
-   "down": 411,
-   "right": 448,
-   "wrong": 442,
-   "waiting": 16,
+   "signals": 915,
+   "up": 502,
+   "down": 413,
+   "right": 454,
+   "wrong": 444,
+   "waiting": 17,
    "noResult": 0,
-   "hitPct": 50.3
+   "hitPct": 50.6
   },
   "ETH 1h": {
-   "signals": 856,
-   "up": 475,
-   "down": 381,
-   "right": 395,
-   "wrong": 445,
+   "signals": 864,
+   "up": 481,
+   "down": 383,
+   "right": 401,
+   "wrong": 447,
    "waiting": 16,
    "noResult": 0,
-   "hitPct": 47
+   "hitPct": 47.3
   },
   "BNB 1h": {
-   "signals": 843,
-   "up": 455,
-   "down": 388,
-   "right": 386,
-   "wrong": 441,
+   "signals": 851,
+   "up": 461,
+   "down": 390,
+   "right": 389,
+   "wrong": 446,
    "waiting": 16,
    "noResult": 0,
-   "hitPct": 46.7
+   "hitPct": 46.6
   },
   "BTC 1d": {
    "signals": 182,
@@ -245,21 +245,21 @@
   {
    "wallet": "0xb8d8ee0b93a99b1ef6b289a9cc7f2995b7bd3028",
    "listed": true,
-   "signals": 400,
-   "up": 204,
+   "signals": 403,
+   "up": 207,
    "down": 196,
-   "right": 201,
-   "wrong": 185,
+   "right": 203,
+   "wrong": 186,
    "waiting": 14,
    "noResult": 0,
-   "hitPct": 52.1,
+   "hitPct": 52.2,
    "leanPct": 50,
    "days": 10,
    "byRoundLength": {
     "1h": {
-     "signals": 306,
-     "right": 155,
-     "wrong": 145
+     "signals": 309,
+     "right": 157,
+     "wrong": 146
     },
     "6h": {
      "signals": 84,
@@ -274,42 +274,42 @@
    },
    "byAsset": {
     "BNB": {
-     "signals": 130,
+     "signals": 131,
      "right": 66,
-     "wrong": 60
+     "wrong": 61
     },
     "BTC": {
-     "signals": 140,
-     "right": 70,
+     "signals": 141,
+     "right": 71,
      "wrong": 64
     },
     "ETH": {
-     "signals": 130,
-     "right": 65,
+     "signals": 131,
+     "right": 66,
      "wrong": 61
     }
    },
    "first": "2026-11-28T00:00Z",
-   "last": "2026-12-08T08:00Z"
+   "last": "2026-12-08T09:00Z"
   },
   {
    "wallet": "0xa405e9883b0117926f17a220ed97f59782dfbf61",
    "listed": true,
-   "signals": 406,
-   "up": 202,
+   "signals": 409,
+   "up": 205,
    "down": 204,
-   "right": 200,
-   "wrong": 192,
+   "right": 202,
+   "wrong": 193,
    "waiting": 14,
    "noResult": 0,
-   "hitPct": 51,
-   "leanPct": 50.1,
+   "hitPct": 51.1,
+   "leanPct": 50,
    "days": 10,
    "byRoundLength": {
     "1h": {
-     "signals": 309,
-     "right": 152,
-     "wrong": 151
+     "signals": 312,
+     "right": 154,
+     "wrong": 152
     },
     "6h": {
      "signals": 87,
@@ -324,42 +324,42 @@
    },
    "byAsset": {
     "BNB": {
-     "signals": 132,
+     "signals": 133,
      "right": 65,
-     "wrong": 63
+     "wrong": 64
     },
     "BTC": {
-     "signals": 142,
-     "right": 70,
+     "signals": 143,
+     "right": 71,
      "wrong": 66
     },
     "ETH": {
-     "signals": 132,
-     "right": 65,
+     "signals": 133,
+     "right": 66,
      "wrong": 63
     }
    },
    "first": "2026-11-28T00:00Z",
-   "last": "2026-12-08T08:00Z"
+   "last": "2026-12-08T09:00Z"
   },
   {
    "wallet": "0xd775dbe90cf56503fd023d77c24a55a71972da81",
    "listed": true,
-   "signals": 406,
-   "up": 199,
+   "signals": 409,
+   "up": 202,
    "down": 207,
-   "right": 198,
-   "wrong": 194,
+   "right": 200,
+   "wrong": 195,
    "waiting": 14,
    "noResult": 0,
-   "hitPct": 50.5,
+   "hitPct": 50.6,
    "leanPct": 50.1,
    "days": 10,
    "byRoundLength": {
     "1h": {
-     "signals": 309,
-     "right": 155,
-     "wrong": 148
+     "signals": 312,
+     "right": 157,
+     "wrong": 149
     },
     "6h": {
      "signals": 87,
@@ -374,41 +374,41 @@
    },
    "byAsset": {
     "BNB": {
-     "signals": 132,
+     "signals": 133,
      "right": 67,
-     "wrong": 61
+     "wrong": 62
     },
     "BTC": {
-     "signals": 142,
-     "right": 69,
+     "signals": 143,
+     "right": 70,
      "wrong": 67
     },
     "ETH": {
-     "signals": 132,
-     "right": 62,
+     "signals": 133,
+     "right": 63,
      "wrong": 66
     }
    },
    "first": "2026-11-28T00:00Z",
-   "last": "2026-12-08T08:00Z"
+   "last": "2026-12-08T09:00Z"
   },
   {
    "wallet": "0x36ef09d66722b884a2148c25281d2acbd964db3d",
    "listed": true,
-   "signals": 400,
-   "up": 208,
+   "signals": 403,
+   "up": 211,
    "down": 192,
-   "right": 183,
+   "right": 186,
    "wrong": 203,
    "waiting": 14,
    "noResult": 0,
-   "hitPct": 47.4,
+   "hitPct": 47.8,
    "leanPct": 50,
    "days": 10,
    "byRoundLength": {
     "1h": {
-     "signals": 306,
-     "right": 144,
+     "signals": 309,
+     "right": 147,
      "wrong": 156
     },
     "6h": {
@@ -424,41 +424,41 @@
    },
    "byAsset": {
     "BNB": {
-     "signals": 130,
-     "right": 59,
+     "signals": 131,
+     "right": 60,
      "wrong": 67
     },
     "BTC": {
-     "signals": 140,
-     "right": 64,
+     "signals": 141,
+     "right": 65,
      "wrong": 70
     },
     "ETH": {
-     "signals": 130,
-     "right": 60,
+     "signals": 131,
+     "right": 61,
      "wrong": 66
     }
    },
    "first": "2026-11-28T00:00Z",
-   "last": "2026-12-08T08:00Z"
+   "last": "2026-12-08T09:00Z"
   },
   {
    "wallet": "0x47d30d493820e4c08e2cef537351d147d6efe4d3",
    "listed": true,
-   "signals": 400,
-   "up": 212,
+   "signals": 403,
+   "up": 215,
    "down": 188,
-   "right": 182,
+   "right": 185,
    "wrong": 204,
    "waiting": 14,
    "noResult": 0,
-   "hitPct": 47.2,
+   "hitPct": 47.6,
    "leanPct": 49.9,
    "days": 10,
    "byRoundLength": {
     "1h": {
-     "signals": 306,
-     "right": 141,
+     "signals": 309,
+     "right": 144,
      "wrong": 159
     },
     "6h": {
@@ -474,42 +474,42 @@
    },
    "byAsset": {
     "BNB": {
-     "signals": 130,
-     "right": 57,
+     "signals": 131,
+     "right": 58,
      "wrong": 69
     },
     "BTC": {
-     "signals": 140,
-     "right": 65,
+     "signals": 141,
+     "right": 66,
      "wrong": 69
     },
     "ETH": {
-     "signals": 130,
-     "right": 60,
+     "signals": 131,
+     "right": 61,
      "wrong": 66
     }
    },
    "first": "2026-11-28T00:00Z",
-   "last": "2026-12-08T08:00Z"
+   "last": "2026-12-08T09:00Z"
   },
   {
    "wallet": "0xd73c251afd2698fc26e130655f7f51b33068ebd3",
    "listed": true,
-   "signals": 397,
+   "signals": 400,
    "up": 179,
-   "down": 218,
+   "down": 221,
    "right": 173,
-   "wrong": 210,
+   "wrong": 213,
    "waiting": 14,
    "noResult": 0,
-   "hitPct": 45.2,
+   "hitPct": 44.8,
    "leanPct": 50.4,
    "days": 10,
    "byRoundLength": {
     "1h": {
-     "signals": 303,
+     "signals": 306,
      "right": 135,
-     "wrong": 162
+     "wrong": 165
     },
     "6h": {
      "signals": 84,
@@ -524,23 +524,23 @@
    },
    "byAsset": {
     "BNB": {
-     "signals": 129,
+     "signals": 130,
      "right": 54,
-     "wrong": 71
+     "wrong": 72
     },
     "BTC": {
-     "signals": 139,
+     "signals": 140,
      "right": 63,
-     "wrong": 70
+     "wrong": 71
     },
     "ETH": {
-     "signals": 129,
+     "signals": 130,
      "right": 56,
-     "wrong": 69
+     "wrong": 70
     }
    },
    "first": "2026-11-28T00:00Z",
-   "last": "2026-12-08T08:00Z"
+   "last": "2026-12-08T09:00Z"
   },
   {
    "wallet": "0xddb1008aeb892e9cf8831fa901469a641cdbe114",
@@ -594,20 +594,20 @@
   {
    "wallet": "0xf670642e639ec99d43f3321bd4bb79d92cda787e",
    "listed": true,
-   "signals": 210,
-   "up": 126,
+   "signals": 213,
+   "up": 129,
    "down": 84,
-   "right": 92,
+   "right": 95,
    "wrong": 104,
    "waiting": 14,
    "noResult": 0,
-   "hitPct": 46.9,
-   "leanPct": 49.4,
+   "hitPct": 47.7,
+   "leanPct": 49.5,
    "days": 6,
    "byRoundLength": {
     "1h": {
-     "signals": 159,
-     "right": 77,
+     "signals": 162,
+     "right": 80,
      "wrong": 76
     },
     "6h": {
@@ -623,23 +623,23 @@
    },
    "byAsset": {
     "BNB": {
-     "signals": 68,
-     "right": 25,
+     "signals": 69,
+     "right": 26,
      "wrong": 39
     },
     "BTC": {
-     "signals": 74,
-     "right": 33,
+     "signals": 75,
+     "right": 34,
      "wrong": 35
     },
     "ETH": {
-     "signals": 68,
-     "right": 34,
+     "signals": 69,
+     "right": 35,
      "wrong": 30
     }
    },
    "first": "2026-11-28T00:00Z",
-   "last": "2026-12-08T08:00Z"
+   "last": "2026-12-08T09:00Z"
   },
   {
    "wallet": "0x917a1da59348bb09b40ec1e77ba35b75efcf4210",
@@ -733,21 +733,21 @@
   {
    "wallet": "0xa7fe6725aad663504e5b11387537dbdc889493db",
    "listed": true,
-   "signals": 125,
+   "signals": 128,
    "up": 76,
-   "down": 49,
+   "down": 52,
    "right": 46,
-   "wrong": 65,
+   "wrong": 68,
    "waiting": 14,
    "noResult": 0,
-   "hitPct": 41.4,
-   "leanPct": 46.7,
+   "hitPct": 40.4,
+   "leanPct": 47.5,
    "days": 5,
    "byRoundLength": {
     "1h": {
-     "signals": 90,
+     "signals": 93,
      "right": 35,
-     "wrong": 49
+     "wrong": 52
     },
     "6h": {
      "signals": 30,
@@ -762,23 +762,23 @@
    },
    "byAsset": {
     "BNB": {
-     "signals": 40,
+     "signals": 41,
      "right": 11,
-     "wrong": 25
+     "wrong": 26
     },
     "BTC": {
-     "signals": 45,
+     "signals": 46,
      "right": 17,
-     "wrong": 22
+     "wrong": 23
     },
     "ETH": {
-     "signals": 40,
+     "signals": 41,
      "right": 18,
-     "wrong": 18
+     "wrong": 19
     }
    },
    "first": "2026-11-28T00:00Z",
-   "last": "2026-12-08T08:00Z"
+   "last": "2026-12-08T09:00Z"
   },
   {
    "wallet": "0x5ef7b4255dfa3deb28d4daccbaa7111f1aec9f17",
@@ -1121,32 +1121,32 @@
   },
   {
    "wallet": "0x0aba79e48fbc880ccdcef85b54655424f895d5e6",
-   "signals": 31,
-   "up": 13,
+   "signals": 32,
+   "up": 14,
    "down": 18,
    "right": 18,
    "wrong": 13,
-   "waiting": 0,
+   "waiting": 1,
    "noResult": 0,
    "hitPct": 58.1,
    "leanPct": 53.9,
    "days": 11,
    "byRoundLength": {
     "1h": {
-     "signals": 31,
+     "signals": 32,
      "right": 18,
      "wrong": 13
     }
    },
    "byAsset": {
     "BTC": {
-     "signals": 31,
+     "signals": 32,
      "right": 18,
      "wrong": 13
     }
    },
    "first": "2026-11-28T11:00Z",
-   "last": "2026-12-08T00:00Z"
+   "last": "2026-12-08T08:00Z"
   },
   {
    "wallet": "0x0c0b9afc9028392263dd9f3d3ef8c99bf54c11e7",
