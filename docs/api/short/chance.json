@@ -4,79 +4,79 @@
  "method": "For every past round of every market: at 13 points between the lock and the result time, the chance is computed by the functions the page uses (docs/markets.js chanceFast and chanceSlow) from what was known at that second: the feed price against the price at the lock, the time left, and the feed's movement over its last 120 rounds (40 on the slower feeds), of which 0.7 is expected for the time left. No trend is assumed. Rounds that would be void are left out. Reproduce: node keeper/chancecheck.mjs",
  "fitted": "The factor 0.7 was chosen on the feeds' history of 30 Nov to 6 Dec 2026. A window that overlaps those days is in-sample for that one number.",
  "window": {
-  "from": "2026-11-25T21:26Z",
-  "to": "2026-12-08T04:10Z"
+  "from": "2026-11-25T21:46Z",
+  "to": "2026-12-08T04:20Z"
  },
  "feeds": {
   "BTC": {
    "feed": "0x264990fbd0A4796A3E3d8E37C4d5F87a3aCa5Ebf",
    "updates": 12000,
-   "from": "2026-12-02T10:37Z",
-   "to": "2026-12-08T04:09Z",
-   "movePct": -21.2
+   "from": "2026-12-02T10:47Z",
+   "to": "2026-12-08T04:19Z",
+   "movePct": -21
   },
   "ETH": {
    "feed": "0x9ef1B8c0E4F7dc8bF5719Ea496883DC6401d5b2e",
    "updates": 12000,
-   "from": "2026-12-01T19:54Z",
-   "to": "2026-12-08T04:10Z",
-   "movePct": -14.9
+   "from": "2026-12-01T20:04Z",
+   "to": "2026-12-08T04:19Z",
+   "movePct": -14.7
   },
   "BNB": {
    "feed": "0x0567F2323251f0Aab15c8dFb1967E4e8A7D42aeE",
    "updates": 16000,
-   "from": "2026-12-02T17:41Z",
-   "to": "2026-12-08T04:10Z",
-   "movePct": -20.4
+   "from": "2026-12-02T17:50Z",
+   "to": "2026-12-08T04:20Z",
+   "movePct": -20.3
   },
   "DOGE": {
    "feed": "0x3AB0A0d137D4F946fBB19eecc6e92E64660231C8",
    "updates": 10000,
-   "from": "2026-12-02T07:35Z",
-   "to": "2026-12-08T04:10Z",
-   "movePct": -18.6
+   "from": "2026-12-02T07:44Z",
+   "to": "2026-12-08T04:19Z",
+   "movePct": -18.8
   },
   "CAKE": {
    "feed": "0xB6064eD41d4f67e353768aA239cA86f4F73665a1",
    "updates": 8000,
-   "from": "2026-12-02T12:32Z",
-   "to": "2026-12-08T04:10Z",
+   "from": "2026-12-02T12:42Z",
+   "to": "2026-12-08T04:20Z",
    "movePct": -14.5
   },
   "SOL": {
    "feed": "0x0E8a53DD9c13589df6382F13dA6B3Ec8F919B323",
    "updates": 4000,
-   "from": "2026-11-25T18:17Z",
-   "to": "2026-12-08T04:02Z",
-   "movePct": -15.5
+   "from": "2026-11-25T18:22Z",
+   "to": "2026-12-08T04:20Z",
+   "movePct": -14.7
   },
   "XRP": {
    "feed": "0x93A67D414896A280bF8FFB3b389fE3686E014fda",
    "updates": 4000,
-   "from": "2026-11-28T15:23Z",
-   "to": "2026-12-08T04:08Z",
-   "movePct": -16.3
+   "from": "2026-11-28T15:26Z",
+   "to": "2026-12-08T04:18Z",
+   "movePct": -16
   },
   "ADA": {
    "feed": "0xa767f745331D267c7751297D982b050c93985627",
    "updates": 4000,
-   "from": "2026-11-28T18:29Z",
-   "to": "2026-12-08T04:02Z",
-   "movePct": -11.1
+   "from": "2026-11-28T18:39Z",
+   "to": "2026-12-08T04:12Z",
+   "movePct": -11.3
   },
   "LINK": {
    "feed": "0xca236E327F629f9Fc2c30A4E95775EbF0B89fac8",
    "updates": 4000,
    "from": "2026-11-27T18:00Z",
-   "to": "2026-12-08T04:08Z",
+   "to": "2026-12-08T04:17Z",
    "movePct": -20.9
   },
   "DOT": {
    "feed": "0xC333eb0086309a16aa7c8308DfD32c8BBA0a2592",
    "updates": 4000,
-   "from": "2026-11-30T04:41Z",
-   "to": "2026-12-08T04:05Z",
-   "movePct": -16.2
+   "from": "2026-11-30T04:46Z",
+   "to": "2026-12-08T04:12Z",
+   "movePct": -16.6
   }
  },
  "minuteFeeds": {
@@ -87,86 +87,86 @@
    "DOGE",
    "CAKE"
   ],
-  "readings": 169195,
-  "decided": 169195,
+  "readings": 169208,
+  "decided": 169208,
   "upSharePct": 46.4,
   "pushSharePct": 0,
-  "brier": 0.1484,
+  "brier": 0.1485,
   "brierOfAlways50": 0.25,
   "upAmongDecided": [
    {
     "said": "0-10%",
-    "readings": 30403,
+    "readings": 30368,
     "meanSaidPct": 2,
     "happenedPct": 2.5
    },
    {
     "said": "10-20%",
-    "readings": 9733,
+    "readings": 9727,
     "meanSaidPct": 15,
     "happenedPct": 13.1
    },
    {
     "said": "20-30%",
-    "readings": 10870,
+    "readings": 10871,
     "meanSaidPct": 25.2,
     "happenedPct": 21.7
    },
    {
     "said": "30-40%",
-    "readings": 13023,
+    "readings": 13016,
     "meanSaidPct": 35.1,
     "happenedPct": 31.8
    },
    {
     "said": "40-50%",
-    "readings": 15747,
+    "readings": 15768,
     "meanSaidPct": 45.3,
     "happenedPct": 40.6
    },
    {
     "said": "50-60%",
-    "readings": 32788,
+    "readings": 32799,
     "meanSaidPct": 52.1,
-    "happenedPct": 49.6
+    "happenedPct": 49.7
    },
    {
     "said": "60-70%",
-    "readings": 11514,
+    "readings": 11532,
     "meanSaidPct": 64.8,
     "happenedPct": 61.4
    },
    {
     "said": "70-80%",
-    "readings": 9592,
+    "readings": 9603,
     "meanSaidPct": 74.9,
     "happenedPct": 72.9
    },
    {
     "said": "80-90%",
-    "readings": 8593,
+    "readings": 8596,
     "meanSaidPct": 85,
     "happenedPct": 82.9
    },
    {
     "said": "90-100%",
-    "readings": 26932,
+    "readings": 26928,
     "meanSaidPct": 98,
     "happenedPct": 97
    }
   ],
   "byRoundLength": {
    "5m": {
-    "readings": 107055,
+    "readings": 107042,
     "brier": 0.1487
    },
    "15m": {
-    "readings": 35568,
-    "brier": 0.1498
+    "readings": 35607,
+    "brier": 0.15
    },
    "30m": {
-    "readings": 17745,
-    "brier": 0.1467
+    "readings": 17732,
+    "brier": 0.1468
    },
    "1h": {
     "readings": 8827,
@@ -183,152 +183,152 @@
    "DOT"
   ],
   "sampled": "every sixth reading",
-  "readings": 48009,
-  "decided": 40024,
-  "upSharePct": 47.1,
+  "readings": 48005,
+  "decided": 40056,
+  "upSharePct": 47,
   "pushSharePct": 16.6,
-  "brier": 0.1395,
+  "brier": 0.1393,
   "brierOfAlways50": 0.25,
   "upAmongDecided": [
    {
     "said": "0-10%",
-    "readings": 8720,
+    "readings": 8797,
     "meanSaidPct": 2.3,
     "happenedPct": 3
    },
    {
     "said": "10-20%",
-    "readings": 2327,
+    "readings": 2353,
     "meanSaidPct": 14.6,
-    "happenedPct": 14.9
+    "happenedPct": 14.1
    },
    {
     "said": "20-30%",
-    "readings": 1704,
-    "meanSaidPct": 24.7,
-    "happenedPct": 24.5
+    "readings": 1756,
+    "meanSaidPct": 24.9,
+    "happenedPct": 24.9
    },
    {
     "said": "30-40%",
-    "readings": 1284,
+    "readings": 1249,
     "meanSaidPct": 34.5,
-    "happenedPct": 34.7
+    "happenedPct": 34.3
    },
    {
     "said": "40-50%",
-    "readings": 9039,
+    "readings": 8995,
     "meanSaidPct": 47.8,
     "happenedPct": 47
    },
    {
     "said": "50-60%",
-    "readings": 4551,
-    "meanSaidPct": 51.9,
-    "happenedPct": 47
+    "readings": 4617,
+    "meanSaidPct": 52,
+    "happenedPct": 48.3
    },
    {
     "said": "60-70%",
-    "readings": 1211,
-    "meanSaidPct": 65.2,
-    "happenedPct": 61
+    "readings": 1143,
+    "meanSaidPct": 65.4,
+    "happenedPct": 63.3
    },
    {
     "said": "70-80%",
-    "readings": 1402,
-    "meanSaidPct": 75.1,
-    "happenedPct": 71.2
+    "readings": 1334,
+    "meanSaidPct": 75,
+    "happenedPct": 69.9
    },
    {
     "said": "80-90%",
     "readings": 1851,
-    "meanSaidPct": 85.2,
-    "happenedPct": 83.6
+    "meanSaidPct": 85.3,
+    "happenedPct": 82.9
    },
    {
     "said": "90-100%",
-    "readings": 7935,
+    "readings": 7961,
     "meanSaidPct": 97.8,
-    "happenedPct": 97.1
+    "happenedPct": 96.9
    }
   ],
   "byRoundLength": {
    "5m": {
-    "readings": 22366,
-    "brier": 0.1336
+    "readings": 22402,
+    "brier": 0.1332
    },
    "15m": {
-    "readings": 10101,
-    "brier": 0.145
+    "readings": 10099,
+    "brier": 0.1481
    },
    "30m": {
-    "readings": 5045,
-    "brier": 0.1509
+    "readings": 5040,
+    "brier": 0.1449
    },
    "1h": {
-    "readings": 2512,
-    "brier": 0.1466
+    "readings": 2515,
+    "brier": 0.1463
    }
   },
   "push": [
    {
     "said": "0-10%",
-    "readings": 35825,
+    "readings": 35922,
     "meanSaidPct": 0.1,
     "happenedPct": 0.4
    },
    {
     "said": "10-20%",
-    "readings": 794,
-    "meanSaidPct": 15.1,
-    "happenedPct": 21.9
+    "readings": 771,
+    "meanSaidPct": 15,
+    "happenedPct": 21.4
    },
    {
     "said": "20-30%",
-    "readings": 832,
+    "readings": 791,
     "meanSaidPct": 24.8,
-    "happenedPct": 26.2
+    "happenedPct": 28.8
    },
    {
     "said": "30-40%",
-    "readings": 1041,
-    "meanSaidPct": 35,
-    "happenedPct": 36.9
+    "readings": 1023,
+    "meanSaidPct": 35.1,
+    "happenedPct": 39.5
    },
    {
     "said": "40-50%",
-    "readings": 1213,
+    "readings": 1205,
     "meanSaidPct": 45,
-    "happenedPct": 46.7
+    "happenedPct": 46.6
    },
    {
     "said": "50-60%",
-    "readings": 1216,
-    "meanSaidPct": 55.2,
-    "happenedPct": 55.2
+    "readings": 1292,
+    "meanSaidPct": 55,
+    "happenedPct": 53.3
    },
    {
     "said": "60-70%",
-    "readings": 1319,
-    "meanSaidPct": 65,
-    "happenedPct": 66.5
+    "readings": 1314,
+    "meanSaidPct": 65.1,
+    "happenedPct": 65.8
    },
    {
     "said": "70-80%",
-    "readings": 1562,
-    "meanSaidPct": 75,
-    "happenedPct": 73.9
+    "readings": 1525,
+    "meanSaidPct": 75.1,
+    "happenedPct": 74.6
    },
    {
     "said": "80-90%",
-    "readings": 1738,
-    "meanSaidPct": 85.1,
-    "happenedPct": 83.8
+    "readings": 1716,
+    "meanSaidPct": 85,
+    "happenedPct": 81.8
    },
    {
     "said": "90-100%",
-    "readings": 2469,
+    "readings": 2446,
     "meanSaidPct": 95.5,
-    "happenedPct": 94.9
+    "happenedPct": 95.7
    }
   ]
  },
