@@ -15,7 +15,7 @@
 :root{
   --bg:#0b0e11; --panel:#14171c; --panel2:#1e2329; --line:#2b3139; --text:#eaecef; --muted:#848e9c; --dim:#5e6673;
   --y:#f0b90b; --y2:#fcd535; --up:#0ecb81; --down:#f6465d;
-  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --mono:ui-monospace,"SF Mono","IBM Plex Mono",Menlo,Consolas,"Liberation Mono",monospace;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
   color-scheme:dark;
 }
@@ -45,11 +45,11 @@ code,pre,.mono{font-family:var(--mono)}
 .prompt .g{font-family:var(--mono);color:var(--y)}
 .prompt input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font:14px var(--mono)}
 .prompt input::placeholder{color:var(--dim)}
-.btn{background:var(--y);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:600;cursor:pointer;white-space:nowrap;font:600 13px var(--sans)}
+.btn{background:var(--y);color:#181a20;border:0;border-radius:10px;padding:8px 14px;font-weight:600;cursor:pointer;white-space:nowrap;font:600 13px var(--sans)}
 .btn:hover{background:var(--y2)}
 .mtop{display:none}
 .mnav{display:none}
-.ask{display:flex;gap:8px;align-items:center;background:#f6f6f8;border:1px dashed var(--line);border-radius:12px;padding:8px 8px 8px 12px;margin:14px 0 4px;min-width:0}
+.ask{display:flex;gap:8px;align-items:center;background:#1e2329;border:1px dashed var(--line);border-radius:12px;padding:8px 8px 8px 12px;margin:14px 0 4px;min-width:0}
 .ask code{flex:1;min-width:0;font-size:12px;color:#3d4047;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ghost{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:9px;padding:5px 10px;font:600 12px var(--sans);cursor:pointer;white-space:nowrap}
 .ghost:hover{border-color:var(--y);color:var(--y)}
@@ -116,14 +116,14 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-v
 h1,h2,h3{text-wrap:balance} p,.caption,.q{text-wrap:pretty}
 a,button,input{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 :focus-visible{outline:none;box-shadow:var(--ring);border-radius:10px}
-.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--y);color:#fff;padding:8px 12px;border-radius:10px;font-weight:600;transition:top .2s var(--ease)}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--y);color:#181a20;padding:8px 12px;border-radius:10px;font-weight:600;transition:top .2s var(--ease)}
 .skip:focus{top:12px}
 .tile{box-shadow:inset 0 0 0 1px rgba(15,17,20,.035)}
 .hero,.grid,.nums,.two{gap:6px;overflow:visible;border-radius:0}
 .hero .tile,.grid .tile,.nums .tile,.two .tile,section.tile{border-radius:16px}
 .grid .tile{transition:transform .22s var(--ease),background-color .22s var(--ease),box-shadow .22s var(--ease)}
 @media (hover:hover) and (pointer:fine){
-  .grid .tile:hover{transform:translateY(-2px);background:#fff;box-shadow:inset 0 0 0 1px #d9d9df,0 10px 30px -12px rgba(15,17,20,.12)}
+  .grid .tile:hover{transform:translateY(-2px);background:#1e2329;box-shadow:inset 0 0 0 1px #d9d9df,0 10px 30px -12px rgba(15,17,20,.12)}
   .side a{transition:background-color .15s var(--ease),color .15s var(--ease)}
 }
 .btn,.ghost{transition:transform .12s var(--ease),background-color .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease)}
@@ -160,8 +160,8 @@ footer a{text-underline-offset:2px}
   .btn.v{padding:8px 10px}
 }
 
-/* light theme */
-:root{--bg:#fff;--panel:#fff;--panel2:#f6f6f8;--line:#e8e8ec;--text:#0f1114;--muted:#6e7078;--dim:#9a9ca4;--y:#0f1114;--y2:#2a2d33;--up:#0a9d63;--down:#e0394d;color-scheme:light}
+/* black and yellow */
+:root{--bg:#0b0e11;--panel:#181a20;--panel2:#1e2329;--line:#2b3139;--text:#eaecef;--muted:#848e9c;--dim:#5e6673;--y:#fcd535;--y2:#f0b90b;--up:#2ebd85;--down:#f6465d;color-scheme:dark}
 </style>
 <link rel="canonical" href="https://mycyi1994-hash.github.io/forecast-league/explore.html">
 <meta property="og:image" content="https://mycyi1994-hash.github.io/forecast-league/img/og.png">

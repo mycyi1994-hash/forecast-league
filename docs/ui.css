@@ -1,7 +1,7 @@
 /* Shared look for the sub-pages: the homepage's palette, type and top bar. Honours prefers-reduced-motion. */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
 :root{--bg:#07080a;--panel:#0d0f12;--line:rgba(255,255,255,.09);--text:#ededef;--muted:#8b9099;--accent:#f0b90b;--gold:#ffd24a;--up:#2ebd85;--down:#f6465d;
-  --sans:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;--ease:cubic-bezier(.23,1,.32,1)}
+  --sans:"IBM Plex Sans",ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;--ease:cubic-bezier(.23,1,.32,1)}
 html{-webkit-text-size-adjust:100%;color-scheme:dark}
 body{background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-variant-numeric:tabular-nums}
 code,pre,.mono{font-family:var(--mono)} code{background:#13161a;border:1px solid rgba(255,255,255,.06)}
@@ -24,16 +24,17 @@ table td,table th{font-variant-numeric:tabular-nums}
 @media (max-width:640px){.fl-nav .in{gap:16px}.fl-nav .lk{gap:14px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* light pages */
-html.lt{color-scheme:light;--bg:#fff;--panel:#fff;--line:#e8e8ec;--text:#0f1114;--muted:#6e7078;--accent:#0f1114;--gold:#b45309;--up:#0a9d63;--down:#e0394d}
-html.lt code{background:#f4f4f6;border-color:#ececf0}
+/* black and yellow */
+html.lt{color-scheme:dark;--bg:#0b0e11;--panel:#181a20;--line:#2b3139;--text:#eaecef;--muted:#848e9c;--accent:#fcd535;--gold:#f0b90b;--up:#2ebd85;--down:#f6465d}
+html.lt code{background:#1e2329;border-color:#2b3139}
 html.lt .box{box-shadow:none;border-radius:12px}
 html.lt .box:hover{border-color:var(--line)}
 html.lt h1{font-size:28px;letter-spacing:-.02em;font-weight:600;line-height:1.2}
 html.lt h2,html.lt h3{font-weight:600}
 html.lt a{color:var(--text)}
-html.lt :focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px #0f1114}
-html.lt .fl-nav{background:rgba(255,255,255,.92)}
+html.lt :focus-visible{box-shadow:0 0 0 2px #0b0e11,0 0 0 4px #fcd535}
+html.lt .fl-nav{background:rgba(11,14,17,.92)}
+html.lt .fl-nav .lk a:hover{color:var(--accent)}
 html.lt .wrap>h1,html.lt .wrap>.box:first-of-type{animation:none}
 html.lt button:active{transform:none}
 html.lt th{text-transform:none;letter-spacing:0;font-weight:500}
