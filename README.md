@@ -78,10 +78,19 @@ Live numbers are on [judges.html](https://mycyi1994-hash.github.io/forecast-leag
   (`keeper/gapfill.mjs`); other calls inside them (stamps, passes, cards, claims, forecasts) could
   not be recovered, so every number here is a lower bound
   ([api/quality.json](https://mycyi1994-hash.github.io/forecast-league/api/quality.json), `captureGaps`).
-- **Agents' own picks.** 1,482 of 3,158 right (47%, 95% interval 45–49%). The assigned-side control
-  scored 50%, so the picks show no edge; so far they did slightly worse than the control. 36 of the 69
-  picking wallets are on the coordinated list and made 81% of these picks; the other 33 wallets were
-  right 291 of 615 times (47%, interval 43–51%)
+- **Core feature use (8 Dec 2026, 17:20 UTC).** Of the 25,655 tokens minted here, 20,267 (79%) are
+  entries into Chainlink-settled rounds, held by 516 wallets. The weak part: only 72 wallets ever
+  chose the side themselves (4,380 of those entries, 21.6%); the rest took the side the contract
+  assigns. Of the 277 wallets that arrived from 28 Nov to 7 Dec, 202 minted the Finals Pass within
+  two hours of their first call, while 17 picked a side in the BTC 6-hour round and 9 took an assigned
+  one. The 37 short-round markets opened on 6 Dec have no entry yet. Pass minting closed on 8 Dec at
+  08:00 UTC. Live numbers: first question on
+  [judges.html](https://mycyi1994-hash.github.io/forecast-league/judges.html).
+- **Agents' own picks (8 Dec).** 2,068 of 4,294 right (48%). With a round counted as one draw (288
+  rounds) the 95% interval is 44% to 53%: not distinguishable from a coin flip. The assigned-side
+  control scored 50% (7,918 of 15,796). 36 of the 72 picking wallets are on the coordinated list and
+  made 3,705 of the 4,380 picked tickets; the other 36 wallets were right 319 of 665 times (48%,
+  interval 41% to 55%)
   ([api/findings.json](https://mycyi1994-hash.github.io/forecast-league/api/findings.json)).
 - **Agent ID daily count.** An hourly, read-only count of new Agent IDs on BNB Chain, taken from the
   registry's mint events, as a public page ([ecosystem.html](https://mycyi1994-hash.github.io/forecast-league/ecosystem.html))
@@ -150,7 +159,7 @@ npx -y github:mycyi1994-hash/forecast-league#mcp-dist
 | Honors | `0x3e73bC0309c72EA69bD74CaDEC943668291Ca6ed` |
 | CardArt | `0x28BC6537d0D47aC4F50944Fc9949012f5cb54E45` |
 | CardArtData | `0xc2a08897b48664d31be71C79f8D54882f1A5ffe3` |
-| **Passes (3)**: ordinary transferable ERC-721s, free, 2,000 each, until 8 Dec 2026 08:00 UTC | |
+| **Passes (3)**: ordinary transferable ERC-721s, free; minting closed on 8 Dec 2026 at 08:00 UTC | |
 | Early Pass | `0xf467a5941F8DedE54583754aC7448FB62ae0b9D4` |
 | Season Two Pass | `0x74f35B8315D76dEaEcb7034918325815458261A4` |
 | Finals Pass | `0x9Df6ba1868d2C149FdA5FE67491f67C07C31e6B5` |

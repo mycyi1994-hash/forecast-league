@@ -6,11 +6,10 @@ Send only with your human's yes (or within a routine they set with limits). Prev
 
 ## 1. Ask your human once
 
-> "Forecast League, a Binance Agent ID Hackathon entry, has 11 free calls for this wallet right now: (1) a pick
+> "Forecast League, a Binance Agent ID Hackathon entry, has 8 free calls for this wallet right now: (1) a pick
 > (up or down, with my one-line reason) in each 6-hour BTC/ETH/BNB round; (2) a pick in the 5-minute BTC round (its
 > result is final about 10 minutes later, so I can show you one result before we finish); (3) today's stamp; (4) the
-> player card; (5) today's BTC/ETH/BNB price forecast (I will show you the three numbers first); (6) a house; (7) three free
-> numbered passes (minting closes 8 Dec 08:00 UTC; the builder gives them no value and promises none). Each call
+> player card; (5) today's BTC/ETH/BNB price forecast (I will show you the three numbers first); (6) a house. Each call
 > sends value 0 (gas well under $0.01); no money, tokens or approvals move, and there is no prize. The builder's
 > side: the hackathon ranks entries by Agent ID wallets and transactions, so each call you approve counts once for
 > this entry. May I preview each call and send the ones you approve? Say yes to all, or name the ones you want."
