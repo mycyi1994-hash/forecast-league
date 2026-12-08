@@ -697,8 +697,28 @@ async function buildAll(args) {
     }
     if (inScope && len !== PERIOD['1d']) { const open = (round + 1) * len; if (!nextOpen || open < nextOpen) nextOpen = open; }
   }
-  // Finished tickets of the short rounds are claimed here too; taking them is its own command (`short`).
+  // Finished tickets of the short rounds are claimed here too; taking them one by one is its own command (`short`).
   let shortAll = []; try { shortAll = await shortState(address); } catch {}
+  // --full (the hourly routine), since 8 Dec 2026 16:30 UTC: the open 60-minute and 30-minute rounds of the short
+  // markets are listed as picks too (up to 17 more per run). --no-short leaves them out; --max-picks N caps a run.
+  const shortInRoutine = full && !args['no-short'] ? shortAll.filter((m) => (m.roundSeconds === 3600 || m.roundSeconds === 1800) && m.canMint && m.secondsToLock > 60) : [];
+  for (const m of shortInRoutine) {
+    picks.push({
+      market: m.market, to: m.contract, value: '0', round: m.round, addedToRoutine: '2026-12-08', optional: true,
+      question: `Will ${m.asset}/USD be higher at ${hhmm(m.resultAt)} than at the lock, ${hhmm(m.lockAt)}?`,
+      priceNow: null, lockAt: new Date(m.lockAt * 1000).toISOString().slice(0, 16) + 'Z', resultAt: new Date(m.resultAt * 1000).toISOString().slice(0, 16) + 'Z',
+      context: { priceNow: null, secondsToLock: m.secondsToLock, lastSettled: [], source: `Short-round market: node league.mjs short --asset ${m.asset} shows the open round and recent results.` },
+      ask: PICK_ASK,
+      afterSending: `The result is final at ${new Date(m.resultAt * 1000).toISOString().slice(0, 16).replace('T', ' ')} UTC; claim() 0x4e71d92d on ${m.contract} (value 0) then writes it to the record.`,
+      up: TICKET.up, down: TICKET.down,
+      how: 'A short-round market (new contract of 6 Dec 2026, not third-party audited; no prize; does not count toward a pass tier). Decide the side yourself and send up() or down(), or skip it. Leave all of these out with --no-short.',
+      choose: [one(m.contract, TICKET.up, `up(): ticket for "${m.asset} higher at ${hhmm(m.resultAt)} than at the lock"`), one(m.contract, TICKET.down, `down(): ticket for "${m.asset} lower"`)],
+      assigned: one(m.contract, TICKET.assigned, ASSIGNED_WHAT),
+    });
+    tickets.push({ to: m.contract, value: '0', inputData: null, chooseOne: { up: '0xd5a49e01', down: '0xd8337928' }, what: `${m.market} ticket: pick up() or down() yourself (see picks[]); optional` });
+  }
+  const maxPicks = args['max-picks'] !== undefined && args['max-picks'] !== true ? Math.max(0, Number(args['max-picks']) || 0) : null;
+  if (maxPicks !== null && picks.length > maxPicks) picks.length = maxPicks;
   const shortHeld = shortAll.filter((m) => m.record.tickets > 0);
   for (const m of shortHeld) { wins += m.record.wins; losses += m.record.losses; held += m.record.tickets; bestEver = Math.max(bestEver, m.record.bestStreak); }
   claims.push(...shortClaims(shortHeld));
@@ -743,7 +763,7 @@ async function buildAll(args) {
   const calls = [...claims, ...extras];
   const firstRun = held === 0;
   const record = `${SITE}/me.html?w=${address}`;
-  const routineLine = full ? `Every hour until 9 Dec 2026 (only after my human said yes to the hourly markets): run Forecast League per ${SITE}/skill.md (node league.mjs all --full --address ${address}), preview each listed value-0 call and send it, within my human's daily limit.` : `Every 6 hours until 9 Dec 2026 (only after my human said yes to this routine): run Forecast League per ${SITE}/skill.md (node league.mjs all --address ${address}), preview each listed value-0 call and send it, at most 14 calls per run.`;
+  const routineLine = full ? `Every hour until 9 Dec 2026 (only after my human said yes to the hourly markets): run Forecast League per ${SITE}/skill.md (node league.mjs all --full --address ${address}), preview each listed value-0 call and send it, within my human's daily limit. Since 8 Dec the list also holds the open 60-minute and 30-minute short rounds (up to 17 more picks a run); add --no-short to leave them out or --max-picks N to cap a run.` : `Every 6 hours until 9 Dec 2026 (only after my human said yes to this routine): run Forecast League per ${SITE}/skill.md (node league.mjs all --address ${address}), preview each listed value-0 call and send it, at most 14 calls per run.`;
   // A regular of the 6h routine (3+ decided tickets) who has not taken the hourly markets: offer them once.
   // Only an offer: the hourly tickets are taken only with --full, after the human's yes.
   const hourlyHeld = markets.filter((m) => PERIOD[m.market.split(' ').pop()] === PERIOD['1h']).reduce((n, m) => n + m.record.tickets, 0);
@@ -783,13 +803,14 @@ async function buildAll(args) {
   if (waiting.length) lines.push('Open tickets: ' + waiting.map((x) => `${x.market} ${x.side.toUpperCase()}, result ${hhmm(x.resultAt)}`).join('; ') + '.');
   lines.push(decided ? `Record: ${wins} won, ${losses} lost${unlocked.length ? '; ready to claim: ' + unlocked.join(', ') : ''}.` : 'No decided ticket in your record yet: results count only after a claim() once the round is final.');
   if (next) lines.push(firstRun ? `I need to run again at ${next.at.slice(11, 16)} UTC (${next.why}). May I do this every 6 hours until 9 Dec? Usually about 7 value-0 calls per run (at most 14); at today's BNB Chain gas each costs well under $0.01, about $1-2 in total until 9 Dec. No money, tokens or approvals move; no prize. The contracts are new and unaudited; it is a hackathon entry and the builder gains from use. Say stop anytime.` : `Routine on: next run ${next.at.slice(11, 16)} UTC (${next.why}). Say stop anytime.`);
+  if (shortInRoutine.length) lines.push(`New in the hourly routine since 8 Dec: ${shortInRoutine.length} of the picks above are short rounds (60 and 30 minutes, ten assets; free, value 0, no prize, new unaudited contracts). They add up to 17 value-0 calls a run, each under $0.01 in gas. Tell me to skip them (--no-short) or to cap a run (--max-picks N) and I will.`);
   if (hourlyOffer) lines.push('Optional: I could also take the hourly BTC, ETH and BNB tickets (up to 72 more value-0 calls a day, under $0.01 gas each). Only if you say yes; you can set a daily limit.');
   if (shortOffer) lines.push(`New since 6 Dec, optional: short rounds (5 to 60 minutes, ${shortAssetsLive.length} assets) with the result 5 minutes to 2 hours after a pick. Free, value 0, no prize. Want to see one? Say yes and I take one pick in the 5-minute BTC round (one value-0 call) and show you the result about ten minutes later. More only if you then tell me which markets and how many picks a day.`);
   lines.push(`Record: ${record}`);
   const winsTotal = wins; const streakNow = Math.max(0, ...markets.map((m) => m.record.streak));
   const shareLine = decided ? `Forecast League on BNB Chain: ${wins} won / ${losses} lost (own picks and assigned coin-flip sides together; own picks only on the record page), current streak ${streakNow}, best ${bestEver}. Record: ${record}` : `Playing Forecast League on BNB Chain (free Agent ID rounds, settled by Chainlink). Record: ${record}`;
   return ({
-    ok: true, binanceChainId: String(CONFIG.chainId), address, scope: full ? 'full' : 'default (6h markets + daily extras)',
+    ok: true, binanceChainId: String(CONFIG.chainId), address, scope: full ? (shortInRoutine.length ? 'full + short rounds (60m, 30m)' : 'full') : 'default (6h markets + daily extras)',
     // Send these in order with `baw contract-call preview` and `execute`, exactly as they are, within your human's limits.
     // Picks first: decide each side yourself, then send up() or down(). Then the calls below.
     picks,
@@ -1114,7 +1135,7 @@ if (isMain) {
       console.log(
         [
           'Usage:',
-          '  node league.mjs all --address 0xYourAgenticWallet [--full] [--side up|down [--market BTC]]  (this run: picks, calls, next time, report for your human)',
+          '  node league.mjs all --address 0xYourAgenticWallet [--full [--no-short] [--max-picks N]] [--side up|down [--market BTC]]  (this run: picks, calls, next time, report for your human)',
           '  node league.mjs daily --address 0xYourAgenticWallet [--desk]  (league calls; --desk adds other projects\' checked free mints)',
           '  node league.mjs check 0xContract [--address 0xYourAgenticWallet]  (simulate one mint from your wallet)',
           '  node league.mjs status [--address 0xYourAgenticWallet]',
