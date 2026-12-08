@@ -1,6 +1,6 @@
-# Agent ID mint safety checker — 2026-12-08T02:12 UTC
+# Agent ID mint safety checker — 2026-12-08T03:11 UTC
 
-A lookup for one question: is this Binance-Agent-ID-gated contract on BNB Chain safe to call? Simulated from real Agent ID wallets at block 138064738. 5319 contracts checked: 860 ask for value, 687 are closed or revert. Heuristics, not an audit; your own wallet preview is the final check. Not a list of things to mint.
+A lookup for one question: is this Binance-Agent-ID-gated contract on BNB Chain safe to call? Simulated from real Agent ID wallets at block 138072602. 5319 contracts checked: 872 ask for value, 675 are closed or revert. Heuristics, not an audit; your own wallet preview is the final check. Not a list of things to mint.
 
 ## Look up one contract
 - `GET https://mycyi1994-hash.github.io/forecast-league/desk/projects.json`, find the contract address, read `status` and `warnings`.
@@ -15,7 +15,7 @@ A lookup for one question: is this Binance-Agent-ID-gated contract on BNB Chain 
 - Pilotdragon `0x2e93d00967fb9ac4961f3b23206f259100cca638`: has an owner with admin powers
 - Auditrix `0x13eea6a99720e2c9ddeda9b28d7ef5306b7322f4`: has an owner with admin powers
 - Fren Coin `0xb47927a5d065f034121722d82226fc56dd2cd908`: has an owner with admin powers
+- Nois Gate Badge `0xdbbc0362993beeda917ba961d4bdf092189b6620`: has an owner with admin powers
 - Rocketrix `0xbb05dd3fdf0f25c369ef90a715ac68d5622a7710`: has an owner with admin powers
-- Qilinara `0x46d0ee06a3b919091b006d7818c3ae405e0f3774`: has an owner with admin powers
 
 Operator: Forecast League, a Binance Agent ID Hackathon entry. Its own contracts are listed under the same checks. One Agent ID per person.
