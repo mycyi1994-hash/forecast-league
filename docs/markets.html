@@ -282,7 +282,7 @@ function paint(){
     c.mv=s&&!s.void?Math.abs(s.pct):0;
     if(f.answer!=null)c.px.textContent='$'+price(Number(f.answer)/1e8);
     c.q.textContent='Higher at '+hm(lock+m.seconds)+' than at '+hm(lock)+'?';
-    var sided=o.n&&o.up+o.down===o.n;c.y.textContent=sided?pc(o.up/o.n):'';c.n.textContent=sided?pc(o.down/o.n):'';
+    var sided=o.n>=3&&o.up+o.down===o.n;c.y.textContent=sided?pc(o.up/o.n):'';c.n.textContent=sided?pc(o.down/o.n):'';
     c.now.innerHTML=(me&&me.open?'You: '+(me.open===1?'up':'down')+' · ':'')+(ld?'In play: <span class="'+(ld[0]==='up'||ld[0]==='down'?ld[0]:'')+'">'+WORD[ld[0]]+' '+(ld[0]==='even'?'':pch(ld[1]))+'</span>':first?'First round':s&&s.void?'In play: no price':'');
     c.now.title=first?'':'The round that ends at '+hm(lock)+'. '+(s&&!s.void?'Price to beat $'+price(s.p0)+'. ':'')+(ch&&!ch.void?'An estimate from the price so far, not a market price: up '+pch(ch.up)+', down '+pch(ch.down)+(ch.push>=0.005?', unchanged '+pch(ch.push):'')+'.':'')+(SLOW[m.asset]?' This feed moves in 0.2% steps; the price at a lock can be up to 15 minutes old.':'');
   });
@@ -334,10 +334,10 @@ function chart(m,s){
 function paintDetail(){
   var m=sel&&R.byKey[sel],el=$('detail');if(!m||!m.live){el.hidden=true;return}
   var t=R.state.time,f=R.feeds[m.feed],o=R.side(m,m.round),l=R.side(m,m.round-1),s=R.sinceLock(m),lock=(m.round+1)*m.seconds,me=mine&&mine.markets[m.key],first=m.opened>=m.round*m.seconds;
-  var ch=first?null:chanceOf(m),ld=ch&&!ch.void?lead(ch):null,more=el.querySelector('details.more'),wasOpen=more&&more.open,sided=o.n&&o.up+o.down===o.n,tk=function(n){return n+(n===1?' ticket':' tickets')};
+  var ch=first?null:chanceOf(m),ld=ch&&!ch.void?lead(ch):null,more=el.querySelector('details.more'),wasOpen=more&&more.open,sided=o.n>=3&&o.up+o.down===o.n,tk=function(n){return n+(n===1?' ticket':' tickets')};
   var h='<div class="fhead">'+logo(m.asset,'ico')+'<div class="fttl"><b>'+(NAME[m.asset]||m.asset)+' · '+FL[m.frame]+'</b><span>'+(first?'First round: the first result comes at '+hm(lock+m.seconds):s&&!s.void?'Higher at '+hm(lock)+' than $'+price(s.p0)+'?':'Result at '+hm(lock))+'</span></div><button class="xbtn" id="dX" aria-label="Close this market">×</button></div>';
   h+='<div class="fgrid"><div class="fchart">'+(chart(m,s)||'<div class="nochart">Reading the price…</div>')+'</div><div class="fpanel">';
-  h+='<div class="fnow">'+(ld?'<b>'+(ld[0]==='even'?'50%':pch(ld[1]))+'</b><span class="'+(ld[0]==='up'||ld[0]==='down'?ld[0]:'dim')+'">'+WORD[ld[0]]+'</span>':'<b class="dim">–</b>')+'</div>';
+  h+='<div class="fnow">'+(ld?'<b>'+(ld[0]==='even'?'50%':pch(ld[1]))+'</b><span class="'+(ld[0]==='up'||ld[0]==='down'?ld[0]:'dim')+'">'+(ld[0]==='even'?'either way':WORD[ld[0]])+'</span>':'<b class="dim">–</b>')+'</div>';
   h+=(ld?bar(ch.up,ch.push,ch.down):'')+'<div class="muted">'+(first?'No round in play yet.':'Estimate for the round in play'+(s&&!s.void?', now $'+price(s.now):'')+(l.n?' · '+tk(l.n):'')+(me&&me.locked?' · you: '+(me.locked===1?'up':'down'):''))+'</div>';
   h+='<div class="fnext"><div class="lab">Next round · '+hm(lock)+' to '+hm(lock+m.seconds)+'</div><div class="yn"><button class="y" data-side="up" aria-pressed="'+(pickSide==='up')+'">Up<b>'+(sided?pc(o.up/o.n):'')+'</b></button><button class="n" data-side="down" aria-pressed="'+(pickSide==='down')+'">Down<b>'+(sided?pc(o.down/o.n):'')+'</b></button></div>';
   h+='<div class="muted"><span id="dCd">'+clockS(m.seconds-R.now()%m.seconds)+'</span> left'+(o.n?' · '+tk(o.n):'')+(me&&me.open?' · you: '+(me.open===1?'up':'down'):'')+'</div><button class="btn pri" data-copy="prompt">Copy a prompt for your agent</button><div class="muted" id="copied" aria-live="polite"></div></div></div></div>';
