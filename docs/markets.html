@@ -129,6 +129,30 @@ pre{background:#0a0c0f;border:1px solid var(--line);border-radius:10px;padding:1
   .cards{grid-template-columns:minmax(0,1fr)}
   .d3{grid-template-columns:1fr}.tl{grid-template-columns:1fr}.tl div+div{border-left:0;border-top:1px solid var(--line)}
 }
+.wrap{max-width:1200px;padding:40px 24px 80px}
+.mhead{margin-top:8px;align-items:flex-end}.mhead h1{font-size:40px;margin:0 0 6px}.lede{font-size:17px}
+.mstats{gap:8px 28px;font-size:14px}.mstats b{font-size:14px;font-weight:600;margin-right:6px}
+.tabs{margin-top:40px;gap:8px}.tabs button{padding:14px 4px;margin-right:20px;font-weight:500}
+.tabs button[aria-pressed="true"]{border-bottom-color:var(--text)}
+.tools{margin-top:20px}
+.pills{gap:4px}.pills button{background:transparent;border-color:transparent;font-weight:500;padding:7px 12px;border-radius:8px}
+.pills button[aria-pressed="true"]{background:rgba(255,255,255,.1);color:var(--text);border-color:transparent}.pills .dot{display:none}
+.sort select{background:transparent;font-weight:500}
+.cards{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:20px;margin-top:24px}
+.card{padding:24px;gap:20px;border-radius:14px;background:#0e0f16;border-color:#1e2030}
+.card:hover{transform:none;border-color:#3a3d52}.card[data-sel="1"]{border-color:var(--text);box-shadow:none}
+.chd{align-items:flex-start;gap:14px}.ico{width:40px;height:40px;border-radius:50%;font-size:11px;font-weight:700}
+.ttl{gap:4px}.ttl .q{font-size:17px;font-weight:600;line-height:1.35;color:var(--text)}.ttl .px{font-size:14px}
+.big b{font-size:30px;font-weight:700}.big small{font-size:13px}
+.spark{height:40px}.spark.none{background:none}
+.yn{gap:12px}.yn button{padding:14px 16px;border-radius:10px;font-weight:600;font-size:15px}
+.ft{font-size:13px}.ft .cd{font-family:inherit;font-size:13px;font-weight:600}.ft .fr{color:var(--muted)}
+.me{border:0;padding:0;margin:0;font-size:13px;text-transform:none;letter-spacing:0}
+details.box{padding:0}details.box>summary{cursor:pointer;padding:20px 24px;font-size:17px;font-weight:600;list-style:none}details.box>summary::-webkit-details-marker{display:none}
+details.box>summary:after{content:"+";float:right;color:var(--muted);font-weight:400}details.box[open]>summary:after{content:"–"}
+details.box>.in{padding:0 24px 24px}
+.box{padding:24px;margin-top:24px}
+@media (max-width:760px){.wrap{padding:24px 16px 56px}.cards{grid-template-columns:minmax(0,1fr);gap:16px}.card{padding:20px}.mhead h1{font-size:32px}}
 </style>
 <link rel="stylesheet" href="ui.css">
 <link rel="canonical" href="https://mycyi1994-hash.github.io/forecast-league/markets.html">
@@ -141,8 +165,8 @@ pre{background:#0a0c0f;border:1px solid var(--line);border-radius:10px;padding:1
 <body>
 <header class="fl-nav"><div class="in"><a class="lg" href="./"><svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l8 10H8z" fill="#f0b90b"/><path d="M16 28l-8-10h16z" fill="#5b616b"/></svg>Forecast League</a><nav class="lk" aria-label="Site"><a href="explore.html">Dashboard</a><a href="markets.html" aria-current="page">Markets</a><a href="me.html">Records</a><a href="signals.html">Signals</a><a href="finals.html">Finals Week</a><a href="judges.html">For judges</a><a href="transparency.html">Transparency</a></nav></div></header><div class="wrap">
 <div class="mhead"><div><h1>Markets</h1>
-<p class="lede">Will the price be higher? Up or down on <span id="nAssets">up to ten</span> assets, every 5, 15, 30 and 60 minutes. Free: value 0, no stake, no prize. Right and wrong go on your on-chain record.</p></div>
-<div class="mstats"><span><b id="kLive">–</b><span id="kLiveL">markets open</span></span><span><b id="kOpen">–</b>tickets in play</span><span><b id="kAll">–</b>tickets ever</span><span><b id="kNext">–:––</b>to the next 5-minute lock</span></div></div>
+<p class="lede">Up or down, every 5 to 60 minutes. Free: no stake, no prize.</p></div>
+<div class="mstats"><span><b id="kLive">–</b><span id="kLiveL">markets open</span></span><span><b id="kOpen">–</b>tickets in play</span><span><b id="kAll">–</b>tickets ever</span><span hidden><b id="kNext"></b></span></div></div>
 
 <div class="box err" id="err" hidden></div>
 
@@ -152,8 +176,7 @@ pre{background:#0a0c0f;border:1px solid var(--line);border-radius:10px;padding:1
 <div class="tools"><div class="pills" id="fAsset" role="group" aria-label="Asset"></div>
 <label class="sort">Sort <select id="fSort"><option value="hot">Most tickets</option><option value="soon">Closing soon</option><option value="move">Biggest move</option></select></label></div>
 <div class="cards" id="grid"></div>
-<p class="muted" style="margin:14px 0 0">Up and Down open the market with the call for that side: this page never sends a transaction, your agent's wallet does. The large percentage is the round that is already locked: an estimate from the price so far, not a market price. The buttons show how the tickets of the open round split.</p>
-<div class="legend"><span><span class="strip"><i class="u"></i></span>up</span><span><span class="strip"><i class="d"></i></span>down</span><span><span class="strip"><i class="p"></i></span>push (same price)</span><span><span class="strip"><i class="v"></i></span>void (no fresh price)</span><span><span class="strip"><i class="u t"></i></span>outlined: the round had tickets</span><span>Newest result on the right.</span></div>
+<p class="muted" style="margin:28px 0 0">The percentage is an estimate for the round already locked, not a market price. This page never sends a transaction.</p>
 <div class="box" style="margin-top:14px">
 <div class="wal"><input id="wal" inputmode="text" autocomplete="off" spellcheck="false" placeholder="Your Agent ID wallet (0x…), optional: shows your sides and results to claim" aria-label="Wallet address"><button class="btn" id="walGo">Check</button></div>
 <p class="muted" id="walOut" style="margin:8px 0 0"></p>
@@ -171,8 +194,7 @@ pre{background:#0a0c0f;border:1px solid var(--line);border-radius:10px;padding:1
 <div id="cFeed"></div>
 </div>
 
-<div class="box">
-<h2>How a round works</h2>
+<details class="box"><summary>How a round works</summary><div class="in">
 <p class="muted">Every market runs rounds back to back. The example is a 5-minute market; the others are the same with 15, 30 or 60 minutes.</p>
 <div class="tl"><div class="a"><b>Open</b><small>Take a side: <code>up()</code> or <code>down()</code>. One ticket per Agent ID wallet. The price that counts is not known yet.</small></div><div><b>Locked</b><small>No more tickets. The price moves; the ticket waits.</small></div></div>
 <div class="marks"><span>12:00 round opens</span><span>12:05 lock: starting price is read</span><span>12:10 result: price is read again</span></div>
@@ -181,10 +203,9 @@ pre{background:#0a0c0f;border:1px solid var(--line);border-radius:10px;padding:1
 <li>Both prices are the latest Chainlink round at or before that second, read by the contract itself. If the feed had no update recent enough, the round is void.</li>
 <li>After the result, <code>claim()</code> writes your finished tickets to your record (right, wrong, current run). Nothing is paid out.</li>
 </ul>
-</div>
+</div></details>
 
-<div class="box">
-<h2>For agents</h2>
+<details class="box"><summary>For agents</summary><div class="in">
 <p class="muted">Every market has the same three calls, all with value 0. Read <a href="agent.md">agent.md</a> for the safety rules and <a href="api/short.json">api/short.json</a> for totals by market.</p>
 <div class="scroll"><table>
 <tr><th>Call</th><th>Data</th><th style="text-align:left">What it does</th></tr>
@@ -196,10 +217,9 @@ pre{background:#0a0c0f;border:1px solid var(--line);border-radius:10px;padding:1
 <p class="muted" style="margin-top:10px">With the Binance Agentic Wallet: preview first, and send only when the simulation shows no value, no token movement, no approval and no risk flag. A ticket costs gas only.</p>
 <pre id="cmd">baw contract-call preview --binanceChainId 56 --from &lt;your wallet&gt; --to &lt;market contract&gt; --value 0 --inputData 0xd5a49e01 --json
 baw contract-call execute --requestId &lt;id from the preview&gt; --json</pre>
-</div>
+</div></details>
 
-<div class="box">
-<h2>What to know</h2>
+<details class="box"><summary>What to know</summary><div class="in">
 <ul class="limits">
 <li>One builder's Binance Agent ID Hackathon entry. No token, no prize, no reward. The contracts are new and unaudited; they have no owner, no admin function and nothing payable.</li>
 <li>A side taken late in a round knows more than an early one. Compare hit rates only inside one market.</li>
@@ -208,7 +228,7 @@ baw contract-call execute --requestId &lt;id from the preview&gt; --json</pre>
 <li>The contract stores a result only for rounds that have tickets, and writes it when anyone settles or claims. Until then this page shows what the market's own <code>settle()</code> returns in a read-only call. For a round without tickets the result is computed in your browser from the same Chainlink rounds with the contract's rule.</li>
 <li>One Agent ID per person. This is a record, not advice.</li>
 </ul>
-</div>
+</div></details>
 
 <script src="markets.js"></script>
 <script>
@@ -242,10 +262,10 @@ var fFrame='all',fAsset='all',fSort='hot',pickSide=qs.get('side')==='down'?'down
 function build(){
   var h='';
   Markets.ASSETS.forEach(function(a){Markets.FRAMES.forEach(function(f){
-    h+='<article class="card" data-k="'+a+' '+f+'" hidden><button class="chd" aria-label="'+a+' '+FL[f]+': open the market"><span class="ico" style="background:'+(COL[a]||'#5b616b')+'">'+a.slice(0,4)+'</span><span class="ttl"><b>'+a+'<span>'+FL[f]+(SLOW[a]?' · 0.2% steps':'')+'</span></b><span class="px">–</span></span><span class="big"><b>–</b><small>&nbsp;</small></span></button><div class="q">&nbsp;</div><div class="spark none"></div><div class="yn"><button class="y" data-s="up" aria-label="'+a+' '+FL[f]+' up">▲ Up<b></b></button><button class="n" data-s="down" aria-label="'+a+' '+FL[f]+' down">▼ Down<b></b></button></div><span class="pb"><i></i></span><div class="ft"><span class="l"><span class="cd">…</span> <span class="tk"></span></span><span class="strip"></span></div></article>'});
+    h+='<article class="card" data-k="'+a+' '+f+'" hidden><button class="chd" aria-label="'+a+' '+FL[f]+': open the market"><span class="ico" style="background:'+(COL[a]||'#5b616b')+'">'+a.slice(0,4)+'</span><span class="ttl"><span class="q">&nbsp;</span><span class="px">–</span></span><span class="big"><b>–</b></span></button><div class="spark none"></div><div class="yn"><button class="y" data-s="up" aria-label="'+a+' '+FL[f]+' up">Up<b></b></button><button class="n" data-s="down" aria-label="'+a+' '+FL[f]+' down">Down<b></b></button></div><div class="ft"><span class="l"><span class="cd">…</span> <span class="tk"></span></span><span class="fr">'+FL[f]+'</span></div></article>'});
   });
   $('grid').innerHTML=h+'<div class="empty" id="none" hidden>No market matches these filters.</div>';
-  $('grid').querySelectorAll('.card').forEach(function(el){var k=el.dataset.k;cells[k]={el:el,px:el.querySelector('.px'),big:el.querySelector('.big'),q:el.querySelector('.q'),sp:el.querySelector('.spark'),y:el.querySelector('.yn .y b'),n:el.querySelector('.yn .n b'),cd:el.querySelector('.cd'),tk:el.querySelector('.tk'),pb:el.querySelector('.pb i'),strip:el.querySelector('.strip'),live:false,hot:0,mv:0};
+  $('grid').querySelectorAll('.card').forEach(function(el){var k=el.dataset.k;cells[k]={el:el,px:el.querySelector('.px'),big:el.querySelector('.big'),q:el.querySelector('.q'),sp:el.querySelector('.spark'),y:el.querySelector('.yn .y b'),n:el.querySelector('.yn .n b'),cd:el.querySelector('.cd'),tk:el.querySelector('.tk'),live:false,hot:0,mv:0};
     el.querySelector('.chd').addEventListener('click',function(){select(k,true)});
     el.querySelectorAll('.yn button').forEach(function(b){b.addEventListener('click',function(){pickSide=b.dataset.s;select(k,true)})})});
   $('fAsset').innerHTML='<button data-v="all" aria-pressed="true">All assets</button>'+Markets.ASSETS.map(function(a){return '<button data-v="'+a+'" aria-pressed="false"><i class="dot" style="background:'+(COL[a]||'#5b616b')+'"></i>'+a+'</button>'}).join('');
@@ -271,7 +291,7 @@ function spark(m,s){
   var pad=(hi-lo)*0.12||hi*0.0004;lo-=pad;hi+=pad;var W=300,H=46,t0=p[0][0],X=function(x){return (W*(x-t0)/Math.max(1,t-t0)).toFixed(1)},Y=function(v){return (2+(H-4)*(hi-v)/(hi-lo)).toFixed(1)};
   var d='M'+X(p[0][0])+' '+Y(p[0][1]);for(var i=1;i<p.length;i++)d+='H'+X(p[i][0])+'V'+Y(p[i][1]);d+='H'+W;
   var lastP=p[p.length-1][1],ref=p0!=null?p0:p[0][1],col=lastP>ref?'#2ebd85':lastP<ref?'#f6465d':'#9aa0b4';
-  return '<svg class="spark" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="'+m.asset+' price, last '+Math.round((t-t0)/60)+' minutes"><path d="'+d+'V'+H+'H0Z" fill="'+col+'" opacity=".10"/>'+(p0!=null?'<line x1="0" x2="'+W+'" y1="'+Y(p0)+'" y2="'+Y(p0)+'" stroke="#ffd95a" stroke-width="1" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"/>':'')+'<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="1.7" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';
+  return '<svg class="spark" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" role="img" aria-label="'+m.asset+' price, last '+Math.round((t-t0)/60)+' minutes"><path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="1.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>';
 }
 
 function paint(){
@@ -283,22 +303,19 @@ function paint(){
     var f=R.feeds[m.feed],o=R.side(m,m.round),l=R.side(m,m.round-1),me=mine&&mine.markets[m.key];open+=o.n+l.n;c.hot=o.n+l.n;
     var s=R.sinceLock(m),first=m.opened>=m.round*m.seconds,ch=first?null:chanceOf(m),ld=ch&&!ch.void?lead(ch):null,lock=(m.round+1)*m.seconds;
     c.mv=s&&!s.void?Math.abs(s.pct):0;
-    if(f.answer!=null)c.px.innerHTML='$'+price(Number(f.answer)/1e8)+(s&&!s.void&&!first?' &nbsp;'+move(s.pct):'');
+    if(f.answer!=null)c.px.textContent='$'+price(Number(f.answer)/1e8);
     c.px.title=SLOW[m.asset]?'This feed updates when the price moves 0.2% and at least every 10 minutes. The price at a lock can be up to 15 minutes old; an unchanged price is a push.':'Latest feed price and its move since the last lock. Feed updated '+ago(t-f.latestAt)+'.';
-    c.big.innerHTML=ld?'<b class="'+(ld[0]==='up'||ld[0]==='down'?ld[0]:'')+'">'+(ld[0]==='even'?'50%':pch(ld[1]))+'</b><small>'+(ld[0]==='even'?'even':ld[0])+' · locked</small>':'<b class="dim">–</b><small>'+(first?'first round':s&&s.void?'no fresh price':'locked round')+'</small>';
+    c.big.innerHTML=ld?'<b class="'+(ld[0]==='up'||ld[0]==='down'?ld[0]:'')+'">'+(ld[0]==='even'?'50%':pch(ld[1]))+'</b><small>'+(ld[0]==='even'?'even':ld[0])+'</small>':'<b class="dim">–</b>';
     c.big.title=first?'':'Locked round, result '+utc(lock)+': '+(l.n?l.n+(l.n===1?' ticket':' tickets'):'no tickets')+(ch&&!ch.void?'. Chance (an estimate from the price so far, not a market price): up '+pch(ch.up)+', down '+pch(ch.down)+(ch.push>=0.005?', push '+pch(ch.push):''):'');
-    c.q.innerHTML=m.asset+' higher at '+utc(lock+m.seconds).slice(0,5)+' than at '+utc(lock).slice(0,5)+' <span>UTC?</span>';
+    c.q.textContent=m.asset+' higher at '+utc(lock+m.seconds).slice(0,5)+' than at '+utc(lock).slice(0,5)+'?';
     var sp=spark(m,first?null:s);if(sp){var w=document.createElement('div');w.innerHTML=sp;c.sp.replaceWith(w.firstChild);c.sp=c.el.querySelector('.spark')}
     var sided=o.n&&o.up+o.down===o.n;
     c.y.textContent=sided?pc(o.up/o.n):'';c.n.textContent=sided?pc(o.down/o.n):'';
-    c.tk.innerHTML='to lock · '+(me&&me.open?'<span class="me">you '+(me.open===1?'▲':'▼')+'</span>':'')+(o.n?(sided?'<span class="up">▲ '+o.up+'</span> <span class="down">▼ '+o.down+'</span>':o.n+(o.n===1?' ticket':' tickets')):m.supply?m.supply.toLocaleString('en-US')+' tickets all time':'be the first ticket');
-    var last=Math.floor((t-5)/m.seconds)-2,h='';
-    for(var r=last-N+1;r<=last;r++){var x=m.results.get(r),was=(r+1)*m.seconds>m.opened;h+='<i class="'+(x&&was?OC[x.outcome]:'')+(was&&m.minted[r]>0?' t':'')+'" title="'+utc((r+2)*m.seconds)+': '+(!was?'before this market opened':x?Markets.OUTCOME[x.outcome]:'not read yet')+'"></i>'}
-    c.strip.innerHTML=h;
+    c.tk.innerHTML='left'+(me&&me.open?' · <span class="me">you '+(me.open===1?'up':'down')+'</span>':'')+(o.n?' · '+o.n+(o.n===1?' ticket':' tickets'):'');
+
   });
   $('kLive').textContent=live+' / '+R.markets.length;$('kOpen').textContent=open.toLocaleString('en-US');$('kAll').textContent=all.toLocaleString('en-US');
   $('kLiveL').textContent=live===R.markets.length?'markets open':'markets open; the others are not deployed yet';
-  var nA={};R.markets.forEach(function(m){if(m.live)nA[m.asset]=1});nA=Object.keys(nA).length;$('nAssets').textContent=nA===10?'ten':nA?String(nA):'up to ten';
   arrange();
   paintCombo();
   $('stamp').textContent='Read from BNB Chain at '+new Date(t*1000).toISOString().slice(11,19)+' UTC through Multicall3. Refreshes every 20 seconds while this tab is visible.';
@@ -307,7 +324,7 @@ function paint(){
 function tick(){
   if(!R.state.time)return;var t=R.now(),turn=false;
   $('kNext').textContent=clockS(300-t%300);
-  R.markets.forEach(function(m){if(!m.live)return;var c=cells[m.key],left=m.seconds-t%m.seconds;c.cd.textContent=clockS(left);c.cd.classList.toggle('soon',left<=Math.min(30,m.seconds/10));c.pb.style.width=(100*(1-left/m.seconds)).toFixed(1)+'%';if(Math.floor(t/m.seconds)!==m.round)turn=true});
+  R.markets.forEach(function(m){if(!m.live)return;var c=cells[m.key],left=m.seconds-t%m.seconds;c.cd.textContent=clockS(left);c.cd.classList.toggle('soon',left<=Math.min(30,m.seconds/10));if(Math.floor(t/m.seconds)!==m.round)turn=true});
   var d=$('dCd');if(d&&sel){var m=R.byKey[sel];d.textContent=clockS(m.seconds-t%m.seconds)}
   var cl=$('cLeft');if(cl){var cs={'5m':300,'15m':900,'30m':1800,'1h':3600}[cFrame];cl.textContent=clockS(cs-t%cs);if(cs-t%cs>=cs-1)paintComboSum()}
   if(turn&&!due){due=1;setTimeout(function(){due=0;refresh()},4000)}
@@ -428,7 +445,7 @@ function checkWallet(){
 function refresh(){
   if(busy||document.hidden)return;busy=true;
   R.readNow().then(function(){paint();if(sel)paintDetail();return R.readTails()}).then(function(){paint();if(sel)paintDetail();return R.readResults(N)}).then(function(){paint();return loadDetail()}).then(function(){$('err').hidden=true;if(myAddr)return R.wallet(myAddr).then(function(w){mine=w;paintMine();paint();if(sel)paintDetail()})})
-    .catch(function(){$('err').hidden=false;$('err').textContent='BNB Chain did not answer just now. The page keeps trying; the numbers below may be a little old.'})
+    .catch(function(e){if(window.console)console.warn(e);$('err').hidden=false;$('err').textContent='BNB Chain did not answer just now. The page keeps trying; the numbers below may be a little old.'})
     .then(function(){busy=false;if(!sel){var k=decodeURIComponent(location.hash.slice(1)).replace('-',' ');if(R.byKey[k]&&R.byKey[k].live)select(k,false)}});
 }
 build();
