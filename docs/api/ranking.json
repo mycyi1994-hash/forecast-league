@@ -1,34 +1,34 @@
 {
  "name": "Agent ID Hackathon entries ranked by on-chain use (fixed method)",
- "cutoffBlock": 137861300,
- "cutoffTime": "2026-12-07T00:46Z",
+ "cutoffBlock": 138053199,
+ "cutoffTime": "2026-12-08T00:46Z",
  "entries": 192,
  "method": "Public GitHub hackathon entries that name BNB Chain mainnet contracts (349 contracts: the list built 21-22 Nov 2026 from GitHub search; our own entry's contracts are kept current, 58 of them now, including the 37 short-round markets deployed on 6 Dec; other entries' later contracts are not added, see limits). Every log those contracts emitted from the contest start to the cut-off block that the capture read with eth_getLogs (three windows were missed, for every entry alike: see limits). Transactions = distinct transaction hashes with at least one such log. Minting wallets = distinct recipients of a Transfer from the zero address. The ERC-8004 and Agent ID registries and other shared infrastructure are left out. Re-run daily; anyone can repeat it.",
  "topByTransactions": [
   {
    "rank": 1,
    "entry": "HeidSXY/allincrypto",
-   "tx": 30493
+   "tx": 30528
   },
   {
    "rank": 2,
    "entry": "mycyi1994-hash/forecast-league",
-   "tx": 25506
+   "tx": 26897
   },
   {
    "rank": 3,
    "entry": "axiesc/augent",
-   "tx": 2697
+   "tx": 2704
   },
   {
    "rank": 4,
    "entry": "imadegoodstuff/agent-chain",
-   "tx": 1527
+   "tx": 1894
   },
   {
    "rank": 5,
    "entry": "d333ko23/lordhold",
-   "tx": 1344
+   "tx": 1354
   },
   {
    "rank": 6,
@@ -37,23 +37,23 @@
   },
   {
    "rank": 7,
-   "entry": "zainumq/agentquest",
-   "tx": 756
+   "entry": "bonusan12/relay",
+   "tx": 794
   },
   {
    "rank": 8,
-   "entry": "bonusan12/relay",
-   "tx": 756
+   "entry": "zainumq/agentquest",
+   "tx": 758
   },
   {
    "rank": 9,
    "entry": "Sobarkemat/agentquest",
-   "tx": 694
+   "tx": 702
   },
   {
    "rank": 10,
    "entry": "zynthlabsio/agentbadge",
-   "tx": 634
+   "tx": 641
   }
  ],
  "topByMintingWallets": [
@@ -65,22 +65,22 @@
   {
    "rank": 2,
    "entry": "mycyi1994-hash/forecast-league",
-   "minters": 1235
+   "minters": 1258
   },
   {
    "rank": 3,
+   "entry": "imadegoodstuff/agent-chain",
+   "minters": 1032
+  },
+  {
+   "rank": 4,
    "entry": "adhais23/agentmint",
    "minters": 986
   },
   {
-   "rank": 4,
-   "entry": "bonusan12/relay",
-   "minters": 752
-  },
-  {
    "rank": 5,
-   "entry": "imadegoodstuff/agent-chain",
-   "minters": 680
+   "entry": "bonusan12/relay",
+   "minters": 790
   },
   {
    "rank": 6,
@@ -90,30 +90,30 @@
   {
    "rank": 7,
    "entry": "zainumq/agentquest",
-   "minters": 667
+   "minters": 668
   },
   {
    "rank": 8,
    "entry": "zynthlabsio/agentbadge",
-   "minters": 628
+   "minters": 635
   },
   {
    "rank": 9,
-   "entry": "kharlla273/agentdrop",
-   "minters": 621
+   "entry": "Sobarkemat/agentquest",
+   "minters": 625
   },
   {
    "rank": 10,
-   "entry": "Sobarkemat/agentquest",
-   "minters": 620
+   "entry": "kharlla273/agentdrop",
+   "minters": 623
   }
  ],
  "ours": {
   "entry": "mycyi1994-hash/forecast-league",
-  "transactions": 26124,
-  "transactionsWithoutBuilder": 25506,
-  "senderUnknown": 360,
-  "mintingWallets": 1235,
+  "transactions": 27575,
+  "transactionsWithoutBuilder": 26897,
+  "senderUnknown": 400,
+  "mintingWallets": 1258,
   "rankByTransactions": 2,
   "rankByMintingWallets": 2,
   "note": "Ranks use our numbers without the builder's own wallet (its settle, claim and ticket calls)."
