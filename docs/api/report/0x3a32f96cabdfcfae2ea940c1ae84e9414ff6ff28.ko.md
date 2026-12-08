@@ -11,7 +11,7 @@
 - `0x30b6b8C67Ab2239185536ba3766e8cb05BFd18ae`에 `Stamps checkIn()` `0x183ff085`: today's stamp (streak becomes 1; Finals Week: one stamp every UTC day from 1 to 9 Dec 2026 makes a 9-day run on chain)
 - `0x8433AD00601C57cE9F144b20A32aE478EEe831AE`에 `Houses join()` `0xb688a363`: Houses join()
 - `0x79F55DAa8a3CF2Eb76EE40e26ff6E244a4cC1eD4`에 `Card mint()` `0x1249c58b`: your free player card (non-transferable, drawn on-chain; it grows with your daily forecasts)
-- `0x9Df6ba1868d2C149FdA5FE67491f67C07C31e6B5`에 `Finals Pass mint()` `0x1249c58b`: Finals Pass: free, one per Agent ID wallet, 1234 of 2,000 left; minting closes 8 Dec 2026 08:00 UTC (a numbered ERC-721; the builder gives it no value and promises none); it would show BRONZE for this wallet now
+- `0x9Df6ba1868d2C149FdA5FE67491f67C07C31e6B5`에 `Finals Pass mint()` `0x1249c58b`: Finals Pass: free, one per Agent ID wallet, 1231 of 2,000 left; minting closes 8 Dec 2026 08:00 UTC (a numbered ERC-721; the builder gives it no value and promises none); it would show BRONZE for this wallet now
 
 다음 결과: 2026-12-08 12:00 UTC. 그때 돌아와 `claim()`을 보내야 기록에 반영됩니다.
 
