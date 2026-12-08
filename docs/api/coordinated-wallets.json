@@ -1,7 +1,7 @@
 {
  "name": "Wallets that look coordinated (third parties)",
  "method": "Strict test, read from the contest-period transactions of the entry's contracts (builder excluded): wallets that act in lockstep (calls within about 30 seconds of each other), or have an identical call mix and a close first call, or repeatedly act in the same block as each other. Funding checked for these wallets and the 80 busiest: none was funded by the builder, its deployer or the source that funded the builder; most were funded in October to early November, before the contest. These look like third-party mint bots or multi-account operators that the project does not control. They are listed here so their activity can be left out of any headline number. Those tests were run on wallets with 20 or more transactions. Since 6 Dec 2026 the list also holds small groups of new wallets that start the same first session within seconds of each other (firstSessionGroups below, with its rule and limits).",
- "checkedAt": "2026-12-07",
+ "checkedAt": "2026-12-08",
  "wallets": [
   "0x05a16e4a308337857b4a0c18b577fdeb3f05e4a8",
   "0x0a20797e4b059ed4171f4aba49daf8ecea86e240",
@@ -171,8 +171,8 @@
   "rule": "A wallet's first session is every call it sent within 16,000 blocks (about two hours) of its first call. Wallets are grouped when their first sessions have the same sequence of calls (same contracts, same functions, same order, 2 calls or more) and each starts within 60 blocks (about 27 seconds) of the one before. Every wallet of a group is listed.",
   "why": "The earlier tests looked at wallets with 20 or more transactions. A script that walks several wallets through the same two or three free mints passed under them; this test reads those.",
   "script": "keeper/firstgroups.mjs (reads the same transaction extract as keeper/quality.mjs)",
-  "asOfBlock": 137861037,
-  "checkedAt": "2026-12-07",
+  "asOfBlock": 138053189,
+  "checkedAt": "2026-12-08",
   "listedBefore": 60,
   "groups": 22,
   "walletsInGroups": 83,
