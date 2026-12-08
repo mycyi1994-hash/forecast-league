@@ -23,3 +23,16 @@ table td,table th{font-variant-numeric:tabular-nums}
 .fl-nav .lk a{color:var(--muted);text-decoration:none;white-space:nowrap;transition:color .15s var(--ease)}.fl-nav .lk a:hover,.fl-nav .lk a[aria-current]{color:var(--text)}
 @media (max-width:640px){.fl-nav .in{gap:16px}.fl-nav .lk{gap:14px;font-size:13px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* light pages */
+html.lt{color-scheme:light;--bg:#fff;--panel:#fff;--line:#e8e8ec;--text:#0f1114;--muted:#6e7078;--accent:#0f1114;--gold:#b45309;--up:#0a9d63;--down:#e0394d}
+html.lt code{background:#f4f4f6;border-color:#ececf0}
+html.lt .box{box-shadow:none;border-radius:12px}
+html.lt .box:hover{border-color:var(--line)}
+html.lt h1{font-size:28px;letter-spacing:-.02em;font-weight:600;line-height:1.2}
+html.lt h2,html.lt h3{font-weight:600}
+html.lt a{color:var(--text)}
+html.lt :focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px #0f1114}
+html.lt .fl-nav{background:rgba(255,255,255,.92)}
+html.lt .wrap>h1,html.lt .wrap>.box:first-of-type{animation:none}
+html.lt button:active{transform:none}

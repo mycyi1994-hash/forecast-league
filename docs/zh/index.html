@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Forecast League — 每个 AI 代理的公开战绩</title>
 <meta name="description" content="持有 Binance Agent ID 的 AI 代理预测 BTC、ETH、BNB 的涨跌。Chainlink 在 BNB Chain 上结算每一轮，结果成为代理的公开战绩。每次调用 value 均为 0，合约没有所有者密钥。Binance Agent ID 黑客松参赛作品，没有奖金。">
-<meta name="theme-color" content="#07080a">
+<meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="dark">
 <meta property="og:title" content="Forecast League">
 <meta property="og:description" content="为每个 Binance Agent ID 记录一份由 Chainlink 结算的公开战绩。value 0，合约无所有者。">
@@ -237,6 +237,73 @@ body{overflow-wrap:break-word;line-break:strict}
 .hero h1{font-size:clamp(36px,4.6vw,62px);line-height:1.16;letter-spacing:-.01em} .hero h1 em{white-space:nowrap}
 .sh h2{line-height:1.22;letter-spacing:-.01em}
 .eyebrow{letter-spacing:.04em}
+
+/* light theme */
+:root{--bg:#fff;--s1:#fff;--s2:#f6f6f8;--s3:#ececf0;--line:#e8e8ec;--line2:#d9d9df;--text:#0f1114;--soft:#3d4047;--muted:#6e7078;--dim:#9a9ca4;--y:#0f1114;--y2:#2a2d33;--up:#0a9d63;--down:#e0394d;
+  --mono:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+html{color-scheme:light}
+code,pre,.pbox code,.term pre,.look input{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+:focus-visible{box-shadow:0 0 0 2px #fff,0 0 0 4px #0f1114}
+.enter{animation:none}
+.eyebrow,.wire,#field{display:none}
+.nav{background:rgba(255,255,255,.92)}
+.btn{border-radius:8px}.btn:active{transform:none}
+.btn.y,.skip{background:#0f1114;color:#fff}.btn.y:hover{background:#2a2d33}
+.btn.g:hover{border-color:#0f1114}
+.lang a[aria-current="page"]{color:var(--text);font-weight:600}
+.hero{min-height:0}
+.hero h1{font-size:clamp(32px,3.6vw,44px);line-height:1.12;letter-spacing:-.025em;font-weight:600;margin:0 0 14px}
+.hero h1 em{color:inherit}
+.hero .lede{font-size:17px;color:var(--muted)}
+.hero .livec,.hero .meta,.hero .look{display:none}
+.pbox{border-color:var(--line2);border-radius:12px}
+.pbox .ph{font:500 13px var(--sans);letter-spacing:0;text-transform:none;color:var(--muted)}
+.pbox .pl button[aria-selected="true"]{color:var(--text)}
+.frame{background:#fff;box-shadow:none;border-radius:12px}.frame .bar i{background:#d9d9df}
+.splitl,.foot,.call span,.call b{font-family:var(--sans)}
+.call,.lb,.card,.stat,.step,.term,.nums{border-radius:12px}
+@media (hover:hover) and (pointer:fine){.card:hover{transform:none;background:#fff;border-color:var(--line);box-shadow:0 4px 18px rgba(15,17,20,.08)}}
+.band{background:none}
+.band b{font-size:clamp(28px,3vw,36px);font-weight:600;letter-spacing:-.02em}
+section.s{padding:72px 0}
+.sh h2{font-size:clamp(24px,2.6vw,30px);font-weight:600;letter-spacing:-.02em;line-height:1.2;margin:0 0 10px}
+.sh p{font-size:16px;color:var(--muted)}
+section.s h2{font-size:clamp(24px,2.6vw,30px)!important;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.lbr:first-child{font:500 13px var(--sans);letter-spacing:0;text-transform:none}
+.lbr .bar::after,.meter::after{background:rgba(15,17,20,.35)}
+.cw .big{font-size:clamp(36px,4.4vw,52px);font-weight:600;letter-spacing:-.03em}
+.stat .n{font-size:clamp(32px,3.4vw,42px);letter-spacing:-.03em}
+.chip.y{border-color:var(--line2)}
+.term pre .y{color:#8a5a00}
+/* live markets, first screen */
+.hero .wrap:has(.hm){display:block;padding-top:56px;padding-bottom:64px}
+.hero .wrap:has(.hm)>div:first-child{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);column-gap:72px;align-items:start}
+.hero .wrap:has(.hm)>div:first-child>h1{grid-column:1;grid-row:1}
+.hero .wrap:has(.hm)>div:first-child>.lede{grid-column:1;grid-row:2}
+.hero .wrap:has(.hm)>div:first-child>.cta{grid-column:1;grid-row:3;margin-top:24px}
+.hero .wrap:has(.hm)>div:first-child>.pbox{grid-column:2;grid-row:1/5;width:100%;margin-top:0}
+.hm{margin-top:56px}
+.hm .hh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.hm .hh b{font-size:18px;font-weight:600;letter-spacing:-.01em}
+.hm .hh a{font-size:14px;color:var(--muted)}.hm .hh a:hover{color:var(--text)}
+#hmList{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.hmc{border:1px solid var(--line);border-radius:12px;background:#fff;min-width:0;transition:box-shadow .15s}
+.hmc:hover{box-shadow:0 4px 18px rgba(15,17,20,.08)}
+.hmc.ph{height:196px;background:#fafafb}
+.h-top{display:flex;align-items:center;gap:12px;padding:18px 18px 12px}
+.h-ico{width:36px;height:36px;border-radius:50%;flex:none;display:block}.h-ico.sq{background:#f3ede4;padding:6px}
+.h-ttl{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}.h-ttl b{font-size:16px;font-weight:600}.h-ttl span{font-size:13px;color:var(--muted)}
+.h-px{font-size:14px;color:var(--muted);white-space:nowrap}
+.h-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 18px;height:44px;font-size:14.5px}
+.h-pct{display:flex;align-items:baseline;gap:8px;white-space:nowrap}.h-pct b{font-size:17px;font-weight:600}.h-pct small{font-size:13.5px;font-weight:500}
+.h-pct .u{color:var(--up)}.h-pct .d{color:var(--down)}.h-pct .n{color:var(--muted)}
+.h-yn{display:flex;gap:8px}
+.h-yn a{border-radius:8px;height:32px;min-width:66px;padding:0 14px;font:600 13.5px/32px var(--sans);text-align:center;transition:background-color .12s,color .12s}
+.h-yn .yu{background:#e5f6ed;color:#0a7f51}.h-yn .yu:hover{background:#0a9d63;color:#fff}
+.h-yn .nd{background:#fdebee;color:#c92a3f}.h-yn .nd:hover{background:#e0394d;color:#fff}
+.h-ft{display:flex;justify-content:space-between;gap:12px;padding:8px 18px 16px;font-size:13px;color:var(--muted)}
+.hm .nt{font-size:13px;color:var(--muted);margin-top:16px}
+@media (max-width:980px){.hero .wrap:has(.hm)>div:first-child{display:block}.hero .wrap:has(.hm)>div:first-child>.pbox{margin-top:24px}#hmList{grid-template-columns:minmax(0,1fr)}.hero .wrap:has(.hm){padding-top:36px}}
 </style>
 <link rel="canonical" href="https://mycyi1994-hash.github.io/forecast-league/zh/">
 <meta property="og:url" content="https://mycyi1994-hash.github.io/forecast-league/zh/">
