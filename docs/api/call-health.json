@@ -1,17 +1,17 @@
 {
  "name": "Forecast League call health",
- "updated": "2026-12-09T00:11:42Z",
+ "updated": "2026-12-09T01:10:16Z",
  "method": "Every 10th wallet in api/wallet/index.json; each call in its claims[] simulated with eth_call from that wallet at the latest block, plus the daily forecast inputData from api/state.json openNow. Listed calls are promised to succeed now; the daily forecast also fails, harmlessly, for a wallet that already forecast today.",
  "walletsSampled": 132,
  "listedCalls": {
-  "simulated": 610,
-  "succeeded": 610,
+  "simulated": 605,
+  "succeeded": 605,
   "rate": "100%"
  },
  "byKind": {
   "checkIn": {
-   "simulated": 131,
-   "succeeded": 131
+   "simulated": 127,
+   "succeeded": 127
   },
   "join": {
    "simulated": 107,
@@ -33,10 +33,6 @@
    "simulated": 47,
    "succeeded": 47
   },
-  "claim BTC 1h": {
-   "simulated": 19,
-   "succeeded": 19
-  },
   "claim ETH 6h": {
    "simulated": 25,
    "succeeded": 25
@@ -44,6 +40,10 @@
   "claim BNB 6h": {
    "simulated": 21,
    "succeeded": 21
+  },
+  "claim BTC 1h": {
+   "simulated": 18,
+   "succeeded": 18
   },
   "claim ETH 1h": {
    "simulated": 21,

@@ -1,6 +1,6 @@
 {
  "name": "Binance Agent ID on BNB Chain, today",
- "updated": "2026-12-09T00:13:17Z",
+ "updated": "2026-12-09T01:10:51Z",
  "chainId": 56,
  "registry": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
  "registryName": "SPACE ID Agent ID",
@@ -15,30 +15,30 @@
   "value": null,
   "note": "totalSupply() (0x18160ddd) reverts on the registry; no on-chain total is available."
  },
- "countedSinceTracking": 4882,
+ "countedSinceTracking": 4885,
  "tracking": {
   "since": "2026-12-02T12:55:08Z",
   "unknownBefore": "2026-12-02",
-  "lastBlock": 138240656,
-  "lastBlockTime": "2026-12-09T00:13:11Z",
+  "lastBlock": 138248333,
+  "lastBlockTime": "2026-12-09T01:10:47Z",
   "gaps": 0
  },
- "headline": "1 new Agent IDs on BNB Chain so far today (2026-12-09 UTC, 0.2 h read); last complete hour 23:00 UTC: 7.",
+ "headline": "4 new Agent IDs on BNB Chain so far today (2026-12-09 UTC, 1.2 h read); last complete hour 00:00 UTC: 3.",
  "today": {
   "day": "2026-12-09",
-  "newAgentIds": 1,
+  "newAgentIds": 4,
   "status": "so far",
-  "coveredHours": 0.2
+  "coveredHours": 1.2
  },
  "pace": {
   "day": "2026-12-09",
-  "completeHoursToday": 0,
-  "newAgentIdsInThoseHours": 0,
-  "sameHoursYesterday": null,
-  "ratio": null,
+  "completeHoursToday": 1,
+  "newAgentIdsInThoseHours": 3,
+  "sameHoursYesterday": 5,
+  "ratio": 0.6,
   "lastCompleteHour": {
-   "hour": "2026-12-08T23:00Z",
-   "newAgentIds": 7
+   "hour": "2026-12-09T00:00Z",
+   "newAgentIds": 3
   },
   "peakHour48h": {
    "hour": "2026-12-07T14:00Z",
@@ -51,9 +51,9 @@
  "days": [
   {
    "day": "2026-12-09",
-   "newAgentIds": 1,
+   "newAgentIds": 4,
    "status": "so far",
-   "coveredHours": 0.2
+   "coveredHours": 1.2
   },
   {
    "day": "2026-12-08",
@@ -99,11 +99,6 @@
   }
  ],
  "hours": [
-  {
-   "hour": "2026-12-07T01:00Z",
-   "newAgentIds": 14,
-   "status": "complete"
-  },
   {
    "hour": "2026-12-07T02:00Z",
    "newAgentIds": 11,
@@ -336,6 +331,11 @@
   },
   {
    "hour": "2026-12-09T00:00Z",
+   "newAgentIds": 3,
+   "status": "complete"
+  },
+  {
+   "hour": "2026-12-09T01:00Z",
    "newAgentIds": 1,
    "status": "so far"
   }
@@ -343,21 +343,21 @@
  "entries": {
   "source": "api/ranking.json",
   "name": "Agent ID Hackathon entries ranked by on-chain use (fixed method)",
-  "cutoffTime": "2026-12-08T00:46Z",
-  "cutoffBlock": 138053199,
-  "entries": 192,
+  "cutoffTime": "2026-12-09T00:46Z",
+  "cutoffBlock": 138245105,
+  "entries": 196,
   "method": "Public GitHub hackathon entries that name BNB Chain mainnet contracts (349 contracts: the list built 21-22 Nov 2026 from GitHub search; our own entry's contracts are kept current, 58 of them now, including the 37 short-round markets deployed on 6 Dec; other entries' later contracts are not added, see limits). Every log those contracts emitted from the contest start to the cut-off block that the capture read with eth_getLogs (three windows were missed, for every entry alike: see limits). Transactions = distinct transaction hashes with at least one such log. Minting wallets = distinct recipients of a Transfer from the zero address. The ERC-8004 and Agent ID registries and other shared infrastructure are left out. Re-run daily; anyone can repeat it.",
   "limits": "Entries without a public GitHub repository, or whose contracts are not named in it, are not in this list. Contracts another entry deployed or named after 22 Nov are not in it either, while our own later contracts are: on that point this ranking favours our own entry. A transaction that emits no log is not counted, for any entry. The capture missed three windows, for every entry alike: 24 Nov 14:37 to 17:06, 27 Nov 00:46 to 07:38 and 29 Nov 00:47 to 22:09 UTC (the public node serves logs only for the current 500,000-block segment, and until 30 Nov the capture ran once or twice a day). Counts are therefore lower bounds, and an entry that was busier than the others inside those windows is undercounted more. Our own usage file (api/quality.json) adds back the ticket mints of those windows from a separate hourly ledger; this ranking does not, so that every entry is counted the same way.",
   "topByTransactions": [
    {
     "rank": 1,
     "entry": "HeidSXY/allincrypto",
-    "tx": 30528
+    "tx": 30559
    },
    {
     "rank": 2,
     "entry": "mycyi1994-hash/forecast-league",
-    "tx": 26897
+    "tx": 28040
    },
    {
     "rank": 3,
@@ -367,12 +367,12 @@
    {
     "rank": 4,
     "entry": "imadegoodstuff/agent-chain",
-    "tx": 1894
+    "tx": 2278
    },
    {
     "rank": 5,
     "entry": "d333ko23/lordhold",
-    "tx": 1354
+    "tx": 1400
    },
    {
     "rank": 6,
@@ -382,22 +382,22 @@
    {
     "rank": 7,
     "entry": "bonusan12/relay",
-    "tx": 794
+    "tx": 822
    },
    {
     "rank": 8,
     "entry": "zainumq/agentquest",
-    "tx": 758
+    "tx": 818
    },
    {
     "rank": 9,
     "entry": "Sobarkemat/agentquest",
-    "tx": 702
+    "tx": 707
    },
    {
     "rank": 10,
     "entry": "zynthlabsio/agentbadge",
-    "tx": 641
+    "tx": 645
    }
   ],
   "topByMintingWallets": [
@@ -408,13 +408,13 @@
    },
    {
     "rank": 2,
-    "entry": "mycyi1994-hash/forecast-league",
-    "minters": 1258
+    "entry": "imadegoodstuff/agent-chain",
+    "minters": 1407
    },
    {
     "rank": 3,
-    "entry": "imadegoodstuff/agent-chain",
-    "minters": 1032
+    "entry": "mycyi1994-hash/forecast-league",
+    "minters": 1286
    },
    {
     "rank": 4,
@@ -424,32 +424,32 @@
    {
     "rank": 5,
     "entry": "bonusan12/relay",
-    "minters": 790
+    "minters": 818
    },
    {
     "rank": 6,
-    "entry": "d333ko23/lordhold",
-    "minters": 671
+    "entry": "zainumq/agentquest",
+    "minters": 725
    },
    {
     "rank": 7,
-    "entry": "zainumq/agentquest",
-    "minters": 668
+    "entry": "d333ko23/lordhold",
+    "minters": 673
    },
    {
     "rank": 8,
     "entry": "zynthlabsio/agentbadge",
-    "minters": 635
+    "minters": 639
    },
    {
     "rank": 9,
-    "entry": "Sobarkemat/agentquest",
-    "minters": 625
+    "entry": "kharlla273/agentdrop",
+    "minters": 627
    },
    {
     "rank": 10,
-    "entry": "kharlla273/agentdrop",
-    "minters": 623
+    "entry": "Sobarkemat/agentquest",
+    "minters": 626
    }
   ],
   "thisSite": "mycyi1994-hash/forecast-league",
@@ -472,10 +472,9 @@
    "2026-12-06": 579,
    "2026-12-07": 333,
    "2026-12-08": 365,
-   "2026-12-09": 1
+   "2026-12-09": 4
   },
   "hourCounts": {
-   "2026-12-06T00": 6,
    "2026-12-06T01": 8,
    "2026-12-06T02": 11,
    "2026-12-06T03": 11,
@@ -547,14 +546,15 @@
    "2026-12-08T21": 8,
    "2026-12-08T22": 5,
    "2026-12-08T23": 7,
-   "2026-12-09T00": 1
+   "2026-12-09T00": 3,
+   "2026-12-09T01": 1
   },
   "segments": [
    {
     "fromBlock": 137001627,
     "fromTime": "2026-12-02T12:55:08Z",
-    "toBlock": 138240656,
-    "toTime": "2026-12-09T00:13:11Z"
+    "toBlock": 138248333,
+    "toTime": "2026-12-09T01:10:47Z"
    }
   ],
   "gaps": []
