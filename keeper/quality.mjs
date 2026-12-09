@@ -64,11 +64,12 @@ const out = {
   const byFirstDay = new Map(); for (const [w, b] of firstB) { const d = day(b); const r = byFirstDay.get(d) || byFirstDay.set(d, []).get(d); r.push(firstN.get(w)); }
   for (const r of out.byDay) { const v = byFirstDay.get(r.date) || []; r.firstSessionCallsAvg = v.length ? Math.round((10 * v.reduce((a, b) => a + b, 0)) / v.length) / 10 : null; r.firstSessionOneCallOnly = v.filter((n) => n === 1).length; }
   // Which of the first-session checklist items a new wallet actually sends (each wallet counted once per item).
-  const ITEM = { '0x2fadb6739a076b236fbd44e19f64ab158ccfba2c': 'BTC 6h', '0x621b9fed6ff2f0fc73e26264a401f7d12644a0a1': 'ETH 6h', '0xa782ac207fe33f6120d9c2ef9553a55c47cfbbe9': 'BNB 6h', '0x30b6b8c67ab2239185536ba3766e8cb05bfd18ae': 'daily stamp', '0x8433ad00601c57ce9f144b20a32ae478eee831ae': 'house', '0xf467a5941f8dede54583754ac7448fb62ae0b9d4': 'Early Pass', '0x74f35b8315d76deaecb7034918325815458261a4': 'Season Two Pass', '0x9df6ba1868d2c149fda5fe67491f67c07c31e6b5': 'Finals Pass' };
+  const ITEM = { '0x2fadb6739a076b236fbd44e19f64ab158ccfba2c': 'BTC 6h', '0x621b9fed6ff2f0fc73e26264a401f7d12644a0a1': 'ETH 6h', '0xa782ac207fe33f6120d9c2ef9553a55c47cfbbe9': 'BNB 6h', '0x30b6b8c67ab2239185536ba3766e8cb05bfd18ae': 'daily stamp', '0x8433ad00601c57ce9f144b20a32ae478eee831ae': 'house', '0xf467a5941f8dede54583754ac7448fb62ae0b9d4': 'Early Pass', '0x74f35b8315d76deaecb7034918325815458261a4': 'Season Two Pass', '0x9df6ba1868d2c149fda5fe67491f67c07c31e6b5': 'Finals Pass', '0x3e73bc0309c72ea69bd74cadec943668291ca6ed': 'honor' };
   const CORE = '0x79f55daa8a3cf2eb76ee40e26ff6e244a4cc1ed4';
   const itemOf = (x) => { const to = (x.to || '').toLowerCase(), fn = SEL[x.s];
     if (to === CORE) return x.s === '0x6b89ae10' ? 'daily forecast' : fn === 'mint' ? 'player card' : null;
     const m = ITEM[to]; if (!m) return null;
+    if (m === 'honor') return fn === 'mint' || fn === 'claim' ? 'honor' : null; // Honors: mint() and claim() both mint every honor the wallet has earned
     if (/ 6h$/.test(m)) return fn === 'up' || fn === 'down' ? m + ' own pick' : fn === 'mint' ? m + ' assigned side' : null;
     return fn === 'claim' ? null : m; };
   const firstItems = new Map();
