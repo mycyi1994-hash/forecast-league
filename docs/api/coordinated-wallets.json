@@ -1,7 +1,7 @@
 {
  "name": "Wallets that look coordinated (third parties)",
  "method": "Strict test, read from the contest-period transactions of the entry's contracts (builder excluded): wallets that act in lockstep (calls within about 30 seconds of each other), or have an identical call mix and a close first call, or repeatedly act in the same block as each other. Funding checked for these wallets and the 80 busiest: none was funded by the builder, its deployer or the source that funded the builder; most were funded in October to early November, before the contest. These look like third-party mint bots or multi-account operators that the project does not control. They are listed here so their activity can be left out of any headline number. Those tests were run on wallets with 20 or more transactions. Since 6 Dec 2026 the list also holds small groups of new wallets that start the same first session within seconds of each other (firstSessionGroups below, with its rule and limits).",
- "checkedAt": "2026-12-08",
+ "checkedAt": "2026-12-09",
  "wallets": [
   "0x05a16e4a308337857b4a0c18b577fdeb3f05e4a8",
   "0x0a20797e4b059ed4171f4aba49daf8ecea86e240",
@@ -144,7 +144,9 @@
   "0xfc3461ec0103efb0c8a655714cf905116526e5d6",
   "0xfd65eb6d2556c4125d441d3efecaafe6a4b4e1b7",
   "0x1b048401148cc154658e71434f1922be0bfd2b95",
-  "0x405a9d21f1aed9c562f02c94f59f9441157eadd2"
+  "0x405a9d21f1aed9c562f02c94f59f9441157eadd2",
+  "0x3a32f96cabdfcfae2ea940c1ae84e9414ff6ff28",
+  "0xef06f787ac8a7f4271fd2aa690f65e2fc8fcf198"
  ],
  "recheck": {
   "date": "2026-12-05",
@@ -171,12 +173,12 @@
   "rule": "A wallet's first session is every call it sent within 16,000 blocks (about two hours) of its first call. Wallets are grouped when their first sessions have the same sequence of calls (same contracts, same functions, same order, 2 calls or more) and each starts within 60 blocks (about 27 seconds) of the one before. Every wallet of a group is listed.",
   "why": "The earlier tests looked at wallets with 20 or more transactions. A script that walks several wallets through the same two or three free mints passed under them; this test reads those.",
   "script": "keeper/firstgroups.mjs (reads the same transaction extract as keeper/quality.mjs)",
-  "asOfBlock": 138053189,
-  "checkedAt": "2026-12-08",
+  "asOfBlock": 138244188,
+  "checkedAt": "2026-12-09",
   "listedBefore": 60,
-  "groups": 22,
-  "walletsInGroups": 83,
-  "listedOnlyByThisTest": 82,
+  "groups": 23,
+  "walletsInGroups": 85,
+  "listedOnlyByThisTest": 84,
   "keptFromEarlierRuns": 2,
   "keptWhy": "Wallets an earlier run of this test listed that are in no group now, because their first session touches a capture window and is no longer compared. The list never removes a wallet.",
   "notCompared": 14,
@@ -441,6 +443,16 @@
      "0x405a9d21f1aed9c562f02c94f59f9441157eadd2"
     ],
     "firstSession": "Stamps mint(), Finals Pass mint(), Early Pass mint(), Season Two Pass mint()"
+   },
+   {
+    "day": "2026-12-08",
+    "firstBlock": 138087836,
+    "lastBlock": 138087861,
+    "wallets": [
+     "0x3a32f96cabdfcfae2ea940c1ae84e9414ff6ff28",
+     "0xef06f787ac8a7f4271fd2aa690f65e2fc8fcf198"
+    ],
+    "firstSession": "Season Two Pass mint(), Early Pass mint(), BTC 6h mint(), Honors mint()"
    }
   ]
  }
