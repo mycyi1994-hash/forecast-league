@@ -54,7 +54,7 @@ open.push({ market: 'House', contract: HOUSES, round: 0, opensAt: '2026-11-20T00
   validUntil: FC.validUntil, oncePer: 'wallet', call: { function: 'mint() (same as join())', inputData: '0x1249c58b', value: '0', args: [], note: 'Join the house fixed by your address: once per Agent ID wallet. If you already joined, the preview reverts; skip it.' } });
 // Earned items: Honors and Badges mint only for wallets that earned one (the preview reverts otherwise, so it is safe to try).
 let earned = {}; try { earned = JSON.parse(readFileSync('docs/api/claims.json', 'utf8')).perExtra || {}; } catch {}
-for (const [name, addr, key, what] of [['Honors', '0x3e73bC0309c72EA69bD74CaDEC943668291Ca6ed', 'Honors claim()', 'an honor your record earned (SEASON ONE, CARD HOLDER, FIRST WIN, FIVE WINS, STREAK 3, STREAK 5)'],
+for (const [name, addr, key, what] of [['Honors', '0x3e73bC0309c72EA69bD74CaDEC943668291Ca6ed', 'Honors claim()', now < SEASON_END ? 'an honor your record earned (SEASON ONE, CARD HOLDER, FIRST WIN, FIVE WINS, STREAK 3, STREAK 5)' : 'an honor your record earned (CARD HOLDER, FIRST WIN, FIVE WINS, STREAK 3, STREAK 5; the SEASON ONE honor closed on 9 Dec 2026 08:00 UTC)'],
   ['Badges', '0xF706Aeb7E1B6A44139205dF3043bf68cCf386918', 'Badges claim()', 'the badge tier your tickets reached (3, 10 and 30 tickets)']]) {
   const sup = num(await call(addr, '0x18160ddd'));
   open.push({ market: name, contract: addr, round: 0, opensAt: '2026-11-20T00:00:00Z', closesAt: FC.closesAt, secondsLeft: FC.secondsLeft, mintedThisRound: sup ?? 0,
