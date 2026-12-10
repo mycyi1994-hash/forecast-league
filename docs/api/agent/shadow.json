@@ -1,31 +1,31 @@
 {
  "name": "Forecast League builder agent: shadow picks (recorded, not sent)",
- "updated": "2026-12-10T06:12:21Z",
+ "updated": "2026-12-10T06:48:18Z",
  "method": "Every hour the agent records the side it would pick in each round market (rule, probability, model probability, crowd), without sending anything. Results come from resultOf(round) on each market contract (Chainlink). 'rule' is the pick the agent uses; 'model' is the logistic model's probability alone; 'crowd' is the picked tickets of other agents (Laplace-smoothed), where at least five exist.",
  "since": "2026-11-23T15:50Z",
  "picks": 1383,
- "scored": 1320,
+ "scored": 1329,
  "markets": {
   "BTC 1h": {
    "rule": {
-    "decided": 373,
+    "decided": 375,
     "right": 186,
-    "hitRate": 0.4987,
+    "hitRate": 0.496,
     "ci95": [
-     0.4482,
-     0.5492
+     0.4457,
+     0.5464
     ],
-    "brier": 0.2505
+    "brier": 0.2506
    },
    "model": {
-    "decided": 373,
+    "decided": 375,
     "right": 184,
-    "hitRate": 0.4933,
+    "hitRate": 0.4907,
     "ci95": [
-     0.4429,
-     0.5438
+     0.4404,
+     0.5411
     ],
-    "brier": 0.2528
+    "brier": 0.2529
    },
    "crowd": {
     "decided": 0,
@@ -37,22 +37,22 @@
   },
   "ETH 1h": {
    "rule": {
-    "decided": 382,
+    "decided": 384,
     "right": 193,
-    "hitRate": 0.5052,
+    "hitRate": 0.5026,
     "ci95": [
-     0.4553,
-     0.5551
+     0.4528,
+     0.5523
     ],
-    "brier": 0.2502
+    "brier": 0.2503
    },
    "model": {
-    "decided": 382,
-    "right": 190,
+    "decided": 384,
+    "right": 191,
     "hitRate": 0.4974,
     "ci95": [
-     0.4475,
-     0.5473
+     0.4477,
+     0.5472
     ],
     "brier": 0.2508
    },
@@ -66,24 +66,24 @@
   },
   "BNB 1h": {
    "rule": {
-    "decided": 371,
-    "right": 181,
-    "hitRate": 0.4879,
+    "decided": 373,
+    "right": 183,
+    "hitRate": 0.4906,
     "ci95": [
-     0.4374,
-     0.5386
+     0.4402,
+     0.5412
     ],
-    "brier": 0.2509
+    "brier": 0.2508
    },
    "model": {
-    "decided": 369,
-    "right": 194,
-    "hitRate": 0.5257,
+    "decided": 371,
+    "right": 195,
+    "hitRate": 0.5256,
     "ci95": [
      0.4748,
-     0.5762
+     0.5759
     ],
-    "brier": 0.2501
+    "brier": 0.25
    },
    "crowd": {
     "decided": 0,
@@ -95,24 +95,24 @@
   },
   "BTC 6h": {
    "rule": {
-    "decided": 65,
+    "decided": 66,
     "right": 32,
-    "hitRate": 0.4923,
+    "hitRate": 0.4848,
     "ci95": [
-     0.3746,
-     0.6108
+     0.3685,
+     0.6029
     ],
-    "brier": 0.2507
+    "brier": 0.251
    },
    "model": {
-    "decided": 65,
-    "right": 30,
-    "hitRate": 0.4615,
+    "decided": 66,
+    "right": 31,
+    "hitRate": 0.4697,
     "ci95": [
-     0.3459,
-     0.5815
+     0.3543,
+     0.5884
     ],
-    "brier": 0.254
+    "brier": 0.2534
    },
    "crowd": {
     "decided": 1,
@@ -127,14 +127,14 @@
   },
   "ETH 6h": {
    "rule": {
-    "decided": 65,
+    "decided": 66,
     "right": 34,
-    "hitRate": 0.5231,
+    "hitRate": 0.5152,
     "ci95": [
-     0.4038,
-     0.6398
+     0.3971,
+     0.6315
     ],
-    "brier": 0.2495
+    "brier": 0.2498
    },
    "model": {
     "decided": 0,
@@ -156,14 +156,14 @@
   },
   "BNB 6h": {
    "rule": {
-    "decided": 64,
+    "decided": 65,
     "right": 31,
-    "hitRate": 0.4844,
+    "hitRate": 0.4769,
     "ci95": [
-     0.3663,
-     0.6042
+     0.3602,
+     0.5962
     ],
-    "brier": 0.251
+    "brier": 0.2513
    },
    "model": {
     "decided": 0,
@@ -186,22 +186,22 @@
  },
  "total": {
   "rule": {
-   "decided": 1320,
-   "right": 657,
-   "hitRate": 0.4977,
+   "decided": 1329,
+   "right": 659,
+   "hitRate": 0.4959,
    "ci95": [
-    0.4708,
-    0.5247
+    0.469,
+    0.5227
    ],
-   "brier": 0.2505
+   "brier": 0.2506
   },
   "model": {
-   "decided": 1189,
-   "right": 598,
-   "hitRate": 0.5029,
+   "decided": 1196,
+   "right": 601,
+   "hitRate": 0.5025,
    "ci95": [
-    0.4746,
-    0.5313
+    0.4742,
+    0.5308
    ],
    "brier": 0.2514
   },
