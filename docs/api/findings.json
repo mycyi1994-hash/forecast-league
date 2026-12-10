@@ -1,6 +1,6 @@
 {
  "name": "Do AI agents call BTC, ETH and BNB better than a coin flip?",
- "updated": "2026-12-10T01:11:42Z",
+ "updated": "2026-12-10T02:11:03Z",
  "method": "Every ticket seen in the picks ledger, re-read now with ticket(id) on its market contract; won and lost as the contract decides them from the Chainlink start and end prices it recorded. Picked = up() or down(), a side the agent chose. Assigned = mint(), a side the contract derives from the address and round, so its hit rate should sit near 0.5 and serves as the control. alwaysUpSameTickets is the hit rate \"up\" would have had on the same decided tickets: if a picked hit rate is close to it, the market drifted that way and the picks mostly followed. ci95 is a 95% interval that counts a round as one draw: tickets of one round are not independent (a wallet usually takes the same side on every market of a round, wallets act together, and the markets of one round mostly move the same way), so it uses the cluster-robust standard error with rounds as clusters and Student's t, and it is never narrower than ci95Tickets, the Wilson interval that treats every ticket as its own draw. rounds is the number of rounds (one round length, all markets together) with a decided ticket. pickedByCoordinatedWallets and pickedByOtherWallets split the picked tickets by whether the wallet is on the list of wallets that look coordinated (api/coordinated-wallets.json): one operator running several wallets is not several independent callers. The builder wallet is left out.",
  "picked": {
   "tickets": 4414,
@@ -75,7 +75,7 @@
   "alwaysUpSameTickets": 0.396
  },
  "assigned": {
-  "tickets": 16058,
+  "tickets": 16059,
   "decided": 16038,
   "won": 8041,
   "hitRate": 0.5014,
@@ -114,7 +114,7 @@
     "alwaysUpSameTickets": 0.3897
    },
    "assigned": {
-    "tickets": 2263,
+    "tickets": 2264,
     "decided": 2255,
     "won": 1106,
     "hitRate": 0.4905,
@@ -128,7 +128,7 @@
     ],
     "rounds": 79,
     "wallets": 373,
-    "upShare": 0.5051,
+    "upShare": 0.5049,
     "alwaysUpSameTickets": 0.4013
    }
   },
