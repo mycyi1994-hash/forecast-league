@@ -1,6 +1,6 @@
 {
  "name": "Forecast League builder agent: review of its real picks (BTC 6h)",
- "updated": "2026-12-10T12:12:04Z",
+ "updated": "2026-12-10T13:12:41Z",
  "before": {
   "picks": 8,
   "decided": 8,
@@ -15,7 +15,7 @@
   "how": "picked by a written reason each time, no fixed rule, no logged probability"
  },
  "after": {
-  "picks": 54,
+  "picks": 55,
   "decided": 53,
   "right": 29,
   "hitRate": 0.5472,
@@ -29,24 +29,24 @@
  },
  "shadowAllMarkets": {
   "rule": {
-   "decided": 1335,
-   "right": 661,
-   "hitRate": 0.4951,
+   "decided": 1342,
+   "right": 665,
+   "hitRate": 0.4955,
    "ci95": [
-    0.4684,
-    0.5219
+    0.4688,
+    0.5223
    ],
    "brier": 0.2506
   },
   "model": {
-   "decided": 1200,
-   "right": 603,
-   "hitRate": 0.5025,
+   "decided": 1207,
+   "right": 610,
+   "hitRate": 0.5054,
    "ci95": [
-    0.4742,
-    0.5307
+    0.4772,
+    0.5335
    ],
-   "brier": 0.2514
+   "brier": 0.2512
   },
   "crowd": {
    "decided": 3,
@@ -60,16 +60,6 @@
   }
  },
  "picks": [
-  {
-   "round": 83117,
-   "utc": "2026-11-22T06:47:25Z",
-   "side": "down",
-   "prob": null,
-   "rule": null,
-   "model": null,
-   "result": "down",
-   "reason": "After four higher closes, the last settled six-hour round turned down 2.1% (60,088 to 58,802); I treat that as the momentum turning and pick down."
-  },
   {
    "round": 83118,
    "utc": "2026-11-22T12:49:29Z",
@@ -659,6 +649,16 @@
    "model": "fl-logit-1",
    "result": null,
    "reason": "Rule follow the last 6h window: BTC moved -3.51% over the last full 6h window, so down; backtests found no reliable edge at 6h, so this is a transparent default, not a prediction I trust."
+  },
+  {
+   "round": 83190,
+   "utc": "2026-12-10T12:49:10Z",
+   "side": "down",
+   "prob": 0.48,
+   "rule": "follow the last 6h window",
+   "model": "fl-logit-1",
+   "result": null,
+   "reason": "Rule follow the last 6h window: BTC moved -0.87% over the last full 6h window, so down; backtests found no reliable edge at 6h, so this is a transparent default, not a prediction I trust."
   }
  ]
 }
