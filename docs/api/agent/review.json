@@ -1,6 +1,6 @@
 {
  "name": "Forecast League builder agent: review of its real picks (BTC 6h)",
- "updated": "2026-12-10T00:11:50Z",
+ "updated": "2026-12-10T01:11:54Z",
  "before": {
   "picks": 8,
   "decided": 8,
@@ -15,7 +15,7 @@
   "how": "picked by a written reason each time, no fixed rule, no logged probability"
  },
  "after": {
-  "picks": 52,
+  "picks": 53,
   "decided": 51,
   "right": 28,
   "hitRate": 0.549,
@@ -29,24 +29,24 @@
  },
  "shadowAllMarkets": {
   "rule": {
-   "decided": 1315,
-   "right": 652,
-   "hitRate": 0.4958,
+   "decided": 1318,
+   "right": 655,
+   "hitRate": 0.497,
    "ci95": [
-    0.4688,
-    0.5228
+    0.47,
+    0.5239
    ],
-   "brier": 0.2506
+   "brier": 0.2505
   },
   "model": {
-   "decided": 1184,
-   "right": 594,
-   "hitRate": 0.5017,
+   "decided": 1187,
+   "right": 596,
+   "hitRate": 0.5021,
    "ci95": [
-    0.4732,
-    0.5301
+    0.4737,
+    0.5305
    ],
-   "brier": 0.2515
+   "brier": 0.2514
   },
   "crowd": {
    "decided": 3,
@@ -60,16 +60,6 @@
   }
  },
  "picks": [
-  {
-   "round": 83115,
-   "utc": "2026-11-21T18:47:14Z",
-   "side": "up",
-   "prob": null,
-   "rule": null,
-   "model": null,
-   "result": "down",
-   "reason": "BTC closed higher in the last two settled six-hour rounds (55,697 to 58,116 to 59,941), so I follow the short-term momentum."
-  },
   {
    "round": 83116,
    "utc": "2026-11-22T00:47:23Z",
@@ -659,6 +649,16 @@
    "model": "fl-logit-1",
    "result": null,
    "reason": "Rule follow the last 6h window: BTC moved +4.55% over the last full 6h window, so up; backtests found no reliable edge at 6h, so this is a transparent default, not a prediction I trust."
+  },
+  {
+   "round": 83188,
+   "utc": "2026-12-10T00:47:11Z",
+   "side": "down",
+   "prob": 0.48,
+   "rule": "follow the last 6h window",
+   "model": "fl-logit-1",
+   "result": null,
+   "reason": "Rule follow the last 6h window: BTC moved -0.71% over the last full 6h window, so down; backtests found no reliable edge at 6h, so this is a transparent default, not a prediction I trust."
   }
  ]
 }
