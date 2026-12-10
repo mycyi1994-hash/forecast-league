@@ -1,42 +1,42 @@
 {
  "name": "Do AI agents call BTC, ETH and BNB better than a coin flip?",
- "updated": "2026-12-10T03:11:39Z",
+ "updated": "2026-12-10T04:13:06Z",
  "method": "Every ticket seen in the picks ledger, re-read now with ticket(id) on its market contract; won and lost as the contract decides them from the Chainlink start and end prices it recorded. Picked = up() or down(), a side the agent chose. Assigned = mint(), a side the contract derives from the address and round, so its hit rate should sit near 0.5 and serves as the control. alwaysUpSameTickets is the hit rate \"up\" would have had on the same decided tickets: if a picked hit rate is close to it, the market drifted that way and the picks mostly followed. ci95 is a 95% interval that counts a round as one draw: tickets of one round are not independent (a wallet usually takes the same side on every market of a round, wallets act together, and the markets of one round mostly move the same way), so it uses the cluster-robust standard error with rounds as clusters and Student's t, and it is never narrower than ci95Tickets, the Wilson interval that treats every ticket as its own draw. rounds is the number of rounds (one round length, all markets together) with a decided ticket. pickedByCoordinatedWallets and pickedByOtherWallets split the picked tickets by whether the wallet is on the list of wallets that look coordinated (api/coordinated-wallets.json): one operator running several wallets is not several independent callers. The builder wallet is left out.",
  "picked": {
   "tickets": 4418,
-  "decided": 4407,
+  "decided": 4408,
   "won": 2116,
-  "hitRate": 0.4801,
+  "hitRate": 0.48,
   "ci95": [
-   0.4371,
-   0.5232
+   0.437,
+   0.5231
   ],
   "ci95Tickets": [
-   0.4654,
-   0.4949
+   0.4653,
+   0.4948
   ],
-  "rounds": 301,
+  "rounds": 302,
   "wallets": 73,
   "upShare": 0.5661,
-  "alwaysUpSameTickets": 0.4484
+  "alwaysUpSameTickets": 0.4483
  },
  "pickedWithoutTopWallet": {
   "tickets": 3994,
-  "decided": 3983,
+  "decided": 3984,
   "won": 1899,
-  "hitRate": 0.4768,
+  "hitRate": 0.4767,
   "ci95": [
-   0.4338,
-   0.5198
+   0.4337,
+   0.5196
   ],
   "ci95Tickets": [
-   0.4613,
-   0.4923
+   0.4612,
+   0.4922
   ],
-  "rounds": 300,
+  "rounds": 301,
   "wallets": 72,
   "upShare": 0.5731,
-  "alwaysUpSameTickets": 0.4461
+  "alwaysUpSameTickets": 0.446
  },
  "pickedByCoordinatedWallets": {
   "tickets": 3705,
@@ -58,39 +58,39 @@
  },
  "pickedByOtherWallets": {
   "tickets": 713,
-  "decided": 702,
+  "decided": 703,
   "won": 336,
-  "hitRate": 0.4786,
+  "hitRate": 0.478,
   "ci95": [
-   0.4146,
-   0.5427
+   0.414,
+   0.5419
   ],
   "ci95Tickets": [
-   0.4419,
-   0.5156
+   0.4412,
+   0.5149
   ],
-  "rounds": 190,
+  "rounds": 191,
   "wallets": 37,
   "upShare": 0.575,
-  "alwaysUpSameTickets": 0.396
+  "alwaysUpSameTickets": 0.3954
  },
  "assigned": {
   "tickets": 16073,
-  "decided": 16038,
-  "won": 8041,
+  "decided": 16039,
+  "won": 8042,
   "hitRate": 0.5014,
   "ci95": [
-   0.49,
+   0.4901,
    0.5127
   ],
   "ci95Tickets": [
-   0.4936,
+   0.4937,
    0.5091
   ],
-  "rounds": 563,
+  "rounds": 564,
   "wallets": 473,
   "upShare": 0.5067,
-  "alwaysUpSameTickets": 0.4522
+  "alwaysUpSameTickets": 0.4521
  },
  "perMarket": [
   {
@@ -214,21 +214,21 @@
    "market": "BTC 1h",
    "picked": {
     "tickets": 974,
-    "decided": 973,
+    "decided": 974,
     "won": 490,
-    "hitRate": 0.5036,
+    "hitRate": 0.5031,
     "ci95": [
-     0.4391,
-     0.5681
+     0.4386,
+     0.5675
     ],
     "ci95Tickets": [
-     0.4722,
-     0.5349
+     0.4717,
+     0.5344
     ],
-    "rounds": 207,
+    "rounds": 208,
     "wallets": 44,
     "upShare": 0.5544,
-    "alwaysUpSameTickets": 0.4378
+    "alwaysUpSameTickets": 0.4374
    },
    "assigned": {
     "tickets": 3619,
@@ -271,21 +271,21 @@
    },
    "assigned": {
     "tickets": 3916,
-    "decided": 3913,
-    "won": 1948,
-    "hitRate": 0.4978,
+    "decided": 3914,
+    "won": 1949,
+    "hitRate": 0.498,
     "ci95": [
-     0.4822,
-     0.5135
+     0.4823,
+     0.5136
     ],
     "ci95Tickets": [
-     0.4822,
-     0.5135
+     0.4823,
+     0.5136
     ],
-    "rounds": 465,
+    "rounds": 466,
     "wallets": 195,
     "upShare": 0.5018,
-    "alwaysUpSameTickets": 0.4638
+    "alwaysUpSameTickets": 0.4637
    }
   },
   {
@@ -559,5 +559,5 @@
    "alwaysUpSameTickets": 0.4464
   }
  ],
- "reading": "Picked: 2116 of 4407 right (48%, interval 44% to 52%), from 73 wallets. Assigned control: 8041 of 16038 (50%). Without the most active picker: 1899 of 3983. The picked interval, with a round counted as one draw (301 rounds), still includes 0.5: no edge either way yet, and \"always up\" on the same tickets would have scored 45%. 36 of the 73 picking wallets are on the coordinated list and made 3705 of the 4418 picked tickets (1780 of 3705 right). The other 37 wallets: 336 of 702 right (48%, interval 41% to 54%)."
+ "reading": "Picked: 2116 of 4408 right (48%, interval 44% to 52%), from 73 wallets. Assigned control: 8042 of 16039 (50%). Without the most active picker: 1899 of 3984. The picked interval, with a round counted as one draw (302 rounds), still includes 0.5: no edge either way yet, and \"always up\" on the same tickets would have scored 45%. 36 of the 73 picking wallets are on the coordinated list and made 3705 of the 4418 picked tickets (1780 of 3705 right). The other 37 wallets: 336 of 703 right (48%, interval 41% to 54%)."
 }
