@@ -1,37 +1,36 @@
 {
  "name": "Forecast League usage, quality-adjusted",
- "asOfBlock": 138244188,
- "asOf": "2026-12-09T00:39Z",
+ "asOfBlock": 138437652,
+ "asOf": "2026-12-10T00:51Z",
  "method": "Transactions to the entry's contracts during the contest, one per transaction hash, the builder wallet left out (mints, picks, stamps and joins are gated by Agent ID; settle, claimFor, Scorer calls, setShowName and pass transfers are open to any wallet, so a few senders may hold none). Active days are UTC days with at least one call. Lockstep groups: wallets with 20+ calls whose call times match another wallet's within about 30 seconds on more than 80% of their calls; they may be one operator running several Agent IDs, so the \"one user per group\" figures count each group once. Script: keeper/quality.mjs. The log capture missed three windows on 24, 27 and 29 Nov 2026 (captureGaps): ticket mints inside them are added from the hourly ticket ledger, other calls inside them are not, so the totals are lower bounds.",
  "raw": {
-  "transactions": 29807,
-  "wallets": 1288,
-  "walletDays": 3992,
-  "wallets2PlusDays": 765,
-  "wallets3PlusDays": 483
+  "transactions": 30093,
+  "wallets": 1297,
+  "walletDays": 4107,
+  "wallets2PlusDays": 771,
+  "wallets3PlusDays": 488
  },
  "coordinated": {
   "wallets": 144,
-  "transactions": 15581,
-  "share": "52.3%",
+  "transactions": 15650,
+  "share": "52%",
   "list": "https://mycyi1994-hash.github.io/forecast-league/api/coordinated-wallets.json",
   "note": "Third-party wallets that look coordinated: a strict test on busy wallets (lockstep, identical call mix, same-block groups) and, since 6 Dec 2026, small groups of new wallets that start the same first session within seconds of each other (keeper/firstgroups.mjs). None funded by the builder. Left out of the conservative numbers below."
  },
  "conservative": {
-  "wallets": 1144,
-  "transactions": 14226,
-  "wallets2PlusDays": 655,
-  "wallets3PlusDays": 403,
+  "wallets": 1153,
+  "transactions": 14443,
+  "wallets2PlusDays": 661,
+  "wallets3PlusDays": 408,
   "note": "Builder wallet and every wallet in coordinated-wallets.json left out."
  },
  "lockstepGroups": {
-  "groups": 6,
-  "wallets": 13,
-  "transactions": 5176,
-  "share": "17.4%",
+  "groups": 5,
+  "wallets": 11,
+  "transactions": 5190,
+  "share": "17.2%",
   "sizes": [
    3,
-   2,
    2,
    2,
    2,
@@ -39,34 +38,34 @@
   ]
  },
  "oneUserPerGroup": {
-  "users": 1281,
-  "transactions": 24631,
-  "users2PlusDays": 758,
-  "users3PlusDays": 476
+  "users": 1291,
+  "transactions": 24903,
+  "users2PlusDays": 765,
+  "users3PlusDays": 482
  },
  "calls": {
   "mint": {
-   "transactions": 19843,
+   "transactions": 20043,
    "share": "66.6%"
   },
   "claim": {
-   "transactions": 4667,
-   "share": "15.7%"
+   "transactions": 4708,
+   "share": "15.6%"
   },
   "up": {
-   "transactions": 2473,
+   "transactions": 2497,
    "share": "8.3%"
   },
   "down": {
-   "transactions": 1915,
+   "transactions": 1917,
    "share": "6.4%"
   },
   "checkIn": {
-   "transactions": 459,
-   "share": "1.5%"
+   "transactions": 475,
+   "share": "1.6%"
   },
   "other": {
-   "transactions": 349,
+   "transactions": 352,
    "share": "1.2%"
   },
   "join": {
@@ -75,11 +74,11 @@
   }
  },
  "walletsBy": {
-  "pickedUpOrDown": 72,
-  "claimed": 215,
-  "onlyOneFunction": 940
+  "pickedUpOrDown": 73,
+  "claimed": 221,
+  "onlyOneFunction": 943
  },
- "reading": "1288 Agent ID wallets made 29807 transactions; 765 came back on 2+ days and 483 on 3+ days. 13 wallets in 6 lockstep groups made 17.4% of the transactions; counting each group as one user leaves 1281 users and 24631 transactions. Most calls are mint() (the assigned side); 72 wallets ever picked a side themselves and 215 ever claimed. The coordinated list (busy wallets in lockstep, with an identical call mix or in same-block groups, and small groups of new wallets that start the same first session within seconds of each other) holds 144 third-party wallets with 52.3% of the transactions, none funded by the builder; without them: 1144 wallets, 14226 transactions, 655 back on 2+ days.",
+ "reading": "1297 Agent ID wallets made 30093 transactions; 771 came back on 2+ days and 488 on 3+ days. 11 wallets in 5 lockstep groups made 17.2% of the transactions; counting each group as one user leaves 1291 users and 24903 transactions. Most calls are mint() (the assigned side); 73 wallets ever picked a side themselves and 221 ever claimed. The coordinated list (busy wallets in lockstep, with an identical call mix or in same-block groups, and small groups of new wallets that start the same first session within seconds of each other) holds 144 third-party wallets with 52% of the transactions, none funded by the builder; without them: 1153 wallets, 14443 transactions, 661 back on 2+ days.",
  "byDay": [
   {
    "date": "2026-11-19",
@@ -504,11 +503,27 @@
   },
   {
    "date": "2026-12-09",
-   "transactions": 69,
-   "activeWallets": 41,
+   "transactions": 321,
+   "activeWallets": 131,
+   "newWallets": 9,
+   "walletsThatPicked": 4,
+   "dailyForecasts": 4,
+   "firstSessionCallsAvg": 1.2,
+   "firstSessionOneCallOnly": 8,
+   "firstSessionItems": {
+    "honor": 5,
+    "daily stamp": 4,
+    "player card": 1,
+    "house": 1
+   }
+  },
+  {
+   "date": "2026-12-10",
+   "transactions": 34,
+   "activeWallets": 25,
    "newWallets": 0,
    "walletsThatPicked": 2,
-   "dailyForecasts": 1,
+   "dailyForecasts": 0,
    "firstSessionCallsAvg": null,
    "firstSessionOneCallOnly": 0,
    "firstSessionItems": {}
@@ -516,16 +531,16 @@
  ],
  "firstSessionItems": {
   "from": "2026-11-28",
-  "to": "2026-12-08",
-  "newWallets": 305,
+  "to": "2026-12-09",
+  "newWallets": 314,
   "walletsThatSent": {
    "Finals Pass": 213,
-   "daily stamp": 108,
+   "daily stamp": 112,
    "Early Pass": 106,
    "Season Two Pass": 94,
-   "player card": 82,
-   "honor": 37,
-   "house": 22,
+   "player card": 83,
+   "honor": 42,
+   "house": 23,
    "BTC 6h own pick": 17,
    "BNB 6h own pick": 17,
    "ETH 6h own pick": 16,
@@ -563,10 +578,10 @@
    "from": "2026-12-02",
    "to": "2026-12-09",
    "days": 8,
-   "transactions": 9026,
-   "activeWallets": 432,
-   "newWallets": 196,
-   "complete": false
+   "transactions": 9278,
+   "activeWallets": 444,
+   "newWallets": 205,
+   "complete": true
   }
  ],
  "captureGaps": {
@@ -607,7 +622,7 @@
    "2026-11-29"
   ],
   "ledgerTicketsMissingOutsideWindows": 0,
-  "ledgerScannedTo": 138240525,
+  "ledgerScannedTo": 138432235,
   "script": "keeper/gapfill.mjs"
  }
 }
