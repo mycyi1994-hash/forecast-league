@@ -1,6 +1,6 @@
 {
  "name": "Forecast League builder agent: review of its real picks (BTC 6h)",
- "updated": "2026-12-10T06:48:20Z",
+ "updated": "2026-12-10T07:12:45Z",
  "before": {
   "picks": 8,
   "decided": 8,
@@ -15,7 +15,7 @@
   "how": "picked by a written reason each time, no fixed rule, no logged probability"
  },
  "after": {
-  "picks": 53,
+  "picks": 54,
   "decided": 52,
   "right": 28,
   "hitRate": 0.5385,
@@ -60,16 +60,6 @@
   }
  },
  "picks": [
-  {
-   "round": 83116,
-   "utc": "2026-11-22T00:47:23Z",
-   "side": "up",
-   "prob": null,
-   "rule": null,
-   "model": null,
-   "result": "up",
-   "reason": "BTC closed higher in each of the last four settled six-hour rounds (55,697 to 60,088), so I keep following the momentum."
-  },
   {
    "round": 83117,
    "utc": "2026-11-22T06:47:25Z",
@@ -659,6 +649,16 @@
    "model": "fl-logit-1",
    "result": null,
    "reason": "Rule follow the last 6h window: BTC moved -0.71% over the last full 6h window, so down; backtests found no reliable edge at 6h, so this is a transparent default, not a prediction I trust."
+  },
+  {
+   "round": 83189,
+   "utc": "2026-12-10T06:47:28Z",
+   "side": "down",
+   "prob": 0.48,
+   "rule": "follow the last 6h window",
+   "model": "fl-logit-1",
+   "result": null,
+   "reason": "Rule follow the last 6h window: BTC moved -3.51% over the last full 6h window, so down; backtests found no reliable edge at 6h, so this is a transparent default, not a prediction I trust."
   }
  ]
 }

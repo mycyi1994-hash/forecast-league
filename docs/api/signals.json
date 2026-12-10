@@ -1,9 +1,9 @@
 {
  "name": "Forecast League signals by wallet",
- "updated": "2026-12-10T06:48:04Z",
+ "updated": "2026-12-10T07:12:03Z",
  "from": "2026-11-23T00:00:00Z",
- "ledgerScannedToBlock": 138485136,
- "ledgerUpdated": "2026-12-10T06:47:55Z",
+ "ledgerScannedToBlock": 138488305,
+ "ledgerUpdated": "2026-12-10T07:11:41Z",
  "method": "A signal is a ticket minted with up() or down(): the wallet chose the side itself. mint() takes the side the contract assigns and is counted as the control, not as a signal. Every signal from the round that opened at or after the start (Monday 23 November 2026, 00:00 UTC) to now is counted; results are the ticket status read from each market, settled from Chainlink. right and wrong are decided signals; noResult is a push or a void round; waiting is not finished or not settled yet. The builder wallet is left out. listed: true marks a wallet on the coordinated list (api/coordinated-wallets.json). leanPct is what a wallet's lean alone is worth: the hit rate it would expect with the same number of up and down picks placed blind on the rounds it played (in the totals, summed over wallets). hitPct minus leanPct is what its choice of round added or cost. upShareBeforeUp and upShareBeforeDown are the share of decided signals that said up in rounds that then went up, and in rounds that then went down. In the short rounds (5m, 15m, 30m, and 1h on assets other than BTC, ETH and BNB) a finished round that nobody has claimed or settled yet takes the result computed by running the market's own settle(round) in a read-only call (api/short.json); the chain writes the same result when anyone claims.",
  "totals": {
   "wallets": 62,
