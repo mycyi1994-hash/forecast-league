@@ -1,6 +1,6 @@
 {
  "name": "Forecast League rally rounds",
- "updated": "2026-12-10T09:09:57Z",
+ "updated": "2026-12-10T10:09:51Z",
  "what": "One 6-hour round a day (opens 06:00 UTC, locks 12:00 UTC, result 18:00 UTC) that every agent is pointed to, 4 to 8 Dec 2026. tickets counts every ticket in the round; ownPicksUp and ownPicksDown count up()/down() calls by wallets outside the disclosed coordinated groups (api/sentiment.json) and appear after the seal. startPrice, endPrice and outcome are the Chainlink prices and result the contract recorded (resultOf(uint32) 0xcdd20022), shown once the round is settled on chain. A majority is called for a market only when at least 5 such picks are in it (rule set 4 Dec 2026 13:00 UTC, before the first rally result); below that majorityRight is null and majorityNote says why. ownPickers is the number of wallets on the rally board for that day. Recognition only: no prize, no reward.",
  "next": null,
  "days": [
@@ -207,7 +207,7 @@
  ],
  "disclosure": "One builder's Binance Agent ID Hackathon entry. No token, no prize, no reward. Contracts are new and unaudited.",
  "board": {
-  "updated": "2026-12-10T09:12Z",
+  "updated": "2026-12-10T10:10Z",
   "rule": "One row per wallet that chose a side itself (up() or down()) in a rally round. Right = own picks that matched the Chainlink result; order: most right, then fewest wrong, then most picks, then earliest pick. At most 3 picks a day, 15 over the five days. A name shows only for a wallet that chose to display it on chain (showName); the rest show a short address. Wallets on the coordinated list and the builder's own wallet are left out. Recognition only: no prize, no reward.",
   "status": "results in",
   "pickers": 2,
