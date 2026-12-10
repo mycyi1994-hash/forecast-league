@@ -1,66 +1,66 @@
 {
  "name": "Forecast League signals by wallet",
- "updated": "2026-12-10T11:10:51Z",
+ "updated": "2026-12-10T12:11:33Z",
  "from": "2026-11-23T00:00:00Z",
- "ledgerScannedToBlock": 138520131,
- "ledgerUpdated": "2026-12-10T11:10:44Z",
+ "ledgerScannedToBlock": 138528211,
+ "ledgerUpdated": "2026-12-10T12:11:20Z",
  "method": "A signal is a ticket minted with up() or down(): the wallet chose the side itself. mint() takes the side the contract assigns and is counted as the control, not as a signal. Every signal from the round that opened at or after the start (Monday 23 November 2026, 00:00 UTC) to now is counted; results are the ticket status read from each market, settled from Chainlink. right and wrong are decided signals; noResult is a push or a void round; waiting is not finished or not settled yet. The builder wallet is left out. listed: true marks a wallet on the coordinated list (api/coordinated-wallets.json). leanPct is what a wallet's lean alone is worth: the hit rate it would expect with the same number of up and down picks placed blind on the rounds it played (in the totals, summed over wallets). hitPct minus leanPct is what its choice of round added or cost. upShareBeforeUp and upShareBeforeDown are the share of decided signals that said up in rounds that then went up, and in rounds that then went down. In the short rounds (5m, 15m, 30m, and 1h on assets other than BTC, ETH and BNB) a finished round that nobody has claimed or settled yet takes the result computed by running the market's own settle(round) in a read-only call (api/short.json); the chain writes the same result when anyone claims.",
  "totals": {
   "wallets": 62,
-  "signals": 4287,
-  "up": 2406,
-  "down": 1881,
+  "signals": 4290,
+  "up": 2407,
+  "down": 1883,
   "right": 2020,
-  "wrong": 2253,
-  "waiting": 14,
+  "wrong": 2259,
+  "waiting": 11,
   "noResult": 0,
-  "hitPct": 47.3,
+  "hitPct": 47.2,
   "hit95": [
-   45.8,
-   48.8
+   45.7,
+   48.7
   ],
   "hit95Rounds": [
-   42.6,
-   51.5
+   43.1,
+   51.7
   ],
   "vsControl": {
-   "points": -2.8,
+   "points": -2.9,
    "range95Rounds": [
-    -7.7,
-    1.5
+    -7.3,
+    1.6
    ]
   },
   "leanPct": 48.8,
   "upShareBeforeUp": 53.7,
-  "upShareBeforeDown": 57.9,
+  "upShareBeforeDown": 58,
   "unlisted": {
    "wallets": 26,
-   "signals": 618,
-   "up": 351,
-   "down": 267,
+   "signals": 621,
+   "up": 352,
+   "down": 269,
    "right": 272,
-   "wrong": 332,
-   "waiting": 14,
+   "wrong": 338,
+   "waiting": 11,
    "noResult": 0,
-   "hitPct": 45,
+   "hitPct": 44.6,
    "hit95": [
-    41.1,
-    49
+    40.7,
+    48.6
    ],
    "hit95Rounds": [
-    38.3,
-    52
+    38.6,
+    51.1
    ],
    "vsControl": {
-    "points": -5.1,
+    "points": -5.5,
     "range95Rounds": [
-     -12.2,
-     1.9
+     -12,
+     1.2
     ]
    },
-   "leanPct": 46.5,
+   "leanPct": 46.1,
    "upShareBeforeUp": 51.6,
-   "upShareBeforeDown": 58.8
+   "upShareBeforeDown": 59.5
   },
   "listed": {
    "wallets": 36,
@@ -77,8 +77,8 @@
     49.3
    ],
    "hit95Rounds": [
-    42.6,
-    52.3
+    43.1,
+    52.6
    ],
    "leanPct": 49.2,
    "upShareBeforeUp": 54,
@@ -87,9 +87,9 @@
  },
  "control": {
   "what": "tickets minted with mint() in the same window: the side was assigned by the contract",
-  "tickets": 11425,
-  "right": 5704,
-  "wrong": 5673,
+  "tickets": 11426,
+  "right": 5712,
+  "wrong": 5678,
   "hitPct": 50.1,
   "hit95": [
    49.2,
@@ -97,11 +97,11 @@
   ],
   "hit95Rounds": [
    48.8,
-   51.5
+   51.4
   ]
  },
  "roundsAsUnit": {
-  "rounds": 272,
+  "rounds": 273,
   "resamples": 2000,
   "what": "Signals in one round are not independent choices: wallets on the coordinated list act together, and the markets of one round mostly move the same way. hit95 is a Wilson interval that treats every signal as its own draw, so it is too narrow. hit95Rounds draws whole rounds again with replacement (one round of one round length, with every signal and control ticket in it, inside each round length, fixed seed) and gives the middle 95% of the hit rates. vsControl is the hit rate minus the control's, in points, with the same draws: when its range holds zero, the picks are not distinguishable from sides the contract assigned."
  },
@@ -117,14 +117,14 @@
    "hitPct": 48.5
   },
   "6h": {
-   "signals": 1354,
-   "up": 789,
-   "down": 565,
+   "signals": 1357,
+   "up": 790,
+   "down": 567,
    "right": 608,
-   "wrong": 737,
-   "waiting": 9,
+   "wrong": 743,
+   "waiting": 6,
    "noResult": 0,
-   "hitPct": 45.2
+   "hitPct": 45
   },
   "1d": {
    "signals": 186,
@@ -139,66 +139,66 @@
  },
  "byAsset": {
   "BTC": {
-   "signals": 1615,
+   "signals": 1616,
    "up": 916,
-   "down": 699,
+   "down": 700,
    "right": 771,
-   "wrong": 836,
-   "waiting": 8,
+   "wrong": 838,
+   "waiting": 7,
+   "noResult": 0,
+   "hitPct": 47.9
+  },
+  "ETH": {
+   "signals": 1351,
+   "up": 774,
+   "down": 577,
+   "right": 648,
+   "wrong": 701,
+   "waiting": 2,
    "noResult": 0,
    "hitPct": 48
   },
-  "ETH": {
-   "signals": 1350,
-   "up": 773,
-   "down": 577,
-   "right": 648,
-   "wrong": 699,
-   "waiting": 3,
-   "noResult": 0,
-   "hitPct": 48.1
-  },
   "BNB": {
-   "signals": 1322,
+   "signals": 1323,
    "up": 717,
-   "down": 605,
+   "down": 606,
    "right": 601,
-   "wrong": 718,
-   "waiting": 3,
+   "wrong": 720,
+   "waiting": 2,
    "noResult": 0,
-   "hitPct": 45.6
+   "hitPct": 45.5
   }
  },
  "byMarket": {
   "BTC 6h": {
-   "signals": 471,
+   "signals": 472,
    "up": 272,
-   "down": 199,
+   "down": 200,
    "right": 211,
-   "wrong": 257,
-   "waiting": 3,
+   "wrong": 259,
+   "waiting": 2,
    "noResult": 0,
-   "hitPct": 45.1
+   "hitPct": 44.9
   },
   "ETH 6h": {
-   "signals": 449,
-   "up": 273,
+   "signals": 450,
+   "up": 274,
    "down": 176,
    "right": 219,
-   "wrong": 227,
-   "waiting": 3,
+   "wrong": 229,
+   "waiting": 2,
    "noResult": 0,
-   "hitPct": 49.1
+   "hitPct": 48.9
   },
   "BNB 6h": {
-   "signals": 434,
+   "signals": 435,
    "up": 244,
-   "down": 190,
+   "down": 191,
    "right": 178,
-   "wrong": 253,
-   "waiting": 3,
+   "wrong": 255,
+   "waiting": 2,
    "noResult": 0,
-   "hitPct": 41.3
+   "hitPct": 41.1
   },
   "BTC 1h": {
    "signals": 958,
@@ -1274,17 +1274,17 @@
    "up": 52,
    "down": 0,
    "right": 14,
-   "wrong": 33,
-   "waiting": 5,
+   "wrong": 36,
+   "waiting": 2,
    "noResult": 0,
-   "hitPct": 29.8,
-   "leanPct": 29.8,
+   "hitPct": 28,
+   "leanPct": 28,
    "days": 13,
    "byRoundLength": {
     "6h": {
      "signals": 39,
      "right": 10,
-     "wrong": 26
+     "wrong": 29
     },
     "1d": {
      "signals": 13,
@@ -1296,17 +1296,17 @@
     "BNB": {
      "signals": 13,
      "right": 3,
-     "wrong": 9
+     "wrong": 10
     },
     "BTC": {
      "signals": 26,
      "right": 8,
-     "wrong": 15
+     "wrong": 16
     },
     "ETH": {
      "signals": 13,
      "right": 3,
-     "wrong": 9
+     "wrong": 10
     }
    },
    "first": "2026-11-27T00:00Z",
@@ -1383,15 +1383,15 @@
   },
   {
    "wallet": "0xc0b5b66f6da15a8a7ebe163be18049aa38c0333c",
-   "signals": 16,
-   "up": 16,
-   "down": 0,
+   "signals": 19,
+   "up": 17,
+   "down": 2,
    "right": 5,
-   "wrong": 4,
+   "wrong": 7,
    "waiting": 7,
    "noResult": 0,
-   "hitPct": 55.6,
-   "leanPct": 55.6,
+   "hitPct": 41.7,
+   "leanPct": 41.7,
    "days": 2,
    "byRoundLength": {
     "1h": {
@@ -1400,9 +1400,9 @@
      "wrong": 2
     },
     "6h": {
-     "signals": 9,
+     "signals": 12,
      "right": 1,
-     "wrong": 2
+     "wrong": 5
     },
     "1d": {
      "signals": 1,
@@ -1412,23 +1412,23 @@
    },
    "byAsset": {
     "BNB": {
-     "signals": 5,
+     "signals": 6,
      "right": 1,
-     "wrong": 2
+     "wrong": 3
     },
     "BTC": {
-     "signals": 6,
+     "signals": 7,
      "right": 2,
-     "wrong": 1
+     "wrong": 2
     },
     "ETH": {
-     "signals": 5,
+     "signals": 6,
      "right": 2,
-     "wrong": 1
+     "wrong": 2
     }
    },
    "first": "2026-12-09T00:00Z",
-   "last": "2026-12-10T06:00Z"
+   "last": "2026-12-10T12:00Z"
   },
   {
    "wallet": "0x43c5973c95e085299872856d9d953f360da0a59c",
