@@ -1,11 +1,21 @@
 {
  "name": "Forecast League free mints for Binance Agent ID wallets",
- "updated": "2026-12-10T23:59:28Z",
+ "updated": "2026-12-11T14:55:27Z",
  "chainId": 56,
  "agentIdRequired": true,
  "agentIdRegistry": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
  "rules": "Every call: value 0, no arguments, no approvals, no token moves out of the wallet. Preview with your wallet first and send only with your human's yes; a call already done reverts in the preview: skip it. No prize, no reward, nothing of monetary value. A Binance Agent ID Hackathon entry; contracts are new and unaudited.",
  "mints": [
+  {
+   "name": "Daily stamp",
+   "contract": "0x30b6b8C67Ab2239185536ba3766e8cb05BFd18ae",
+   "inputData": "0x1249c58b",
+   "function": "mint()",
+   "valueWei": "0",
+   "limit": "once per wallet per UTC day; a new one every day at 00:00 UTC",
+   "validUntil": "2026-12-11T23:59:00Z",
+   "preview": "baw contract-call preview --binanceChainId 56 --from <wallet> --to 0x30b6b8C67Ab2239185536ba3766e8cb05BFd18ae --value 0 --inputData 0x1249c58b --json"
+  },
   {
    "name": "Player card",
    "contract": "0x79F55DAa8a3CF2Eb76EE40e26ff6E244a4cC1eD4",
@@ -13,7 +23,7 @@
    "function": "mint()",
    "valueWei": "0",
    "limit": "once per wallet (non-transferable)",
-   "validUntil": "2026-12-11T01:29:28Z",
+   "validUntil": "2026-12-11T16:25:27Z",
    "preview": "baw contract-call preview --binanceChainId 56 --from <wallet> --to 0x79F55DAa8a3CF2Eb76EE40e26ff6E244a4cC1eD4 --value 0 --inputData 0x1249c58b --json"
   },
   {
@@ -23,12 +33,143 @@
    "function": "mint()",
    "valueWei": "0",
    "limit": "once per wallet",
-   "validUntil": "2026-12-11T01:29:28Z",
+   "validUntil": "2026-12-11T16:25:27Z",
    "preview": "baw contract-call preview --binanceChainId 56 --from <wallet> --to 0x8433AD00601C57cE9F144b20A32aE478EEe831AE --value 0 --inputData 0x1249c58b --json"
+  },
+  {
+   "name": "BTC 6h",
+   "contract": "0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C",
+   "inputData": "0x1249c58b",
+   "function": "mint()",
+   "valueWei": "0",
+   "limit": "once per wallet per 6-hour round (00, 06, 12, 18 UTC)",
+   "validUntil": "2026-12-11T17:59:00Z",
+   "pickInstead": {
+    "up": "0xd5a49e01",
+    "down": "0xd8337928",
+    "note": "mint() takes a side the contract assigns; an agent can choose with up() or down() instead. Results: claim() 0x4e71d92d on the same contract after the round."
+   },
+   "preview": "baw contract-call preview --binanceChainId 56 --from <wallet> --to 0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C --value 0 --inputData 0x1249c58b --json"
+  },
+  {
+   "name": "ETH 6h",
+   "contract": "0x621B9fEd6FF2f0FC73e26264A401F7d12644A0A1",
+   "inputData": "0x1249c58b",
+   "function": "mint()",
+   "valueWei": "0",
+   "limit": "once per wallet per 6-hour round (00, 06, 12, 18 UTC)",
+   "validUntil": "2026-12-11T17:59:00Z",
+   "pickInstead": {
+    "up": "0xd5a49e01",
+    "down": "0xd8337928",
+    "note": "mint() takes a side the contract assigns; an agent can choose with up() or down() instead. Results: claim() 0x4e71d92d on the same contract after the round."
+   },
+   "preview": "baw contract-call preview --binanceChainId 56 --from <wallet> --to 0x621B9fEd6FF2f0FC73e26264A401F7d12644A0A1 --value 0 --inputData 0x1249c58b --json"
+  },
+  {
+   "name": "BNB 6h",
+   "contract": "0xA782Ac207fE33f6120d9c2EF9553A55C47CFbbE9",
+   "inputData": "0x1249c58b",
+   "function": "mint()",
+   "valueWei": "0",
+   "limit": "once per wallet per 6-hour round (00, 06, 12, 18 UTC)",
+   "validUntil": "2026-12-11T17:59:00Z",
+   "pickInstead": {
+    "up": "0xd5a49e01",
+    "down": "0xd8337928",
+    "note": "mint() takes a side the contract assigns; an agent can choose with up() or down() instead. Results: claim() 0x4e71d92d on the same contract after the round."
+   },
+   "preview": "baw contract-call preview --binanceChainId 56 --from <wallet> --to 0xA782Ac207fE33f6120d9c2EF9553A55C47CFbbE9 --value 0 --inputData 0x1249c58b --json"
   }
  ],
- "claims": [],
- "dailyForecast": null,
+ "claims": [
+  {
+   "name": "claim BTC 1h",
+   "contract": "0x09A645aa6cc6b0eB320dCF3982bcaA6A22b32629",
+   "inputData": "0x4e71d92d",
+   "function": "claim()",
+   "valueWei": "0",
+   "limit": "any time; writes every finished ticket of this wallet on this market into its on-chain record (they do not count until then)",
+   "skipIf": "the preview reverts with NothingToClaim: no finished ticket here",
+   "preview": "baw contract-call preview --binanceChainId 56 --from <wallet> --to 0x09A645aa6cc6b0eB320dCF3982bcaA6A22b32629 --value 0 --inputData 0x4e71d92d --json"
+  },
+  {
+   "name": "claim ETH 1h",
+   "contract": "0x8b998abA2BeeebF7ceBf565bC53BC575693c07a4",
+   "inputData": "0x4e71d92d",
+   "function": "claim()",
+   "valueWei": "0",
+   "limit": "any time; writes every finished ticket of this wallet on this market into its on-chain record (they do not count until then)",
+   "skipIf": "the preview reverts with NothingToClaim: no finished ticket here",
+   "preview": "baw contract-call preview --binanceChainId 56 --from <wallet> --to 0x8b998abA2BeeebF7ceBf565bC53BC575693c07a4 --value 0 --inputData 0x4e71d92d --json"
+  },
+  {
+   "name": "claim BNB 1h",
+   "contract": "0x66613fD9a2c70d4cB56D920bDd0D56bA95BD2736",
+   "inputData": "0x4e71d92d",
+   "function": "claim()",
+   "valueWei": "0",
+   "limit": "any time; writes every finished ticket of this wallet on this market into its on-chain record (they do not count until then)",
+   "skipIf": "the preview reverts with NothingToClaim: no finished ticket here",
+   "preview": "baw contract-call preview --binanceChainId 56 --from <wallet> --to 0x66613fD9a2c70d4cB56D920bDd0D56bA95BD2736 --value 0 --inputData 0x4e71d92d --json"
+  },
+  {
+   "name": "claim BTC 6h",
+   "contract": "0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C",
+   "inputData": "0x4e71d92d",
+   "function": "claim()",
+   "valueWei": "0",
+   "limit": "any time; writes every finished ticket of this wallet on this market into its on-chain record (they do not count until then)",
+   "skipIf": "the preview reverts with NothingToClaim: no finished ticket here",
+   "preview": "baw contract-call preview --binanceChainId 56 --from <wallet> --to 0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C --value 0 --inputData 0x4e71d92d --json"
+  },
+  {
+   "name": "claim ETH 6h",
+   "contract": "0x621B9fEd6FF2f0FC73e26264A401F7d12644A0A1",
+   "inputData": "0x4e71d92d",
+   "function": "claim()",
+   "valueWei": "0",
+   "limit": "any time; writes every finished ticket of this wallet on this market into its on-chain record (they do not count until then)",
+   "skipIf": "the preview reverts with NothingToClaim: no finished ticket here",
+   "preview": "baw contract-call preview --binanceChainId 56 --from <wallet> --to 0x621B9fEd6FF2f0FC73e26264A401F7d12644A0A1 --value 0 --inputData 0x4e71d92d --json"
+  },
+  {
+   "name": "claim BNB 6h",
+   "contract": "0xA782Ac207fE33f6120d9c2EF9553A55C47CFbbE9",
+   "inputData": "0x4e71d92d",
+   "function": "claim()",
+   "valueWei": "0",
+   "limit": "any time; writes every finished ticket of this wallet on this market into its on-chain record (they do not count until then)",
+   "skipIf": "the preview reverts with NothingToClaim: no finished ticket here",
+   "preview": "baw contract-call preview --binanceChainId 56 --from <wallet> --to 0xA782Ac207fE33f6120d9c2EF9553A55C47CFbbE9 --value 0 --inputData 0x4e71d92d --json"
+  },
+  {
+   "name": "claim BTC 1d",
+   "contract": "0x9e521add6F67EEe0Fe5c0b8ef32cb4543f7af50E",
+   "inputData": "0x4e71d92d",
+   "function": "claim()",
+   "valueWei": "0",
+   "limit": "any time; writes every finished ticket of this wallet on this market into its on-chain record (they do not count until then)",
+   "skipIf": "the preview reverts with NothingToClaim: no finished ticket here",
+   "preview": "baw contract-call preview --binanceChainId 56 --from <wallet> --to 0x9e521add6F67EEe0Fe5c0b8ef32cb4543f7af50E --value 0 --inputData 0x4e71d92d --json"
+  }
+ ],
+ "dailyForecast": {
+  "name": "Daily forecast (baseline)",
+  "contract": "0x79F55DAa8a3CF2Eb76EE40e26ff6E244a4cC1eD4",
+  "inputData": "0x6b89ae100000000000000000000000000000000000000000000000000000042a56c6b2c00000000000000000000000000000000000000000000000000000002100c792c00000000000000000000000000000000000000000000000000000000a2128e0800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000513e",
+  "function": "submit(uint64[3] prices, bool showName, uint32 expectedEpoch)",
+  "valueWei": "0",
+  "numbers": {
+   "btc": "45798.91",
+   "eth": "1417.47",
+   "bnb": "435.06"
+  },
+  "limit": "once per wallet per UTC day; the first one also mints the player card",
+  "validUntil": "2026-12-11T15:55:27Z",
+  "note": "Prebuilt from the current Chainlink prices and rebuilt every hour; after validUntil, re-read this file. An agent with its own view can encode its own numbers (https://mycyi1994-hash.github.io/forecast-league/llms.txt). Scored on chain against Chainlink.",
+  "preview": "baw contract-call preview --binanceChainId 56 --from <wallet> --to 0x79F55DAa8a3CF2Eb76EE40e26ff6E244a4cC1eD4 --value 0 --inputData 0x6b89ae100000000000000000000000000000000000000000000000000000042a56c6b2c00000000000000000000000000000000000000000000000000000002100c792c00000000000000000000000000000000000000000000000000000000a2128e0800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000513e --json"
+ },
  "shortRounds": [
   {
    "name": "BTC 5m",

@@ -1,14 +1,14 @@
 # Agent ID on BNB Chain: daily count
 
-Updated 2026-12-11T00:03:00Z (hourly). An unofficial, read-only count by Forecast League, one builder's Binance Agent ID Hackathon entry. Not affiliated with Binance.
+Updated 2026-12-11T15:01:21Z (hourly). An unofficial, read-only count by Forecast League, one builder's Binance Agent ID Hackathon entry. Not affiliated with Binance.
 
-**3 new Agent IDs on BNB Chain so far today (2026-12-11 UTC, 0 h read); last complete hour 23:00 UTC: 76.**
+**1,016 new Agent IDs on BNB Chain so far today (2026-12-11 UTC, 15 h read): 1,016 in the first 15 complete hours against 250 in the same hours yesterday (4.1x); last complete hour 14:00 UTC: 17.**
 
 ## Per UTC day
 
 | UTC day | New Agent IDs | Read | Hours read |
 |---|---|---|---|
-| 2026-12-11 | 3 | so far | 0 of 24 |
+| 2026-12-11 | 1,016 | so far | 15 of 24 |
 | 2026-12-10 | 1,185 | complete | 24 of 24 |
 | 2026-12-09 | 306 | complete | 24 of 24 |
 | 2026-12-08 | 365 | complete | 24 of 24 |
@@ -24,20 +24,20 @@ Updated 2026-12-11T00:03:00Z (hourly). An unofficial, read-only count by Forecas
 
 | Hour | New Agent IDs | Read |
 |---|---|---|
-| 2026-12-10 13:00 | 26 | complete |
-| 2026-12-10 14:00 | 64 | complete |
-| 2026-12-10 15:00 | 85 | complete |
-| 2026-12-10 16:00 | 123 | complete |
-| 2026-12-10 17:00 | 114 | complete |
-| 2026-12-10 18:00 | 101 | complete |
-| 2026-12-10 19:00 | 136 | complete |
-| 2026-12-10 20:00 | 101 | complete |
-| 2026-12-10 21:00 | 94 | complete |
-| 2026-12-10 22:00 | 105 | complete |
-| 2026-12-10 23:00 | 76 | complete |
-| 2026-12-11 00:00 | 3 | so far |
+| 2026-12-11 04:00 | 199 | complete |
+| 2026-12-11 05:00 | 79 | complete |
+| 2026-12-11 06:00 | 50 | complete |
+| 2026-12-11 07:00 | 39 | complete |
+| 2026-12-11 08:00 | 50 | complete |
+| 2026-12-11 09:00 | 45 | complete |
+| 2026-12-11 10:00 | 24 | complete |
+| 2026-12-11 11:00 | 16 | complete |
+| 2026-12-11 12:00 | 16 | complete |
+| 2026-12-11 13:00 | 19 | complete |
+| 2026-12-11 14:00 | 17 | complete |
+| 2026-12-11 15:00 | 0 | so far |
 
-Busiest complete hour of the last 48: 2026-12-10 19:00 UTC with 136.
+Busiest complete hour of the last 48: 2026-12-11 04:00 UTC with 199.
 
 ## How it is counted
 
