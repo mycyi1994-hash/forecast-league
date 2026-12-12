@@ -1,21 +1,21 @@
 {
  "wallet": "0xa20f7876332cb4eed3dd2b8401eca8ade1446b0d",
  "tickets": 60,
- "decided": 55,
- "won": 18,
+ "decided": 56,
+ "won": 19,
  "lost": 37,
- "hitRate": 0.327,
+ "hitRate": 0.339,
  "ci95": [
-  0.133,
-  0.522
+  0.147,
+  0.532
  ],
- "currentWinRun": 3,
+ "currentWinRun": 4,
  "picked": {
-  "decided": 54,
-  "won": 17,
+  "decided": 55,
+  "won": 18,
   "ci95": [
-   0.118,
-   0.512
+   0.133,
+   0.522
   ],
   "verdict": "coinflip"
  },
@@ -37,11 +37,11 @@
    "lost": 10
   },
   "BTC 1d": {
-   "won": 4,
+   "won": 5,
    "lost": 8
   }
  },
- "waitingTickets": 5,
+ "waitingTickets": 4,
  "nextResultAt": "2026-12-11T06:00Z",
  "verdict": "coinflip",
  "overallAllTickets": "coinflip",
@@ -63,6 +63,18 @@
    "inputData": "0x4e71d92d",
    "to": "0xA782Ac207fE33f6120d9c2EF9553A55C47CFbbE9",
    "what": "write 2 finished BNB 6h ticket(s) into the record"
+  },
+  {
+   "call": "claim()",
+   "inputData": "0x4e71d92d",
+   "to": "0x9e521add6F67EEe0Fe5c0b8ef32cb4543f7af50E",
+   "what": "write 1 finished BTC 1d ticket(s) into the record"
+  },
+  {
+   "call": "Stamps checkIn()",
+   "inputData": "0x183ff085",
+   "to": "0x30b6b8C67Ab2239185536ba3766e8cb05BFd18ae",
+   "what": "today's stamp (streak becomes 4; Finals Week: one stamp every UTC day from 1 to 9 Dec 2026 makes a 9-day run on chain)"
   },
   {
    "call": "Houses join()",
