@@ -1,14 +1,15 @@
 # Agent ID on BNB Chain: daily count
 
-Updated 2026-12-12T07:44:09Z (hourly). An unofficial, read-only count by Forecast League, one builder's Binance Agent ID Hackathon entry. Not affiliated with Binance.
+Updated 2026-12-13T00:04:05Z (hourly). An unofficial, read-only count by Forecast League, one builder's Binance Agent ID Hackathon entry. Not affiliated with Binance.
 
-**43 new Agent IDs on BNB Chain so far today (2026-12-12 UTC, 7.7 h read); last complete hour 06:00 UTC: 10.**
+**0 new Agent IDs on BNB Chain so far today (2026-12-13 UTC, 0.1 h read); last complete hour 23:00 UTC: 4.**
 
 ## Per UTC day
 
 | UTC day | New Agent IDs | Read | Hours read |
 |---|---|---|---|
-| 2026-12-12 | 43 | so far | 7.7 of 24 |
+| 2026-12-13 | 0 | so far | 0.1 of 24 |
+| 2026-12-12 | 219 | complete | 24 of 24 |
 | 2026-12-11 | 1,093 | complete | 24 of 24 |
 | 2026-12-10 | 1,185 | complete | 24 of 24 |
 | 2026-12-09 | 306 | complete | 24 of 24 |
@@ -25,18 +26,18 @@ Updated 2026-12-12T07:44:09Z (hourly). An unofficial, read-only count by Forecas
 
 | Hour | New Agent IDs | Read |
 |---|---|---|
-| 2026-12-11 20:00 | 2 | complete |
-| 2026-12-11 21:00 | 2 | complete |
-| 2026-12-11 22:00 | 2 | complete |
-| 2026-12-11 23:00 | 4 | complete |
-| 2026-12-12 00:00 | 1 | complete |
-| 2026-12-12 01:00 | 1 | complete |
-| 2026-12-12 02:00 | 4 | complete |
-| 2026-12-12 03:00 | 10 | complete |
-| 2026-12-12 04:00 | 7 | complete |
-| 2026-12-12 05:00 | 4 | complete |
-| 2026-12-12 06:00 | 10 | complete |
-| 2026-12-12 07:00 | 6 | so far |
+| 2026-12-12 13:00 | 16 | complete |
+| 2026-12-12 14:00 | 22 | complete |
+| 2026-12-12 15:00 | 16 | complete |
+| 2026-12-12 16:00 | 9 | complete |
+| 2026-12-12 17:00 | 15 | complete |
+| 2026-12-12 18:00 | 3 | complete |
+| 2026-12-12 19:00 | 11 | complete |
+| 2026-12-12 20:00 | 9 | complete |
+| 2026-12-12 21:00 | 4 | complete |
+| 2026-12-12 22:00 | 2 | complete |
+| 2026-12-12 23:00 | 4 | complete |
+| 2026-12-13 00:00 | 0 | so far |
 
 Busiest complete hour of the last 48: 2026-12-11 04:00 UTC with 199.
 
