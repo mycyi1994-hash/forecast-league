@@ -1,29 +1,29 @@
 {
  "name": "Forecast League builder agent: shadow picks (recorded, not sent)",
- "updated": "2026-12-13T00:04:06Z",
+ "updated": "2026-12-13T13:18:34Z",
  "method": "Every hour the agent records the side it would pick in each round market (rule, probability, model probability, crowd), without sending anything. Results come from resultOf(round) on each market contract (Chainlink). 'rule' is the pick the agent uses; 'model' is the logistic model's probability alone; 'crowd' is the picked tickets of other agents (Laplace-smoothed), where at least five exist.",
  "since": "2026-11-23T15:50Z",
- "picks": 1437,
- "scored": 1358,
+ "picks": 1443,
+ "scored": 1359,
  "markets": {
   "BTC 1h": {
    "rule": {
-    "decided": 380,
-    "right": 188,
-    "hitRate": 0.4947,
+    "decided": 381,
+    "right": 189,
+    "hitRate": 0.4961,
     "ci95": [
-     0.4448,
-     0.5448
+     0.4461,
+     0.5461
     ],
     "brier": 0.2506
    },
    "model": {
-    "decided": 380,
-    "right": 187,
-    "hitRate": 0.4921,
+    "decided": 381,
+    "right": 188,
+    "hitRate": 0.4934,
     "ci95": [
-     0.4422,
-     0.5422
+     0.4436,
+     0.5435
     ],
     "brier": 0.2527
    },
@@ -186,22 +186,22 @@
  },
  "total": {
   "rule": {
-   "decided": 1358,
-   "right": 675,
-   "hitRate": 0.4971,
+   "decided": 1359,
+   "right": 676,
+   "hitRate": 0.4974,
    "ci95": [
-    0.4705,
-    0.5236
+    0.4709,
+    0.524
    ],
    "brier": 0.2505
   },
   "model": {
-   "decided": 1213,
-   "right": 612,
-   "hitRate": 0.5045,
+   "decided": 1214,
+   "right": 613,
+   "hitRate": 0.5049,
    "ci95": [
-    0.4764,
-    0.5326
+    0.4768,
+    0.533
    ],
    "brier": 0.2512
   },
