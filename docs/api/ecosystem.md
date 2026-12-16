@@ -1,14 +1,14 @@
 # Agent ID on BNB Chain: daily count
 
-Updated 2026-12-16T08:06:55Z (hourly). An unofficial, read-only count by Forecast League, one builder's Binance Agent ID Hackathon entry. Not affiliated with Binance.
+Updated 2026-12-16T18:56:35Z (hourly). An unofficial, read-only count by Forecast League, one builder's Binance Agent ID Hackathon entry. Not affiliated with Binance.
 
-**36 new Agent IDs on BNB Chain so far today (2026-12-16 UTC, 8.1 h read); last complete hour 07:00 UTC: 4.**
+**106 new Agent IDs on BNB Chain so far today (2026-12-16 UTC, 18.9 h read); last complete hour 17:00 UTC: 6.**
 
 ## Per UTC day
 
 | UTC day | New Agent IDs | Read | Hours read |
 |---|---|---|---|
-| 2026-12-16 | 36 | so far | 8.1 of 24 |
+| 2026-12-16 | 106 | so far | 18.9 of 24 |
 | 2026-12-15 | >= 26 | partial | 9.7 of 24 |
 | 2026-12-14 | >= 144 | partial | 22.4 of 24 |
 | 2026-12-13 | 197 | complete | 24 of 24 |
@@ -28,20 +28,20 @@ Updated 2026-12-16T08:06:55Z (hourly). An unofficial, read-only count by Forecas
 
 | Hour | New Agent IDs | Read |
 |---|---|---|
-| 2026-12-15 21:00 | 2 | complete |
-| 2026-12-15 22:00 | 4 | complete |
-| 2026-12-15 23:00 | 1 | complete |
-| 2026-12-16 00:00 | 2 | complete |
-| 2026-12-16 01:00 | 2 | complete |
-| 2026-12-16 02:00 | 3 | complete |
-| 2026-12-16 03:00 | 7 | complete |
-| 2026-12-16 04:00 | 4 | complete |
-| 2026-12-16 05:00 | 6 | complete |
-| 2026-12-16 06:00 | 7 | complete |
 | 2026-12-16 07:00 | 4 | complete |
-| 2026-12-16 08:00 | 1 | so far |
+| 2026-12-16 08:00 | 6 | complete |
+| 2026-12-16 09:00 | 12 | complete |
+| 2026-12-16 10:00 | 8 | complete |
+| 2026-12-16 11:00 | 9 | complete |
+| 2026-12-16 12:00 | 6 | complete |
+| 2026-12-16 13:00 | 12 | complete |
+| 2026-12-16 14:00 | 10 | complete |
+| 2026-12-16 15:00 | 1 | complete |
+| 2026-12-16 16:00 | 1 | complete |
+| 2026-12-16 17:00 | 6 | complete |
+| 2026-12-16 18:00 | 0 | so far |
 
-Busiest complete hour of the last 48: 2026-12-14 10:00 UTC with 19.
+Busiest complete hour of the last 48: 2026-12-16 09:00 UTC with 12.
 
 ## How it is counted
 
