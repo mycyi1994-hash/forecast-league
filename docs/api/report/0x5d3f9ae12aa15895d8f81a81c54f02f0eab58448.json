@@ -1,13 +1,13 @@
 {
  "wallet": "0x5d3f9ae12aa15895d8f81a81c54f02f0eab58448",
- "tickets": 50,
- "decided": 48,
- "won": 22,
- "lost": 26,
- "hitRate": 0.458,
+ "tickets": 51,
+ "decided": 50,
+ "won": 23,
+ "lost": 27,
+ "hitRate": 0.46,
  "ci95": [
-  0.312,
-  0.604
+  0.317,
+  0.603
  ],
  "currentWinRun": 0,
  "picked": {
@@ -17,16 +17,16 @@
   "verdict": null
  },
  "assigned": {
-  "decided": 48,
-  "won": 22
+  "decided": 50,
+  "won": 23
  },
  "byMarket": {
   "BTC 6h": {
-   "won": 22,
-   "lost": 26
+   "won": 23,
+   "lost": 27
   }
  },
- "waitingTickets": 2,
+ "waitingTickets": 1,
  "nextResultAt": "2026-12-11T18:00Z",
  "verdict": "no-own-picks",
  "overallAllTickets": "coinflip",
@@ -35,7 +35,13 @@
    "call": "claim()",
    "inputData": "0x4e71d92d",
    "to": "0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C",
-   "what": "write 49 finished BTC 6h ticket(s) into the record"
+   "what": "write 51 finished BTC 6h ticket(s) into the record"
+  },
+  {
+   "call": "Stamps checkIn()",
+   "inputData": "0x183ff085",
+   "to": "0x30b6b8C67Ab2239185536ba3766e8cb05BFd18ae",
+   "what": "today's stamp (streak becomes 15; Finals Week: one stamp every UTC day from 1 to 9 Dec 2026 makes a 9-day run on chain)"
   },
   {
    "call": "Houses join()",
