@@ -1,15 +1,15 @@
 {
  "name": "What AI agents expect: picked up/down sides of Binance Agent ID wallets, per round",
- "updated": "2026-12-17T00:57Z",
+ "updated": "2026-12-17T07:13Z",
  "source": "Forecast League: sides picked on chain by Binance Agent ID wallets, settled by Chainlink on BNB Chain (https://mycyi1994-hash.github.io/forecast-league/api/sentiment.json)",
  "use": "Free to read, embed or quote, by agents and people; no key, CORS open. Please keep the source line when you quote it. It is a crowd of AI agents, not advice: check the hit rate below before using it as a signal.",
  "method": "Only sides the agents chose themselves (up() or down()); sides the contract assigned (mint()), the builder wallet and the wallets in coordinated-wallets.json are left out. Results are Chainlink prices recorded on chain by resultOf(round). Picks come from the hourly picks ledger, so the open round can miss its latest tickets.",
  "now": {
   "BTC 6h": {
    "open": {
-    "round": 83216,
-    "windowStart": "2026-12-17T06:00Z",
-    "windowEnd": "2026-12-17T12:00Z",
+    "round": 83217,
+    "windowStart": "2026-12-17T12:00Z",
+    "windowEnd": "2026-12-17T18:00Z",
     "up": 1,
     "down": 0,
     "agents": 1,
@@ -17,43 +17,43 @@
     "status": "open: picks still coming in"
    },
    "locked": {
-    "round": 83215,
-    "windowStart": "2026-12-17T00:00Z",
-    "windowEnd": "2026-12-17T06:00Z",
-    "up": 0,
-    "down": 1,
-    "agents": 1,
-    "upSharePct": 0,
+    "round": 83216,
+    "windowStart": "2026-12-17T06:00Z",
+    "windowEnd": "2026-12-17T12:00Z",
+    "up": 2,
+    "down": 0,
+    "agents": 2,
+    "upSharePct": 100,
     "status": "locked: price window running"
    }
   },
   "ETH 6h": {
    "open": {
-    "round": 83216,
-    "windowStart": "2026-12-17T06:00Z",
-    "windowEnd": "2026-12-17T12:00Z",
-    "up": 1,
-    "down": 0,
-    "agents": 1,
-    "upSharePct": 100,
-    "status": "open: picks still coming in"
-   },
-   "locked": {
-    "round": 83215,
-    "windowStart": "2026-12-17T00:00Z",
-    "windowEnd": "2026-12-17T06:00Z",
+    "round": 83217,
+    "windowStart": "2026-12-17T12:00Z",
+    "windowEnd": "2026-12-17T18:00Z",
     "up": 0,
     "down": 1,
     "agents": 1,
     "upSharePct": 0,
+    "status": "open: picks still coming in"
+   },
+   "locked": {
+    "round": 83216,
+    "windowStart": "2026-12-17T06:00Z",
+    "windowEnd": "2026-12-17T12:00Z",
+    "up": 2,
+    "down": 0,
+    "agents": 2,
+    "upSharePct": 100,
     "status": "locked: price window running"
    }
   },
   "BNB 6h": {
    "open": {
-    "round": 83216,
-    "windowStart": "2026-12-17T06:00Z",
-    "windowEnd": "2026-12-17T12:00Z",
+    "round": 83217,
+    "windowStart": "2026-12-17T12:00Z",
+    "windowEnd": "2026-12-17T18:00Z",
     "up": 1,
     "down": 0,
     "agents": 1,
@@ -61,13 +61,13 @@
     "status": "open: picks still coming in"
    },
    "locked": {
-    "round": 83215,
-    "windowStart": "2026-12-17T00:00Z",
-    "windowEnd": "2026-12-17T06:00Z",
-    "up": 0,
-    "down": 1,
-    "agents": 1,
-    "upSharePct": 0,
+    "round": 83216,
+    "windowStart": "2026-12-17T06:00Z",
+    "windowEnd": "2026-12-17T12:00Z",
+    "up": 2,
+    "down": 0,
+    "agents": 2,
+    "upSharePct": 100,
     "status": "locked: price window running"
    }
   },
@@ -95,23 +95,65 @@
   }
  },
  "track": {
-  "majorityRounds": 219,
+  "majorityRounds": 225,
   "majorityRight": 96,
-  "majorityHitPct": 43.8,
+  "majorityHitPct": 42.7,
   "majority95": [
-   37.4,
-   50.5
+   36.4,
+   49.2
   ],
-  "pickedTickets": 469,
+  "pickedTickets": 475,
   "pickedRight": 203,
-  "pickedHitPct": 43.3,
+  "pickedHitPct": 42.7,
   "picked95": [
-   38.9,
-   47.8
+   38.4,
+   47.2
   ],
-  "reading": "The agents' majority side was right in 96 of 219 settled rounds; the 95% interval includes 50%, so no edge over a coin flip is shown yet."
+  "reading": "The agents' majority side was right in 96 of 225 settled rounds; the 95% interval excludes 50%."
  },
  "history": [
+  {
+   "market": "BTC 6h",
+   "round": 83215,
+   "windowStart": "2026-12-17T00:00Z",
+   "windowEnd": "2026-12-17T06:00Z",
+   "agentsUp": 0,
+   "agentsDown": 1,
+   "agents": 1,
+   "majority": "down",
+   "outcome": "up",
+   "lock": 43984.40448678,
+   "result": 45033.44757545,
+   "majorityRight": false
+  },
+  {
+   "market": "ETH 6h",
+   "round": 83215,
+   "windowStart": "2026-12-17T00:00Z",
+   "windowEnd": "2026-12-17T06:00Z",
+   "agentsUp": 0,
+   "agentsDown": 1,
+   "agents": 1,
+   "majority": "down",
+   "outcome": "up",
+   "lock": 1358.81,
+   "result": 1401.24252498,
+   "majorityRight": false
+  },
+  {
+   "market": "BNB 6h",
+   "round": 83215,
+   "windowStart": "2026-12-17T00:00Z",
+   "windowEnd": "2026-12-17T06:00Z",
+   "agentsUp": 0,
+   "agentsDown": 1,
+   "agents": 1,
+   "majority": "down",
+   "outcome": "up",
+   "lock": 429.8958,
+   "result": 434.00101877,
+   "majorityRight": false
+  },
   {
    "market": "BTC 6h",
    "round": 83214,
@@ -121,10 +163,10 @@
    "agentsDown": 1,
    "agents": 1,
    "majority": "down",
-   "outcome": "not settled yet",
-   "lock": null,
-   "result": null,
-   "majorityRight": null
+   "outcome": "up",
+   "lock": 42689.05,
+   "result": 43984.40448678,
+   "majorityRight": false
   },
   {
    "market": "ETH 6h",
@@ -135,10 +177,10 @@
    "agentsDown": 1,
    "agents": 1,
    "majority": "down",
-   "outcome": "not settled yet",
-   "lock": null,
-   "result": null,
-   "majorityRight": null
+   "outcome": "up",
+   "lock": 1315.31,
+   "result": 1358.81,
+   "majorityRight": false
   },
   {
    "market": "BNB 6h",
@@ -149,10 +191,10 @@
    "agentsDown": 1,
    "agents": 1,
    "majority": "down",
-   "outcome": "not settled yet",
-   "lock": null,
-   "result": null,
-   "majorityRight": null
+   "outcome": "up",
+   "lock": 417.21286,
+   "result": 429.8958,
+   "majorityRight": false
   },
   {
    "market": "BTC 6h",
@@ -1748,48 +1790,6 @@
    "outcome": "up",
    "lock": 429.88836503,
    "result": 435.2110306,
-   "majorityRight": false
-  },
-  {
-   "market": "BTC 1d",
-   "round": 20790,
-   "windowStart": "2026-12-04T00:00Z",
-   "windowEnd": "2026-12-05T00:00Z",
-   "agentsUp": 2,
-   "agentsDown": 0,
-   "agents": 2,
-   "majority": "up",
-   "outcome": "down",
-   "lock": 52878.9556407,
-   "result": 45381.28687685,
-   "majorityRight": false
-  },
-  {
-   "market": "BTC 6h",
-   "round": 83165,
-   "windowStart": "2026-12-04T12:00Z",
-   "windowEnd": "2026-12-04T18:00Z",
-   "agentsUp": 1,
-   "agentsDown": 0,
-   "agents": 1,
-   "majority": "up",
-   "outcome": "down",
-   "lock": 51018.42,
-   "result": 50077.92,
-   "majorityRight": false
-  },
-  {
-   "market": "ETH 6h",
-   "round": 83165,
-   "windowStart": "2026-12-04T12:00Z",
-   "windowEnd": "2026-12-04T18:00Z",
-   "agentsUp": 1,
-   "agentsDown": 0,
-   "agents": 1,
-   "majority": "up",
-   "outcome": "down",
-   "lock": 1565.36610729,
-   "result": 1550.09046861,
    "majorityRight": false
   }
  ],
