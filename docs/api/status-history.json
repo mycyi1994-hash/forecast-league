@@ -1181,6 +1181,36 @@
    "kind": "rpc-lag",
    "target": "bsc.drpc.org",
    "detail": "99414 blocks behind the highest head"
+  },
+  {
+   "t": "2026-12-19T18:20:59Z",
+   "kind": "no-check",
+   "target": "hourly workflow",
+   "detail": "no status check between 2026-12-19T14:04:04Z and 2026-12-19T18:20:59Z"
+  },
+  {
+   "t": "2026-12-19T18:20:59Z",
+   "kind": "stale-feed",
+   "target": "api/picks.json",
+   "detail": "updated 2026-12-18T05:08:46Z, 37.2h ago (limit 2h)"
+  },
+  {
+   "t": "2026-12-19T18:20:59Z",
+   "kind": "stale-feed",
+   "target": "api/ecosystem.json",
+   "detail": "updated 2026-12-18T05:09:52Z, 37.2h ago (limit 2h)"
+  },
+  {
+   "t": "2026-12-19T18:20:59Z",
+   "kind": "stale-feed",
+   "target": "api/ranking.json",
+   "detail": "updated 2026-12-10T00:53Z, 233.5h ago (limit 26h)"
+  },
+  {
+   "t": "2026-12-19T18:20:59Z",
+   "kind": "rpc-lag",
+   "target": "bsc.drpc.org",
+   "detail": "30651 blocks behind the highest head"
   }
  ],
  "checks": [
@@ -1311,9 +1341,17 @@
    "rpcLag": [
     "bsc.drpc.org"
    ]
+  },
+  {
+   "t": "2026-12-19T18:20:59Z",
+   "staleFeeds": 3,
+   "rpcFail": [],
+   "rpcLag": [
+    "bsc.drpc.org"
+   ]
   }
  ],
  "name": "Forecast League status history",
- "updated": "2026-12-19T14:04:04Z",
+ "updated": "2026-12-19T18:20:59Z",
  "note": "Incidents (last 500) and the hourly checks of the last 7 days, written by keeper/status.mjs."
 }
