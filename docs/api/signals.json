@@ -1,6 +1,6 @@
 {
  "name": "Forecast League signals by wallet",
- "updated": "2026-12-20T00:53:53Z",
+ "updated": "2026-12-20T06:11:45Z",
  "from": "2026-11-23T00:00:00Z",
  "ledgerScannedToBlock": 140006596,
  "ledgerUpdated": "2026-12-18T05:09:09Z",
@@ -10,9 +10,9 @@
   "signals": 4446,
   "up": 2510,
   "down": 1936,
-  "right": 2098,
+  "right": 2099,
   "wrong": 2347,
-  "waiting": 1,
+  "waiting": 0,
   "noResult": 0,
   "hitPct": 47.2,
   "hit95": [
@@ -20,14 +20,14 @@
    48.7
   ],
   "hit95Rounds": [
-   42.8,
-   51.6
+   43,
+   51.4
   ],
   "vsControl": {
    "points": -2.8,
    "range95Rounds": [
-    -7.4,
-    1.8
+    -7.3,
+    1.6
    ]
   },
   "leanPct": 48.7,
@@ -38,28 +38,28 @@
    "signals": 777,
    "up": 455,
    "down": 322,
-   "right": 350,
+   "right": 351,
    "wrong": 426,
-   "waiting": 1,
+   "waiting": 0,
    "noResult": 0,
-   "hitPct": 45.1,
+   "hitPct": 45.2,
    "hit95": [
-    41.6,
-    48.6
+    41.7,
+    48.7
    ],
    "hit95Rounds": [
-    39.2,
-    51.4
+    39.5,
+    50.8
    ],
    "vsControl": {
-    "points": -4.9,
+    "points": -4.8,
     "range95Rounds": [
      -10.7,
-     1.6
+     1.2
     ]
    },
    "leanPct": 46.2,
-   "upShareBeforeUp": 54.7,
+   "upShareBeforeUp": 54.8,
    "upShareBeforeDown": 60.9
   },
   "listed": {
@@ -88,7 +88,7 @@
  "control": {
   "what": "tickets minted with mint() in the same window: the side was assigned by the contract",
   "tickets": 11938,
-  "right": 5891,
+  "right": 5892,
   "wrong": 5901,
   "hitPct": 50,
   "hit95": [
@@ -96,12 +96,12 @@
    50.9
   ],
   "hit95Rounds": [
-   48.6,
+   48.5,
    51.3
   ]
  },
  "roundsAsUnit": {
-  "rounds": 335,
+  "rounds": 336,
   "resamples": 2000,
   "what": "Signals in one round are not independent choices: wallets on the coordinated list act together, and the markets of one round mostly move the same way. hit95 is a Wilson interval that treats every signal as its own draw, so it is too narrow. hit95Rounds draws whole rounds again with replacement (one round of one round length, with every signal and control ticket in it, inside each round length, fixed seed) and gives the middle 95% of the hit rates. vsControl is the hit rate minus the control's, in points, with the same draws: when its range holds zero, the picks are not distinguishable from sides the contract assigned."
  },
@@ -130,11 +130,11 @@
    "signals": 195,
    "up": 123,
    "down": 72,
-   "right": 87,
+   "right": 88,
    "wrong": 107,
-   "waiting": 1,
+   "waiting": 0,
    "noResult": 0,
-   "hitPct": 44.8
+   "hitPct": 45.1
   }
  },
  "byAsset": {
@@ -142,9 +142,9 @@
    "signals": 1688,
    "up": 962,
    "down": 726,
-   "right": 810,
+   "right": 811,
    "wrong": 877,
-   "waiting": 1,
+   "waiting": 0,
    "noResult": 0,
    "hitPct": 48
   },
@@ -234,11 +234,11 @@
    "signals": 195,
    "up": 123,
    "down": 72,
-   "right": 87,
+   "right": 88,
    "wrong": 107,
-   "waiting": 1,
+   "waiting": 0,
    "noResult": 0,
-   "hitPct": 44.8
+   "hitPct": 45.1
   }
  },
  "board": [
@@ -1013,12 +1013,12 @@
    "signals": 87,
    "up": 87,
    "down": 0,
-   "right": 28,
+   "right": 29,
    "wrong": 58,
-   "waiting": 1,
+   "waiting": 0,
    "noResult": 0,
-   "hitPct": 32.6,
-   "leanPct": 32.6,
+   "hitPct": 33.3,
+   "leanPct": 33.3,
    "days": 21,
    "byRoundLength": {
     "6h": {
@@ -1028,7 +1028,7 @@
     },
     "1d": {
      "signals": 21,
-     "right": 8,
+     "right": 9,
      "wrong": 12
     }
    },
@@ -1040,7 +1040,7 @@
     },
     "BTC": {
      "signals": 43,
-     "right": 15,
+     "right": 16,
      "wrong": 27
     },
     "ETH": {
