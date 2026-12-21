@@ -1415,15 +1415,33 @@
    "kind": "rpc-fail",
    "target": "bsc.drpc.org",
    "detail": "You reached Public endpoint rate limit, please upgrade to paid plan"
+  },
+  {
+   "t": "2026-12-21T08:48:56Z",
+   "kind": "no-check",
+   "target": "hourly workflow",
+   "detail": "no status check between 2026-12-21T02:00:13Z and 2026-12-21T08:48:56Z"
+  },
+  {
+   "t": "2026-12-21T08:48:56Z",
+   "kind": "stale-feed",
+   "target": "api/picks.json",
+   "detail": "updated 2026-12-18T05:08:46Z, 75.7h ago (limit 2h)"
+  },
+  {
+   "t": "2026-12-21T08:48:56Z",
+   "kind": "stale-feed",
+   "target": "api/ecosystem.json",
+   "detail": "updated 2026-12-18T05:09:52Z, 75.7h ago (limit 2h)"
+  },
+  {
+   "t": "2026-12-21T08:48:56Z",
+   "kind": "stale-feed",
+   "target": "api/ranking.json",
+   "detail": "updated 2026-12-10T00:53Z, 271.9h ago (limit 26h)"
   }
  ],
  "checks": [
-  {
-   "t": "2026-12-14T05:03:24Z",
-   "staleFeeds": 1,
-   "rpcFail": [],
-   "rpcLag": []
-  },
   {
    "t": "2026-12-14T22:26:53Z",
    "staleFeeds": 1,
@@ -1593,9 +1611,15 @@
     "bsc.drpc.org"
    ],
    "rpcLag": []
+  },
+  {
+   "t": "2026-12-21T08:48:56Z",
+   "staleFeeds": 3,
+   "rpcFail": [],
+   "rpcLag": []
   }
  ],
  "name": "Forecast League status history",
- "updated": "2026-12-21T02:00:13Z",
+ "updated": "2026-12-21T08:48:56Z",
  "note": "Incidents (last 500) and the hourly checks of the last 7 days, written by keeper/status.mjs."
 }
