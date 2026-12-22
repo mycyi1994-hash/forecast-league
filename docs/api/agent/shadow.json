@@ -1,10 +1,10 @@
 {
  "name": "Forecast League builder agent: shadow picks (recorded, not sent)",
- "updated": "2026-12-22T16:42:10Z",
+ "updated": "2026-12-22T21:55:55Z",
  "method": "Every hour the agent records the side it would pick in each round market (rule, probability, model probability, crowd), without sending anything. Results come from resultOf(round) on each market contract (Chainlink). 'rule' is the pick the agent uses; 'model' is the logistic model's probability alone; 'crowd' is the picked tickets of other agents (Laplace-smoothed), where at least five exist.",
  "since": "2026-11-23T15:50Z",
- "picks": 1611,
- "scored": 1440,
+ "picks": 1617,
+ "scored": 1443,
  "markets": {
   "BTC 1h": {
    "rule": {
@@ -95,24 +95,24 @@
   },
   "BTC 6h": {
    "rule": {
-    "decided": 97,
-    "right": 52,
-    "hitRate": 0.5361,
+    "decided": 98,
+    "right": 53,
+    "hitRate": 0.5408,
     "ci95": [
-     0.4374,
-     0.6321
+     0.4425,
+     0.6361
     ],
-    "brier": 0.249
+    "brier": 0.2488
    },
    "model": {
-    "decided": 97,
-    "right": 47,
-    "hitRate": 0.4845,
+    "decided": 98,
+    "right": 48,
+    "hitRate": 0.4898,
     "ci95": [
-     0.3876,
-     0.5827
+     0.3931,
+     0.5873
     ],
-    "brier": 0.253
+    "brier": 0.2528
    },
    "crowd": {
     "decided": 1,
@@ -127,14 +127,14 @@
   },
   "ETH 6h": {
    "rule": {
-    "decided": 97,
-    "right": 52,
-    "hitRate": 0.5361,
+    "decided": 98,
+    "right": 53,
+    "hitRate": 0.5408,
     "ci95": [
-     0.4374,
-     0.6321
+     0.4425,
+     0.6361
     ],
-    "brier": 0.249
+    "brier": 0.2488
    },
    "model": {
     "decided": 0,
@@ -156,14 +156,14 @@
   },
   "BNB 6h": {
    "rule": {
-    "decided": 96,
-    "right": 51,
-    "hitRate": 0.5312,
+    "decided": 97,
+    "right": 52,
+    "hitRate": 0.5361,
     "ci95": [
-     0.4322,
-     0.6279
+     0.4374,
+     0.6321
     ],
-    "brier": 0.2492
+    "brier": 0.249
    },
    "model": {
     "decided": 0,
@@ -186,22 +186,22 @@
  },
  "total": {
   "rule": {
-   "decided": 1440,
-   "right": 726,
-   "hitRate": 0.5042,
+   "decided": 1443,
+   "right": 729,
+   "hitRate": 0.5052,
    "ci95": [
-    0.4784,
-    0.5299
+    0.4794,
+    0.5309
    ],
    "brier": 0.2502
   },
   "model": {
-   "decided": 1245,
-   "right": 628,
-   "hitRate": 0.5044,
+   "decided": 1246,
+   "right": 629,
+   "hitRate": 0.5048,
    "ci95": [
-    0.4767,
-    0.5321
+    0.4771,
+    0.5325
    ],
    "brier": 0.2513
   },
