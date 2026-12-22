@@ -1,20 +1,29 @@
 {
  "project": "Forecast League",
  "chain": "BNB Chain (56)",
- "updated": "2026-12-21T18:52Z",
+ "updated": "2026-12-22T01:20Z",
  "note": "Read from the contracts with eth_call; anyone can repeat each read. Nothing here has monetary value.",
  "markets": [
   {
    "id": "blitz-btc-6h",
    "contract": "0x2fadB6739A076b236fbd44e19f64ab158ccFBa2C",
    "roundSeconds": 21600,
-   "ticketsAllTime": 3171,
+   "ticketsAllTime": 3180,
    "rounds": [
+    {
+     "round": 83236,
+     "opens": "2026-12-22T00:00Z",
+     "tickets": 6,
+     "status": "open",
+     "outcome": null,
+     "lockPrice": null,
+     "resultPrice": null
+    },
     {
      "round": 83235,
      "opens": "2026-12-21T18:00Z",
-     "tickets": 2,
-     "status": "open",
+     "tickets": 5,
+     "status": "locked",
      "outcome": null,
      "lockPrice": null,
      "resultPrice": null
@@ -23,28 +32,19 @@
      "round": 83234,
      "opens": "2026-12-21T12:00Z",
      "tickets": 6,
-     "status": "locked",
-     "outcome": null,
-     "lockPrice": null,
-     "resultPrice": null
+     "status": "settled",
+     "outcome": "up",
+     "lockPrice": 44815.10735729,
+     "resultPrice": 44987.83
     },
     {
      "round": 83233,
      "opens": "2026-12-21T06:00Z",
      "tickets": 6,
-     "status": "finished, not settled",
-     "outcome": null,
-     "lockPrice": null,
-     "resultPrice": null
-    },
-    {
-     "round": 83232,
-     "opens": "2026-12-21T00:00Z",
-     "tickets": 11,
      "status": "settled",
      "outcome": "down",
-     "lockPrice": 45700.22774395,
-     "resultPrice": 45115.02284684
+     "lockPrice": 45115.02284684,
+     "resultPrice": 44815.10735729
     }
    ]
   },
@@ -52,13 +52,22 @@
    "id": "blitz-eth-6h",
    "contract": "0x621B9fEd6FF2f0FC73e26264A401F7d12644A0A1",
    "roundSeconds": 21600,
-   "ticketsAllTime": 1842,
+   "ticketsAllTime": 1846,
    "rounds": [
+    {
+     "round": 83236,
+     "opens": "2026-12-22T00:00Z",
+     "tickets": 4,
+     "status": "open",
+     "outcome": null,
+     "lockPrice": null,
+     "resultPrice": null
+    },
     {
      "round": 83235,
      "opens": "2026-12-21T18:00Z",
      "tickets": 2,
-     "status": "open",
+     "status": "locked",
      "outcome": null,
      "lockPrice": null,
      "resultPrice": null
@@ -67,28 +76,19 @@
      "round": 83234,
      "opens": "2026-12-21T12:00Z",
      "tickets": 4,
-     "status": "locked",
-     "outcome": null,
-     "lockPrice": null,
-     "resultPrice": null
+     "status": "settled",
+     "outcome": "up",
+     "lockPrice": 1478.56662354,
+     "resultPrice": 1485.5293
     },
     {
      "round": 83233,
      "opens": "2026-12-21T06:00Z",
      "tickets": 4,
-     "status": "finished, not settled",
-     "outcome": null,
-     "lockPrice": null,
-     "resultPrice": null
-    },
-    {
-     "round": 83232,
-     "opens": "2026-12-21T00:00Z",
-     "tickets": 8,
      "status": "settled",
      "outcome": "down",
-     "lockPrice": 1512.63430042,
-     "resultPrice": 1495.64705338
+     "lockPrice": 1495.64705338,
+     "resultPrice": 1478.56662354
     }
    ]
   },
@@ -96,13 +96,22 @@
    "id": "blitz-bnb-6h",
    "contract": "0xA782Ac207fE33f6120d9c2EF9553A55C47CFbbE9",
    "roundSeconds": 21600,
-   "ticketsAllTime": 1709,
+   "ticketsAllTime": 1712,
    "rounds": [
+    {
+     "round": 83236,
+     "opens": "2026-12-22T00:00Z",
+     "tickets": 3,
+     "status": "open",
+     "outcome": null,
+     "lockPrice": null,
+     "resultPrice": null
+    },
     {
      "round": 83235,
      "opens": "2026-12-21T18:00Z",
      "tickets": 1,
-     "status": "open",
+     "status": "locked",
      "outcome": null,
      "lockPrice": null,
      "resultPrice": null
@@ -111,28 +120,19 @@
      "round": 83234,
      "opens": "2026-12-21T12:00Z",
      "tickets": 2,
-     "status": "locked",
-     "outcome": null,
-     "lockPrice": null,
-     "resultPrice": null
+     "status": "settled",
+     "outcome": "up",
+     "lockPrice": 438.3548943,
+     "resultPrice": 440.94973
     },
     {
      "round": 83233,
      "opens": "2026-12-21T06:00Z",
      "tickets": 3,
-     "status": "finished, not settled",
-     "outcome": null,
-     "lockPrice": null,
-     "resultPrice": null
-    },
-    {
-     "round": 83232,
-     "opens": "2026-12-21T00:00Z",
-     "tickets": 10,
      "status": "settled",
      "outcome": "down",
-     "lockPrice": 445.27825165,
-     "resultPrice": 441.45647669
+     "lockPrice": 441.45647669,
+     "resultPrice": 438.3548943
     }
    ]
   },
@@ -140,11 +140,11 @@
    "id": "rounds-btc-1h",
    "contract": "0x09A645aa6cc6b0eB320dCF3982bcaA6A22b32629",
    "roundSeconds": 3600,
-   "ticketsAllTime": 4703,
+   "ticketsAllTime": 4705,
    "rounds": [
     {
-     "round": 499410,
-     "opens": "2026-12-21T18:00Z",
+     "round": 499417,
+     "opens": "2026-12-22T01:00Z",
      "tickets": 0,
      "status": "open",
      "outcome": null,
@@ -152,10 +152,10 @@
      "resultPrice": null
     },
     {
-     "round": 499408,
-     "opens": "2026-12-21T16:00Z",
-     "tickets": 1,
-     "status": "finished, not settled",
+     "round": 499416,
+     "opens": "2026-12-22T00:00Z",
+     "tickets": 2,
+     "status": "locked",
      "outcome": null,
      "lockPrice": null,
      "resultPrice": null
@@ -166,13 +166,22 @@
    "id": "rounds-eth-1h",
    "contract": "0x8b998abA2BeeebF7ceBf565bC53BC575693c07a4",
    "roundSeconds": 3600,
-   "ticketsAllTime": 4908,
+   "ticketsAllTime": 4909,
    "rounds": [
     {
-     "round": 499410,
-     "opens": "2026-12-21T18:00Z",
+     "round": 499417,
+     "opens": "2026-12-22T01:00Z",
      "tickets": 0,
      "status": "open",
+     "outcome": null,
+     "lockPrice": null,
+     "resultPrice": null
+    },
+    {
+     "round": 499416,
+     "opens": "2026-12-22T00:00Z",
+     "tickets": 1,
+     "status": "locked",
      "outcome": null,
      "lockPrice": null,
      "resultPrice": null
@@ -183,13 +192,22 @@
    "id": "rounds-bnb-1h",
    "contract": "0x66613fD9a2c70d4cB56D920bDd0D56bA95BD2736",
    "roundSeconds": 3600,
-   "ticketsAllTime": 4633,
+   "ticketsAllTime": 4634,
    "rounds": [
     {
-     "round": 499410,
-     "opens": "2026-12-21T18:00Z",
+     "round": 499417,
+     "opens": "2026-12-22T01:00Z",
      "tickets": 0,
      "status": "open",
+     "outcome": null,
+     "lockPrice": null,
+     "resultPrice": null
+    },
+    {
+     "round": 499416,
+     "opens": "2026-12-22T00:00Z",
+     "tickets": 1,
+     "status": "locked",
      "outcome": null,
      "lockPrice": null,
      "resultPrice": null
@@ -200,13 +218,22 @@
    "id": "rounds-btc-1d",
    "contract": "0x9e521add6F67EEe0Fe5c0b8ef32cb4543f7af50E",
    "roundSeconds": 86400,
-   "ticketsAllTime": 638,
+   "ticketsAllTime": 639,
    "rounds": [
+    {
+     "round": 20809,
+     "opens": "2026-12-22T00:00Z",
+     "tickets": 1,
+     "status": "open",
+     "outcome": null,
+     "lockPrice": null,
+     "resultPrice": null
+    },
     {
      "round": 20808,
      "opens": "2026-12-21T00:00Z",
      "tickets": 5,
-     "status": "open",
+     "status": "locked",
      "outcome": null,
      "lockPrice": null,
      "resultPrice": null
@@ -215,7 +242,7 @@
      "round": 20807,
      "opens": "2026-12-20T00:00Z",
      "tickets": 5,
-     "status": "locked",
+     "status": "finished, not settled",
      "outcome": null,
      "lockPrice": null,
      "resultPrice": null
@@ -228,15 +255,6 @@
      "outcome": "down",
      "lockPrice": 47044.14306367,
      "resultPrice": 46424.28654405
-    },
-    {
-     "round": 20805,
-     "opens": "2026-12-18T00:00Z",
-     "tickets": 4,
-     "status": "settled",
-     "outcome": "up",
-     "lockPrice": 45711.09160837,
-     "resultPrice": 47044.14306367
     }
    ]
   }
@@ -255,7 +273,7 @@
   {
    "id": "stamps",
    "contract": "0x30b6b8C67Ab2239185536ba3766e8cb05BFd18ae",
-   "minted": 2373
+   "minted": 2386
   },
   {
    "id": "houses",

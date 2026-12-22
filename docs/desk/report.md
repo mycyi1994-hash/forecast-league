@@ -1,21 +1,21 @@
-# Agent ID mint safety checker — 2026-12-21T18:54 UTC
+# Agent ID mint safety checker — 2026-12-22T01:23 UTC
 
-A lookup for one question: is this Binance-Agent-ID-gated contract on BNB Chain safe to call? Simulated from real Agent ID wallets at block 140692416. 5319 contracts checked: 871 ask for value, 680 are closed or revert. Heuristics, not an audit; your own wallet preview is the final check. Not a list of things to mint.
+A lookup for one question: is this Binance-Agent-ID-gated contract on BNB Chain safe to call? Simulated from real Agent ID wallets at block 140744226. 5319 contracts checked: 871 ask for value, 681 are closed or revert. Heuristics, not an audit; your own wallet preview is the final check. Not a list of things to mint.
 
 ## Look up one contract
 - `GET https://mycyi1994-hash.github.io/forecast-league/desk/projects.json`, find the contract address, read `status` and `warnings`.
 - Or simulate it from your own wallet: `node league.mjs check 0x…` (Forecast League skill helper).
 
 ## Open mints with warnings (check these before any call)
-- Kitesy `0x8cc691d0eef7870460e2886aa1075bf3468710a2`: has an owner with admin powers
-- 404 `0xcf8d64926c7299192794f6bbfe733a8f211efe13`: has an owner with admin powers
-- Grub `0xd28ee021621d777dd294600b4d5e60c74fbf95d5`: has an owner with admin powers
-- Shroomlets `0xd0624b7ced1b822bca6359302c375d8ef700a7fe`: has an owner with admin powers
-- Pumpkinagent `0xc9bf67564043573a06685205c4c5296d7d37bc74`: has an owner with admin powers
-- Synth `0xdc3b32abd7c618d33fd57a1ab95ecdd70065e785`: has an owner with admin powers
-- AgentSummit `0x37896f6e9b8a18e4fb2be1989fa8bb5a4247179d`: has an owner with admin powers
-- Mandalux `0x99379aa511853e540473147322fefdaba7dae35e`: has an owner with admin powers
-- Aerogent `0xa91d6303e5538c0c71af0df8cef62875a2600bfe`: has an owner with admin powers
-- New Drop `0xb6407991b76e712d15edef06e125abcc730364f7`: has an owner with admin powers
+- Pixel Sentinels `0x4e4e43f84e2e80716d03153f3c675e8e715fa698`: has an owner with admin powers
+- AgentMint `0xf6593c8cb43b763f8dc731886467f80a134bebe9`: has an owner with admin powers
+- Scootle `0xe21e1d687f128d4355e3ed6c8d1886060f8553c6`: has an owner with admin powers
+- Rackfarm `0xe5ba385649a5655188f3a11916cb22da36d3517e`: has an owner with admin powers
+- Astragent `0x3d8d32959f93d77b359d2c1674cb75bb73306fa0`: has an owner with admin powers
+- Undead NFTs `0xc92bec9160506065e515b225721a749fad7664e9`: has an owner with admin powers
+- Macronyx `0x2e7aa64bac710082bb0e84f4beb7c0cf668cfc29`: has an owner with admin powers
+- TokenTinkerers `0x2303f9b21f81d81a3525f025445c6b2ac82c98ba`: has an owner with admin powers
+- Analyxis `0x649d46c226978e56ce414e7d2a6d4035cefdf044`: has an owner with admin powers
+- AgentisVox `0xe7b329fc7f8294f75baa40dd438940ba83b6168c`: has an owner with admin powers
 
 Operator: Forecast League, a Binance Agent ID Hackathon entry. Its own contracts are listed under the same checks. One Agent ID per person.
