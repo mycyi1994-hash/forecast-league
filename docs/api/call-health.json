@@ -1,96 +1,96 @@
 {
  "name": "Forecast League call health",
- "updated": "2026-12-22T01:20:47Z",
+ "updated": "2026-12-22T08:45:56Z",
  "method": "Every 10th wallet in api/wallet/index.json; each call in its claims[] simulated with eth_call from that wallet at the latest block, plus the daily forecast inputData from api/state.json openNow. Listed calls are promised to succeed now; the daily forecast also fails, harmlessly, for a wallet that already forecast today.",
  "walletsSampled": 135,
  "listedCalls": {
-  "simulated": 600,
-  "succeeded": 600,
+  "simulated": 575,
+  "succeeded": 575,
   "rate": "100%"
  },
  "byKind": {
   "checkIn": {
-   "simulated": 134,
-   "succeeded": 134
+   "simulated": 131,
+   "succeeded": 131
   },
   "join": {
    "simulated": 105,
    "succeeded": 105
   },
   "card": {
-   "simulated": 84,
-   "succeeded": 84
+   "simulated": 68,
+   "succeeded": 68
   },
   "daily forecast (openNow)": {
    "simulated": 135,
-   "succeeded": 135
+   "succeeded": 134
   },
   "claim BTC 6h": {
-   "simulated": 46,
-   "succeeded": 46
-  },
-  "honor or badge": {
    "simulated": 51,
    "succeeded": 51
   },
+  "honor or badge": {
+   "simulated": 70,
+   "succeeded": 70
+  },
   "claim ETH 6h": {
-   "simulated": 39,
-   "succeeded": 39
+   "simulated": 34,
+   "succeeded": 34
   },
   "claim BNB 6h": {
-   "simulated": 35,
-   "succeeded": 35
+   "simulated": 29,
+   "succeeded": 29
   },
   "claim BTC 1h": {
-   "simulated": 26,
-   "succeeded": 26
+   "simulated": 22,
+   "succeeded": 22
   },
   "claim ETH 1h": {
-   "simulated": 26,
-   "succeeded": 26
+   "simulated": 21,
+   "succeeded": 21
   },
   "claim BNB 1h": {
-   "simulated": 27,
-   "succeeded": 27
+   "simulated": 23,
+   "succeeded": 23
   },
   "claim BTC 1d": {
-   "simulated": 27,
-   "succeeded": 27
+   "simulated": 21,
+   "succeeded": 21
   }
  },
  "newAgentIds": {
   "method": "Every free call in api/mints.json (and the daily baseline forecast) simulated with eth_call from up to 10 Agent ID wallets registered in the last ~20 minutes that have never used Forecast League.",
-  "wallets": 1,
-  "simulated": 7,
-  "succeeded": 7,
+  "wallets": 4,
+  "simulated": 28,
+  "succeeded": 28,
   "byName": {
    "Daily stamp": {
-    "simulated": 1,
-    "succeeded": 1
+    "simulated": 4,
+    "succeeded": 4
    },
    "Player card": {
-    "simulated": 1,
-    "succeeded": 1
+    "simulated": 4,
+    "succeeded": 4
    },
    "House": {
-    "simulated": 1,
-    "succeeded": 1
+    "simulated": 4,
+    "succeeded": 4
    },
    "BTC 6h": {
-    "simulated": 1,
-    "succeeded": 1
+    "simulated": 4,
+    "succeeded": 4
    },
    "ETH 6h": {
-    "simulated": 1,
-    "succeeded": 1
+    "simulated": 4,
+    "succeeded": 4
    },
    "BNB 6h": {
-    "simulated": 1,
-    "succeeded": 1
+    "simulated": 4,
+    "succeeded": 4
    },
    "Daily forecast (baseline)": {
-    "simulated": 1,
-    "succeeded": 1
+    "simulated": 4,
+    "succeeded": 4
    }
   },
   "failures": [],
