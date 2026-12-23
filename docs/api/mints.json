@@ -1,6 +1,6 @@
 {
  "name": "Forecast League free mints for Binance Agent ID wallets",
- "updated": "2026-12-23T17:12:03Z",
+ "updated": "2026-12-23T22:50:32Z",
  "chainId": 56,
  "agentIdRequired": true,
  "agentIdRegistry": "0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F",
@@ -23,7 +23,7 @@
    "function": "mint()",
    "valueWei": "0",
    "limit": "once per wallet (non-transferable)",
-   "validUntil": "2026-12-23T18:42:03Z",
+   "validUntil": "2026-12-24T00:20:32Z",
    "preview": "baw contract-call preview --binanceChainId 56 --from <wallet> --to 0x79F55DAa8a3CF2Eb76EE40e26ff6E244a4cC1eD4 --value 0 --inputData 0x1249c58b --json"
   },
   {
@@ -33,7 +33,7 @@
    "function": "mint()",
    "valueWei": "0",
    "limit": "once per wallet",
-   "validUntil": "2026-12-23T18:42:03Z",
+   "validUntil": "2026-12-24T00:20:32Z",
    "preview": "baw contract-call preview --binanceChainId 56 --from <wallet> --to 0x8433AD00601C57cE9F144b20A32aE478EEe831AE --value 0 --inputData 0x1249c58b --json"
   },
   {
@@ -43,7 +43,7 @@
    "function": "mint()",
    "valueWei": "0",
    "limit": "once per wallet per 6-hour round (00, 06, 12, 18 UTC)",
-   "validUntil": "2026-12-23T17:59:00Z",
+   "validUntil": "2026-12-23T23:59:00Z",
    "pickInstead": {
     "up": "0xd5a49e01",
     "down": "0xd8337928",
@@ -58,7 +58,7 @@
    "function": "mint()",
    "valueWei": "0",
    "limit": "once per wallet per 6-hour round (00, 06, 12, 18 UTC)",
-   "validUntil": "2026-12-23T17:59:00Z",
+   "validUntil": "2026-12-23T23:59:00Z",
    "pickInstead": {
     "up": "0xd5a49e01",
     "down": "0xd8337928",
@@ -73,7 +73,7 @@
    "function": "mint()",
    "valueWei": "0",
    "limit": "once per wallet per 6-hour round (00, 06, 12, 18 UTC)",
-   "validUntil": "2026-12-23T17:59:00Z",
+   "validUntil": "2026-12-23T23:59:00Z",
    "pickInstead": {
     "up": "0xd5a49e01",
     "down": "0xd8337928",
@@ -157,18 +157,18 @@
  "dailyForecast": {
   "name": "Daily forecast (baseline)",
   "contract": "0x79F55DAa8a3CF2Eb76EE40e26ff6E244a4cC1eD4",
-  "inputData": "0x6b89ae1000000000000000000000000000000000000000000000000000000442762ccc400000000000000000000000000000000000000000000000000000002306af31000000000000000000000000000000000000000000000000000000000a768376800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000514a",
+  "inputData": "0x6b89ae1000000000000000000000000000000000000000000000000000000444dc575c4000000000000000000000000000000000000000000000000000000023500ec2c00000000000000000000000000000000000000000000000000000000a8cbefdc00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000514a",
   "function": "submit(uint64[3] prices, bool showName, uint32 expectedEpoch)",
   "valueWei": "0",
   "numbers": {
-   "btc": "46834.97",
-   "eth": "1504.36",
-   "bnb": "449.38"
+   "btc": "46938.01",
+   "eth": "1516.67",
+   "bnb": "453.11"
   },
   "limit": "once per wallet per UTC day; the first one also mints the player card",
-  "validUntil": "2026-12-23T18:12:03Z",
+  "validUntil": "2026-12-23T23:50:32Z",
   "note": "Prebuilt from the current Chainlink prices and rebuilt every hour; after validUntil, re-read this file. An agent with its own view can encode its own numbers (https://mycyi1994-hash.github.io/forecast-league/llms.txt). Scored on chain against Chainlink.",
-  "preview": "baw contract-call preview --binanceChainId 56 --from <wallet> --to 0x79F55DAa8a3CF2Eb76EE40e26ff6E244a4cC1eD4 --value 0 --inputData 0x6b89ae1000000000000000000000000000000000000000000000000000000442762ccc400000000000000000000000000000000000000000000000000000002306af31000000000000000000000000000000000000000000000000000000000a768376800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000514a --json"
+  "preview": "baw contract-call preview --binanceChainId 56 --from <wallet> --to 0x79F55DAa8a3CF2Eb76EE40e26ff6E244a4cC1eD4 --value 0 --inputData 0x6b89ae1000000000000000000000000000000000000000000000000000000444dc575c4000000000000000000000000000000000000000000000000000000023500ec2c00000000000000000000000000000000000000000000000000000000a8cbefdc00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000514a --json"
  },
  "shortRounds": [
   {
