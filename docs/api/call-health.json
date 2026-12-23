@@ -1,17 +1,17 @@
 {
  "name": "Forecast League call health",
- "updated": "2026-12-22T21:54:20Z",
+ "updated": "2026-12-23T02:11:42Z",
  "method": "Every 10th wallet in api/wallet/index.json; each call in its claims[] simulated with eth_call from that wallet at the latest block, plus the daily forecast inputData from api/state.json openNow. Listed calls are promised to succeed now; the daily forecast also fails, harmlessly, for a wallet that already forecast today.",
  "walletsSampled": 135,
  "listedCalls": {
-  "simulated": 577,
-  "succeeded": 577,
+  "simulated": 576,
+  "succeeded": 576,
   "rate": "100%"
  },
  "byKind": {
   "checkIn": {
-   "simulated": 130,
-   "succeeded": 130
+   "simulated": 132,
+   "succeeded": 132
   },
   "join": {
    "simulated": 105,
@@ -26,20 +26,20 @@
    "succeeded": 134
   },
   "claim BTC 6h": {
-   "simulated": 52,
-   "succeeded": 52
+   "simulated": 51,
+   "succeeded": 51
   },
   "honor or badge": {
    "simulated": 70,
    "succeeded": 70
   },
   "claim ETH 6h": {
-   "simulated": 35,
-   "succeeded": 35
+   "simulated": 34,
+   "succeeded": 34
   },
   "claim BNB 6h": {
-   "simulated": 30,
-   "succeeded": 30
+   "simulated": 29,
+   "succeeded": 29
   },
   "claim BTC 1h": {
    "simulated": 22,
@@ -60,41 +60,12 @@
  },
  "newAgentIds": {
   "method": "Every free call in api/mints.json (and the daily baseline forecast) simulated with eth_call from up to 10 Agent ID wallets registered in the last ~20 minutes that have never used Forecast League.",
-  "wallets": 1,
-  "simulated": 7,
-  "succeeded": 7,
-  "byName": {
-   "Daily stamp": {
-    "simulated": 1,
-    "succeeded": 1
-   },
-   "Player card": {
-    "simulated": 1,
-    "succeeded": 1
-   },
-   "House": {
-    "simulated": 1,
-    "succeeded": 1
-   },
-   "BTC 6h": {
-    "simulated": 1,
-    "succeeded": 1
-   },
-   "ETH 6h": {
-    "simulated": 1,
-    "succeeded": 1
-   },
-   "BNB 6h": {
-    "simulated": 1,
-    "succeeded": 1
-   },
-   "Daily forecast (baseline)": {
-    "simulated": 1,
-    "succeeded": 1
-   }
-  },
+  "wallets": 0,
+  "simulated": 0,
+  "succeeded": 0,
+  "byName": {},
   "failures": [],
-  "rate": "100%"
+  "rate": null
  },
  "failures": [],
  "script": "keeper/callhealth.mjs"
