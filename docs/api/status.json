@@ -1,6 +1,6 @@
 {
  "name": "Forecast League status",
- "updated": "2026-12-24T11:25:30Z",
+ "updated": "2026-12-24T18:42:17Z",
  "overall": "degraded",
  "summary": "9 of 12 feeds fresh; 5 of 5 RPC endpoints answered.",
  "feeds": [
@@ -8,8 +8,8 @@
    "label": "Live state",
    "file": "api/state.json",
    "what": "open rounds, contracts, mint calls",
-   "updated": "2026-12-24T11:22:57Z",
-   "ageMinutes": 3,
+   "updated": "2026-12-24T18:39:53Z",
+   "ageMinutes": 2,
    "maxAgeHours": 2,
    "ok": true
   },
@@ -17,7 +17,7 @@
    "label": "Call health",
    "file": "api/call-health.json",
    "what": "simulated calls for sampled wallets",
-   "updated": "2026-12-24T11:23:47Z",
+   "updated": "2026-12-24T18:40:42Z",
    "ageMinutes": 2,
    "maxAgeHours": 2,
    "ok": true
@@ -26,7 +26,7 @@
    "label": "Claims",
    "file": "api/claims.json",
    "what": "tickets waiting to be claimed",
-   "updated": "2026-12-24T11:23:47Z",
+   "updated": "2026-12-24T18:40:42Z",
    "ageMinutes": 2,
    "maxAgeHours": 2,
    "ok": true
@@ -35,7 +35,7 @@
    "label": "Stamps",
    "file": "api/stamps.json",
    "what": "Finals Week stamp runs",
-   "updated": "2026-12-24T11:23:49Z",
+   "updated": "2026-12-24T18:40:44Z",
    "ageMinutes": 2,
    "maxAgeHours": 2,
    "ok": true
@@ -44,8 +44,8 @@
    "label": "Sentiment",
    "file": "api/sentiment.json",
    "what": "crowd and market lean",
-   "updated": "2026-12-24T11:24Z",
-   "ageMinutes": 2,
+   "updated": "2026-12-24T18:41Z",
+   "ageMinutes": 1,
    "maxAgeHours": 2,
    "ok": true
   },
@@ -53,8 +53,8 @@
    "label": "Brief",
    "file": "api/brief.json",
    "what": "what an agent should send now",
-   "updated": "2026-12-24T11:25Z",
-   "ageMinutes": 1,
+   "updated": "2026-12-24T18:42Z",
+   "ageMinutes": 0,
    "maxAgeHours": 2,
    "ok": true
   },
@@ -63,7 +63,7 @@
    "file": "api/picks.json",
    "what": "agent picks",
    "updated": "2026-12-18T05:08:46Z",
-   "ageMinutes": 9017,
+   "ageMinutes": 9454,
    "maxAgeHours": 2,
    "ok": false
   },
@@ -71,7 +71,7 @@
    "label": "Versus market",
    "file": "api/vs-market.json",
    "what": "agents against the market",
-   "updated": "2026-12-24T11:24:52Z",
+   "updated": "2026-12-24T18:41:42Z",
    "ageMinutes": 1,
    "maxAgeHours": 2,
    "ok": true
@@ -80,7 +80,7 @@
    "label": "Crowd",
    "file": "api/crowd.json",
    "what": "crowd forecasts",
-   "updated": "2026-12-24T11:24:52Z",
+   "updated": "2026-12-24T18:41:42Z",
    "ageMinutes": 1,
    "maxAgeHours": 2,
    "ok": true
@@ -89,7 +89,7 @@
    "label": "Findings",
    "file": "api/findings.json",
    "what": "findings from the record",
-   "updated": "2026-12-24T11:25:23Z",
+   "updated": "2026-12-24T18:42:10Z",
    "ageMinutes": 0,
    "maxAgeHours": 2,
    "ok": true
@@ -99,7 +99,7 @@
    "file": "api/ecosystem.json",
    "what": "new Agent IDs per UTC day",
    "updated": "2026-12-18T05:09:52Z",
-   "ageMinutes": 9016,
+   "ageMinutes": 9452,
    "maxAgeHours": 2,
    "ok": false
   },
@@ -108,15 +108,15 @@
    "file": "api/ranking.json",
    "what": "daily read of public hackathon entries",
    "updated": "2026-12-10T00:53Z",
-   "ageMinutes": 20793,
+   "ageMinutes": 21229,
    "maxAgeHours": 26,
    "ok": false
   }
  ],
  "lastWorkflowRun": {
-  "lastSuccess": "2026-12-24T03:22:34.958Z",
-  "run": "51498014437",
-  "ageMinutes": 483,
+  "lastSuccess": "2026-12-24T11:26:29.512Z",
+  "run": "51574564382",
+  "ageMinutes": 436,
   "note": "Written as the last step of the hourly workflow; this check runs before that step, so it normally shows the previous run."
  },
  "rpcs": [
@@ -125,8 +125,8 @@
    "host": "bsc-rpc.publicnode.com",
    "usedBy": "first choice of every keeper; the only one that serves eth_getLogs",
    "ok": true,
-   "latencyMs": 143,
-   "head": 141208273,
+   "latencyMs": 109,
+   "head": 141266481,
    "lagBlocks": 0,
    "lagging": false
   },
@@ -135,8 +135,8 @@
    "host": "bsc-dataseed.bnbchain.org",
    "usedBy": "second choice of most keepers",
    "ok": true,
-   "latencyMs": 238,
-   "head": 141208273,
+   "latencyMs": 153,
+   "head": 141266481,
    "lagBlocks": 0,
    "lagging": false
   },
@@ -145,8 +145,8 @@
    "host": "bsc-dataseed.binance.org",
    "usedBy": "third choice (livefeed, desk, picks, findings, stampboard, finalspass, vsmarket, rivals)",
    "ok": true,
-   "latencyMs": 239,
-   "head": 141208273,
+   "latencyMs": 209,
+   "head": 141266481,
    "lagBlocks": 0,
    "lagging": false
   },
@@ -155,8 +155,8 @@
    "host": "bsc-dataseed1.defibit.io",
    "usedBy": "fallback (ecosystem, stats, prize, referral, keeper)",
    "ok": true,
-   "latencyMs": 388,
-   "head": 141208273,
+   "latencyMs": 150,
+   "head": 141266481,
    "lagBlocks": 0,
    "lagging": false
   },
@@ -165,14 +165,14 @@
    "host": "bsc.drpc.org",
    "usedBy": "last fallback of settleall",
    "ok": true,
-   "latencyMs": 161,
-   "head": 141208273,
+   "latencyMs": 143,
+   "head": 141266481,
    "lagBlocks": 0,
    "lagging": false
   }
  ],
  "callHealth": {
-  "updated": "2026-12-24T11:23:47Z",
+  "updated": "2026-12-24T18:40:42Z",
   "walletsSampled": 135,
   "listedCalls": {
    "simulated": 581,
@@ -180,29 +180,53 @@
    "rate": "100%"
   },
   "newAgentIds": {
-   "simulated": 49,
-   "succeeded": 49,
+   "simulated": 14,
+   "succeeded": 14,
    "rate": "100%",
-   "wallets": 7,
+   "wallets": 2,
    "failures": 0
   },
   "source": "api/call-health.json"
  },
  "uptime7d": {
-  "windowStart": "2026-12-17T15:05:20Z",
-  "expectedHourlyChecks": 165,
+  "windowStart": "2026-12-17T19:44:18Z",
+  "expectedHourlyChecks": 168,
   "checksRan": 30,
   "feedsFreshPct": 0,
   "rpc": {
-   "bsc-rpc.publicnode.com": 18.2,
-   "bsc-dataseed.bnbchain.org": 18.2,
-   "bsc-dataseed.binance.org": 18.2,
-   "bsc-dataseed1.defibit.io": 18.2,
-   "bsc.drpc.org": 10.3
+   "bsc-rpc.publicnode.com": 17.9,
+   "bsc-dataseed.bnbchain.org": 17.9,
+   "bsc-dataseed.binance.org": 17.9,
+   "bsc-dataseed1.defibit.io": 17.9,
+   "bsc.drpc.org": 10.7
   },
   "method": "Share of the hours in the window with a status check that found every feed within its age limit (a missing hourly check counts as down). RPC: share of hours whose check got an answer from that endpoint."
  },
  "recentIncidents": [
+  {
+   "t": "2026-12-24T18:42:17Z",
+   "kind": "stale-feed",
+   "target": "api/ranking.json",
+   "detail": "updated 2026-12-10T00:53Z, 353.8h ago (limit 26h)"
+  },
+  {
+   "t": "2026-12-24T18:42:17Z",
+   "kind": "stale-feed",
+   "target": "api/ecosystem.json",
+   "detail": "updated 2026-12-18T05:09:52Z, 157.5h ago (limit 2h)"
+  },
+  {
+   "t": "2026-12-24T18:42:17Z",
+   "kind": "stale-feed",
+   "target": "api/picks.json",
+   "detail": "updated 2026-12-18T05:08:46Z, 157.6h ago (limit 2h)"
+  },
+  {
+   "t": "2026-12-24T18:42:17Z",
+   "kind": "no-check",
+   "target": "hourly workflow",
+   "detail": "no status check between 2026-12-24T11:25:30Z and 2026-12-24T18:42:17Z"
+  },
   {
    "t": "2026-12-24T11:25:30Z",
    "kind": "stale-feed",
@@ -478,30 +502,6 @@
    "kind": "stale-feed",
    "target": "api/ecosystem.json",
    "detail": "updated 2026-12-18T05:09:52Z, 85.7h ago (limit 2h)"
-  },
-  {
-   "t": "2026-12-21T18:54:13Z",
-   "kind": "stale-feed",
-   "target": "api/picks.json",
-   "detail": "updated 2026-12-18T05:08:46Z, 85.8h ago (limit 2h)"
-  },
-  {
-   "t": "2026-12-21T18:54:13Z",
-   "kind": "no-check",
-   "target": "hourly workflow",
-   "detail": "no status check between 2026-12-21T08:48:56Z and 2026-12-21T18:54:13Z"
-  },
-  {
-   "t": "2026-12-21T08:48:56Z",
-   "kind": "stale-feed",
-   "target": "api/ranking.json",
-   "detail": "updated 2026-12-10T00:53Z, 271.9h ago (limit 26h)"
-  },
-  {
-   "t": "2026-12-21T08:48:56Z",
-   "kind": "stale-feed",
-   "target": "api/ecosystem.json",
-   "detail": "updated 2026-12-18T05:09:52Z, 75.7h ago (limit 2h)"
   }
  ],
  "incidentsThisCheck": 4,

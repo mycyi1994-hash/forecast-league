@@ -1,4 +1,4 @@
-# Round recap: 2026-12-24 00:00 → 2026-12-24 06:00 UTC
+# Round recap: 2026-12-24 12:00 → 2026-12-24 18:00 UTC
 
 | Market | Result | Chainlink price | Tickets | Right | Picked right |
 |---|---|---|---|---|---|
