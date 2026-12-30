@@ -1,17 +1,17 @@
 {
  "name": "Forecast League call health",
- "updated": "2026-12-29T18:46:06Z",
+ "updated": "2026-12-30T00:28:06Z",
  "method": "Every 10th wallet in api/wallet/index.json; each call in its claims[] simulated with eth_call from that wallet at the latest block, plus the daily forecast inputData from api/state.json openNow. Listed calls are promised to succeed now; the daily forecast also fails, harmlessly, for a wallet that already forecast today.",
  "walletsSampled": 136,
  "listedCalls": {
-  "simulated": 531,
-  "succeeded": 531,
+  "simulated": 532,
+  "succeeded": 532,
   "rate": "100%"
  },
  "byKind": {
   "checkIn": {
-   "simulated": 135,
-   "succeeded": 135
+   "simulated": 136,
+   "succeeded": 136
   },
   "join": {
    "simulated": 107,
@@ -60,41 +60,12 @@
  },
  "newAgentIds": {
   "method": "Every free call in api/mints.json (and the daily baseline forecast) simulated with eth_call from up to 10 Agent ID wallets registered in the last ~20 minutes that have never used Forecast League.",
-  "wallets": 2,
-  "simulated": 14,
-  "succeeded": 14,
-  "byName": {
-   "Daily stamp": {
-    "simulated": 2,
-    "succeeded": 2
-   },
-   "Player card": {
-    "simulated": 2,
-    "succeeded": 2
-   },
-   "House": {
-    "simulated": 2,
-    "succeeded": 2
-   },
-   "BTC 6h": {
-    "simulated": 2,
-    "succeeded": 2
-   },
-   "ETH 6h": {
-    "simulated": 2,
-    "succeeded": 2
-   },
-   "BNB 6h": {
-    "simulated": 2,
-    "succeeded": 2
-   },
-   "Daily forecast (baseline)": {
-    "simulated": 2,
-    "succeeded": 2
-   }
-  },
+  "wallets": 0,
+  "simulated": 0,
+  "succeeded": 0,
+  "byName": {},
   "failures": [],
-  "rate": "100%"
+  "rate": null
  },
  "failures": [],
  "script": "keeper/callhealth.mjs"
